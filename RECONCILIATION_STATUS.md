@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 06 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 07 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -269,6 +269,14 @@ Preserve evidence categories from the draft README: concept, research question, 
 ### Coverage audit · Chat 05 lines 1–84
 
 The opening response repeats the earlier clone instructions. The terminal transcript verifies the historical checkout and clean state at that time. No evidence here of a subsequent import or implementation. The suggestion to move exports is historical. The current working source is the seven pairs already in extracted_chats/.
+
+### Coverage audit · Chat 06 lines 1–1889
+
+1–500 · Verified [PSMS foundation commit](https://github.com/blAIneaidotme/psms-private_server_management_system/commit/0be57b25adc398ffe38cfa08ad7bf0dc26d9a2d3). Its only changed file is docs/architecture/FOUNDATION-2026-12-19.md. It proposes S12 companion management, S13 gameplay adapters, S14 memory, S15 party coordination and S16 scheduling. These are potential overlaps with CGS, not binding service assignments. PSMS management remains usable without inference. Game servers own gameplay outcomes. Preserve ordinary player accounts, one controller per session, expiring control leases, pause, emergency stop, human takeover and separation from administrative credentials. No runtime support proved.
+
+501–1440 · One friend can play several characters. Several friends may share inference infrastructure. Separate familiarity, learned game knowledge, character persona, character experience, group events and transient session state. Sharing a model does not grant access to another friend's private history. The rendered controls are design material. Duplicate responses do not add votes. DEC-042 applies even to a friend playing a principled character.
+
+1441–1889 · Preserve reusable strategies, event-based jokes, social feed, offline permissions, inference scheduling and recurring guild organization. Historical controls include active days, time windows, variation, optional spontaneous sessions, time zones, preferred duration, breaks and exceptions. Match a raid to overlapping availability. Profiles range from on-demand through scheduled or independent participation to community, guild and population simulation. These are per-friend and per-server candidates. No schedule was connected to a live game.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
