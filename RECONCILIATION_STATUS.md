@@ -606,6 +606,21 @@ OPEN-056 · Resolved for artifact location. [Module 0.3A](https://github.com/bla
 
 The identity migration (a2c089f2) enforces unique owner_guid even though roster_slot exists. C++ reads one row per owner and deletes that owner's records on character deletion. A roster UI alone cannot support multiple friends. Preserve the module as a single summoned actor adapter. Never use its owner GUID as the durable portal identity. Test detaching a character without erasing the friend. Keep independent player accounts separate from summoned creatures. The source includes melee and lifecycle handling. No live build or deployment was performed. This resolves the apparent contradiction between “conceptual” CGS and working earlier WoW experiments.
 
+### Reconcile PSMS ownership and game-specific checks
+
+Reviewed the [PSMS foundation](https://github.com/blAIneaidotme/psms-private_server_management_system/blob/main/docs/architecture/FOUNDATION-2026-12-19.md) and both game inventories under docs/requirements. The dated foundation sets LandSandBoat and AzerothCore as PSMS targets. It does not select a CGS milestone. Its S12–S16 are logical capabilities. Proposed division for OPEN-009, 013, 015, 017, 018, 024 and 025 follows.
+
+| Function | Source of truth | What crosses the boundary |
+|---|---|---|
+| Friend and role | CGS stores persona, character association and current preferences | Opaque binding to a PSMS session. Credentials stay outside memory. |
+| Scheduled play | CGS proposes desired activities and availability | PSMS checks host limits, authorization and lease validity. A schedule alone authorizes nothing. |
+| Party | CGS proposes participants and tactics | Adapter supplies current game limits and native membership. Server confirms joins and departures. |
+| Control | PSMS arbitrates the active controller where integrated | Adapter checks the current lease before dispatch. Human takeover invalidates queued requests. Gameplay uses ordinary privileges. |
+| History | Game owns native results. PSMS keeps operational audit. CGS derives scoped recollections | Reference confirmed event IDs. Preserve unknown outcomes for reconciliation. |
+| Standalone use | Portal and guidance can operate independently | Missing server capabilities disable dependent actions. Server management remains usable without inference. |
+
+LandSandBoat readiness must distinguish login from a successful zone transfer. AzerothCore shared authentication is insufficient evidence of character portability. Neither server health nor a working human login demonstrates AI control. PSMS, ExosWoW and CGS remain separate repositories. No external services were changed.
+
 ## Remaining work
 1. Verify original attachment-dependent claims only where needed. Preserve unavailable material as an evidence gap.
 2. Refine section-level evidence for disputed or implementation-critical requirements. Keep alternative assistant drafts distinct from user decisions.
