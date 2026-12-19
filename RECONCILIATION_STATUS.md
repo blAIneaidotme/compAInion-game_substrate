@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 2300; resume at line 2301.
-- 60 recovered concepts, 16 decision entries (including revised DEC-008), 34 open issues.
+- Chat 01 reviewed through line 3471. Resume at line 3472.
+- 67 recovered concepts, 17 decision entries (including revised DEC-008), 39 open issues.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–2300 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–3471 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -29,6 +29,17 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 - 651–1150: civilization stages, witness memory, social propagation, relationship graphs, deterministic persistence, procedural identity, cross-engine architecture before game-specific implementation. Historical thin adapter/external intelligence proposal remains subject to evaluation with private server access. VTCOP name corrected (not ACOP); independent project. Preliminary event fields actor, target, location, faction, timestamp, visibility, witnesses, severity, consequence type, source game. Proposed vertical slice event → adapter → ledger → memory → companion.
 - 1151–1700: event taxonomy, entity/world/memory/reputation/settlement schemas, roles separate from personality, approval feedback, governed actions, output classes, provenance, proposed Core Substrate Contract. Explicit user likes BG3 approval feedback and requires personality separate from role.
 - 1701–2300: attitude reactions, fifteen architectural questions and assistant defaults (not approved en bloc), original scope correction: full world target, tutor was merely proposed first slice. Explicit user proposed critical danger acknowledgment. Risk tiers INFO/WARNING/DANGER/CRITICAL, balloons/overlay/log/voice, player agency. Current user defers selection of first implementation until full reconciliation.
+
+### Chat 01 · 2301–3471 · Risk, immersion and adapter authority
+
+- 2301–2343 · The assistant proposed estimating danger from health, protection, nearby enemies, equipment, environmental hazards, resource scarcity and distance to safety. Preserve the distinction between estimating danger and deciding how to communicate it.
+- 2344–2617 · The user floated more enemies or hazards when overextended. The assistant suggested inferring challenge-seeking from ignored warnings, with responses such as changing patrol density, migration or faction activity. The proposed five-phase tutor-first sequence remains deferred under DEC-016.
+- 2618–2871 · The user clarified the focus was the player and environment, independently of the companion. Equipment, distance from camp or direction of travel could prompt a player-selectable difficulty change. The assistant suggested keeping current conditions, accepting greater risk and rewards, or escalating survival pressure. Proposed WorldPressureProfile fields include level, instability, encounter density, resource rarity, anomaly probability, survival severity and escalation mode. No reward formula or mode list was approved.
+- 2872–3144 · The user anticipated a later project handoff. The assistant revisited simulation, adapters and persistent cognition. Preserve the tension between reproducible decisions and unpredictable play. DEC-006 still governs VTCOP.
+- 3145–3407 · The user favored immersive guidance and asked about selling an experience that renews classic games. The assistant proposed external telemetry, overlays, voice, memory and expedition logs as one option. Commercial viability, distribution rights and per-game capabilities remain unverified.
+- 3408–3471 · The user stressed rigorous engineering and security. The assistant proposed an Adapter Authority & Safety Contract v0.1 with tiers 0 observation, 1 external presentation/logging, 2 supported mod APIs, 3 controlled world changes, 4 restricted techniques. Proposed controls include signed capability manifests, default denial, policy and capability checks before changes, replayable event records and observation by default in multiplayer. These are design candidates. No security assessment or implementation was demonstrated.
+
+**Reconciliation proposal.** Treat warning acknowledgment, challenge selection and permission to change a world as separate actions. A player can dismiss a warning and continue at the existing difficulty. Raising a healer’s courage changes the persona’s behavior without granting world-editing authority. A supported API can allow powerful changes, so evaluate the mechanism and each permitted action separately. See OPEN-035–039.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -93,6 +104,14 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-059: Player agency
 - CGS-060: Incremental implementation
 
+- CGS-061: Threat assessment using readiness and environmental context
+- CGS-062: Causal world responses through ecology, patrols and factions
+- CGS-063: Player-selectable changes to expedition challenge
+- CGS-064: Expedition pressure profiles and possible risk/reward tradeoffs
+- CGS-065: Commercial positioning around replaying classic games
+- CGS-066: Adapter authority declarations and capability checks
+- CGS-067: Replayable policy decisions alongside emergent gameplay
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -112,6 +131,8 @@ Concepts are recovered candidates, not all approved requirements.
 - DEC-016: Defer selection of first implementation until full reconciliation. Tutor is not mandatory starting mechanism. Preserve underlying guidance, danger warnings, tutorial assistance, balloons and acknowledgment capabilities.
 
 DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 01 lines 1151–1700 and current clarification; DEC-009–016 derive from current user clarifications and their reconciled implications. Some entries articulate implications rather than verbatim user statements; confirm if disputed.
+
+- DEC-017 · Historical user preference, Chat 01 lines 3145–3150. Deliver guidance through immersive, contextual interactions. Avoid forced, repetitive tutorials. The earlier acknowledgment idea remains available for evaluation under OPEN-029–031.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -149,6 +170,12 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-033: First implementation under expanded architecture (explicitly deferred)
 - OPEN-034: Persona characteristics vs communication behavior
 
+- OPEN-035: How should distance, equipment, preparation and local threats influence warnings when observations are incomplete?
+- OPEN-036: When should challenge changes be offered, accepted, reversed or tied to rewards? How would a shared world handle different party preferences?
+- OPEN-037: Which outcomes need deterministic replay, and how should random events be recorded?
+- OPEN-038: Which integration and distribution terms apply to each game and mode if commercialization is pursued?
+- OPEN-039: How should adapters declare and enforce individual read/write capabilities across APIs, private servers and multiplayer contexts?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -164,13 +191,15 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 2301; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 3472; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
 5. Consolidate requirements, unresolved ideas, dependency boundaries, competing designs and recommended architecture only after full review.
 6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Obtain user decisions where genuinely required.
 7. Prepare engineering handoff after reconciliation; no premature implementation or architectural lock.
+
+Next source passage begins with the user's request for a comprehensive recap. Compare the recap against earlier evidence and flag omissions or proposals newly described as settled. Continue numbering at CGS-068, DEC-018 and OPEN-040.
 
 ## Limitations
 This initial ledger consolidates the reconciliation findings already reported in the active conversation; it is not a fresh independent re-audit of every earlier line. Source range provenance is currently section-level; refine to precise evidence when consolidating. No claim that any of the seven chats is fully reconciled. No code or existing project status file is changed by this ledger.
