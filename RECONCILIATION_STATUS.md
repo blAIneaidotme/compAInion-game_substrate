@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 14428. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 18162. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -223,6 +223,18 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 12091–13544 · Original sequence links greeting, identity, preference setup, library discovery and first transition. DEC-040 assigns first contact to the Orchestrator. The player can still meet their new friend during calibration. Reunion, planning, mood-based game selection, shared jokes and session reflection give the portal a purpose between games. Maps, banners, trophies and mementos can link back to their originating events. Friends could decorate or explain their own spaces. A visitor should not claim another friend's adventure as personal experience.
 
 13545–14427 · Familiarity, cadence and shared references can grow while core identity and controls remain stable. The assistant first described adapters as translators and later as lore enforcers. A possible reconciliation is to declare game constraints in the adapter, let common reasoning select plausible responses and validate outputs locally. This is an internal variation in historical proposals, not a user conflict.
+
+### Chat 01 coverage audit · 14428–18161 · role-play consequences and guide delivery
+
+14428–14997 · Original user allowed moral warnings, refusal, abandonment and a knight opposing the player. At 14763 the user confined in-game relationship consequences to the save. The assistant broadened that to campaign/world scope at 14946–14981. Preserve the narrower user wording. Chat 06 lines 656–664 treats the friend as the player behind distinct roles. An ordinary NPC’s loyalty may change. A personal friend cannot accumulate grievances against the human under DEC-009. The intersection of those rules when a friend plays a save-bound follower deserves separate treatment under OPEN-051.
+
+14998–15950 · The player can consult the portal without exiting the game, then resume the local voice. Preserve ambient observation, directional hint, contextual clue, explicit help and optional portal reveal. A direct request bypasses earlier hints. The assistant’s suggestion of a mandatory voice switch for exact answers would narrow the user's preferred in-game delivery. Keep answer detail and voice selection independent as a proposal.
+
+15951–16543 · Candidate routing inputs include starting class, minimum stats, target items, required bosses, quest locks and missables. Suppressing low-value loot announcements should not hide necessary dependencies. Elden Ring is an illustration. No adapter verified.
+
+16544–17337 · Preserve historical compAInion naming separately from the newer ImAgInary Friends label and tentative tabletop codename. Portal summaries of routine behavior are a storage proposal, not consent to delete important moments or a mandate to log everything.
+
+17338–18161 · The assistant proposed overlay, official telemetry and deeper studio integration as partnership options. These differ from the earlier adapter authority tiers. Do not infer permission from technical availability. Adoption, commercial returns, competitive imitation and studio cooperation remain speculation.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
