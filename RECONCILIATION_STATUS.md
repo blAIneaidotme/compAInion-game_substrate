@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 4277. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 5234. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -175,6 +175,16 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 3764–4061 · DEC-007 preserves role independence. Apply attitude signals to world actors per DEC-008. The recap omits confidence in memory and compresses rumor into reputation. Retain evidence, confidence, visibility, emotional significance, decay and transmission separately. Trust makes recruitment possible without guaranteeing membership. The recap narrows tier 2 to official APIs where the earlier draft included community hooks. Neither tier list is approved. Compare capabilities individually under OPEN-039. VTCOP stays independent.
 
 4062–4276 · User asked about audio. The assistant proposed converting observations into selected or generated speech, including terse exosuit warnings and references to past expeditions. Preserve quiet exploration. Proposed check for OPEN-032 and CGS-112: muting route hints should suppress spoken shortcuts as well as balloons while leaving separately enabled hazard alerts available. No audio integration demonstrated.
+
+### Chat 01 coverage audit · 4277–5233 · NPC decisions and native progression
+
+4277–4580 · The user leaned toward broad simulation governance. The assistant inferred ownership of continuity across saves, immutable event sourcing and distributed simulation. These remain options subject to save isolation, host authority and OPEN-015. No authority to override native outcomes follows from the scope preference.
+
+4581–4743 · User wants NPC profiles to change quest outcomes. The assistant’s proposed binding includes role_profile_id, personality_profile_id, memory_seed_id, relationship_policy_id, approval_model_id and world_pressure_sensitivity. The same rescue can lead to evacuation, pursuit or investigation depending on the actor. Test this with the same role and different personalities to isolate the cause. Personal friends should not inherit a mandatory approval score.
+
+4744–4956 · Correction to the historical “locked” label. User suggested rolled attributes. That addresses actor generation. It leaves open whether rules determine reactions, a model interprets the situation, or the two cooperate. Even the assistant’s hybrid proposal shifts from bounded interpretation to expression only. Track this distinction under OPEN-018.
+
+4957–5233 · User proposed mapping native progression to common attributes. Candidate NPCProfile holds role, archetype, substrate traits, native snapshot, memory and relationships. Proposed traits include courage, compassion, pragmatism, curiosity, discipline, loyalty, aggression, caution, ambition, sociability, patience and greed. Seeded ranges, scales and example equipment bonuses remain proposals. Under DEC-012–015 an armor change can affect immediate danger without silently moving a user’s courage slider. Changing courage should not itself increase healing output.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
