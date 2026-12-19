@@ -4,7 +4,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 18162. Full audit pending.
-- 112 recovered concepts, 41 decision entries, 58 open issue entries.
+- 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -226,7 +226,7 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 
 ### Chat 01 coverage audit · 14428–18161 · role-play consequences and guide delivery
 
-14428–14997 · Original user allowed moral warnings, refusal, abandonment and a knight opposing the player. At 14763 the user confined in-game relationship consequences to the save. The assistant broadened that to campaign/world scope at 14946–14981. Preserve the narrower user wording. Chat 06 lines 656–664 treats the friend as the player behind distinct roles. An ordinary NPC’s loyalty may change. A personal friend cannot accumulate grievances against the human under DEC-009. The intersection of those rules when a friend plays a save-bound follower deserves separate treatment under OPEN-048. The unresolved conflict is whether a friend’s in-game role can permanently leave the party in that save, even though the player configured that friend to remain a gaming partner. Temporary in-character disagreement and permanent withdrawal are different outcomes.
+14428–14997 · Original user allowed moral warnings, refusal, abandonment and a knight opposing the player. At 14763 the user confined in-game relationship consequences to the save. The assistant broadened that to campaign/world scope at 14946–14981. Preserve the narrower user wording. Chat 06 lines 656–664 treats the friend as the player behind distinct roles. An ordinary NPC’s loyalty may change. A personal friend cannot accumulate grievances against the human under DEC-009. The intersection of those rules when a friend plays a save-bound follower deserves separate treatment under OPEN-048. The conflict resolved by DEC-042 concerned whether a friend’s in-game role can permanently leave the party in that save, even though the player configured that friend to remain a gaming partner. Temporary in-character disagreement and permanent withdrawal are different outcomes.
 
 14998–15950 · The player can consult the portal without exiting the game, then resume the local voice. Preserve ambient observation, directional hint, contextual clue, explicit help and optional portal reveal. A direct request bypasses earlier hints. The assistant’s suggestion of a mandatory voice switch for exact answers would narrow the user's preferred in-game delivery. Keep answer detail and voice selection independent as a proposal.
 
@@ -439,6 +439,8 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - DEC-041 · The user approved the twenty-four-hour line and dry humor as the Orchestrator’s first inherited personality trait. The joke is affectionate and recognizes the creator’s ambition. Player-designed friends retain their own personalities.
 
+- DEC-042 · User resolution of OPEN-048 · Personal ImAgInary Friends follow the player’s current settings, including when playing a follower. They do not permanently abandon the party over fictional decisions, even within one save. An explicitly selected abrasive style can affect expression. It grants no authority to leave, penalize the relationship or override changes to the sliders. Ordinary world NPCs retain their own consequences. Test by lowering antagonism during play and verifying that subsequent responses respect the change without resetting history or losing the friend.
+
 ## Open issue register
 - OPEN-001: Personality complexity scaling
 - OPEN-002: Shared vs specialized intelligence
@@ -492,7 +494,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-046 · Chat 01 10128–14427 · Which generated moments warrant exact retention?
 - OPEN-047 · Chat 01 10128–14427 · How does the original single portal identity support multiple friends and availability schedules?
 
-- OPEN-048 · Chat 01 14428–18161 · Can a personal companion refuse an action in role without carrying a relationship penalty?
+- OPEN-048 · Resolved by DEC-042 · Chat 01 14428–18161 · Can a personal companion refuse an action in role without carrying a relationship penalty?
 - OPEN-049 · Chat 01 14428–18161 · How are crossover memories exposed without accidental spoilers or leakage across saves?
 - OPEN-050 · Chat 01 14428–18161 · How are guides checked for version, prerequisites and conflicting routes?
 
