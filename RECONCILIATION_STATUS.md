@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 14427. Resume at line 14428.
-- 88 recovered concepts, 29 decision entries, 47 open issue entries.
+- Chat 01 reviewed through line 18161. Resume at line 18162.
+- 94 recovered concepts, 31 decision entries, 50 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–14427 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–18161 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -70,6 +70,16 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 12091–13544 · User chose structured truths plus preserved landmark outputs, allowing routine presentation to regenerate. Portal greets returning players, offers game choice, discusses shared progress and lets them unlock room decorations. First meeting starts with audio, then voice, appearance, deeper preferences and game discovery. Preserve optional flirty, friendly or teasing styles and the goal of a partner available on the player’s schedule. Compare with newer multiple-friend and schedule designs.
 
 13545–14427 · User prioritizes player enjoyment, bounded relationship evolution and flexible respect for canon. Changes in familiarity should respect live personality controls. A host’s world preferences do not automatically authorize personal profile changes.
+
+### Chat 01 · 14428–18161 · portal memory and walkthroughs
+
+14428–14997 · The user explored warnings, refusal, departure and even a knight defending an innocent against the player. They then suggested that in-game relationship consequences belong to the save. The portal remembers context without inheriting penalties. DEC-008–011 protect personal friends from grudges even in play. Preserve world NPC resistance. A personal friend playing a local follower is an unresolved overlap.
+
+14998–16153 · The user wants an intentional switch during play to consult the familiar portal voice, access wider context or change settings, then return to the local follower. Walkthroughs may use a player-selected source. Give subtle hints, stronger cues, an in-character discovery or an immediate direct answer. Filter by desired item tier. Preserve prerequisites even for skipped rewards as a proposed safeguard.
+
+16154–17337 · Elden Ring illustrated finding the fastest route to specific build items across games. Mod support remains unverified. Historical substrate shorthand compAInion, tentative compAIgnion for VTCOP. User distinguishes broad portal recall from game-limited knowledge. This qualifies earlier cross-lore enthusiasm. Explicit crossover permission needs definition. Broad recall does not settle raw data retention.
+
+17338–18161 · Studio cooperation for restricted games, adoption through recommendations and imitation risk are business questions. No partner commitments or rights established.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -166,6 +176,13 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-087 · Chat 01 10128–14427 · Unlockable room decor
 - CGS-088 · Chat 01 10128–14427 · Relationship style calibration
 
+- CGS-089 · Chat 01 14428–18161 · Save-local relationship effects
+- CGS-090 · Chat 01 14428–18161 · In-game switch to portal consultation
+- CGS-091 · Chat 01 14428–18161 · Source-guided walkthroughs
+- CGS-092 · Chat 01 14428–18161 · Progressive hints and direct answers
+- CGS-093 · Chat 01 14428–18161 · Reward filtering and build routing
+- CGS-094 · Chat 01 14428–18161 · Studio collaboration possibilities
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -202,6 +219,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-027 · Chat 01 10128–14427 · Narrative uncertainty is adjustable during use.
 - DEC-028 · Chat 01 10128–14427 · Support governed modding and preserve key outputs alongside structured continuity.
 - DEC-029 · Chat 01 10128–14427 · Bound companion evolution and respect canon with flexibility.
+
+- DEC-030 · Chat 01 14428–18161 · Keep portal relationships insulated from fictional consequences and provide a deliberate switch back to local context.
+- DEC-031 · Chat 01 14428–18161 · Preserve in-game, cross-title walkthrough assistance with adjustable specificity and goals.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -256,6 +276,10 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-046 · Chat 01 10128–14427 · Which generated moments warrant exact retention?
 - OPEN-047 · Chat 01 10128–14427 · How does the original single portal identity support multiple friends and availability schedules?
 
+- OPEN-048 · Chat 01 14428–18161 · Can a personal companion refuse an action in role without carrying a relationship penalty?
+- OPEN-049 · Chat 01 14428–18161 · How are crossover memories exposed without accidental spoilers or leakage across saves?
+- OPEN-050 · Chat 01 14428–18161 · How are guides checked for version, prerequisites and conflicting routes?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -271,7 +295,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 14428; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 18162; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
