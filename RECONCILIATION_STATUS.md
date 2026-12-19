@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 18161. Resume at line 18162.
-- 94 recovered concepts, 31 decision entries, 50 open issue entries.
+- Chat 01 reviewed through line 22531. Resume at line 22532.
+- 99 recovered concepts, 34 decision entries, 52 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–18161 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–22531 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -80,6 +80,16 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 16154–17337 · Elden Ring illustrated finding the fastest route to specific build items across games. Mod support remains unverified. Historical substrate shorthand compAInion, tentative compAIgnion for VTCOP. User distinguishes broad portal recall from game-limited knowledge. This qualifies earlier cross-lore enthusiasm. Explicit crossover permission needs definition. Broad recall does not settle raw data retention.
 
 17338–18161 · Studio cooperation for restricted games, adoption through recommendations and imitation risk are business questions. No partner commitments or rights established.
+
+### Chat 01 · 18162–22531 · cross-world campaigns and replay
+
+18162–19090 · User accepts bounded offline evolution. They propose speaking to someone or obtaining an artifact in one game to advance another and ultimately AI-directed campaigns across worlds. Calibration controls the depth. Evidence of completing an objective could suffice without transferring native items. That mechanism is a proposal.
+
+19091–19890 · The portal needs a reason to exist, an onboarding mystery, a role for the player and meaningful rewards. Loss of feeling across worlds is a story idea only. The goal is renewed discovery when familiar play has become mechanical.
+
+19891–21240 · User envisions darkness and a neutral voice at first contact, then player choices shaping a unique companion. Additional imported games deepen possibilities. Branching decisions and fresh profiles allow different journeys.
+
+21241–22531 · Adjust drama to the player's reaction to setbacks within their settings. Do not read frustration as permission to rewrite outcomes. User explicitly selected replay-first support with full first-play usability and bounded surprises. Additional games can extend an ongoing journey.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -183,6 +193,12 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-093 · Chat 01 14428–18161 · Reward filtering and build routing
 - CGS-094 · Chat 01 14428–18161 · Studio collaboration possibilities
 
+- CGS-095 · Chat 01 18162–22531 · Portal-linked campaign objectives
+- CGS-096 · Chat 01 18162–22531 · Optional onboarding mystery
+- CGS-097 · Chat 01 18162–22531 · Branching continuity profiles
+- CGS-098 · Chat 01 18162–22531 · Adaptive drama after setbacks
+- CGS-099 · Chat 01 18162–22531 · First-play and replay experiences
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -222,6 +238,10 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - DEC-030 · Chat 01 14428–18161 · Keep portal relationships insulated from fictional consequences and provide a deliberate switch back to local context.
 - DEC-031 · Chat 01 14428–18161 · Preserve in-game, cross-title walkthrough assistance with adjustable specificity and goals.
+
+- DEC-032 · Chat 01 18162–22531 · Bound offline world changes.
+- DEC-033 · Chat 01 18162–22531 · Let players calibrate campaign depth and create distinct paths.
+- DEC-034 · Chat 01 18162–22531 · Design for replay while fully supporting first-time play and bounded surprise.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -280,6 +300,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-049 · Chat 01 14428–18161 · How are crossover memories exposed without accidental spoilers or leakage across saves?
 - OPEN-050 · Chat 01 14428–18161 · How are guides checked for version, prerequisites and conflicting routes?
 
+- OPEN-051 · Chat 01 18162–22531 · How are cross-title objectives validated after reload, missing games or unavailable adapters?
+- OPEN-052 · Chat 01 18162–22531 · What story, rewards and spoiler limits fit the selected campaign depth?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -295,7 +318,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 18162; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 22532; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
