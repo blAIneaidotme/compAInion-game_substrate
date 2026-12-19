@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 04 of 7. Next is Chat 05, line 1. Full audit pending.
+- First pass through Chat 05 of 7. Next is Chat 06, line 1. Full audit pending.
 - 105 recovered concepts, 36 decision entries, 56 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -14,7 +14,7 @@ All files are under extracted_chats/; corresponding raw JSON exports should be p
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — first pass through 762.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — first pass through 456.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — first pass through 575.
-5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — pending.
+5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — first pass through 84.
 6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — pending full review.
 7. Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md — pending full review.
 Current reconciliation conversation clarifications are recorded below; preserve/export this conversation too when available.
@@ -109,6 +109,10 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 ### Chat 04 · 1–575 · original project foundation
 
 1–235 · Historical repository blainesmith33/CompAInion---Game-Substrate. 236–360 · User reported AzerothCore experimentation and preferred Diablo III on PS3 for enjoyment. This dates a genuine earlier preference. DEC-016 supersedes that priority. The draft README is design evidence only. 361–575 · Preserve both Markdown and JSON, original history and SSH workflow. Proposed folder layouts have no priority over the current extracted_chats directory.
+
+### Chat 05 · 1–84 · legacy clone evidence
+
+The user’s terminal output at lines 37–66 records a successful SSH clone, main tracking origin/main and a clean tree for the historical repository. It proves checkout only. It does not establish a running prototype, a completed archive import or synchronization with the current repository.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
