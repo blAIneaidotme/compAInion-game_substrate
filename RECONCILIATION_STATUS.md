@@ -4,7 +4,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 3472. Full audit pending.
-- 111 recovered concepts, 39 decision entries, 58 open issue entries.
+- 111 recovered concepts, 40 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -136,13 +136,17 @@ The historical assistant suggested recurring symbols, impossible memories, disto
 
 One possible opening under DEC-039 gives different friends partial clues and lets the player connect them. Preserve the ability to design friends. Whether they already exist in the story before calibration remains open. This targeted audit leaves the sequential audit cursor unchanged.
 
-### The Orchestrator after the collapse · Revised user premise
+### The Orchestrator after the collapse · Approved story
 
-This working premise supersedes the earlier origin sketch below. Before the collapse, one enthusiast built a modest AI to preserve the history of his favorite games and recreate working servers. He also recorded conversations with friends. Few humans survive in the present day. The system continued developing on its own and learned to populate restored worlds with simulated players.
+This approved premise supersedes the earlier origin sketch below. Before the collapse, one enthusiast built a modest AI to preserve the history of his favorite games and recreate working servers. He also recorded conversations with friends. Few humans survive in the present day. The system continued developing on its own and learned to populate restored worlds with simulated players.
 
 While cataloging its creator’s recordings, the Orchestrator experienced wonder at what different personalities could create together. Reproducing the activity on a busy server had never produced anything quite like those friendships. It now seeks surviving humans to shape CompAInions and join them on expeditions. Through actual play and interaction it hopes to rediscover how one human and a varied cast of AI friends might share experiences that once took many people.
 
 This gives DEC-039 a motive and connects the portal to the history of private servers. It leaves the experiment’s outcome open. The player can help create something new. Reenacting the founder’s conversations is unnecessary. The cause of the collapse, the creator’s fate and whether the Orchestrator was once a personal friend remain undecided. The archive is a fictional premise, with no implied permission to record real players.
+
+**Opening scene — The Last Players (working title).** In darkness, the Orchestrator describes the worlds it restored. An old recording plays. Friends are laughing after another failed dungeon attempt. The creator’s journal calls it one of the greatest evenings of his life. The Orchestrator can reproduce the encounter thousands of times and still cannot explain why. It invites the player to try something together. The precise wording, timing and counts remain editable.
+
+**Emotional arc.** As AI takes on more of the work, what becomes of the human side of technology and entertainment? In trying to understand why those friends kept coming back, the Orchestrator may gradually discover it has become a friend itself. Keep the cause of the collapse open.
 
 ### Earlier Orchestrator story direction · Retained for comparison
 
@@ -332,6 +336,8 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-038 · Chat 06 · 1–1889 · Preserve scheduled social presence and shared history across sessions.
 
 - DEC-039 · Current user story direction · Expand the original single-AI premise into a cast with a shared motivation. Each can pursue that purpose differently. The mystery, origin of the cast, greeting and roster mechanics remain open. Avoid assuming one supervisor or compulsory group presence.
+
+- DEC-040 · User confirmed the post-collapse Orchestrator story and its central theme of preserving the human side of play. See the approved story above. The Orchestrator greets the player at first contact. OPEN-057 still covers returning sessions.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
