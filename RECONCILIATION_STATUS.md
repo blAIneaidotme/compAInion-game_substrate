@@ -5,7 +5,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 ## Resume checkpoint
 - Seven of seven Markdown transcripts covered in two passes. Raw text comparison and initial cross-chat synthesis completed. The audit used selective readings and structural checks. Attachment contents and technical feasibility remain unverified.
 - Repository comparison, issue-to-test mapping and proposed engineering handoff recorded below. Next unverified step is a durable replay experiment. No live integration was run.
-- 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 and OPEN-056 resolved).
+- 113 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 and OPEN-056 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -431,6 +431,8 @@ Remember what the player actually said with the activity and occasion. Distingui
 
 Test the next similar hunt with identical game history and different replies. A player who enjoyed earning the drops gets an offer of company while they gather. A player focused on crafting gets an offer to check the materials still needed. Skipping records no inferred preference. A later correction takes precedence. This is a design proposal awaiting implementation and testing.
 
+- CGS-113 · User proposal · Resource-efficient simultaneous accounts with one visible client. See the multiboxing evaluation below.
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -658,6 +660,14 @@ DEC-016 remains in force. Recommend a reversible test of personal continuity fir
 **Proposed interface minimum.** Profile carries stable friend ID, settings revision and scope. Binding carries game, realm or save, character reference and controlling session. Event carries native source, unique ID, scope, participants, visibility and outcome. Action request carries intended actor, capability, session lease, expiry and correlation ID. Only a confirmed result creates completion history. Persist any uncertain outcome for follow-up before retrying. These contracts remain candidates until validated.
 
 **Next evidence checkpoint.** Reproduce the experiment durably, then compare native read-only observations with the fixture. Separate permission to play a character from any later server administration. Record discrepancies here. Do not change original exports or legacy repositories as part of this reconciliation.
+
+### Evaluate one visible client with multiple independent players
+
+User goal · Minimize the incremental cost of each simultaneously active account while retaining distinct player characters. Compare one foreground client plus server-managed characters, independent headless sessions sharing one worker, and full background clients as a baseline. One display does not imply one authenticated session. Preserve per-character visibility, progression, action queues, controller leases and disconnect recovery. Shared inference weights, static data and party plans need not expose private memories. Switching the active human character is a separate capability that may require a normal logout and login.
+
+Evidence · [AzerothCore Playerbots](https://github.com/mod-playerbots/mod-playerbots) supports altbot control on its own fork. Evaluate separately from existing realms. [LandSandBoat test character](https://github.com/LandSandBoat/server/blob/base/src/test/test_char.cpp) demonstrates a test session association only. Production clientless persistence, zone changes and takeover remain unverified.
+
+Experiment · Hold location, camera, settings and workload constant. Measure server alone, one human, then one additional character, then a party. Separate idle, movement, combat, zone transfer and reconnect. Track client process group proportional memory, server and inference memory separately, CPU, GPU, frame times, power, network and action latency. Repeat with inference disabled and enabled. Check inventory, rewards, party state and persistence before comparing efficiency. No live measurements yet.
 
 ## Remaining work
 
