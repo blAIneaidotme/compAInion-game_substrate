@@ -4,7 +4,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - Seven of seven Markdown transcripts covered in two passes. Raw text comparison and initial cross-chat synthesis completed. The audit used selective readings and structural checks. Attachment contents and technical feasibility remain unverified.
-- Next work is validating the proposed responsibility boundaries below against existing repository artifacts and testing assumptions before implementation prioritization.
+- Repository comparison, issue-to-test mapping and proposed engineering handoff recorded below. Next unverified step is a durable replay experiment. No live integration was run.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 and OPEN-056 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -641,16 +641,29 @@ All OPEN numbers below retain their original wording above. These are proposed w
 
 Chat 02 attachment names and sizes match the checked-in Chat 01 pair. Byte equality was not established. Chat 01's Steam attachment (11,125 bytes) had no matching entry in the returned saved-file title results. Chat 06's image references differ from the rendering screenshots supplied in the current conversation. No inventory or visual conclusions rely on them.
 
+### Prepare the implementation comparison and engineering handoff
+
+DEC-016 remains in force. Recommend a reversible test of personal continuity first because every delivery route depends on it. This recommendation is separate from selecting a first supported game.
+
+| Candidate | What it establishes | Missing evidence |
+|---|---|---|
+| Portal and recorded expedition | Two distinct friends, calibration, event recall and persistence across restart | Cannot prove native interaction |
+| AzerothCore 0.3A and addon | Existing summon, follow, stance and melee paths | Needs an isolated build, lifecycle tests and server acknowledgments. Summoned actors do not prove independent players. |
+| FFXI second ordinary player | Direct test of cooperative play with persistent characters | Requires a verified observation path, resource budget, control handoff and zone transitions |
+| PS3 Diablo III | Tests guide and couch co-op goals beyond hosted servers | Requires capture, controller and timing evidence |
+| Dedicated tutor | Tests prompt delivery and pacing | Covers only part of CGS-112. Reuse prompts in the other tests. |
+
+**Proposed first engineering experiment.** Use a synthetic expedition involving two friends and a player gathering skins. Save the friend IDs separately from character bindings. Record a shared hunt with only one witness, a player-selected answer about help and a live courage edit. Restart, change the role and resume through the portal. Check that only the witness recalls the hunt firsthand, the next suggestion follows the answer, the second friend remains unchanged and neither gains new permissions. Repeat after unlinking a character. Preserve the fixture, expected results, observed results and failures. No live accounts or server writes required.
+
+**Proposed interface minimum.** Profile carries stable friend ID, settings revision and scope. Binding carries game, realm or save, character reference and controlling session. Event carries native source, unique ID, scope, participants, visibility and outcome. Action request carries intended actor, capability, session lease, expiry and correlation ID. Only a confirmed result creates completion history. Persist any uncertain outcome for follow-up before retrying. These contracts remain candidates until validated.
+
+**Next evidence checkpoint.** Reproduce the experiment durably, then compare native read-only observations with the fixture. Separate permission to play a character from any later server administration. Record discrepancies here. Do not change original exports or legacy repositories as part of this reconciliation.
+
 ## Remaining work
-1. Verify original attachment-dependent claims only where needed. Preserve unavailable material as an evidence gap.
-2. Refine section-level evidence for disputed or implementation-critical requirements. Keep alternative assistant drafts distinct from user decisions.
-3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
-4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
-5. Consolidate requirements, unresolved ideas, dependency boundaries, competing designs and recommended architecture only after full review.
-6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Pause only for unresolved original-versus-new conflicts.
-7. Prepare engineering handoff after reconciliation; no premature implementation or architectural lock.
 
-
+- Confirm attachment-dependent claims only when original materials become available. Verify game-specific support and deployment conditions separately.
+- Keep the issue register and update this file after each section. New proposals do not require user votes. Escalate only specific unresolved original-versus-new design conflicts.
+- Evaluate the proposed experiment before selecting production architecture or a game milestone.
 
 ## Limitations
 This initial ledger consolidates the reconciliation findings already reported in the active conversation; it is not a fresh independent re-audit of every earlier line. Source range provenance is currently section-level; refine to precise evidence when consolidating. No claim that any of the seven chats is fully reconciled. No code or existing project status file is changed by this ledger.
