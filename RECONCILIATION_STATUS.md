@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 04 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 05 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -261,6 +261,10 @@ Separate console storage questions from design evidence. The user’s account of
 ### Coverage audit · Chat 03 lines 1–456
 
 The corrected laptop model supersedes earlier hardware assumptions. Historical proposals assign conversation, retrieval and orchestration to a laptop, play or local coordination to the Deck, and separate console roles only where supported. Preserve voice-only, screen-assisted and active participation as independent test cases. Capture, microphone and controller interfaces serve different functions. External inference was suggested as an option. The transcript provides no measured model, RAM or latency ceiling. No required purchase or cloud dependency follows.
+
+### Coverage audit · Chat 04 lines 1–575
+
+Preserve evidence categories from the draft README: concept, research question, experiment, supported finding and demonstrated capability. Historical preference for PS3 Diablo III remains useful for co-op testing. Current target selection is deferred. The legacy README at blainesmith33/CompAInion---Game-Substrate (observed blob ccef95005fed7ad5e49fa8b9a60b1e62aa854dcf) also describes a persistent AI, portal, social simulation, shared model and action boundaries. It differs from the transcript draft. Preserve both versions without treating either as runtime verification.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
