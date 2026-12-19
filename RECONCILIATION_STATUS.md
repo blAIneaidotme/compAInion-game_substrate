@@ -286,6 +286,14 @@ Concepts are recovered candidates, not all approved requirements.
 
 - CGS-112 · User feature proposal · During play, the AI asks specific questions about shared experiences. The player chooses a dialogue bubble. Their answer informs future interactions. Extends conversational calibration from Chat 01 lines 9177–10127 and the motivation behind DEC-040.
 
+### CGS-112 · Player feedback on how the system works
+
+User clarification · Different people can have different reasons for doing the same thing. Ask what the player prefers about the assistance itself. Enjoying a hunt does not establish whether coaching, conversation or silence made it enjoyable.
+
+Proposed interaction · After giving route hints, ask at a quiet moment, “How should I handle directions on our next hunt?” Offer “Keep pointing out shortcuts,” “Give me a hint if I get turned around,” “Wait until I ask,” and “Skip.” Acknowledge the chosen scope briefly. For example, “Next hunt, I’ll leave navigation to you unless you ask.” Give the player a way to make this a standing preference or change it later.
+
+Acceptance check · Two players with the same crafting goal choose different replies. On the next hunt one receives a shortcut suggestion while the other can request directions but receives no unsolicited navigation advice. Neither choice changes banter, combat warnings, action permissions or other companions’ settings. Skip leaves existing behavior intact. Avoid asking after every interaction.
+
 ### CGS-112 · Proposed behavior and acceptance check
 
 At a natural pause after gathering, ask “What did you enjoy about that hunt?” Offer selectable replies such as “Earning the skins myself,” “Getting closer to my crafting goal,” “Hanging out with you,” and “Something else.” Allow a custom answer or a skip. Avoid interrupting combat or repeating a dismissed question.
