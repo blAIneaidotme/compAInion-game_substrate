@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 06 of 7. Next is Chat 07, line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 3472. Full audit pending.
 - 110 recovered concepts, 38 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -16,7 +16,7 @@ All files are under extracted_chats/; corresponding raw JSON exports should be p
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — first pass through 575.
 5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — first pass through 84.
 6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — first pass through 1889.
-7. Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md — pending full review.
+7. Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md — first pass through 1045.
 Current reconciliation conversation clarifications are recorded below; preserve/export this conversation too when available.
 
 ## Mandate
@@ -121,6 +121,12 @@ The user’s terminal output at lines 37–66 records a successful SSH clone, ma
 853–1440 · The user expands to individually designed friends with different initiative levels, up to a familiar raid group. Repeated assistant material following rendering trouble is one proposal, not multiple approvals. Distinguish the person who plays, the character they play and any shared inference service.
 
 1441–1889 · User imagines joining guildmates joking hours later about an actual failed dungeon run. Preserve event attribution, participants, remembered strategies, humor and conversation re-entry. Scheduling presence is distinct from authorizing activity while the user is away. PSMS as hosting foundation is a direction. The boundary with social simulation remains open.
+
+### Chat 07 · 1–1045 · scope and evidence
+
+1–258 · User corrected an unwanted staging suggestion and requested pushing only the prepared repository contents. Historical push output documents archive movement. 259–664 · User states the substrate was conceptual. Earlier experiments and operational servers are distinct from a working substrate. 665–871 · Original personality and social design expands into designing a group of friends. 872–1045 · Recover unresolved ideas and compare old and new designs before recommending architecture. Historical summaries do not count as independent evidence.
+
+**Cross-chat comparison.** Keep the individual player's identity separate from a role they play. Chat 01's portal continuity, Chat 02's co-player and Chat 06's group of artificial players can coexist. The open question is who speaks in the portal and what each participant knows. Check OPEN-057 before assigning personal history to anyone. Keep the current single ledger and DEC-016.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
