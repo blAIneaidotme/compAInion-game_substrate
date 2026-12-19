@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 6453. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 6969. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -195,6 +195,12 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 5809–6196 · Stable traits with event-specific changes received support. A recruit can gain confidence after surviving expeditions. The earlier example of disillusionment toward the player applies to simulated world actors under DEC-008–011. Preserve user control of personal friends. Modifier duration, stacking and recovery are still proposals. The earlier choice of reaction algorithm remains open.
 
 6197–6452 · User favored lightweight content with selective expansion to campaign generation. Retain rumors, requests, reports, settlement incidents and recruit encounters separately from longer faction conflicts and mission chains. Capability, lore and causal limits were proposed. DEC-016 leaves milestone order open.
+
+### Chat 01 coverage audit · 6453–6968 · identity and off-screen activity
+
+6453–6740 · User proposed cross-lore memory and endorsed campaign continuity with optional transfer. The assistant suggested save, campaign and cross-world scopes. Keep core identity, familiarity and selected memories distinct from local names, roles and progression. A game may independently allow, restrict or forbid a visiting character and permit no references, symbolic echoes or explicit crossover. Chat 06 lines 501–852 adds multiple characters per friend. A friend can remember which character they played while a local character has no knowledge of another world. Later save-specific relationship limits take precedence.
+
+6741–6968 · Bounded off-screen activity received support. Candidate classes transient, ambient, recognized, persistent, promoted and critical vary reasoning cost, update rate, social depth and retention. Travel, relationships, tasks, rumors and settlement activity may continue selectively. Reconcile Chat 06 schedules by separating actor importance, presence and action permission. A critical actor can still be offline. No conflict requires a decision.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
