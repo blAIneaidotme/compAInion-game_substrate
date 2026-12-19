@@ -128,6 +128,14 @@ The user’s terminal output at lines 37–66 records a successful SSH clone, ma
 
 **Cross-chat comparison.** Keep the individual player's identity separate from a role they play. Chat 01's portal continuity, Chat 02's co-player and Chat 06's group of artificial players can coexist. The open question is who speaks in the portal and what each participant knows. Check OPEN-057 before assigning personal history to anyone. Keep the current single ledger and DEC-016.
 
+### Focused story audit · Chat 01 lines 19091–19543
+
+The user asked onboarding to explain the portal, a mystery spanning games, why the player matters and what can be earned. They floated emotional fading and possible collapse. DEC-039 establishes a shared desire to restore fun. Literal collapse remains optional.
+
+The historical assistant suggested recurring symbols, impossible memories, distorted artifacts and familiar personalities as clues. The player can connect clues across worlds while local inhabitants see fragments. Possible rewards include room changes, recovered histories, companion backstories and new story branches. Calibration could range from occasional echoes to full investigations. These remain proposals under OPEN-052.
+
+One possible opening under DEC-039 gives different friends partial clues and lets the player connect them. Preserve the ability to design friends. Whether they already exist in the story before calibration remains open. This targeted audit leaves the sequential audit cursor unchanged.
+
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
 - CGS-001: NPC intelligence: individual personalities, contextual conversation, encounter memory
