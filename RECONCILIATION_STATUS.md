@@ -5,7 +5,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 ## Resume checkpoint
 - Seven of seven Markdown transcripts covered in two passes. Raw text comparison and initial cross-chat synthesis completed. The audit used selective readings and structural checks. Attachment contents and technical feasibility remain unverified.
 - Next work is validating the proposed responsibility boundaries below against existing repository artifacts and testing assumptions before implementation prioritization.
-- 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
+- 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 and OPEN-056 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -558,7 +558,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - OPEN-055 · Chat 03 · 1–456 · Measure capture, decision and input latency separately across available devices before specifying hardware.
 
-- OPEN-056 · Chat 04 · 1–575 · Which legacy AzerothCore experiments have recoverable artifacts?
+- OPEN-056 · Resolved for artifact location · Chat 04 · 1–575 · Which legacy AzerothCore experiments have recoverable artifacts?
 
 - OPEN-057 · Chat 06 · 1–1889 · Partially resolved by DEC-039 at the story level. For any given session, does the portal narrator represent one selected friend, a separate host, or a role any friend can assume?
 - OPEN-058 · Chat 06 · 1–1889 · Which offline conversations are simulated live versus reconstructed and how are they labeled?
@@ -599,6 +599,12 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 4. A friend plays different characters across two games. Verify portal recall, local knowledge, branching saves and optional echoes. Test without a second game and without PSMS.
 5. A human takes over mid-action. The old controller stops, the server reports what completed and the friend remembers only confirmed results. Repeat with lost connectivity and expired authority.
 6. Run a quiet, low-compute configuration alongside a richer one. Compare retained identities and host-approved consequences while varying presentation and simulation cost.
+
+### Recover the AzerothCore module and addon evidence
+
+OPEN-056 · Resolved for artifact location. [Module 0.3A](https://github.com/blainesmith33/mod-compainion) contains src/CompAInion.cpp (blob 09e8b40a), configuration, loader and world and character migrations. [Addon 0.2](https://github.com/blainesmith33/blaine-compainion-control) contains Lua (9301273d), TOC, validation script and mock API test. ExosWoW reconciliation/operational/12-compainion-mod.md and 17-compainion-status.md preserve the experimental history. The earlier two-button Lua output is historical. The later client exposes summon, dismiss, attack, follow and three stances. It cannot confirm server state. Manual test reports remain historical.
+
+The identity migration (a2c089f2) enforces unique owner_guid even though roster_slot exists. C++ reads one row per owner and deletes that owner's records on character deletion. A roster UI alone cannot support multiple friends. Preserve the module as a single summoned actor adapter. Never use its owner GUID as the durable portal identity. Test detaching a character without erasing the friend. Keep independent player accounts separate from summoned creatures. The source includes melee and lifecycle handling. No live build or deployment was performed. This resolves the apparent contradiction between “conceptual” CGS and working earlier WoW experiments.
 
 ## Remaining work
 1. Verify original attachment-dependent claims only where needed. Preserve unavailable material as an evidence gap.
