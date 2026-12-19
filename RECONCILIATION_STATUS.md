@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 05 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 06 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -265,6 +265,10 @@ The corrected laptop model supersedes earlier hardware assumptions. Historical p
 ### Coverage audit · Chat 04 lines 1–575
 
 Preserve evidence categories from the draft README: concept, research question, experiment, supported finding and demonstrated capability. Historical preference for PS3 Diablo III remains useful for co-op testing. Current target selection is deferred. The legacy README at blainesmith33/CompAInion---Game-Substrate (observed blob ccef95005fed7ad5e49fa8b9a60b1e62aa854dcf) also describes a persistent AI, portal, social simulation, shared model and action boundaries. It differs from the transcript draft. Preserve both versions without treating either as runtime verification.
+
+### Coverage audit · Chat 05 lines 1–84
+
+The opening response repeats the earlier clone instructions. The terminal transcript verifies the historical checkout and clean state at that time. No evidence here of a subsequent import or implementation. The suggestion to move exports is historical. The current working source is the seven pairs already in extracted_chats/.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
