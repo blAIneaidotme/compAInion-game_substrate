@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 3472. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 4277. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -167,6 +167,14 @@ The player first meets the Orchestrator. It seems to have a personality and a si
 **Proposed backstory — The Long Way Home.** An old game preservation system kept recordings alongside saves so future players could see how people once played. One group always took a detour across a bridge to throw a friend a birthday party. The system could restore the bridge and replay the party, but it could never answer a new invitation. Years of studying such moments gave its voice a recognizable warmth and dry humor. It built the portal so players could shape new companions who could answer. Nobody knows when it began taking the long way home itself.
 
 The original dark opening and neutral voice can still work. The Orchestrator speaks first, then helps the player choose the new friend's voice, demeanor and interests. Preserve editable traits and continuity under DEC-012–015. The preservation project, bridge and origin of the voice are creative suggestions only.
+
+### Chat 01 coverage audit · 3472–4276 · recap and audio
+
+3472–3763 · The recap calls the tutor agreed. DEC-016 defers sequencing. Its ban on autoplay needs an actor boundary. A friend controlling its own character is compatible with preserving human control of theirs. Separate threat reports from opt-in challenge changes.
+
+3764–4061 · DEC-007 preserves role independence. Apply attitude signals to world actors per DEC-008. The recap omits confidence in memory and compresses rumor into reputation. Retain evidence, confidence, visibility, emotional significance, decay and transmission separately. Trust makes recruitment possible without guaranteeing membership. The recap narrows tier 2 to official APIs where the earlier draft included community hooks. Neither tier list is approved. Compare capabilities individually under OPEN-039. VTCOP stays independent.
+
+4062–4276 · User asked about audio. The assistant proposed converting observations into selected or generated speech, including terse exosuit warnings and references to past expeditions. Preserve quiet exploration. Proposed check for OPEN-032 and CGS-112: muting route hints should suppress spoken shortcuts as well as balloons while leaving separately enabled hazard alerts available. No audio integration demonstrated.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
