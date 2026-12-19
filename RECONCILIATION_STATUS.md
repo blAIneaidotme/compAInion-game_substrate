@@ -3,8 +3,8 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 05 of 7. Next is Chat 06, line 1. Full audit pending.
-- 105 recovered concepts, 36 decision entries, 56 open issue entries.
+- First pass through Chat 06 of 7. Next is Chat 07, line 1. Full audit pending.
+- 110 recovered concepts, 38 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -15,7 +15,7 @@ All files are under extracted_chats/; corresponding raw JSON exports should be p
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — first pass through 456.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — first pass through 575.
 5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — first pass through 84.
-6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — pending full review.
+6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — first pass through 1889.
 7. Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md — pending full review.
 Current reconciliation conversation clarifications are recorded below; preserve/export this conversation too when available.
 
@@ -113,6 +113,14 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 ### Chat 05 · 1–84 · legacy clone evidence
 
 The user’s terminal output at lines 37–66 records a successful SSH clone, main tracking origin/main and a clean tree for the historical repository. It proves checkout only. It does not establish a running prototype, a completed archive import or synchronization with the current repository.
+
+### Chat 06 · 1–1889 · multiple artificial players
+
+1–500 · The opening user message includes pasted assistant recommendations. Separate AI accounts, a PSMS subsystem register and a roadmap are proposals. 501–852 · User favors a persistent player remembering which characters it uses, their playthrough goals and different role-play personalities. Exo and blAIne variants are tentative labels. Preserve strategy across sessions without pooling character inventories or importing inappropriate lore.
+
+853–1440 · The user expands to individually designed friends with different initiative levels, up to a familiar raid group. Repeated assistant material following rendering trouble is one proposal, not multiple approvals. Distinguish the person who plays, the character they play and any shared inference service.
+
+1441–1889 · User imagines joining guildmates joking hours later about an actual failed dungeon run. Preserve event attribution, participants, remembered strategies, humor and conversation re-entry. Scheduling presence is distinct from authorizing activity while the user is away. PSMS as hosting foundation is a direction. The boundary with social simulation remains open.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -232,6 +240,12 @@ Concepts are recovered candidates, not all approved requirements.
 
 - CGS-105 · Chat 04 · 1–575 · Historical Diablo III cooperative test candidate
 
+- CGS-106 · Chat 06 · 1–1889 · Persistent AI player owning several roles
+- CGS-107 · Chat 06 · 1–1889 · Custom friend roster with varied initiative
+- CGS-108 · Chat 06 · 1–1889 · Recurring parties and guilds
+- CGS-109 · Chat 06 · 1–1889 · Rejoin conversations about shared events
+- CGS-110 · Chat 06 · 1–1889 · Per-friend schedules and offline permissions
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -281,6 +295,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-035 · Chat 02 · 1–762 · Retain participation and advice as independently useful abilities.
 
 - DEC-036 · Chat 04 · 1–575 · Preserve paired readable and raw conversation sources.
+
+- DEC-037 · Chat 06 · 1–1889 · Support multiple distinct friends, each remembering characters and strategies.
+- DEC-038 · Chat 06 · 1–1889 · Preserve scheduled social presence and shared history across sessions.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -349,6 +366,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-055 · Chat 03 · 1–456 · Measure capture, decision and input latency separately across available devices before specifying hardware.
 
 - OPEN-056 · Chat 04 · 1–575 · Which legacy AzerothCore experiments have recoverable artifacts?
+
+- OPEN-057 · Chat 06 · 1–1889 · Does the portal narrator represent one selected friend, a separate host, or a role any friend can assume?
+- OPEN-058 · Chat 06 · 1–1889 · Which offline conversations are simulated live versus reconstructed and how are they labeled?
 
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
