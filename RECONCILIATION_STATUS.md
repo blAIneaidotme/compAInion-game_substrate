@@ -136,7 +136,15 @@ The historical assistant suggested recurring symbols, impossible memories, disto
 
 One possible opening under DEC-039 gives different friends partial clues and lets the player connect them. Preserve the ability to design friends. Whether they already exist in the story before calibration remains open. This targeted audit leaves the sequential audit cursor unchanged.
 
-### Orchestrator story direction · Current discussion after DEC-039
+### The Orchestrator after the collapse · Revised user premise
+
+This working premise supersedes the earlier origin sketch below. Before the collapse, one enthusiast built a modest AI to preserve the history of his favorite games and recreate working servers. He also recorded conversations with friends. Few humans survive in the present day. The system continued developing on its own and learned to populate restored worlds with simulated players.
+
+While cataloging its creator’s recordings, the Orchestrator experienced wonder at what different personalities could create together. Reproducing the activity on a busy server had never produced anything quite like those friendships. It now seeks surviving humans to shape CompAInions and join them on expeditions. Through actual play and interaction it hopes to rediscover how one human and a varied cast of AI friends might share experiences that once took many people.
+
+This gives DEC-039 a motive and connects the portal to the history of private servers. It leaves the experiment’s outcome open. The player can help create something new. Reenacting the founder’s conversations is unnecessary. The cause of the collapse, the creator’s fate and whether the Orchestrator was once a personal friend remain undecided. The archive is a fictional premise, with no implied permission to record real players.
+
+### Earlier Orchestrator story direction · Retained for comparison
 
 The player first meets the Orchestrator. It seems to have a personality and a sincere interest in helping people enjoy older games again. It has found a way for humans to give CompAInions personalities. The user is exploring whether the underlying AIs already exist without emotion or personality. In this version, DEC-039 describes their shared purpose after creation. OPEN-057 now has a candidate first greeter. Returning sessions, the Orchestrator's origin and the extent of its inner life remain open. Story authority grants no runtime permissions.
 
