@@ -621,6 +621,26 @@ Reviewed the [PSMS foundation](https://github.com/blAIneaidotme/psms-private_ser
 
 LandSandBoat readiness must distinguish login from a successful zone transfer. AzerothCore shared authentication is insufficient evidence of character portability. Neither server health nor a working human login demonstrates AI control. PSMS, ExosWoW and CGS remain separate repositories. No external services were changed.
 
+### Map open questions to validation work
+
+All OPEN numbers below retain their original wording above. These are proposed ways to test remaining questions, not approvals. OPEN-048 and 056 are resolved within their stated scopes.
+
+| OPEN IDs | Evidence needed to settle the group |
+|---|---|
+| 001, 002, 027, 034, 040, 041 | Replay one encounter with a seeded NPC and a player-created friend. Compare role, mutable traits, progression, live edits and promotion. A promoted NPC must retain only supported history. |
+| 003, 023, 029–032, 035, 050 | Repeat a route with guidance disabled, subtle and direct. Include stale observations, a prerequisite item, voice and a conflicting guide. Check user overrides and preserve movement during prompts unless pausing is supported and requested. |
+| 004, 036, 037, 051, 052 | Replay a branched expedition with divergent party settings and one missing title. Record chosen outcomes and random inputs. Verify no silent escalation or forced crossover. |
+| 005, 010–012, 021, 022, 028, 043, 046, 049, 058 | Trace a witnessed event through rumor, summary, party conversation and portal recall. Preserve uncertainty and source, test hidden ties, spoilers, old saves, exact landmark dialogue and explicit labels for reconstructed activity. |
+| 006, 007, 024, 042, 047, 057 | Combine one on-demand friend, one scheduled guildmate and one offline member. Test clock changes, host limits, missed sessions and who greets the returning player. Keep the Orchestrator at first contact. |
+| 008, 038, 053–055 | Build per-edition evidence for permission, platform, capture, visibility, player slots and latency. Separate actual measurements from historical claims and commercial terms. |
+| 009, 013–020, 025, 026, 039 | Verify binding uniqueness, controller revocation, native outcome provenance and version negotiation. Reject unsupported actions. Keep VTCOP independent. |
+| 044, 045 | Move a profile to reduced hardware and restore it. Preserve explicit preferences and distinguish disabled features from unavailable ones. |
+| 033 | Compare the candidate starts below after validating dependencies. |
+
+**Evidence checks.** An isolated in-memory exercise passed eight assertions: identity after unlinking one of two game bindings, unchanged permissions after a courage edit, authorized follow, denial at lease expiry, denial of unapproved trade, denial of a queued action after takeover, exclusion of unknown outcomes and deduplication of a confirmed event. The exercise used temporary JavaScript objects. It did not execute the legacy code or test real persistence, inference, latency or server integration.
+
+Chat 02 attachment names and sizes match the checked-in Chat 01 pair. Byte equality was not established. Chat 01's Steam attachment (11,125 bytes) had no matching entry in the returned saved-file title results. Chat 06's image references differ from the rendering screenshots supplied in the current conversation. No inventory or visual conclusions rely on them.
+
 ## Remaining work
 1. Verify original attachment-dependent claims only where needed. Preserve unavailable material as an evidence gap.
 2. Refine section-level evidence for disputed or implementation-critical requirements. Keep alternative assistant drafts distinct from user decisions.
