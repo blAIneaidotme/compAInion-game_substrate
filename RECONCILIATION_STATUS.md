@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 3471. Resume at line 3472.
-- 67 recovered concepts, 17 decision entries (including revised DEC-008), 39 open issues.
+- Chat 01 reviewed through line 6452. Resume at line 6453.
+- 73 recovered concepts, 21 decision entries, 41 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–3471 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–6452 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -40,6 +40,16 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 - 3408–3471 · The user stressed rigorous engineering and security. The assistant proposed an Adapter Authority & Safety Contract v0.1 with tiers 0 observation, 1 external presentation/logging, 2 supported mod APIs, 3 controlled world changes, 4 restricted techniques. Proposed controls include signed capability manifests, default denial, policy and capability checks before changes, replayable event records and observation by default in multiplayer. These are design candidates. No security assessment or implementation was demonstrated.
 
 **Reconciliation proposal.** Treat warning acknowledgment, challenge selection and permission to change a world as separate actions. A player can dismiss a warning and continue at the existing difficulty. Raising a healer’s courage changes the persona’s behavior without granting world-editing authority. A supported API can allow powerful changes, so evaluate the mechanism and each permitted action separately. See OPEN-035–039.
+
+### Chat 01 · 3472–6452 · NPC profiles and selective persistence
+
+3472–4276 · The recap repeats the tutor-first proposal, which DEC-016 supersedes. The user asks about audio. Preserve sparse speech, ambient silence, scripted or generated lines, synthesis and tone. The recap compresses earlier schemas and leaves individual knowledge unresolved.
+ 
+4277–5233 · The user leans toward simulation governance and wants profiles attached when NPCs enter play so the same mission can unfold differently. They suggest rolled attributes mapped to native leveling. The assistant proposes bounded rolls, native mechanics and an expressive language model. Exact authority, formulas and trait list are open.
+ 
+5234–5810 · User supports lightweight actors with richer continuity for important individuals, native social ties and graded perception. A witness may know an event while another actor only hears a biased report. Proposed levels span unknown/known, attitude, subjective interpretation and deep memory. This narrows OPEN-001, 005 and 010.
+ 
+5811–6452 · User favors significant events changing NPC opinions within bounds. A stable profile with temporary or enduring modifiers is a proposal. Apply DEC-009–015 to personal friends. The user supports lightweight generation growing into selective procedural storytelling. No delivery order chosen.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -112,6 +122,13 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-066: Adapter authority declarations and capability checks
 - CGS-067: Replayable policy decisions alongside emergent gameplay
 
+- CGS-068 · Chat 01 3472–6452 · Sparse spoken cues
+- CGS-069 · Chat 01 3472–6452 · Rolled traits mapped to native stats
+- CGS-070 · Chat 01 3472–6452 · Promotion to persistent actor
+- CGS-071 · Chat 01 3472–6452 · Variable depth of perception
+- CGS-072 · Chat 01 3472–6452 · Event-driven opinion modifiers
+- CGS-073 · Chat 01 3472–6452 · Selective procedural storytelling
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -133,6 +150,11 @@ Concepts are recovered candidates, not all approved requirements.
 DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 01 lines 1151–1700 and current clarification; DEC-009–016 derive from current user clarifications and their reconciled implications. Some entries articulate implications rather than verbatim user statements; confirm if disputed.
 
 - DEC-017 · Historical user preference, Chat 01 lines 3145–3150. Deliver guidance through immersive, contextual interactions. Avoid forced, repetitive tutorials. The earlier acknowledgment idea remains available for evaluation under OPEN-029–031.
+
+- DEC-018 · Chat 01 3472–6452 · Historical direction toward simulation governance with profile-dependent quest outcomes.
+- DEC-019 · Chat 01 3472–6452 · Historical preference for hybrid NPC persistence and scalable perception mapped to native relationships.
+- DEC-020 · Chat 01 3472–6452 · Allow bounded NPC changes following significant events.
+- DEC-021 · Chat 01 3472–6452 · Keep selective procedural generation in long-term scope.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -176,6 +198,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-038: Which integration and distribution terms apply to each game and mode if commercialization is pursued?
 - OPEN-039: How should adapters declare and enforce individual read/write capabilities across APIs, private servers and multiplayer contexts?
 
+- OPEN-040 · Chat 01 3472–6452 · Who promotes an actor and which earlier memories survive promotion?
+- OPEN-041 · Chat 01 3472–6452 · How do generation seeds, native progression and live edits interact?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -191,7 +216,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 3472; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 6453; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
@@ -199,7 +224,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Obtain user decisions where genuinely required.
 7. Prepare engineering handoff after reconciliation; no premature implementation or architectural lock.
 
-Next source passage begins with the user's request for a comprehensive recap. Compare the recap against earlier evidence and flag omissions or proposals newly described as settled. Continue numbering at CGS-068, DEC-018 and OPEN-040.
+
 
 ## Limitations
 This initial ledger consolidates the reconciliation findings already reported in the active conversation; it is not a fresh independent re-audit of every earlier line. Source range provenance is currently section-level; refine to precise evidence when consolidating. No claim that any of the seven chats is fully reconciled. No code or existing project status file is changed by this ledger.
