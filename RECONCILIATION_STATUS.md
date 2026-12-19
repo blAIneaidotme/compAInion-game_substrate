@@ -1,0 +1,176 @@
+# CompAInion Game Substrate — Living Reconciliation Status
+
+Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+
+## Resume checkpoint
+- 0 of 7 conversations fully reviewed.
+- Chat 01 reviewed through line 2300; resume at line 2301.
+- 60 recovered concepts, 16 decision entries (including revised DEC-008), 34 open issues.
+- No implementation milestone selected. No code implementation verified by this review.
+- Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
+
+## Source inventory and review order
+All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–2300 reviewed.
+2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
+3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
+4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
+5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — pending.
+6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — pending full review.
+7. Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md — pending full review.
+Current reconciliation conversation clarifications are recorded below; preserve/export this conversation too when available.
+
+## Mandate
+Recover every substantive idea, requirement, decision, proposal, contradiction, unresolved question, dependency and implementation claim from original and current conversations. Do not automatically accept historical architecture or assistant recommendations. Combine the strongest old and new ideas, then evaluate optimal architecture and implementation order after full reconciliation. Review sequentially, report findings after each section, update this ledger, and continue without unnecessary approval pauses. Distinguish user decisions, assistant proposals, research leads and verified implementation. Preserve unrelated material separately if encountered; do not silently discard relevant context.
+
+## Reviewed ranges and findings
+- Chat 01 lines 1–180: NMS mod questions and AI augmentation, NPC intelligence, missions, ecology, lore, companions, director.
+- 181–650: ARK-style survival advisor, recruitable survivor encounters, tribe/population growth, NMS settlements, occupations and social simulation. Current direction replaces mandatory dedicated advisor with configurable persistent companions while preserving functions.
+- 651–1150: civilization stages, witness memory, social propagation, relationship graphs, deterministic persistence, procedural identity, cross-engine architecture before game-specific implementation. Historical thin adapter/external intelligence proposal remains subject to evaluation with private server access. VTCOP name corrected (not ACOP); independent project. Preliminary event fields actor, target, location, faction, timestamp, visibility, witnesses, severity, consequence type, source game. Proposed vertical slice event → adapter → ledger → memory → companion.
+- 1151–1700: event taxonomy, entity/world/memory/reputation/settlement schemas, roles separate from personality, approval feedback, governed actions, output classes, provenance, proposed Core Substrate Contract. Explicit user likes BG3 approval feedback and requires personality separate from role.
+- 1701–2300: attitude reactions, fifteen architectural questions and assistant defaults (not approved en bloc), original scope correction: full world target, tutor was merely proposed first slice. Explicit user proposed critical danger acknowledgment. Risk tiers INFO/WARNING/DANGER/CRITICAL, balloons/overlay/log/voice, player agency. Current user defers selection of first implementation until full reconciliation.
+
+## Concept register
+Concepts are recovered candidates, not all approved requirements.
+- CGS-001: NPC intelligence: individual personalities, contextual conversation, encounter memory
+- CGS-002: Social intelligence: factions, interpersonal interactions, rumors
+- CGS-003: Dynamic missions
+- CGS-004: Ecology
+- CGS-005: Lore synthesis
+- CGS-006: AI companions
+- CGS-007: Game integration
+- CGS-008: AI world director
+- CGS-009: Survival advisor
+- CGS-010: Immersive AI presentation
+- CGS-011: Contextual tutorials
+- CGS-012: Persistent world memory
+- CGS-013: Companion evolution
+- CGS-014: External intelligence runtime
+- CGS-015: Survivor encounters
+- CGS-016: Population growth
+- CGS-017: Social simulation
+- CGS-018: Occupational specialization
+- CGS-019: Cross-game adaptability
+- CGS-020: Civilization evolution
+- CGS-021: Operations intelligence
+- CGS-022: Witness memory
+- CGS-023: Social information propagation
+- CGS-024: Reputation propagation
+- CGS-025: Relationship graphs
+- CGS-026: Deterministic persistence
+- CGS-027: Procedural identity continuity
+- CGS-028: Cross-engine adapters
+- CGS-029: Canonical event model
+- CGS-030: World-state model
+- CGS-031: Event ledger
+- CGS-032: Governed action interface
+- CGS-033: Existing AI system integration
+- CGS-034: Universal event taxonomy
+- CGS-035: Universal entity identity
+- CGS-036: World-state isolation by game/save/session
+- CGS-037: Evidence-derived memory
+- CGS-038: Memory weighting: emotion, confidence, visibility, decay
+- CGS-039: Multidimensional reputation
+- CGS-040: Rumor intelligence
+- CGS-041: Fame distinct from reputation
+- CGS-042: Universal social organizations
+- CGS-043: Occupational profiles
+- CGS-044: Governed action lifecycle: observe/reason/propose/approve/act
+- CGS-045: Typed AI outputs
+- CGS-046: State-transition provenance
+- CGS-047: Core Substrate Contract
+- CGS-048: Attitude feedback
+- CGS-049: Independent personality profiles
+- CGS-050: Attitude and reaction system
+- CGS-051: Personality archetypes and modifiers
+- CGS-052: Selective memory retention
+- CGS-053: Recruitment conditions
+- CGS-054: Risk-tiered AI authority
+- CGS-055: Multiple communication channels
+- CGS-056: Contextual intervention
+- CGS-057: Acknowledgment prompts
+- CGS-058: Adaptive communication
+- CGS-059: Player agency
+- CGS-060: Incremental implementation
+
+## Decision register
+- DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
+- DEC-002: Reconcile persona designs against original personality architecture.
+- DEC-003: Evaluate original architecture rather than automatically adopting it.
+- DEC-004: Dedicated survival advisor primitive is superseded by ImAgInary Friends as a direction, not its capabilities.
+- DEC-005: Recover original interaction mechanisms individually; persistent identity, personality, memory and relationships across in-game/out-of-game interactions; configurable offline activities and online schedules.
+- DEC-006: VTCOP (Virtual Tabletop Campaign Orchestration Platform) and CompAInion Game Substrate are independent projects; shared patterns/components possible, no automatic shared runtime, database, repository or dependency.
+- DEC-007: Personality is independent of occupational/gameplay roles.
+- DEC-008 (revised): Preserve approval/disapproval feedback for world NPCs, factions, settlements; do not automatically apply to personal companions. Earlier unqualified preservation superseded.
+- DEC-009: Personal ImAgInary Friends should not hold grudges, impose moral authority, or record fictional gameplay misdeeds as a moral ledger against the user.
+- DEC-010: Personal companion adaptation should align with user-defined intended purpose and settings.
+- DEC-011: Preserve personality expression without punitive relationship mechanics.
+- DEC-012: Personality attributes adjustable on the fly during ongoing use (e.g. increase a scared healer's courage).
+- DEC-013: Adjustments preserve identity, memory, relationships and character progression.
+- DEC-014: User retains control over intended personality.
+- DEC-015: Personality configuration separate from gameplay permissions and capabilities.
+- DEC-016: Defer selection of first implementation until full reconciliation. Tutor is not mandatory starting mechanism. Preserve underlying guidance, danger warnings, tutorial assistance, balloons and acknowledgment capabilities.
+
+DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 01 lines 1151–1700 and current clarification; DEC-009–016 derive from current user clarifications and their reconciled implications. Some entries articulate implications rather than verbatim user statements; confirm if disputed.
+
+## Open issue register
+- OPEN-001: Personality complexity scaling
+- OPEN-002: Shared vs specialized intelligence
+- OPEN-003: Extent of gameplay assistance
+- OPEN-004: World director vs player agency
+- OPEN-005: Individual vs shared knowledge
+- OPEN-006: Offline populations
+- OPEN-007: Recruitment/social organization translation
+- OPEN-008: Game integration feasibility
+- OPEN-009: PSMS vs CompAInion boundary
+- OPEN-010: Individual knowledge vs authoritative world knowledge
+- OPEN-011: Information propagation
+- OPEN-012: Secondhand reliability
+- OPEN-013: Intelligence distribution between engines/servers/external runtime
+- OPEN-014: Canonical event/entity schemas
+- OPEN-015: Persistence/synchronization/state ownership
+- OPEN-016: VTCOP reuse boundaries (project independence settled by DEC-006; specific reuse open)
+- OPEN-017: Existing AI infrastructure boundaries
+- OPEN-018: Action governance/validation
+- OPEN-019: Preserving native semantics during normalization
+- OPEN-020: Identity across games, characters and accounts
+- OPEN-021: Memory weighting, decay and retrieval
+- OPEN-022: Reputation dimensions and observer perspectives
+- OPEN-023: Visibility of personality reactions
+- OPEN-024: Permission-based autonomous gameplay
+- OPEN-025: Character permissions vs server administration
+- OPEN-026: Contract versioning and compatibility
+- OPEN-027: Personality templates vs fully custom profiles
+- OPEN-028: Permanent vs decaying memories
+- OPEN-029: Configurable intervention thresholds
+- OPEN-030: Warning frequency and interruptions
+- OPEN-031: Native acknowledgment support
+- OPEN-032: Communication channel selection/routing
+- OPEN-033: First implementation under expanded architecture (explicitly deferred)
+- OPEN-034: Persona characteristics vs communication behavior
+
+## Preliminary technical material to recover in full
+Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
+
+Historical fifteen-question defaults remain proposals: scope, runtime control, first environment, identity, feedback visibility, personality, roles, memory, reputation, recruitment, settlement, AI authority, governance, vertical slice, outputs. Assistant misread user's "1" as companion-only scope; user corrected to full world target. Do not treat that misreading or suggested VTCOP-first implementation as approved.
+
+## Current synthesis proposals (not locked)
+- PROP-001: Reusable persona architecture across personal companions and world actors, with distinct relationship semantics.
+- Personal companion purpose alignment rather than approval score; name provisional.
+- Live sliders, optional archetype presets, independent settings for personality, gameplay strategy, communication, autonomy, availability, permissions and purpose. Exact traits/ranges not finalized.
+- Configurable risk escalation and optional acknowledgment where supported, preserving player agency; no universal forced tutorial.
+- Routine actions may be preauthorized; sensitive actions require tighter permissions. Separate character authority from administrative authority.
+- PSMS may be the private-server foundation/engine for the game substrate, not merely a hosting product; boundary and integration architecture require full reconciliation. Operational FFXI and AzerothCore servers are user-reported context, not implementation verification of companion control.
+- Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
+
+## Remaining work
+1. Resume Chat 01 line 2301; continue to actual end, checking for truncation and raw export discrepancies.
+2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
+3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
+4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
+5. Consolidate requirements, unresolved ideas, dependency boundaries, competing designs and recommended architecture only after full review.
+6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Obtain user decisions where genuinely required.
+7. Prepare engineering handoff after reconciliation; no premature implementation or architectural lock.
+
+## Limitations
+This initial ledger consolidates the reconciliation findings already reported in the active conversation; it is not a fresh independent re-audit of every earlier line. Source range provenance is currently section-level; refine to precise evidence when consolidating. No claim that any of the seven chats is fully reconciled. No code or existing project status file is changed by this ledger.
