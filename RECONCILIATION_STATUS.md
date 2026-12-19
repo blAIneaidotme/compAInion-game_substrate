@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 07 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at cross-chat synthesis. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -277,6 +277,14 @@ The opening response repeats the earlier clone instructions. The terminal transc
 501–1440 · One friend can play several characters. Several friends may share inference infrastructure. Separate familiarity, learned game knowledge, character persona, character experience, group events and transient session state. Sharing a model does not grant access to another friend's private history. The rendered controls are design material. Duplicate responses do not add votes. DEC-042 applies even to a friend playing a principled character.
 
 1441–1889 · Preserve reusable strategies, event-based jokes, social feed, offline permissions, inference scheduling and recurring guild organization. Historical controls include active days, time windows, variation, optional spontaneous sessions, time zones, preferred duration, breaks and exceptions. Match a raid to overlapping availability. Profiles range from on-demand through scheduled or independent participation to community, guild and population simulation. These are per-friend and per-server candidates. No schedule was connected to a live game.
+
+### Coverage audit · Chat 07 lines 1–1045 and raw exports
+
+1–258 · Preserve the user’s instruction to push only prepared material. Do not copy local configuration or credentials into this ledger. 259–871 · The user distinguishes the concept from a built product. The historical assistant's summary is secondary evidence. 872–1045 · User wants unresolved ideas preserved and old and new approaches evaluated together. The assistant's multi-document plan yields to the user's subsequent single-ledger instruction.
+
+Raw comparison · Across all seven pairs, checked 381 non-hidden user/assistant text or multimodal nodes by whitespace-normalized text presence and active ancestry. All checked user text matched. Chat 01 has an omitted progress remark expanding NMS and an off-branch assistant response (5e923027-f0bf-4a03-882e-024fde75e7f0). The latter adds candidate declarations for affected systems, permissions, simulation layers and persistence scope. It proposes matching world policy and social schema versions, while prohibiting extensions from redefining event rules or persistence authority. Preserve as an alternative, not another approval.
+
+Limits · This comparison does not prove message order, duplicates, visual fidelity or attachment contents. Attachment references include the original Steam list in 01, source exports in 02 and two rendering screenshots in 06. The text surrounding those attachments remains available. Do not assert a verified game inventory or infer requirements from unseen images.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
