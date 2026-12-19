@@ -4,7 +4,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 3472. Full audit pending.
-- 111 recovered concepts, 40 decision entries, 58 open issue entries.
+- 112 recovered concepts, 40 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -283,6 +283,16 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-110 · Chat 06 · 1–1889 · Per-friend schedules and offline permissions
 
 - CGS-111 · Current user clarification following Chat 06 and OPEN-057 · Many AI individuals share a story purpose. They want to help people rediscover the fun of playing games. Connect this to Chat 01 lines 19091–19890 and the personalized friends of Chat 06.
+
+- CGS-112 · User feature proposal · During play, the AI asks specific questions about shared experiences. The player chooses a dialogue bubble. Their answer informs future interactions. Extends conversational calibration from Chat 01 lines 9177–10127 and the motivation behind DEC-040.
+
+### CGS-112 · Proposed behavior and acceptance check
+
+At a natural pause after gathering, ask “What did you enjoy about that hunt?” Offer selectable replies such as “Earning the skins myself,” “Getting closer to my crafting goal,” “Hanging out with you,” and “Something else.” Allow a custom answer or a skip. Avoid interrupting combat or repeating a dismissed question.
+
+Remember what the player actually said with the activity and occasion. Distinguish a reason for enjoying a moment from a standing instruction. A reply can shape the next offer of help. It cannot authorize actions, override explicit settings or change a relationship score. Let players inspect, correct or forget learned preferences.
+
+Test the next similar hunt with identical game history and different replies. A player who enjoyed earning the drops gets an offer of company while they gather. A player focused on crafting gets an offer to check the materials still needed. Skipping records no inferred preference. A later correction takes precedence. This is a design proposal awaiting implementation and testing.
 
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
