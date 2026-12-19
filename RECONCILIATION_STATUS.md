@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 10127. Resume at line 10128.
-- 79 recovered concepts, 25 decision entries, 44 open issue entries.
+- Chat 01 reviewed through line 14427. Resume at line 14428.
+- 88 recovered concepts, 29 decision entries, 47 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–10127 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–14427 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -60,6 +60,16 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 8156–8852 · The time model question was answered with an accessibility goal. Hybrid timing remains a proposal. Scale simulation cost to older hardware and offer richer detail on capable machines.
 
 8853–10127 · User chose configurable behavior and explicitly rejected uncorrectable assumptions about motivation. Preserve occasional conversational check-ins about pace or plans, setup before play, explanation of cross-game effects and disabled but visible settings for unsupported hardware. The starting tutor remains optional.
+
+### Chat 01 · 10128–14427 · portal onboarding and multiplayer ownership
+
+10128–10812 · The user suggested selectable failure styles such as hardcore and role-play. Keep distinct profiles for one person’s modes and separate accounts for different people. Voice, optional animation and humor during configuration introduce the same companion who joins play.
+
+10813–12090 · User accepted host authority over shared state with local companion presentation. Narrative uncertainty is a preference changeable at any time. Distinguish fictional misinformation from truthful system controls. User selected governed community modding. Proposed extension rules and enforcement still require design.
+
+12091–13544 · User chose structured truths plus preserved landmark outputs, allowing routine presentation to regenerate. Portal greets returning players, offers game choice, discusses shared progress and lets them unlock room decorations. First meeting starts with audio, then voice, appearance, deeper preferences and game discovery. Preserve optional flirty, friendly or teasing styles and the goal of a partner available on the player’s schedule. Compare with newer multiple-friend and schedule designs.
+
+13545–14427 · User prioritizes player enjoyment, bounded relationship evolution and flexible respect for canon. Changes in familiarity should respect live personality controls. A host’s world preferences do not automatically authorize personal profile changes.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -146,6 +156,16 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-078 · Chat 01 6453–10127 · Hardware-scaled simulation
 - CGS-079 · Chat 01 6453–10127 · Conversational calibration and check-ins
 
+- CGS-080 · Chat 01 10128–14427 · Configurable failure styles
+- CGS-081 · Chat 01 10128–14427 · Multiple profiles and accounts
+- CGS-082 · Chat 01 10128–14427 · Host world and local presentation
+- CGS-083 · Chat 01 10128–14427 · Adjustable narrative uncertainty
+- CGS-084 · Chat 01 10128–14427 · Governed community extensions
+- CGS-085 · Chat 01 10128–14427 · Selective preservation of generated content
+- CGS-086 · Chat 01 10128–14427 · Portal greeting, library and progress
+- CGS-087 · Chat 01 10128–14427 · Unlockable room decor
+- CGS-088 · Chat 01 10128–14427 · Relationship style calibration
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -177,6 +197,11 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-023 · Chat 01 6453–10127 · Limit background simulation, with selective depth for important actors.
 - DEC-024 · Chat 01 6453–10127 · Expose optional simulation detail and personal controls for inferred playstyle.
 - DEC-025 · Chat 01 6453–10127 · Support lower-end systems and explain unavailable settings.
+
+- DEC-026 · Chat 01 10128–14427 · Host governs shared world state while players personalize presentation.
+- DEC-027 · Chat 01 10128–14427 · Narrative uncertainty is adjustable during use.
+- DEC-028 · Chat 01 10128–14427 · Support governed modding and preserve key outputs alongside structured continuity.
+- DEC-029 · Chat 01 10128–14427 · Bound companion evolution and respect canon with flexibility.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -227,6 +252,10 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-043 · Chat 01 6453–10127 · What private or undiscovered ties can a relationship graph reveal?
 - OPEN-044 · Chat 01 6453–10127 · What should persist when switching hardware or overriding inferred preferences?
 
+- OPEN-045 · Chat 01 10128–14427 · Which preferences follow the account, persona, game, host or save?
+- OPEN-046 · Chat 01 10128–14427 · Which generated moments warrant exact retention?
+- OPEN-047 · Chat 01 10128–14427 · How does the original single portal identity support multiple friends and availability schedules?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -242,7 +271,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 10128; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 14428; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
