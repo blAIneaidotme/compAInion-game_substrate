@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 22532. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 02 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -245,6 +245,14 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 19091–20928 · The focused story audit and DEC-040 supersede earlier premises. Retain the original dark screen, voice introduction and progressive calibration as options. The Orchestrator can welcome the player before they give a new friend a voice. More imported worlds can expand themes and shared history. A single game should still support meaningful companionship. Suggested calibration includes spoiler tolerance, offline consequences, campaign depth and continuity permanence.
 
 20929–22531 · The user proposed branching decisions and fresh profiles. Keep a branch’s history separate from another run. After failure the player may want silence, encouragement, another attempt or a different branch. Behavioral cues inform a check-in, not consent to change consequences. Bounded surprise and adjustable drama can renew discovery without spoiling first play. The assistant's suggestion of a preferred emotional tone was never a universal player choice.
+
+### Coverage audit · Chat 01 lines 22532–24335
+
+22532–23731 · Recover distinct evaluation axes. The assistant ranked Skyrim for integration, Fallout 4 for social simulation, No Man’s Sky for continuity, Elden Ring for guidance and ARK for survival. These are hypotheses about useful tests. Mod availability, observation, permitted actions, narrative fit and hardware cost need separate checks. Earlier rankings carry no priority under DEC-016.
+
+23732–24309 · Earlier blanket limited classifications for Final Fantasy VII–IX sit uneasily with later modding claims. Research editions and capabilities before relying on either. Keep XIII trilogy guidance separate from FFXI private-server work. The user had played through Exile and wanted Uru considered. Distinguish Complete Chronicles from online shards. The assistant mentioned OpenUru, Drizzle, custom Ages, control changes, visuals and fan content. Preserve puzzle pacing, collaborative discovery and expedition history. No tool or game support independently verified.
+
+24310–24335 · Closing recap is secondary evidence. End of active Markdown reached. Coverage checks combined direct excerpts, headings, user turns and thematic filtering. Raw branch and attachment completeness remain separate checks.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
