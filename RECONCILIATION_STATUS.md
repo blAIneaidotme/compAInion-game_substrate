@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 18162. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 22532. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -235,6 +235,16 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 16544–17337 · Preserve historical compAInion naming separately from the newer ImAgInary Friends label and tentative tabletop codename. Portal summaries of routine behavior are a storage proposal, not consent to delete important moments or a mandate to log everything.
 
 17338–18161 · The assistant proposed overlay, official telemetry and deeper studio integration as partnership options. These differ from the earlier adapter authority tiers. Do not infer permission from technical availability. Adoption, commercial returns, competitive imitation and studio cooperation remain speculation.
+
+### Coverage audit · Chat 01 lines 18162–22531
+
+18162–18479 · User endorsed bounded offline continuity. Preserve separate choices about presence, permitted activities and irreversible effects. Return summaries can convey meaningful developments without replaying every simulated tick. A schedule alone does not grant access to another player's resources.
+
+18480–19090 · Preserve the user’s explicit cross-title campaign goal. The historical assistant preferred symbolic quests to hard dependencies. A proposed compromise lets an optional portal arc require evidence from two games while each game's native quests remain playable independently. Keep alternate routes for unavailable titles open under OPEN-051. The portal is itself a playable space. DEC-006 keeps tabletop independent.
+
+19091–20928 · The focused story audit and DEC-040 supersede earlier premises. Retain the original dark screen, voice introduction and progressive calibration as options. The Orchestrator can welcome the player before they give a new friend a voice. More imported worlds can expand themes and shared history. A single game should still support meaningful companionship. Suggested calibration includes spoiler tolerance, offline consequences, campaign depth and continuity permanence.
+
+20929–22531 · The user proposed branching decisions and fresh profiles. Keep a branch’s history separate from another run. After failure the player may want silence, encouragement, another attempt or a different branch. Behavioral cues inform a check-in, not consent to change consequences. Bounded surprise and adjustable drama can renew discovery without spoiling first play. The assistant's suggestion of a preferred emotional tone was never a universal player choice.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
