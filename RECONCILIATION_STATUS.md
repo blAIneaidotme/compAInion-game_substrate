@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 02 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 03 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -253,6 +253,10 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 23732–24309 · Earlier blanket limited classifications for Final Fantasy VII–IX sit uneasily with later modding claims. Research editions and capabilities before relying on either. Keep XIII trilogy guidance separate from FFXI private-server work. The user had played through Exile and wanted Uru considered. Distinguish Complete Chronicles from online shards. The assistant mentioned OpenUru, Drizzle, custom Ages, control changes, visuals and fan content. Preserve puzzle pacing, collaborative discovery and expedition history. No tool or game support independently verified.
 
 24310–24335 · Closing recap is secondary evidence. End of active Markdown reached. Coverage checks combined direct excerpts, headings, user turns and thematic filtering. Raw branch and attachment completeness remain separate checks.
+
+### Coverage audit · Chat 02 lines 1–762
+
+Separate console storage questions from design evidence. The user’s account of the forgotten universe, returning to the portal and in-character clues corroborates Chat 01. The original export was referenced again in this chat. Repeated summaries are dependent evidence. Preserve three distinct capabilities: perceive a game, offer guidance, control a separately authorized participant. Watching alone does not demonstrate control. Proposed observation paths include video, sound and available game state. The agent could set goals while a local controller handles timing. Named external demonstrations remain unverified leads. A second console is an option rather than a requirement.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
