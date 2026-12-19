@@ -3,8 +3,8 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 02 of 7. Next is Chat 03, line 1. Full audit pending.
-- 103 recovered concepts, 35 decision entries, 54 open issue entries.
+- First pass through Chat 03 of 7. Next is Chat 04, line 1. Full audit pending.
+- 104 recovered concepts, 35 decision entries, 55 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -12,7 +12,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
 1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — first pass through 24335.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — first pass through 762.
-3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
+3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — first pass through 456.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
 5. Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md — pending.
 6. Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md — pending full review.
@@ -101,6 +101,10 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 ### Chat 02 · 1–762 · PS3 companionship
 
 1–150 concerns console setup, separate from companion design. 151–410 and 605–762 distinguish a player who participates from a guide who sees and explains. The user wants both. A forgotten universe, a clue like a glimmer in a tree and returning to discuss the journey corroborate Chat 01. Lines 411–604 revisit the earlier export. The assistant suggests speech, screen or audio observation, and a fast local controller under slower planning. No demonstration.
+
+### Chat 03 · 1–456 · hardware feasibility
+
+1–322 · The user identifies two PS3s, Steam Deck and specifically XPS 13 9360, correcting the earlier assumptions. Capture and control attachments were hypothetical. 323–388 · The assistant distinguished local memory and guidance from real-time vision and proposed optional remote inference. No benchmark establishes insufficiency or a minimum GPU purchase. 389–456 · User wants formal project status. Umbrella branding was still a question.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -216,6 +220,8 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-102 · Chat 02 · 1–762 · Dual guide and co-player modes
 - CGS-103 · Chat 02 · 1–762 · Separate tactical input from planning
 
+- CGS-104 · Chat 03 · 1–456 · Distributed console observation and inference
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -327,6 +333,8 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-053 · Chat 01 22532–24335 · Which game editions permit observation, assistance and deeper orchestration?
 
 - OPEN-054 · Chat 02 · 1–762 · Which games support a second player and adequate observation at playable latency?
+
+- OPEN-055 · Chat 03 · 1–456 · Measure capture, decision and input latency separately across available devices before specifying hardware.
 
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
