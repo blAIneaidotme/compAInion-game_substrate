@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 10128. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 14428. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -211,6 +211,18 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 8156–8852 · Candidate timing combines lightweight observation, deeper work at rest, quest completion or major incidents, and scheduled background updates. Hardware access was the explicit priority. Template dialogue, reduced graph detail and sparse updates were suggested for lower budgets. Optional richer generation and deeper simulation are unbenchmarked. Reduced compute should preserve stored identities.
 
 8853–10127 · User chose adjustable controls. The assistant proposed shareable configurations, temporary overrides and disabling inference by category. Suggested check-ins concern pace, verbosity, activity and tension after a change, ignored hints or a direct request. CGS-112 adds explicit responses. A streak of ignored suggestions can prompt a question but cannot answer it. Onboarding should explain privacy, accessibility, cross-game effects and how to undo a setting. Distinguish unavailable, disabled and active controls. Preset names and hardware thresholds remain proposals.
+
+### Chat 01 coverage audit · 10128–14427 · calibration, packages and portal history
+
+10128–10812 · Proposed failure modes range from ordinary reloads through persistent social consequences to optional echoes of previous timelines. No default chosen. Treat a discarded timeline as distinct from current game facts. A profile can change presentation without changing human accounts. Different people using the same device need independent settings and histories.
+
+10813–11646 · A host sets shared rules for world pressure, persistence, simulation, lore and consequences. Local style, accessibility and UI remain personal. Proposed uncertainty options range from full transparency to narrative mystery. Fictional rumors do not override accurate explanations of system behavior. Preserve reversible, versioned global, game, campaign and temporary preferences as candidates for CGS-112. An offer of help should indicate its scope.
+
+11647–12090 · Recover proposed packs for companions, personalities, world rules, settlement archetypes, narrative events, faction behavior and social rules. Each could declare version, dependencies, compatibility and permitted effects. Compare required server rules with optional presentation packs before joining. Hybrid preservation retains important artifacts and landmark wording alongside structured facts. Routine speech can be regenerated. No package format was selected.
+
+12091–13544 · Original sequence links greeting, identity, preference setup, library discovery and first transition. DEC-040 assigns first contact to the Orchestrator. The player can still meet their new friend during calibration. Reunion, planning, mood-based game selection, shared jokes and session reflection give the portal a purpose between games. Maps, banners, trophies and mementos can link back to their originating events. Friends could decorate or explain their own spaces. A visitor should not claim another friend's adventure as personal experience.
+
+13545–14427 · Familiarity, cadence and shared references can grow while core identity and controls remain stable. The assistant first described adapters as translators and later as lore enforcers. A possible reconciliation is to declare game constraints in the adapter, let common reasoning select plausible responses and validate outputs locally. This is an internal variation in historical proposals, not a user conflict.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
