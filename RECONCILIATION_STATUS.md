@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 5234. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 6453. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -20,7 +20,7 @@ All files are under extracted_chats/; corresponding raw JSON exports should be p
 Current reconciliation conversation clarifications are recorded below; preserve/export this conversation too when available.
 
 ## Mandate
-Recover every substantive idea, requirement, decision, proposal, contradiction, unresolved question, dependency and implementation claim from original and current conversations. Do not automatically accept historical architecture or assistant recommendations. Combine the strongest old and new ideas, then evaluate optimal architecture and implementation order after full reconciliation. Review sequentially, report findings after each section, update this ledger, and continue without unnecessary approval pauses. Distinguish user decisions, assistant proposals, research leads and verified implementation. Preserve unrelated material separately if encountered; do not silently discard relevant context.
+Recover every substantive idea, requirement, decision, proposal, contradiction, unresolved question, dependency and implementation claim from original and current conversations. Do not automatically accept historical architecture or assistant recommendations. Combine the strongest old and new ideas, then evaluate optimal architecture and implementation order after full reconciliation. Review sequentially, report findings after each section, update this ledger, and continue automatically. Pause for user review only on unresolved conflicts between original and newer designs. Record other design alternatives as open without requesting a vote. Distinguish user decisions, assistant proposals, research leads and verified implementation. Preserve unrelated material separately if encountered; do not silently discard relevant context.
 
 ## Reviewed ranges and findings
 - Chat 01 lines 1–180: NMS mod questions and AI augmentation, NPC intelligence, missions, ecology, lore, companions, director.
@@ -185,6 +185,16 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 4744–4956 · Correction to the historical “locked” label. User suggested rolled attributes. That addresses actor generation. It leaves open whether rules determine reactions, a model interprets the situation, or the two cooperate. Even the assistant’s hybrid proposal shifts from bounded interpretation to expression only. Track this distinction under OPEN-018.
 
 4957–5233 · User proposed mapping native progression to common attributes. Candidate NPCProfile holds role, archetype, substrate traits, native snapshot, memory and relationships. Proposed traits include courage, compassion, pragmatism, curiosity, discipline, loyalty, aggression, caution, ambition, sociability, patience and greed. Seeded ranges, scales and example equipment bonuses remain proposals. Under DEC-012–015 an armor change can affect immediate danger without silently moving a user’s courage slider. Changing courage should not itself increase healing output.
+
+### Chat 01 coverage audit · 5234–6452 · social knowledge and NPC changes
+
+5234–5458 · User chose hybrid persistence. Ordinary actors can stay lightweight. A recruit, leader, rival or recurring quest actor may acquire durable history. The transcript leaves promotion authority unanswered (OPEN-040). A player-created friend already has continuity. Applying NPC promotion thresholds to that friend would risk losing the identity protected by DEC-013.
+
+5459–5808 · User requested native social ties between NPCs as well as ties to the player. Proposed edges include type, authority, trust, loyalty, fear, respect, resentment, kinship, debt, rivalry, information flow and source credibility. Native faction ranks, camp membership, alliances and ownership supply distinct evidence. A leader’s rescue might become public sooner than a settler’s. A proposed test separates event truth, access, interpretation and transmission. An unwitnessed rescue should not give every guildmate firsthand knowledge. A rumor can change beliefs without rewriting the rescue record.
+
+5809–6196 · Stable traits with event-specific changes received support. A recruit can gain confidence after surviving expeditions. The earlier example of disillusionment toward the player applies to simulated world actors under DEC-008–011. Preserve user control of personal friends. Modifier duration, stacking and recovery are still proposals. The earlier choice of reaction algorithm remains open.
+
+6197–6452 · User favored lightweight content with selective expansion to campaign generation. Retain rumors, requests, reports, settlement incidents and recruit encounters separately from longer faction conflicts and mission chains. Capability, lore and causal limits were proposed. DEC-016 leaves milestone order open.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
