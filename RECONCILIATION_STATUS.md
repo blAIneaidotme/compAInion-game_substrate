@@ -3,7 +3,8 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at cross-chat synthesis. Full audit pending.
+- Seven of seven Markdown transcripts covered in two passes. Raw text comparison and initial cross-chat synthesis completed. The audit used selective readings and structural checks. Attachment contents and technical feasibility remain unverified.
+- Next work is validating the proposed responsibility boundaries below against existing repository artifacts and testing assumptions before implementation prioritization.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -576,13 +577,36 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - PSMS may be the private-server foundation/engine for the game substrate, not merely a hosting product; boundary and integration architecture require full reconciliation. Operational FFXI and AzerothCore servers are user-reported context, not implementation verification of companion control.
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
+## Cross-chat synthesis · Working baseline for evaluation
+
+**Design goal.** A player can create friends, play alongside them, ask for help or explore independently, and return to shared history. The Orchestrator introduces that experience. Its story gives dialogue-based calibration a purpose. Artificial players, personal advisers and simulated inhabitants can use related personality tools without sharing the same relationship rules.
+
+| Area | Evidence and reconciliation | Proposed owner and boundary |
+|---|---|---|
+| Starting experience | Chat 01, DEC-039–041, CGS-112 | Portal handles first contact, discovery, creation, calibration, return and intentional context switching. Returning greeter remains flexible. |
+| Friends and characters | Chats 01, 02 and 06, DEC-007–015 and 042 | CGS owns friend identity and preference history. Bind game roles separately. A current slider setting governs subsequent behavior. A shared model has no independent right to share memories. |
+| Private servers | Chats 04 and 06, PSMS foundation | PSMS manages hosting, accounts, sessions, availability and control leases. CGS proposes play and social plans within the permitted session. Keep one owner for each schedule and one active controller. |
+| Games without PSMS | Chats 01–04 | Support portal and guidance independently of hosting. Verify each adapter’s observation and action capabilities. External advice can remain available where character control is absent. |
+| Native outcomes | Chats 01 and 06 | Game or server resolves movement, inventory, combat and progression. Adapters report actual outcomes. A generated plan or spoken line is insufficient evidence of completion. |
+| World simulation | Chat 01 and DEC-006, 008, 042 | World NPCs can develop local loyalties and leave. Preserve witness knowledge and bounded generation. No automatic authority over personal friends. VTCOP remains independent. |
+| Campaigns and memory | Chats 01, 06 and 07 | Keep profile, campaign, save, character, session and party histories distinguishable. Reuse event references with audience rules. Apply crossover preferences when presenting local knowledge. |
+
+### Proposed evaluation scenarios, without priority order
+
+1. Repeat the same encounter with a frightened healer, raise courage and observe the next choice. Identity, learned skills, permissions, party membership and native stats survive. Contrast an ordinary world follower permitted to leave.
+2. Two players farm the same items for different reasons. Only one asks for shortcuts. Verify next-session guidance, skip, correction, voice and balloon behavior independently.
+3. A guildmate recalls a failed raid eight hours later. A nonparticipant can learn through chat but cannot remember witnessing it. A scheduled login cannot authorize spending or trading.
+4. A friend plays different characters across two games. Verify portal recall, local knowledge, branching saves and optional echoes. Test without a second game and without PSMS.
+5. A human takes over mid-action. The old controller stops, the server reports what completed and the friend remembers only confirmed results. Repeat with lost connectivity and expired authority.
+6. Run a quiet, low-compute configuration alongside a richer one. Compare retained identities and host-approved consequences while varying presentation and simulation cost.
+
 ## Remaining work
-1. Follow the resume checkpoint above. First passes capture user turns, headings and selected assistant material. Audit remaining assistant details and compare ambiguous or truncated passages with raw exports.
-2. Check additional branches and attachment gaps before marking any chat exhaustive.
+1. Verify original attachment-dependent claims only where needed. Preserve unavailable material as an evidence gap.
+2. Refine section-level evidence for disputed or implementation-critical requirements. Keep alternative assistant drafts distinct from user decisions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
 5. Consolidate requirements, unresolved ideas, dependency boundaries, competing designs and recommended architecture only after full review.
-6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Obtain user decisions where genuinely required.
+6. Evaluate optimal first implementation and sequence based on dependencies, existing infrastructure, feasibility, reuse, complexity and value. Pause only for unresolved original-versus-new conflicts.
 7. Prepare engineering handoff after reconciliation; no premature implementation or architectural lock.
 
 
