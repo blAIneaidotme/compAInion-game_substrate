@@ -1,0 +1,358 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "67f76b22-6321-4d17-ae99-b7636745bbfb",
+    "source_conversation_gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+    "source_conversation_id": "6b08c8e7-b710-83e8-8263-59c499061fff",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Create project foundation",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b08ce0c-148c-83e8-b5b0-316b239ce162",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "create_time": 1795739148.952709,
+  "current_node": "5472c096-86b1-4678-918a-2619333d20f3",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "1f208d97-900c-4fbf-8a03-f5b16cb785ec": {
+      "children": [
+        "67f76b22-6321-4d17-ae99-b7636745bbfb"
+      ],
+      "id": "1f208d97-900c-4fbf-8a03-f5b16cb785ec",
+      "message": null,
+      "parent": null
+    },
+    "5472c096-86b1-4678-918a-2619333d20f3": {
+      "children": [],
+      "id": "5472c096-86b1-4678-918a-2619333d20f3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">Clone successful</badge>\n\nYour local repository is now correctly connected to GitHub.\n\nEverything checks out:\n\n- **Local path:** `/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate`\n- **Branch:** `main`\n- **Remote:** SSH (`git@github.com:...`)\n- **Synchronization:** Up to date with `origin/main`\n- **Working tree:** Clean\n\nYou're ready to work locally and push changes using SSH without logging in again.\n\n**Next step:** Move the relevant `.md` and `.json` conversation exports into the project. Once they're in place, we can inspect them and build a source-grounded project history without prematurely committing to an architecture."
+          ]
+        },
+        "create_time": 1795739151.646818,
+        "end_turn": true,
+        "id": "5472c096-86b1-4678-918a-2619333d20f3",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]))),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"19\"]),__dilConstants[\"20\"],__dil.jsx(\"code\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"],__dil.jsx(\"code\",null,__dilConstants[\"23\"]),__dilConstants[\"24\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Clone successful",
+              "1": "Your local repository is now correctly connected to GitHub.",
+              "2": "Everything checks out:",
+              "3": "Local path:",
+              "4": " ",
+              "5": "/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate",
+              "6": "Branch:",
+              "7": " ",
+              "8": "main",
+              "9": "Remote:",
+              "10": " SSH (",
+              "11": "git@github.com:...",
+              "12": ")",
+              "13": "Synchronization:",
+              "14": " Up to date with ",
+              "15": "origin/main",
+              "16": "Working tree:",
+              "17": " Clean",
+              "18": "You're ready to work locally and push changes using SSH without logging in again.",
+              "19": "Next step:",
+              "20": " Move the relevant ",
+              "21": ".md",
+              "22": " and ",
+              "23": ".json",
+              "24": " conversation exports into the project. Once they're in place, we can inspect them and build a source-grounded project history without prematurely committing to an architecture."
+            },
+            "fallbackMarkdown": "(Clone successful)\n\nYour local repository is now correctly connected to GitHub.\n\nEverything checks out\\:\n\n- **Local path\\:** `/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate`\n- **Branch\\:** `main`\n- **Remote\\:** SSH (`git@github.com:...`\\)\n- **Synchronization\\:** Up to date with `origin/main`\n- **Working tree\\:** Clean\n\nYou're ready to work locally and push changes using SSH without logging in again.\n\n**Next step\\:** Move the relevant `.md` and `.json` conversation exports into the project. Once they're in place, we can inspect them and build a source-grounded project history without prematurely committing to an architecture.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2a8cacfd-443a-46a4-975f-e19790d3647c",
+          "request_id": "f0176afd-f517-495a-9a25-234265230978",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "9c80243a-bcbf-44d2-8754-9ee315bbe986",
+          "turn_id": "ee66634b-e51f-4d4c-ab34-be3c113ea46b",
+          "view_state": {},
+          "working_turn_id": "9c80243a-bcbf-44d2-8754-9ee315bbe986"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795739155.512017,
+        "weight": 1
+      },
+      "parent": "8b2292ab-aed0-480f-9c83-56c3cc58bd7f"
+    },
+    "67f76b22-6321-4d17-ae99-b7636745bbfb": {
+      "children": [
+        "8b2292ab-aed0-480f-9c83-56c3cc58bd7f"
+      ],
+      "id": "67f76b22-6321-4d17-ae99-b7636745bbfb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Use the SSH remote instead:\n\n```bash\n# BEGIN: Clone CompAInion Game Substrate via SSH\n\nmkdir -p \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ngit clone git@github.com:blainesmith33/CompAInion---Game-Substrate.git\n\n# END: Clone CompAInion Game Substrate\n```\n\nThen verify:\n\n```bash\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate\"\n\ngit status\ngit remote -v\n```\n\nThe remote should show the SSH address, not HTTPS."
+          ]
+        },
+        "create_time": 1795739114.227922,
+        "end_turn": true,
+        "id": "67f76b22-6321-4d17-ae99-b7636745bbfb",
+        "metadata": {
+          "branching_from_conversation_id": "6b08c8e7-b710-83e8-8263-59c499061fff",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Create project foundation",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "6zxx48",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "fxx4ze",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "# BEGIN: Clone CompAInion Game Substrate via SSH\n\nmkdir -p \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ngit clone git@github.com:blainesmith33/CompAInion---Game-Substrate.git\n\n# END: Clone CompAInion Game Substrate",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 326,
+              "matched_text": "```bash\n# BEGIN: Clone CompAInion Game Substrate via SSH\n\nmkdir -p \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ngit clone git@github.com:blainesmith33/CompAInion---Game-Substrate.git\n\n# END: Clone CompAInion Game Substrate\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 30,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate\"\n\ngit status\ngit remote -v",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 466,
+              "matched_text": "```bash\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate\"\n\ngit status\ngit remote -v\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 343,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "3c48ea66-761d-5553-b286-5bf103794bfd": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "6c3b2bdb-63ae-5bde-9b72-1f9546f03d93": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Use the SSH remote instead:",
+              "1": "6c3b2bdb-63ae-5bde-9b72-1f9546f03d93",
+              "2": null,
+              "3": "Then verify:",
+              "4": "3c48ea66-761d-5553-b286-5bf103794bfd",
+              "5": null,
+              "6": "The remote should show the SSH address, not HTTPS."
+            },
+            "fallbackMarkdown": "Use the SSH remote instead\\:\n\n```bash\n# BEGIN: Clone CompAInion Game Substrate via SSH\n\nmkdir -p \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\"\n\ngit clone git@github.com:blainesmith33/CompAInion---Game-Substrate.git\n\n# END: Clone CompAInion Game Substrate\n```\n\nThen verify\\:\n\n```bash\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate\"\n\ngit status\ngit remote -v\n```\n\nThe remote should show the SSH address, not HTTPS.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "0f330ab8-7f5e-460d-9608-1c5105c14ea0",
+          "view_state": {},
+          "working_turn_id": "77414070-0a94-4536-8b2c-5e520b50670f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795739130.156823,
+        "weight": 1
+      },
+      "parent": "1f208d97-900c-4fbf-8a03-f5b16cb785ec"
+    },
+    "8b2292ab-aed0-480f-9c83-56c3cc58bd7f": {
+      "children": [
+        "5472c096-86b1-4678-918a-2619333d20f3"
+      ],
+      "id": "8b2292ab-aed0-480f-9c83-56c3cc58bd7f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck repositories**)$ # BEGIN: Clone CompAInion Game Substrate via SSH \\\n&#x20;\\\nmkdir -p \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\" \\\n&#x20;\\\ncd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories\" \\\n&#x20;\\\ngit clone git@github.com:blainesmith33/CompAInion---Game-Substrate.git \\\n&#x20;\\\n\\# END: Clone CompAInion Game Substrate \\\nCloning into 'CompAInion---Game-Substrate'... \\\nremote: Enumerating objects: 3, done. \\\nremote: Counting objects: 100% (3/3), done. \\\nremote: Compressing objects: 100% (2/2), done. \\\nremote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0) \\\nReceiving objects: 100% (3/3), done. \\\n(**deck@ExosSteamDeck repositories**)$ cd \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate\" \\\n&#x20;\\\ngit status \\\ngit remote -v \\\nOn branch main \\\nYour branch is up to date with 'origin/main'. \\\n&#x20;\\\nnothing to commit, working tree clean \\\norigin  git@github.com:blainesmith33/CompAInion---Game-Substrate.git (fetch) \\\norigin  git@github.com:blainesmith33/CompAInion---Game-Substrate.git (push) \\\n(**deck@ExosSteamDeck CompAInion---Game-Substrate**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795739148.885,
+        "end_turn": null,
+        "id": "8b2292ab-aed0-480f-9c83-56c3cc58bd7f",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f0176afd-f517-495a-9a25-234265230978",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "9c80243a-bcbf-44d2-8754-9ee315bbe986",
+          "turn_id": "e6d7f18f-c329-5483-9ba7-e01e7e37ba1e",
+          "working_turn_id": "9c80243a-bcbf-44d2-8754-9ee315bbe986"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795739165.902799,
+        "weight": 1
+      },
+      "parent": "67f76b22-6321-4d17-ae99-b7636745bbfb"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "t.name",
+    "https://images.openai.com/static-rsc-4/G2Dec3lQIRWAJ_SzYWhDPLgVyydb5BNa1j1RP13gnl2pDw2EZZJQ2jYWRtUTiM_jjImTq98TpQzp9yVK_LR5Byuz0mmg_3zdpBpp8fkibErcwf7KnFO4md0GBj6-Ev_-gF0n9CjbJAXFdcc_xCaoMKcNCRVEIbg4LbO6Y7lUQexR_J6A1rFxqStqQoWapKqx?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/9YgPurnKZFucvKxaEDR__bVk5UXYaRHK299Ouspe632y-NEIkx4uqeuMBkPkvud7zQ45rQ9nQBEFqomj8t7ZbBPfNipoOJ910RMstkArVIOKNhXrkhD804i_ys2Ya9guM6gtCjsMvo061dGIu3IG3llIZVKnr_jBj2Ik82juGDQ?purpose=inline",
+    "https://images.openai.com/static-rsc-4/SAvWMmTNrB2dLgDk3w8TIT44RPmZp7xercJpdxEEeB-rL21zGzzapLVIz1tSDcY6_893AbTqhRXd6WIUYwWm-82DAp5SxvkCwu0bIMh60wUPQLh7Dv8dJuOUU6qkPUveT07i6F5c_nR1JMAbEMxlDQAforpjPjE322CL0W4T9Lw?purpose=inline",
+    "https://github.com/blainesmith33/CompAInion---Game-Substrate/blob/main/README.md?utm_source=chatgpt.com",
+    "https://images.openai.com/static-rsc-4/Jzt9PU24oe0pLYcOndPxtz3EcxHNffSKn0kl6xXX15QLs7oSOZZYAnmRBal_DBkh9B_dyrB3Tc1ZyeASpy6hyFTGF4LP-39wsz3IzLTB6FE-sNPDyb1pAi-Z0Of9UDoLigPV7z8fi7NajH64TFVqDpLE2CQ3Hhbl6yt50vdP_uY?purpose=inline",
+    "https://www.gamesradar.com/how-demons-souls-became-one-of-playstations-toughest-yet-most-rewarding-challenges/",
+    "https://images.openai.com/static-rsc-4/PW3yyqyvG75Ayzw6Hd9Otb5NC3z3BWzUWjK7UuSXbNerttsQiLZbq5460r0Qv-jlT0FZpZE_gGbMT-zVVk27Adr_tJ9M8nmPWeT_gpiAJoqQyr_KYrazaxkgOc1QhvAHhXLNTyAA8jYl9twFzhUf2ptvN2tpKKs1IX_SypqiPJ2nxITr7SHexVtQgxeL-YRU?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/y27H45ARps2FHkVPFwjg3f_7eEU4F208GeFvS-FRolY4ABhee0m5DZ545PEr5xs-V8JUJWTTv4Y8nsr6TAu50Ri2mkxbF2Y9nYwSDV8scfgQtf4kOCw7dARPzEIMeh4QyMdVPXD-3F6cyBtPdTlb-6oogEIpifFmUR6MHJ6Z7gQ?purpose=inline",
+    "https://github.com/blainesmith33/CompAInion---Game-Substrate/blob/main/README.md",
+    "https://www.famitsu.com/news/202002/05191991.html",
+    "https://www.mobygames.com/game/43104/demons-souls/screenshots/",
+    "https://github.com/blainesmith33/CompAInion---Game-Substrate?utm_source=chatgpt.com",
+    "https://note.com/peat10/n/na0cfea834ca6",
+    "https://www.youtube.com/watch?v=KC0RHdICQr8",
+    "https://geekgu.ru/skyrim/special/mods/",
+    "https://github.com/blainesmith33/CompAInion---Game-Substrate",
+    "https://images.openai.com/static-rsc-4/tg2ePCrjPeuDtY4SH0aR6dvX5tMrlXQ3Y5MAjdac2HYk3t_pdQQ8aoO46wNdiHrP8fJuvKwPngBpm57G5cLC-GZjlzfnjX1dXBaK98nyAWVzvJRLBX89nmZXPGXT1QEYOGWP-vt1b_zSrd1hhniZP8Y8TirCsjemuh5PoKzi3gs?purpose=inline",
+    "https://images.openai.com/static-rsc-4/7-PF8I1RFe1Xfs4JXCDVMq28cgi4GVmo_Iv8i7JIdB-qS5RrN5mFJVdm0_cK3neuYBxc2F6ArOwGAD_7yBNYnDQw9Bzu1MjyRJl8bL5Zq-n4yp9--yExe3XfLpVVrdShXxSMdSwVURlKeoXLq9Daaixcm7feJgJYGSaBA3jgusaK7O6C7tEMC2GtEN34As-A?purpose=fullsize",
+    "https://www.euro.com.pl/konsole-playstation-3/sony-playstation-3-slim.bhtml",
+    "https://www.gameassetdeals.com/asset/320286/aria-gui-full-fantasy-rpg-ui-kit-sources",
+    "https://images.openai.com/static-rsc-4/pJJVlhSNW83PWNF8ao8D5ExERZV3TmXXQgxgddgS06L_cShogHpDZPlKn5TehYxLT-SFga5CTlk6dXxmiYmPGFWXeMcKbnB7mV8yT-tel497OTkM3WlpiIE186Yyqe2cmhj_LvxeDG_8rmCSBTfL9Wtv7_MHkC1UbI2575p9cuA?purpose=inline",
+    "https://images.openai.com/static-rsc-4/pbsl0BeJMA1grLB8YivatDJuk49Vd4vFU0174NLX4AWTywl_C2TKLiMQ3FHCXvm0Qsw5jWozLRN7Qy52ZgD-Mkih-A1hl2SM7uUTjPt9I6SpwhEfR6Kex9RapxDtvX-eziB_EzqssWV7LlJ1X9KnQaChOEZiSqhZe8_U_3LmqfDxZcAJOmpAQc0_RnZY5y_M?purpose=fullsize",
+    "https://forums.rpcs3.net/archive/index.php/thread-176925-19.html",
+    "https://images.openai.com/static-rsc-4/g2yzsB04o3ZQexGwammhBpphsLJlqMeOTgaI9kUglyZ-gFglsL2I-c3vOC4-5T6hpZaj7r0j2EbK1fbZezNxxAdXIuOr8ocTtIli0t6EgDu74AEpDmZRolw3yflZ7bh5D3xb41bcievMDbDGk8QwOUKIGLDMHDbRGqfMeMPz2tY?purpose=inline",
+    "https://images.openai.com/static-rsc-4/Qzr0VZfI_asyFFetvy81V_kmhO_SE1aYfSTA12HsAIznhfbFeIriQ8-onnQMoR7tcn-cTd2YKb3tajYmg0PbEuyxqw7y1sdMQ3u5qZAFEfNKx_rfP-l8fnZuZmJdcvs6CRcgyaYDKE9C7Lm8taXQOBhBtxfe2RlqvWRPl-b1qc_S1GgtDzxXpvdFIJHsdMFK?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/WGDthJsybY55McklMwrYoVOdMssRQllO7QVORWo-EPuZBS4impt-l3rNCqMEzbGFG0d0OoDIdPnM1G1gUIGm2dDaBAueyY9evQoBJlpTTI55jA7ga2c3Y2nasnwpPIk9quG_REQj8BT0NfAeTYJny1HetA_YbEQbb5msixWh-ChNcvfOndwi-Wzu_fuNWBQS?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/OBDwgieqiHS6wo3iloFMmcD5tKc7LH8sv2FO22P-C3PI8Ugue30XlJT9T14gceIFzpOreLL-1jpjQ4t3P0bEMjuKO53ot-o9u-6FUhd6KeMckueLIPOIURD2JHD2abPA-usKq50hi-yNISPmQ7knjV5XE9VEyGjF_sbQzHhvMN0?purpose=inline",
+    "https://images.openai.com/static-rsc-4/q-wZUTvak1B4UJ5PaIlo0fhDbw7DuhDToFKn-5qlggHDNtvshxiD8tc4hjjKuB-yN71rHq39V57WnaQ6oXrSwoC2bec8WZQWOCkZBcTew7xQleRqW36yfPjv3zGmmXS6-fz89EPzvC_MuQA7eHA2KwXd0O4UEazD_IgjK1cMRBxP9kucWuk3g-b5P4WWKj8u?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/iVRFTiqNU3ooaPqxfx1tIzTamOd129c8thT-HHhFZfndhS6RGIJhZW_qgSQx8tLOms_qIoS4bogbotLvQ10FBE4gefpwuUJFVKksca4UKG9ejg4IZRVr0U10Ky11RmWrsIMK-H5pVt3P7nmKewTxWeKbkRQdENwZErauOuJcXbnvtiaP_j-qKnLT1MD_DvaT?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/Qna6A87eEJh13YzHwAZuJHKGb_xZJ9MLcRUWH3tNXdOW9mV5fMcuL8qHyzn6aDk-n4YRpvUbNAqA4df0kP3L9wX0Rv2f_SivnUTYiXLbIEjMkoHSSdL2DzjCjrkULwSAdq-pX1iaGtd4cMp3xm5uEcPaNtuanr2F0FLeionOwq4?purpose=inline",
+    "https://images.openai.com/static-rsc-4/xiyz4URUWVMejIgfj98D-h5wNGn81_pIkXgQBv2GO1ixuQ8D4GVsa35RcsLDxMrpfPVkSTC1pe1I9WaSQAyyBao_fyP9AUdgDGeYKStwJP1xg39GoAlWBeW2DPeSUXyq8XturGFaGeZBlthJQ6WKSZHhClP83g8_K_xzvSiEBBQKhF0pOmCTCZDFnxx81lUR?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/zmgwlkFV7olP0SykDKSvdUENTA8tqZqWnxCYBpSxtZbVwMlgGeI3qAdlV_QAix87ymu3jKoWr-Kt47nR6oqHzsd1TDQx9dzkRwB1oMOS9MJDBE08_GA6CV8m8WF0thFCkKK7MvGLb-yCLnEI1FRVgdp3gd5Ah8v3DGfO3yPVzZrqjOlf8Fp-zoGfzg1A6fnc?purpose=fullsize",
+    "https://images.openai.com/static-rsc-4/zOYS5E-M4mRfpEerkSiuRn1gXv9PL2q3v7VTrRRcSJT9bRTi2if1GVTh1_fd14sEd4-JV53v_P4wySF9YZXSCMFOWcD-WdH-a2Gw00tc9vxoW7ov6_hoyhEVlmEd3_lcTpmAMi5nEM8fNtVgDurAfHPRzKzKL0QmS9HbyCN3_HE?purpose=inline",
+    "https://tweakers.net/reviews/1740/demons-souls.html",
+    "https://images.openai.com/static-rsc-4/qvZf3fCodOIXJ75LJILigFdcoHaERlgslc9JE-4rvVOc4btkTknlAlAaxyLnyhj4ocvlNN_X-q9yi2rThVeCc4bsaYRyODfbItisYP2OQYR5-CIIBO6ifJR4CKcrtZSfS3iV9uIIiWHIDq-Gz_2Qa5gQnKgN2zPNu_nZn9piVgQ?purpose=inline",
+    "https://www.pushsquare.com/games/ps3/demons_souls/screenshots",
+    "https://images.openai.com/static-rsc-4/FlCQkk_1JOFd5gueaC9sG2GOJe_seSnxn8Zk_5K-US85R-5_Bb5qcGk4Uqeij-XS8238wJYKME6r7hleNnsq0oN3cNBc68HPDc1-xC_spYDOLPTi816GWmtIB6DSRkZtF0mynfLx1i1-D2abzL6DBvq_DBG-8t6MI6kVQGyoTo5p-AnpD4PbBtlU7Txklz9i?purpose=fullsize",
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Create project foundation (1)",
+  "update_time": 1795739166.004138,
+  "voice": null
+}
