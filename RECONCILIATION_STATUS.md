@@ -4,14 +4,14 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - 0 of 7 conversations fully reviewed.
-- Chat 01 reviewed through line 6452. Resume at line 6453.
-- 73 recovered concepts, 21 decision entries, 41 open issue entries.
+- Chat 01 reviewed through line 10127. Resume at line 10128.
+- 79 recovered concepts, 25 decision entries, 44 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
 ## Source inventory and review order
 All files are under extracted_chats/; corresponding raw JSON exports should be preserved and consulted if Markdown is ambiguous or incomplete.
-1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–6452 reviewed.
+1. conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md — in progress, 1–10127 reviewed.
 2. PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md — pending.
 3. PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md — pending.
 4. Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md — pending.
@@ -50,6 +50,16 @@ Recover every substantive idea, requirement, decision, proposal, contradiction, 
 5234–5810 · User supports lightweight actors with richer continuity for important individuals, native social ties and graded perception. A witness may know an event while another actor only hears a biased report. Proposed levels span unknown/known, attitude, subjective interpretation and deep memory. This narrows OPEN-001, 005 and 010.
  
 5811–6452 · User favors significant events changing NPC opinions within bounds. A stable profile with temporary or enduring modifiers is a proposal. Apply DEC-009–015 to personal friends. The user supports lightweight generation growing into selective procedural storytelling. No delivery order chosen.
+
+### Chat 01 · 6453–10127 · cross-world continuity and calibration
+
+6453–6968 · User proposed a familiar companion across worlds and accepted optional lore-aware references. Proposed modes include none, symbolic or explicit. Carry identity separately from a local role, abilities and memories. User backed limited background activity with greater depth for selected actors, factions and settlements. The six suggested importance levels would budget memory, update rate, reasoning and social detail. Schedules and permissions still apply.
+
+6969–8155 · User wants adaptation across gathering, building, exploration, PvP and PvE, optional inspection of simulation details, and a visible NPC relationship graph. Preserve marriage and partner relationships as a game-world use case. State-grounded dialogue can draw on trust, shared history and faction tension. Keep observed behavior distinct from declared preferences.
+
+8156–8852 · The time model question was answered with an accessibility goal. Hybrid timing remains a proposal. Scale simulation cost to older hardware and offer richer detail on capable machines.
+
+8853–10127 · User chose configurable behavior and explicitly rejected uncorrectable assumptions about motivation. Preserve occasional conversational check-ins about pace or plans, setup before play, explanation of cross-game effects and disabled but visible settings for unsupported hardware. The starting tutor remains optional.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
@@ -129,6 +139,13 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-072 · Chat 01 3472–6452 · Event-driven opinion modifiers
 - CGS-073 · Chat 01 3472–6452 · Selective procedural storytelling
 
+- CGS-074 · Chat 01 6453–10127 · Cross-world incarnations and lore filters
+- CGS-075 · Chat 01 6453–10127 · Selective off-screen activity
+- CGS-076 · Chat 01 6453–10127 · Correctable playstyle profile
+- CGS-077 · Chat 01 6453–10127 · Inspectable social graph and marriage ties
+- CGS-078 · Chat 01 6453–10127 · Hardware-scaled simulation
+- CGS-079 · Chat 01 6453–10127 · Conversational calibration and check-ins
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -155,6 +172,11 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-019 · Chat 01 3472–6452 · Historical preference for hybrid NPC persistence and scalable perception mapped to native relationships.
 - DEC-020 · Chat 01 3472–6452 · Allow bounded NPC changes following significant events.
 - DEC-021 · Chat 01 3472–6452 · Keep selective procedural generation in long-term scope.
+
+- DEC-022 · Chat 01 6453–10127 · Historical support for opt-in cross-game continuity subject to local lore.
+- DEC-023 · Chat 01 6453–10127 · Limit background simulation, with selective depth for important actors.
+- DEC-024 · Chat 01 6453–10127 · Expose optional simulation detail and personal controls for inferred playstyle.
+- DEC-025 · Chat 01 6453–10127 · Support lower-end systems and explain unavailable settings.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -201,6 +223,10 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-040 · Chat 01 3472–6452 · Who promotes an actor and which earlier memories survive promotion?
 - OPEN-041 · Chat 01 3472–6452 · How do generation seeds, native progression and live edits interact?
 
+- OPEN-042 · Chat 01 6453–10127 · How do off-screen clocks, catch-up and schedules interact with save reloads?
+- OPEN-043 · Chat 01 6453–10127 · What private or undiscovered ties can a relationship graph reveal?
+- OPEN-044 · Chat 01 6453–10127 · What should persist when switching hardware or overriding inferred preferences?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -216,7 +242,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 - Terminology CompAInion vs ImAgInary Friends remains open beyond current user-facing concept.
 
 ## Remaining work
-1. Resume Chat 01 line 6453; continue to actual end, checking for truncation and raw export discrepancies.
+1. Resume Chat 01 line 10128; continue to actual end, checking for truncation and raw export discrepancies.
 2. Review chats 02–07 completely, including original PS3 and foundation material and current-account expansions.
 3. Update this same file after each section and user clarification, retaining prior findings and precise source ranges. Record contradictions and supersessions explicitly.
 4. Verify technical feasibility and implementation claims separately; inspect relevant repository artifacts and existing infrastructure.
