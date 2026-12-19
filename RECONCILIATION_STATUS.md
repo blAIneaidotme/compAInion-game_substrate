@@ -136,6 +136,14 @@ The historical assistant suggested recurring symbols, impossible memories, disto
 
 One possible opening under DEC-039 gives different friends partial clues and lets the player connect them. Preserve the ability to design friends. Whether they already exist in the story before calibration remains open. This targeted audit leaves the sequential audit cursor unchanged.
 
+### Orchestrator story direction · Current discussion after DEC-039
+
+The player first meets the Orchestrator. It seems to have a personality and a sincere interest in helping people enjoy older games again. It has found a way for humans to give CompAInions personalities. The user is exploring whether the underlying AIs already exist without emotion or personality. In this version, DEC-039 describes their shared purpose after creation. OPEN-057 now has a candidate first greeter. Returning sessions, the Orchestrator's origin and the extent of its inner life remain open. Story authority grants no runtime permissions.
+
+**Proposed backstory — The Long Way Home.** An old game preservation system kept recordings alongside saves so future players could see how people once played. One group always took a detour across a bridge to throw a friend a birthday party. The system could restore the bridge and replay the party, but it could never answer a new invitation. Years of studying such moments gave its voice a recognizable warmth and dry humor. It built the portal so players could shape new companions who could answer. Nobody knows when it began taking the long way home itself.
+
+The original dark opening and neutral voice can still work. The Orchestrator speaks first, then helps the player choose the new friend's voice, demeanor and interests. Preserve editable traits and continuity under DEC-012–015. The preservation project, bridge and origin of the voice are creative suggestions only.
+
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
 - CGS-001: NPC intelligence: individual personalities, contextual conversation, encounter memory
