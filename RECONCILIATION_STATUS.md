@@ -4,7 +4,7 @@ Updated 2026-12-19. This is the single working reconciliation ledger, not a fina
 
 ## Resume checkpoint
 - First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 3472. Full audit pending.
-- 110 recovered concepts, 38 decision entries, 58 open issue entries.
+- 111 recovered concepts, 39 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
 
@@ -252,6 +252,8 @@ Concepts are recovered candidates, not all approved requirements.
 - CGS-109 · Chat 06 · 1–1889 · Rejoin conversations about shared events
 - CGS-110 · Chat 06 · 1–1889 · Per-friend schedules and offline permissions
 
+- CGS-111 · Current user clarification following Chat 06 and OPEN-057 · Many AI individuals share a story purpose. They want to help people rediscover the fun of playing games. Connect this to Chat 01 lines 19091–19890 and the personalized friends of Chat 06.
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -304,6 +306,8 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - DEC-037 · Chat 06 · 1–1889 · Support multiple distinct friends, each remembering characters and strategies.
 - DEC-038 · Chat 06 · 1–1889 · Preserve scheduled social presence and shared history across sessions.
+
+- DEC-039 · Current user story direction · Expand the original single-AI premise into a cast with a shared motivation. Each can pursue that purpose differently. The mystery, origin of the cast, greeting and roster mechanics remain open. Avoid assuming one supervisor or compulsory group presence.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -373,7 +377,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - OPEN-056 · Chat 04 · 1–575 · Which legacy AzerothCore experiments have recoverable artifacts?
 
-- OPEN-057 · Chat 06 · 1–1889 · Does the portal narrator represent one selected friend, a separate host, or a role any friend can assume?
+- OPEN-057 · Chat 06 · 1–1889 · Partially resolved by DEC-039 at the story level. For any given session, does the portal narrator represent one selected friend, a separate host, or a role any friend can assume?
 - OPEN-058 · Chat 06 · 1–1889 · Which offline conversations are simulated live versus reconstructed and how are they labeled?
 
 ## Preliminary technical material to recover in full
