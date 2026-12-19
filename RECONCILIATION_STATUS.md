@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 6969. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 01 line 10128. Full audit pending.
 - 112 recovered concepts, 41 decision entries, 58 open issue entries.
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -201,6 +201,16 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 6453–6740 · User proposed cross-lore memory and endorsed campaign continuity with optional transfer. The assistant suggested save, campaign and cross-world scopes. Keep core identity, familiarity and selected memories distinct from local names, roles and progression. A game may independently allow, restrict or forbid a visiting character and permit no references, symbolic echoes or explicit crossover. Chat 06 lines 501–852 adds multiple characters per friend. A friend can remember which character they played while a local character has no knowledge of another world. Later save-specific relationship limits take precedence.
 
 6741–6968 · Bounded off-screen activity received support. Candidate classes transient, ambient, recognized, persistent, promoted and critical vary reasoning cost, update rate, social depth and retention. Travel, relationships, tasks, rumors and settlement activity may continue selectively. Reconcile Chat 06 schedules by separating actor importance, presence and action permission. A critical actor can still be offline. No conflict requires a decision.
+
+### Chat 01 coverage audit · 6969–10127 · player intent and visibility
+
+6969–7528 · User wants personalization across playstyles and optional access to deeper simulation data. The assistant's candidate labels include explorer, builder, survivalist, aggressive, cautious, social, collector and optimizer. Suggested opportunities vary from anomalies to logistics to supply forecasts. Role-play can make behavior misleading. Exposing a rumor, viewing a factual record and modifying a shared world are separate powers. Proposed visibility ranges from in-world signals through RPG summaries and graph views to administrative diagnostics.
+
+7529–8155 · Proposed directed ties include familiarity, dependency and influence. A player might trace rumors, discover unofficial leaders or investigate why a settlement is fracturing. Distinguish discovering those ties from seeing a complete debug graph. Marriage and romance could evolve through third-party ties, conflict and recovery inside the game. Keep these consequences local under DEC-008–011.
+
+8156–8852 · Candidate timing combines lightweight observation, deeper work at rest, quest completion or major incidents, and scheduled background updates. Hardware access was the explicit priority. Template dialogue, reduced graph detail and sparse updates were suggested for lower budgets. Optional richer generation and deeper simulation are unbenchmarked. Reduced compute should preserve stored identities.
+
+8853–10127 · User chose adjustable controls. The assistant proposed shareable configurations, temporary overrides and disabling inference by category. Suggested check-ins concern pace, verbosity, activity and tension after a change, ignored hints or a direct request. CGS-112 adds explicit responses. A streak of ignored suggestions can prompt a question but cannot answer it. Onboarding should explain privacy, accessibility, cross-game effects and how to undo a setting. Distinguish unavailable, disabled and active controls. Preset names and hardware thresholds remain proposals.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
