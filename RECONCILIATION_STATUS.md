@@ -3,7 +3,7 @@
 Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Resume checkpoint
-- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 03 line 1. Full audit pending.
+- First pass through Chat 07 of 7. Next is the assistant-proposal coverage audit starting at Chat 04 line 1. Full audit pending.
 - 112 recovered concepts, 42 decision entries, 58 issue entries (OPEN-048 resolved).
 - No implementation milestone selected. No code implementation verified by this review.
 - Update this file after every reviewed section/chat and after user clarifications. Commit before moving on. Preserve IDs, source ranges, prior decisions and supersession history. Read this file first in any replacement conversation.
@@ -257,6 +257,10 @@ The original dark opening and neutral voice can still work. The Orchestrator spe
 ### Coverage audit · Chat 02 lines 1–762
 
 Separate console storage questions from design evidence. The user’s account of the forgotten universe, returning to the portal and in-character clues corroborates Chat 01. The original export was referenced again in this chat. Repeated summaries are dependent evidence. Preserve three distinct capabilities: perceive a game, offer guidance, control a separately authorized participant. Watching alone does not demonstrate control. Proposed observation paths include video, sound and available game state. The agent could set goals while a local controller handles timing. Named external demonstrations remain unverified leads. A second console is an option rather than a requirement.
+
+### Coverage audit · Chat 03 lines 1–456
+
+The corrected laptop model supersedes earlier hardware assumptions. Historical proposals assign conversation, retrieval and orchestration to a laptop, play or local coordination to the Deck, and separate console roles only where supported. Preserve voice-only, screen-assisted and active participation as independent test cases. Capture, microphone and controller interfaces serve different functions. External inference was suggested as an option. The transcript provides no measured model, RAM or latency ceiling. No required purchase or cloud dependency follows.
 
 ## Concept register
 Concepts are recovered candidates, not all approved requirements.
