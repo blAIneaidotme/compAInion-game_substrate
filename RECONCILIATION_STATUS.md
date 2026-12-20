@@ -1,6 +1,21 @@
 # CompAInion Game Substrate — Living Reconciliation Status
 
-Updated 2026-12-19. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+Updated 2026-12-20. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+
+## Repository synchronization and engineering status · 2026-12-20
+
+Canonical repository: blAIneaidotme/compAInion-game_substrate. Legacy repositories are evidence sources, not active write targets.
+
+- Main checkpoint [80c48e2](https://github.com/blAIneaidotme/compAInion-game_substrate/commit/80c48e2) merged 47 remote reconciliation commits with local FFXI client/controller development (d3935d2). Automatic merge succeeded and was pushed without history rewriting.
+- Engineering checkpoint [1fdd8e1](https://github.com/blAIneaidotme/compAInion-game_substrate/commit/1fdd8e1) on review/control-contract-phase-2 preserves 48 changed files, including the controlled successor, typed control package, configuration panel/overlay, capability evaluator, tests and additional conversation export. This branch is not merged into main.
+- Historical reconciliation covers seven original transcripts in two passes; attachment verification, unresolved design questions and production architecture selection remain open. The additional resurrection conversation is preserved on the review branch, not claimed fully reconciled.
+- FFXI prototype: one visible human client (Exotaru) with an independent headless companion (Hawtsforyou). The goal is one human viewing window, not mandatory character switching or a shared authenticated session. Production scaling, reconnect/zone transfer and resource savings remain unverified.
+- White Mage only: game-neutral capability contracts, 302-entry pinned-source catalog, progression resolver, matrix, diagnostic CLI and sanitized shadow replay. Cure is the only modeled controller binding. Optional one-way lifecycle capture is implemented and disabled by default; replay does not dispatch gameplay actions.
+- Engineering checkpoint reports 158 offline tests passed without skips, including simulated map-loop payload equivalence with capture enabled/disabled. These results were not independently rerun during this status update. Real diagnostic gameplay trace remains pending.
+- Next engineering validation: operator-authorized Hawtsforyou session and replay; inspect preparation, final readiness, actual sends, correlated server outcomes, hold expiry and movement resumption. Preserve unknown evidence and keep generated catalogs, profiles and traces local. No live launch or server change is authorized by this documentation update.
+- Local main reported untracked directories after branch switching; inspect before cleanup. Do not delete or stage them blindly.
+
+Resume engineering from the [job capability checkpoint](https://github.com/blAIneaidotme/compAInion-game_substrate/blob/1fdd8e1/JOB_CAPABILITY_CHECKPOINT.md), [control architecture](https://github.com/blAIneaidotme/compAInion-game_substrate/blob/1fdd8e1/docs/control-interface-architecture.md), [capability guide](https://github.com/blAIneaidotme/compAInion-game_substrate/blob/1fdd8e1/docs/job-capabilities.md) and [WHM trace guide](https://github.com/blAIneaidotme/compAInion-game_substrate/blob/1fdd8e1/docs/whm-shadow.md). These are review-branch evidence, not main-branch implementation claims. Earlier ledger statements about no implementation refer to the historical reconciliation exercise and do not supersede this engineering checkpoint. DEC-016 and outstanding design questions remain intact.
 
 ## Resume checkpoint
 - Seven of seven Markdown transcripts covered in two passes. Raw text comparison and initial cross-chat synthesis completed. The audit used selective readings and structural checks. Attachment contents and technical feasibility remain unverified.
