@@ -30,6 +30,7 @@ stateDiagram-v2
     validated --> authorized: same-UID authorization succeeds
     authorized --> rejected: duplicate conflict / queue full / shutdown
     authorized --> queued: indexed and admitted
+    queued --> rejected: owner-loop lifecycle check fails before claim
     queued --> claimed: event loop wins atomic claim
     queued --> cancelled: timeout or shutdown wins atomic cancel
     claimed --> completed: controller outcome captured
@@ -40,7 +41,7 @@ stateDiagram-v2
     indeterminate --> [*]
 ```
 
-`received`, `validated`, and `authorized` are transient states. `completed`, `rejected`, `cancelled`, and `indeterminate` are terminal. Once claimed, cancellation is illegal. A watchdog must not turn a possibly live operation into terminal `indeterminate`; it records a stall observation while execution remains claimed. `indeterminate` applies when the owner execution has ended or the process has otherwise lost the ability to determine whether the operation committed.
+`received`, `validated`, and `authorized` are transient states. `completed`, `rejected`, `cancelled`, and `indeterminate` are terminal. A lifecycle rejection (not-ready, leaving, quit, or same-iteration terminal-write priority) is decided after dequeue but before claim, so it is `queued → rejected`; there is no `claimed → lifecycle_rejected` transition. Once claimed, cancellation and lifecycle rejection are illegal. A watchdog must not turn a possibly live operation into terminal `indeterminate`; it records a stall observation while execution remains claimed. `indeterminate` applies when owner execution has ended or the process has otherwise lost the ability to determine whether the operation committed.
 
 ### B. Response delivery lifecycle
 
@@ -71,8 +72,8 @@ stateDiagram-v2
     request_validated --> request_authorized
     request_validated --> transport_rejected
     request_authorized --> queue_inserted
-    request_authorized --> lifecycle_rejected
     queue_inserted --> request_claimed
+    queue_inserted --> lifecycle_rejected
     queue_inserted --> preclaim_cancelled
     request_claimed --> execution_completed
     request_claimed --> execution_indeterminate
@@ -95,7 +96,8 @@ stateDiagram-v2
 | `received`/`validated` → `rejected` | Parse, peer-authentication, schema, or admission failure | Socket worker | Admission lock if the request ID is known |
 | `validated` → `authorized` | Same-UID authorization succeeds | Socket worker | Dedup/admission lock for identity registration |
 | `authorized` → `queued` | Dedup record created and item inserted | Socket worker | Admission lock plus request state lock for ordered accounting |
-| `queued` → `claimed` | Owner loop wins claim | Event-loop thread | Per-request state lock; same lock as cancellation |
+| `queued` → `rejected` | Owner-loop lifecycle precondition fails before claim | Event-loop thread | Admission lock; per-request state lock; no controller call |
+| `queued` → `claimed` | Lifecycle checks pass and owner loop wins claim | Event-loop thread | Admission lock, then per-request state lock; same state lock as cancellation |
 | `queued` → `cancelled` | Timeout or shutdown wins cancellation | Socket worker or shutdown caller | Per-request state lock; cannot win after claim |
 | `claimed` → `completed` | Owner loop captures controller outcome | Event-loop thread | Per-request state lock; one terminal transition |
 | `claimed` → `indeterminate` | Owner execution ends without a knowable commit result | Event-loop thread / process recovery accounting | Per-request state lock; never used as a timeout cancellation |
@@ -126,36 +128,42 @@ The current `EventJournal.append()` validates/copies details and appends under i
 
 ### Proposed exact boundary
 
-Introduce an **admission lock** and an `accepting` boolean. The lock protects `accepting`, dedup lookup/creation, queue insertion, active-item registration, and the shutdown queue-cancellation boundary.
+Introduce an **admission lock** and an `accepting` boolean. The lock protects `accepting`, dedup lookup/creation, queue insertion/removal, active-item registration, and the shutdown queue-cancellation boundary. Every queue operation under this lock is nonblocking: producers use `put_nowait()` and consumers/drainers use `get_nowait()`. Handle `queue.Full` and `queue.Empty` explicitly; never call blocking `put()`, `get()`, or `join()` while holding this lock.
 
 **Worker admission critical section:**
 
 1. Acquire admission lock.
 2. If `accepting` is false, reject with a correlated lifecycle event and do not enqueue.
 3. Resolve the request ID in the dedup table. Existing same-fingerprint requests are replayed or reported in progress; conflicts are rejected.
-4. For a new request, reserve its dedup record, put the item in the bounded queue, and record insertion before releasing the boundary that permits the event loop to claim it.
+4. For a new request, reserve its dedup record, call `put_nowait(item)`, and record insertion before releasing the boundary that permits the event loop to claim it. On `queue.Full`, retain the ID’s terminal rejected dedup record and do not leave a phantom queued entry; a same-ID retry replays that rejection rather than trying execution again.
 5. Release admission lock.
 
 **Event-loop claim critical section:**
 
-1. Acquire the same admission lock before taking an item from the queue.
-2. If admission is closed, do not dequeue or claim; shutdown owns draining queued work.
-3. Otherwise dequeue and call `claim()` while still holding the admission lock, then release it before controller execution.
+1. Acquire the admission lock.
+2. If admission is closed, do not dequeue; shutdown owns draining queued work.
+3. Otherwise call `get_nowait()`. If it raises `queue.Empty`, release the lock and return without work.
+4. While still holding admission lock, evaluate owner-loop lifecycle predicates (`ready`, `leaving`, `controls.quit`, and terminal-input precedence). If one fails, transition the dequeued item `queued → rejected` under its request state lock, record the lifecycle outcome, and do not call the adapter.
+5. If lifecycle checks pass, call `item.claim()` under the request state lock while still holding admission lock. Then release admission lock before adapter/controller execution.
 
-This prevents the event loop from dequeuing an item just before shutdown and then claiming it after shutdown’s drain.
+This prevents the event loop from dequeuing an item just before shutdown and then claiming it after shutdown’s drain. Lifecycle checks are explicitly before claim, so they cannot produce a claimed request that is later called a lifecycle rejection.
 
 **Shutdown critical section:**
 
 1. Acquire admission lock.
 2. Set `accepting = false`.
-3. Drain all queue entries then present and call `cancel_if_queued()` on each. If the owner loop has already won `claim()`, cancellation loses and the item stays claimed.
+3. Repeatedly call `get_nowait()` until `queue.Empty`. For each returned item call `cancel_if_queued()` under its request state lock. If cancellation wins, record `queued → cancelled`; an item already claimed cannot be in the queue under the prescribed event-loop critical section.
 4. Capture active connection/listener references; do not wait or perform blocking I/O while holding the lock.
 5. Release admission lock.
 6. Close captured sockets, then join the transport worker outside every lock.
 
 This creates the required race outcome: enqueue wins first and the item is subsequently either claimed or cancelled; shutdown wins first and enqueue is rejected. No request is inserted after the cancellation boundary.
 
-**Lock order:** admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admission lock, then request state lock. No path holding a request state lock may acquire the admission lock. The in-memory journal may be appended under admission lock to preserve `queue_inserted` before claim; establish the lock order admission → request state → journal and prohibit reverse acquisition. Do not perform socket I/O or join threads while holding admission lock. If journaling later becomes slow or durable, replace the in-lock append with a reservation/commit mechanism rather than weakening event order.
+**Lock order:** worker admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admission lock, then request state lock, then (only for short in-memory appends) journal lock. No path holding a request state or journal lock may acquire admission lock. Queue operations are strictly `put_nowait()`/`get_nowait()` under the admission lock. Do not perform socket I/O, wait for an event, or join threads while holding admission lock. If journaling later becomes slow or durable, use a reservation/commit mechanism rather than weakening event order.
+
+### Disconnect before claim
+
+The first implementation does **not** cancel a queued request merely because its client disconnects. The server does not monitor the client read side after receiving the complete request; while it waits for the event-loop item, it waits on `item.done` and `_stop` rather than polling for peer closure ([`server.py:202–221`](../compainion_control/server.py#L202-L221)). Therefore it cannot reliably distinguish an early disconnect from an idle client without adding a read-monitor mechanism. Under this plan, once authorized and queued, the operation proceeds unless queue timeout or shutdown wins cancellation. A later response write records delivery failed/unknown. This policy prevents an unobserved disconnect from silently changing execution. If cancellation-on-disconnect is desired later, it requires an explicit monitor (e.g. a dedicated connection reader or selector observing EOF) and a race test against `claim()`; it is not part of this remediation.
 
 The current `stop()` already avoids holding `_active_lock` across `join()` ([`server.py:137–145`](../compainion_control/server.py#L137-L145)); retain that property.
 
@@ -167,7 +175,7 @@ Classify based on commit knowledge. A failure before setter invocation/commit ca
 
 ### `BaseException` during execution
 
-Use an owner-loop `try`/`except`/`finally` boundary. Capture a terminal outcome when commit status is known; otherwise mark execution `indeterminate`. Re-raise process-control exceptions after lifecycle accounting rather than swallowing them. Never leave a request silently in `claimed` if the owner thread is exiting through an exception.
+Use an owner-loop `try`/`except`/`finally` boundary. Before re-raising a fatal `BaseException`, first construct/capture an immutable outcome and call the request completion transition from that captured outcome. If commit status is known, capture the completed accepted/rejected result; if the fatal exception interrupted work before status can be known, capture `indeterminate`. Then call `item.complete(captured_outcome)` (or equivalent atomic terminal-record completion), attempt best-effort journal accounting, and only after completion re-raise the original fatal exception. Never re-raise first and leave a claimed request without completion. The completion operation must not depend on response encoding or socket I/O.
 
 ### Response construction fails after setter mutation
 
@@ -204,6 +212,32 @@ Use **process-lifetime in-memory deduplication** for the initial remediation. It
 | Process restart | Table is lost. Cross-restart exactly-once is not promised; an unacknowledged old request must be treated as potentially indeterminate and not blindly resubmitted. |
 
 The protocol currently validates only request-ID format ([`protocol.py:58–66`](../compainion_control/protocol.py#L58-L66)). The server currently creates a new `QueuedRequest` for each parsed frame ([`server.py:183–195`](../compainion_control/server.py#L183-L195)). Add the dedup lookup before queue insertion and preserve terminal records for the process lifetime.
+
+### Response envelope and correlation
+
+Every response attempt uses one envelope shape:
+
+```json
+{
+  "protocol": "compainion-control",
+  "version": 1,
+  "request_id": "client-id",
+  "operation": "set_follow",
+  "ingress_id": "server-unique-frame-id",
+  "delivery_attempt_id": "server-unique-delivery-id",
+  "execution": {"state": "queued", "outcome": null, "result": null},
+  "duplicate": "in_progress",
+  "reason": "already_in_progress"
+}
+```
+
+`ingress_id` is generated for each parsed frame and correlates a response to the specific submission, including ID conflicts where two incoming payloads share a `request_id`. `delivery_attempt_id` identifies each independent send/replay. `request_id` correlates to the process-lifetime execution record. Do not use `request_id` alone to distinguish a conflicting incoming frame from the original.
+
+- **Identical duplicate, original queued/claimed:** send `duplicate: "in_progress"`, `reason: "already_in_progress"`, and the original execution state. Do not enqueue or execute again.
+- **Identical duplicate, original terminal:** send `duplicate: "replayed"` and copy the cached execution state/outcome/result exactly; use the new ingress and delivery IDs. Do not call the controller.
+- **Same ID, different operation/arguments:** send `duplicate: "conflict"`, `execution.state: "rejected"`, `reason: "request_id_conflict"`, and `original_operation` where known. This is a rejection of the conflicting ingress attempt, not a new execution record and not a transition of the original request. Correlate to the conflicting frame with `ingress_id`; do not expose or echo original arguments and do not alter the original record.
+
+`execution.state` is authoritative for execution status. Delivery status is journal/server-side metadata and is not inferred from the response envelope, because a response cannot report its own final send result.
 
 ## 7. Mutation/commit boundary
 
@@ -266,11 +300,11 @@ Each event should include:
 | `response_delivered` | `sendall()` returned locally. |
 | `response_delivery_failed` | Definite send failure. |
 | `response_delivery_unknown` | Disconnect/shutdown makes delivery unknowable. |
-| `audit_recording_failed` | In-memory journal append failed; execution outcome remains separate. |
+| `audit_recording_failed` | Best-effort diagnostic if an append failure can itself be recorded; otherwise increment a separate in-memory audit-failure counter because the journal cannot guarantee recording its own failure. Execution outcome remains separate. |
 
 ### Cardinality and reconstruction
 
-For each admitted request ID, require exactly one execution-terminal event: `execution_completed`, `lifecycle_rejected`, `preclaim_cancelled`, or `execution_indeterminate`. Controller rejection should be the outcome detail of `execution_completed`, rather than a second terminal event. For every response attempt, require exactly one terminal delivery event. Atomic state transitions and a single event-emission owner prevent duplicate terminal records.
+For each admitted request, the **execution record** must have exactly one terminal outcome once it resolves: completed (including controller rejection), lifecycle-rejected, preclaim-cancelled, or indeterminate. The execution record’s atomic transition is authoritative and must not depend on journal success. The journal should append one corresponding execution-terminal event, but that append is best effort: an append exception can leave the journal without the terminal event even though the execution record is terminal. In that case, increment an out-of-band in-memory audit-failure counter/health flag and preserve the execution record; do not claim the missing event was recorded. Each response attempt similarly has one delivery-record terminal state, while its journal event is best effort. Ring truncation and journal append failure are distinct loss modes.
 
 Current journal storage is a bounded deque of 512 events; `read()` reports `truncated` and cursors ([`journal.py:11–48`](../compainion_control/journal.py#L11-L48)). After truncation, clients can detect missing earlier events but cannot reconstruct them. After process restart, the in-memory journal and dedup table are gone. Durable audit and cross-restart replay require a separate design.
 
@@ -280,7 +314,7 @@ Use offline fake adapters/controllers, barriers/events, a fake response sender, 
 
 | Test case | Expected assertion |
 |---|---|
-| Valid request lifecycle | Correlated transition order; exactly one execution terminal event. |
+| Valid request lifecycle | Correlated transition order; exactly one execution-record terminal outcome. Journal terminal-event append is tested separately as best effort. |
 | Malformed frame / unauthorized peer | `transport_rejected`; no queue item and no controller call. |
 | Queue full | Correlated overload response/event; no execution. |
 | Shutdown lock wins enqueue race | Rejected before insertion; queue unchanged. |
@@ -305,18 +339,20 @@ Use offline fake adapters/controllers, barriers/events, a fake response sender, 
 | Setter mutation then snapshot failure | Accepted committed result retained. |
 | Setter mutation then journal failure | Dedup record retains commit; audit fault separate; no false rejection. |
 | Not-ready / shutdown / terminal precedence | `lifecycle_rejected`; no `controller_rejected`; controller not called. |
-| Disconnect before claim | Cancel only if queued; no execution if cancellation wins. |
+| Disconnect before claim | Queued operation still executes under the selected policy; response delivery later records failure/unknown. Assert no implicit disconnect cancellation. |
 | Disconnect after claim | Controller work proceeds once; delivery separately failed/unknown. |
 | Disconnect after completion | Execution stays completed; retry replays. |
 | Dedup capacity reached | New ID fails closed; existing IDs still replay or conflict. |
 | Journal truncation | Cursor identifies truncation; retained sequence remains coherent. |
-| Terminal event cardinality | Exactly one execution terminal per admitted ID and one delivery terminal per attempt. |
+| Execution-record terminal cardinality | Exactly one terminal state per resolved admitted request, independent of journal behavior. |
+| Journal append failure | Inject terminal-event append failure; execution record remains terminal and audit-failure health indicator increments, with no false claim that a journal event exists. |
+| Delivery-record terminal cardinality | Exactly one delivery terminal state per attempt; journal event is best effort. |
 
 ## 10. Ordered implementation plan
 
 | Stage | Files | Behavior and invariant | Tests | Dependency / risk |
 |---|---|---|---|---|
-| 1. Explicit records and vocabulary | `server.py`, `journal.py`, tests | Separate execution and delivery records; reject illegal transitions; define one terminal event convention. | State transition table, illegal transition and cardinality tests. | Foundation. Risk: event-name changes; no source compatibility contract is currently documented. |
+| 1. Explicit records and vocabulary | `server.py`, `journal.py`, tests | Separate execution and delivery records; reject illegal transitions; define one execution-record terminal outcome and best-effort journal event. | State transition table, illegal transition, record cardinality, and journal append failure tests. | Foundation. Risk: event-name changes; no source compatibility contract is currently documented. |
 | 2. Admission/shutdown gate | `server.py`, tests | One admission lock serializes dedup reservation, insertion, and shutdown drain boundary. | Deterministic enqueue/shutdown race; no-stranded-item tests. | Stage 1. Risk: deadlock; enforce lock order and no I/O/join while locked. |
 | 3. Process-lifetime dedup | `server.py`, optionally a pure fingerprint helper in `protocol.py`, tests | Same ID never inserts a second executable request; store result or in-progress state. | Duplicate queued/claimed/completed/indeterminate, conflict, retry-after-loss, capacity. | Stage 1 records; coordinate admission with stage 2. Risk: memory use; fixed capacity and fail-closed new IDs. |
 | 4. Owner-loop completion and lifecycle attribution | `psms_ffxi_control_v1.py`, `server.py`, tests | Every claimed path resolves completed/indeterminate; lifecycle rejects are not controller rejects; fatal `BaseException` is accounted then re-raised. | Exception, BaseException, stall and resume, logout/not-ready precedence. | Stage 1. Risk: fatal exceptions must not be swallowed. |
@@ -336,12 +372,12 @@ Within one server process, the design can guarantee:
 - Same-ID retry does not execute the controller again.
 - Delivery failure cannot rewrite execution outcome or cause re-execution.
 - Once a setter’s accepted result is captured, later reporting failure cannot become a false rejection.
-- Every resolved admitted request has one execution-terminal outcome and each response attempt has one delivery-terminal outcome.
+- Every resolved admitted request has exactly one terminal execution-record outcome and each response attempt has exactly one terminal delivery-record outcome. Journal event recording remains best effort and can fail independently.
 
 It cannot guarantee crash-safe exactly-once physical effects. A process may crash after mutating controller state but before persisting or communicating the outcome. Current state and event journal are in memory, and the state mutation is not transactional with durable storage. On restart, a prior request can only be considered potentially indeterminate; process-lifetime dedup cannot protect a retry against the new process.
 
-A permanently stalled owner loop cannot be safely killed or preempted while preserving single-thread controller ownership. A watchdog can record suspected stall and prevent retries, but the request can remain claimed until the process exits or the loop resumes. Persistent audit, restart recovery, and safe cooperative cancellation would require separate designs.
+A permanently stalled owner loop cannot be safely killed or preempted while preserving single-thread controller ownership. A watchdog can record suspected stall and prevent retries, but the request can remain claimed until the process exits or the loop resumes. Therefore a bounded terminal lifecycle cannot be guaranteed for a permanently stalled event loop; no false cancellation and no blind retry remain the governing rules. Persistent audit, restart recovery, and safe cooperative cancellation would require separate designs.
 
 ## 12. Safety confirmation
 
-This remediation plan is based on inspection of the scoped repository files. **No implementation fixes or tests were run; no existing source, test, or documentation files were modified; no commit or push was performed. No companion process, live Hawtsforyou process, terminal, socket, or FFXI server was contacted.**
+This remediation plan is based on inspection of the scoped repository files. **This Markdown plan is the only file changed for this review revision. No source or test files were modified; no tests were run; no commit or push was performed. No companion process, live Hawtsforyou process, terminal, socket, or FFXI server was contacted.**
