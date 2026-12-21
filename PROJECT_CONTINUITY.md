@@ -1,0 +1,129 @@
+# CompAInion / Game Substrate — Project Continuity
+
+**Updated:** 2026-12-20  
+**Purpose:** Preserve the project's design and engineering context while distinguishing reconciled repository state from work that still requires verification. This is a continuity record, not authorization to operate a live game session.
+
+## Executive summary
+
+CompAInion is a persistent, configurable companion concept intended to add memory, personality, social relationships, guidance, and world interaction across games. The first executable experiment was an AzerothCore WotLK server module with a WoW addon. The active engineering path later shifted to an FFXI headless companion, Hawtsforyou, and the broader Game Substrate repository.
+
+The FFXI work established a deterministic controller with a same-user local control interface, a WHM-only capability catalog/resolver/matrix, and optional read-only shadow capture. The existing `Controls` object remains the sole gameplay decision-maker.
+
+The latest substantive behavior request is **persistent recovery priority**: recovery remains an obligation once begun, emergency Cure is allowed at **40% HP or less (inclusive)** subject to MP and target eligibility, and following resumes only after full recovery. The source contains substantial implementation and recovery tests. The requested edge-case matrix and a fresh full-suite result have **not been established by the continuity evidence available here**. Do not describe this feature as fully verified until those checks are run.
+
+## Repository reconciliation — 2026-12-20
+
+Canonical repository: `blAIneaidotme/compAInion-game_substrate`.
+
+The main, review, and integration branch refs were reconciled to the same commit:
+
+`f9eaefb63b136549186c1f249600303e76f99780`
+
+Branches:
+- `main`
+- `review/control-contract-phase-2`
+- `integration/reconcile-main-review-2026-12-20`
+
+The integration commit preserves both original branch histories as a two-parent merge. A subsequent commit incorporated the eight-file local FFXI diagnostics/observation patch. The three remote branch names were then advanced to the same resulting commit. The local main worktree was fast-forwarded to that commit; the recovery worktree was also checked out on the integration branch at that commit. These facts establish aligned refs, not proof that every other clone or every local untracked file has been reconciled.
+
+The previously local-only `PROJECT_CONTINUITY.md` is now tracked in this repository. Generated cache directories and generated character/catalog/trace data are not part of this reconciliation and should remain uncommitted unless separately reviewed and explicitly intended for publication.
+
+## Original project vision and objectives
+
+The broader vision is a durable, player-facing companion experience that can travel across games while adapting to each game's mechanics. The companion should have a persistent identity, personality distinct from its role, memories and relationships, and configurable interaction style. It should provide guidance and social presence while preserving player agency and respecting game/server authority. Candidate systems include event and witness memory, reputation, social graphs, selective persistence, narrative guidance, overlays/voice, configurable risk communication, and optional cross-world continuity. These remain product/design concepts; the FFXI implementation does not realize the full vision.
+
+The Game Substrate direction is to separate shared concepts from game-specific adapters. The FFXI controller is the first practical integration, not the universal architecture itself. Distinguish mechanical capability from tactical choice, personality from role, requested action from executed action, and local observation from server-confirmed outcome.
+
+## Architectural evolution
+
+### 1. AzerothCore server module and WoW addon — July 2026
+
+The first implementation was an original AzerothCore module named `mod-compainion`, built against pinned core revision `34a8bd6655c02448d3da6195dcd00647f634dde3`. Milestone 0.1 established a persistent companion record and summon/follow foundation. A separate test realm was scaffolded rather than modifying other realms.
+
+Milestone 0.2 added bounded combat assistance: the companion assisted the owner's directly engaged valid target and did not independently choose enemies. Milestone 0.3A added Passive, Defensive, and Aggressive stances, explicit attack/follow behavior, target filters, and temporary reacquisition suppression. A separate client addon exposed audited commands and macro-backed draggable buttons. These are historical implementation/deployment phases, not the current Game Substrate codebase.
+
+### 2. FFXI headless controller — December 2026
+
+Work moved to FFXI after a live Hawtsforyou process was found to run from a vanished Downloads path. Its exact source could not be proven identical to the repository's earlier controller. The team therefore chose a controlled successor and did not restart or attach to the live process during the design phase.
+
+The successor, `psms_ffxi_control_v1.py`, retains the existing `Controls` object and event loop as the sole gameplay decision-maker. It owns FFXI sockets and packet handling. A local interface is a typed transport boundary: same-user Unix socket, authenticated/versioned requests, allowlisted operations, bounded queue, event-loop-thread snapshots and writes, and structured lifecycle journaling. No shell/Python/raw-packet operations are exposed. Existing terminal semantics are preserved. Client acceptance, controller execution, transmission, and server confirmation remain separate outcomes.
+
+The protocol evolved into a protocol-v2 request broker with request IDs, admission/lifecycle handling, deduplication, indeterminate outcomes, terminal delivery records, and heartbeat observation. Requests admitted before client disconnect are retained. Shutdown closes admission under synchronization and follows an explicit drain/cancel policy. Setter mutations capture committed controller results before reporting/journaling work that could fail. See `docs/control-contract-phase-2-remediation-plan.md` and `compainion_control/server.py`.
+
+### 3. WHM capability and shadow system — December 20
+
+The capability system is game-neutral at its contract layer, with an FFXI adapter and WHM as the sole job template. Extraction from LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc` produced a local 302-entry catalog. The resolver separates potential, learned/unlocked, runtime availability, and executability, preserving unknowns rather than inferring missing evidence. A Character Capability Matrix presents the resolver's decisions rather than duplicating eligibility logic.
+
+Optional shadow diagnostics capture sanitized, timestamped lifecycle evidence without influencing decisions or sending gameplay actions. Capture distinguishes decision, movement suspension/preparation, final check, actual datagram send, server evidence, cast completion, hold expiry, follow release, and movement resumption. Replay compares mechanical prediction with observed controller decisions and correlated server outcomes. Only Cure has a server outcome decoder. Catalogs, profiles, and traces are intended to remain local pending redistribution review.
+
+## Current agreed architecture and established decisions
+
+- **Controller ownership:** `Controls` remains authoritative for gameplay decisions. The transport/adapter submits typed requests and cannot form an alternate controller.
+- **Thread ownership:** State snapshots and state-changing calls execute on the existing owner/event-loop thread.
+- **Transport boundary:** local Unix-domain socket with same-user access/authentication and versioned, allowlisted protocol; the client never gets the FFXI socket or arbitrary execution.
+- **Outcome truth:** request accepted, controller accepted/rejected, action transmitted, and server-confirmed are different facts. Unknown/timeout is not success. Retries preserve request-ID idempotency.
+- **Compatibility:** legacy terminal commands retain their historical meaning. Follow, party acceptance, autoheal, autorest, and Raise acceptance are independent controls.
+- **Game neutrality:** transport and capability contracts are reusable; FFXI behavior stays in an adapter. WHM is the only generated job template.
+- **Shadow safety:** diagnostic capture is optional, local, sanitized, bounded, one-way, and disabled by default. It cannot affect controller decisions or dispatch actions.
+- **Evidence discipline:** persistent character facts do not prove runtime readiness. Missing data remains unknown. Server evidence is separate from controller estimates.
+- **Configuration UI:** identity and profile configuration are game-neutral and independent of AI model assignment. The Tkinter panel is an in-memory prototype; the later overlay uses one Qt Quick surface with LayerShellQt. Neither is connected to live gameplay.
+
+The original high-level design includes proposals that were never approved or implemented (full persistent memory, social simulation, cross-game portal, AI inference, mod marketplace, and broad world-pressure controls). Treat them as product exploration, not current architecture.
+
+## Latest substantive request: recovery priority
+
+### Required behavior
+
+1. Recovery becomes a persistent obligation once automatic recovery begins, taking precedence over follow and ordinary combat.
+2. Stay resting until HP and MP are fully recovered. Leader movement, combat, non-emergency damage, or leaving the resting radius must not make the companion stand or resume following.
+3. Emergency Cure threshold is **40% HP or less, inclusive**.
+4. Emergency Cure requires sufficient MP and a valid, alive, in-range target.
+5. Return to recovery after emergency casting if recovery is incomplete, even when remaining MP is above the original 8 MP recovery trigger.
+6. Preserve the obligation through casting, cooldowns, and temporary interruptions. Resume following only after full recovery.
+7. Preserve manual overrides, death handling, automatic Raise acceptance, Weakness-aware recovery, spell timing, and diagnostic capture.
+8. Add scenario regression tests, run the complete suite, update the engineering checkpoint, and report results.
+
+### Current evidence and verification status
+
+The reconciled source includes `EMERGENCY_HP = 40`, a persistent `recovering` state, recovery-aware membership handling, emergency Cure eligibility checks, recovery/rest behavior, and recovery-related tests in `tests/control/test_companion_gameplay.py`.
+
+This is evidence that the feature is substantially represented in source. It is **not proof** that every requested edge case is covered or that a fresh full suite passed. Historical reports of 158 offline tests passed without skips, and other earlier test counts, are historical checkpoints only; they must not be represented as a current test result.
+
+Verification still needs to exercise:
+- exactly 40% HP and the immediately-above/below boundaries;
+- sufficient and insufficient MP;
+- dead, out-of-range, stale, and otherwise invalid target cases;
+- leader movement, combat, non-emergency damage, and leaving the resting radius;
+- casting, cooldown, and interruption followed by return to recovery while MP is above 8;
+- follow resumption only at full HP/MP;
+- preservation of manual overrides, death/Weakness behavior, Raise acceptance, and diagnostic behavior.
+
+Primary files:
+- `psms_ffxi_control_v1.py`
+- `tests/control/test_companion_gameplay.py`
+- `JOB_CAPABILITY_CHECKPOINT.md`
+- `RECONCILIATION_STATUS.md`
+
+Update the durable engineering checkpoint only after running the relevant tests, and record exact commands and results. No test result should be inferred from source inspection.
+
+## Outstanding work and risks
+
+1. Validate/report the recovery-priority implementation and full test result using the matrix above.
+2. Collect and replay a real, operator-authorized Hawtsforyou WHM diagnostic trace. No live trace has been verified; do not start a session without explicit operational authorization.
+3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
+4. Confirm any other local clones/worktrees independently. The two known worktrees were aligned, but that does not establish that every clone on the machine is aligned.
+5. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
+6. UI overlay rendering and interaction were not visually verified because PySide6/display access was unavailable. The configuration model/panel and overlay are separate from live FFXI control.
+7. The AzerothCore module/addon line is an earlier working prototype with its own repositories and deployment history; it is not the current implementation target.
+
+## Historical references and source-of-truth order
+
+Use direct session evidence for what was requested, source/tests for what exists, and the durable checkpoint for what was tested. When those differ, do not promote an implementation claim to “verified” without a test result.
+
+Historical Codex sessions referenced by the original continuity report:
+- 2026-07-21: original AzerothCore module and realm scaffold.
+- 2026-07-28: combat assistance, stances, module publication, addon and command controls.
+- 2026-12-19 to 2026-12-20: FFXI/Game Substrate development, control contract, CLI, cast timing, configuration UI/overlay, and recovery-priority request.
+- 2026-12-20: WHM capability system, shadow capture, and continuity reconstruction.
+
+The original continuity report's local absolute filesystem paths and machine-specific transcript paths are intentionally not reproduced in this tracked project document.
