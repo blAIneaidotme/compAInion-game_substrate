@@ -2,182 +2,171 @@
 
 **Status snapshot:** 2026-12-20  
 **Repository:** `blAIneaidotme/compAInion-game_substrate`  
-**Status baseline:** GitHub `main` at `25400e4e13a215ecc47ae02ba5283dd77884548c` when this document was prepared.
+**GitHub baseline inspected:** canonical `main` at `25400e4e13a215ecc47ae02ba5283dd77884548c`.  
+**Documentation work:** PR #4, `docs/project-readme-and-status`, remains an open documentation branch targeting `main`. This status file is on that PR branch until the PR is merged.
 
-This is a current-state summary, not a replacement for the detailed reconciliation ledger or the preserved source conversations. It separates implemented work from product direction, test evidence, and unresolved questions.
+This is the concise current-state and resumption record. It does not replace the detailed [orientation](PROJECT_ORIENTATION.md), [reconciliation ledger](RECONCILIATION_STATUS.md), [capability checkpoint](JOB_CAPABILITY_CHECKPOINT.md), or source conversations.
 
-## 1. Product objective
+## 1. Project objective and repository role
 
-CompAInion is intended to be a persistent, configurable cast of AI companions who can participate in games, guide and assist players, and develop distinct identities, personalities, relationships, and shared histories. The intended system is not limited to FFXI, a White Mage, or a single controller.
+CompAInion's long-term direction is a persistent, configurable cast of AI companions with distinct identities, personalities, roles, relationships, and continuity, able to guide or participate in supported games. The intended product includes a reusable Game Substrate, game-specific adapters, player-governed permissions, persistent companion continuity, an Orchestrator, a portal/out-of-game experience, and multiple companions.
 
-The long-term design includes a common Game Substrate, game-specific adapters, player-governed permissions, persistent companion continuity, an Orchestrator, a portal/out-of-game experience, and multiple companions with distinct roles. Personal companions and simulated world NPCs have different relationship/consequence requirements.
+**FFXI is the current proving ground, not the product definition.** This repository currently implements a prototype and evidence boundary for FFXI companion control and WHM capability evaluation. It is not yet the production shared companion-intelligence runtime or a multi-game platform.
 
-**FFXI is the current proving ground. It is not the product definition.** No production cross-game compatibility is claimed at this stage.
-
-The relationship between the Game Substrate, companion runtime, Orchestrator, and related PSMS work still needs explicit architectural reconciliation. This status document does not silently settle that boundary.
+The later project reconciliation treats PSMS server management and the Game Substrate as independent projects. Do not assume the Game Substrate is a PSMS subsystem or that both share a runtime. Boundaries among the Game Substrate, companion runtime, and Orchestrator remain unresolved and require explicit architectural reconciliation. Personal companions and simulated world NPCs are distinct concepts.
 
 ## 2. Current implementation
 
-### 2.1 FFXI controller — most mature integration
+### 2.1 FFXI controller
 
-The active controlled successor is `psms_ffxi_control_v1.py`; its deterministic `Controls` logic remains the sole gameplay decision-maker.
+The active controlled successor is `psms_ffxi_control_v1.py`. Its deterministic `Controls` logic remains the sole gameplay decision-maker and owns the current FFXI control loop and game-protocol interaction.
 
-Implemented FFXI behavior includes:
+Implemented behavior includes party handling, following/movement and safe holds, WHM Cure, cast timing/holds, automatic rest and persistent recovery, emergency Cure, and KO/Raise-related recovery behavior. The current emergency-Cure controller threshold is **40% HP inclusive**, subject to its existing MP, target, life, position, range, freshness, and action gates. Do not substitute the stale 30% wording found in an earlier historical proposal.
 
-- Party invitation handling and party-state awareness.
-- Following, leader-position observation, movement, and safe holding.
-- White Mage automatic healing and server-result confirmation.
-- Cast-duration/recast timing and follow holds around casting.
-- Automatic resting and recovery, including recovery through the relevant action/cooldown gates.
-- Emergency Cure with the existing HP, MP, target, life, position, and range validation.
-- KO handling and recovery behavior.
+Live FFXI observations recorded in project conversations include party acceptance/follow, automatic Cure, resting/recovery, a deliberately triggered emergency Cure (confirmed by the user), and KO/recovery behavior. These are operator-run observations, not a reproducible test suite and not proof that every current source revision is identical to a previously running process. A suspected follow-release regression was investigated and was not a defect: cast holds released with follow enabled, recovery took priority, and KO then turned follow off. Do not reopen that diagnosis without new evidence.
 
-**Live-game evidence recorded in the conversations:** party acceptance and follow behavior; successful automatic Cure; automatic resting and recovery; emergency Cure triggered by deliberately lowering player HP; and subsequent KO/recovery behavior. The user explicitly confirmed the forced emergency-Cure test worked. These observations are not a substitute for a reproducible automated test or a claim that every live scenario has been verified.
-
-A later trace investigation established that a suspected follow-release regression was not a defect: cast holds released with follow enabled; recovery then took priority, and KO subsequently disabled follow. The user confirmed the observed behavior was correct. Preserve this distinction unless new evidence contradicts it.
+The repository copy of the controlled successor is not proven identical to the historical process launched from a Downloads path that no longer exists. Treat live evidence as revision-bounded unless the deployed source identity is established.
 
 ### 2.2 Local control interface
 
-The `compainion_control/` package contains the local control interface, protocol, service, FFXI bridge, and journal. The documented interface work includes:
+`compainion_control/` implements a local protocol-v2 interface with a Unix-domain socket service, typed allowlisted requests, bounded request handling, request deduplication, lifecycle/journal/health tracking, an FFXI adapter, and a narrow CLI.
 
-- Authenticated same-user local IPC.
-- Bounded request handling and deduplication.
-- Request lifecycle tracking and audit/health information.
-- Read operations and independent mode-setting operations, plus a party-leave action.
+The interface has seven read operations: `status`, `vitals`, `party`, `target`, `controller_modes`, `capabilities`, and `recent_events`. It has five independent mode setters: `set_autoheal`, `set_autorest`, `set_follow`, `set_party_accept`, and `set_raise_accept`. The CLI currently exposes a narrower command surface, including party leave; do not imply that every adapter operation is exposed as a finished CLI command.
 
-The underlying control interface is further along than the operator-facing experience. A finished, discoverable user interface/CLI for all supported operations is not yet established.
+The setters change local controller state and allow existing controller logic to act later. They do not directly execute Cure or establish a server-confirmed game action. Generic `supported_command` dispatch and direct Cure execution were deferred. The existing event loop owns `Controls`; the interface is not a second gameplay decision-maker and does not expose shell/Python execution, raw packets, or the FFXI socket.
 
-### 2.3 Capabilities
+The architecture record contains both confirmed decisions and historical proposals. In particular, its early operation list must not be mistaken for the narrower implemented successor. Whether same-UID peer credentials are sufficient or per-agent credentials/scopes are required remains unresolved.
 
-The `compainion_capabilities/` package contains game-neutral capability contracts and FFXI-specific extraction, resolution, and job material.
+### 2.3 WHM capability evaluator
 
-- The current FFXI White Mage matrix contains 302 entries.
-- Cure is the only matrix entry currently modeled as a controller binding.
-- Other jobs, game adapters, and a dynamic capability discovery/validation system remain incomplete.
+`compainion_capabilities/` contains game-neutral capability contracts and FFXI-specific extraction, resolution, matrix projection, sanitized observation models, and Cure capture/replay.
 
-### 2.4 Capture and shadow diagnostics
+The extractor is pinned to LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. The extracted WHM route contains **302 entries** across spells, abilities, shared weapon skills, traits, skills, and Trust rows. The generated catalog is an ignored local artifact, not a tracked catalog. The 302-entry inventory is a starting point for investigation, not proof of complete coverage or executability.
 
-Optional diagnostic capture and offline shadow analysis exist. The design is deliberately one-way: the deterministic controller makes gameplay decisions; diagnostics observe sanitized facts and assess outcomes. Capture is disabled by default, bounded, and sanitized. Offline replay must not issue gameplay commands.
+**Cure is the only active capability row currently modeled as a controller binding.** Cure's controller path has its own target, range, MP, freshness, cast, and controller-state gates. There is no general capability-driven dispatcher for the other catalog entries.
 
-The diagnostics are useful engineering instrumentation, not an autonomous AI gameplay architecture.
+Preserve the model's distinctions:
+- potential/job-template membership;
+- eligibility and modeled mechanical prerequisites;
+- learned/unlocked progression and equipment evidence;
+- current mechanical availability;
+- controller support and controller-specific checks;
+- executable status, including permission;
+- requested, accepted, executed/transmitted, and server-confirmed outcomes.
 
-### 2.5 Configuration and user experience
+These are not interchangeable. Unknown, missing, stale, or conflicting evidence remains unknown. Tactics can rank/advice but cannot change mechanical eligibility or permission. Technical capability does not imply player authorization.
 
-`compainion_config/` contains a configuration model, a Tkinter panel, and a transparent Qt/LayerShell overlay prototype. These are early UI components. They are not yet a complete production portal, integrated in-game interface, persistent settings system, or full operator experience.
+### 2.4 Capture, shadow diagnostics, and configuration
 
-## 3. Validation and evidence
+The optional WHM capture producer is disabled by default and emits bounded, sanitized observations. Matrix/resolver/shadow replay operate offline. Replay has no feedback path into gameplay and cannot dispatch actions. Only Cure currently has a correlated server-outcome decoder; other capabilities must not inherit that assurance.
 
-### Automated/offline validation
+`compainion_config/` contains an in-memory game-neutral profile model and early Tkinter/Qt/LayerShell UI prototypes. These are not persistent identity/personality/memory services, a production portal, or a finished integrated operator interface.
 
-- Development dependencies are declared in `requirements-dev.txt`.
-- `.github/workflows/tests.yml` runs `python -m pytest -q` on Python 3.12.
-- The latest recorded main-branch workflow at the status baseline completed successfully: [GitHub Actions run 50739806032](https://github.com/blAIneaidotme/compAInion-game_substrate/actions/runs/50739806032).
-- Earlier local test runs recorded in the project conversations include 164 tests with 55 subtests, and a later 174-test full-discovery run during the observation-refresh work. Those counts belong to their respective code checkpoints; do not present them as a fresh test count for every subsequent commit.
+## 3. Commands and observable state: immediate investigation boundary
 
-A green offline test suite establishes only the behavior covered by those tests. It does not establish live-server packet semantics, performance under every game condition, or compatibility with another game.
+The immediate engineering objective is to establish **what WHM can actually do, how each capability is invoked, and what character/companion state is required to know whether it is available**. Governance must follow that evidence, not precede it with abstract or imagined permissions.
 
-### Live-game validation
+Treat three command surfaces separately:
 
-Live FFXI observations are recorded in the preserved conversations and diagnostic artifacts. They include successful healing, follow, rest/recovery, emergency Cure, and KO/recovery behavior. The latest live evidence must be interpreted chronologically; a later capture may supersede an earlier diagnosis.
+1. **Native FFXI commands and actions:** exact player-facing syntax, game mechanics, targets, prerequisites, and server behavior.
+2. **Companion/controller terminal commands:** what the running controller parser accepts, exact syntax/aliases, parameters, and side effects.
+3. **Local typed control-interface operations:** protocol operations available to authorized local clients. They are not automatically equivalent to either native game commands or terminal commands.
 
-Live testing is separate from offline tests. Do not launch the controller, contact the game server, or change live gameplay/account state without explicit authorization.
+The state investigation must distinguish job potential, character progression/learning, equipment, current statuses, resources, recasts, target identity/life/range/zone, observation freshness, controller support, current eligibility, permission, request/acceptance, transmission, and server confirmation. Determine which facts are actually observable and from which source. Unknown or stale state must remain unknown.
 
-## 4. Repository and reconciliation state
+The current Cure path still requires fresh caster and target vitals through its controller checks. The capability/shadow package does not bypass those checks. A targeted party-member HP/MP query has **not** been established by the repository evidence; verify request/response semantics against the exact pinned LandSandBoat source before assuming such a query exists or implementing it.
 
-At this status baseline:
+### WHM investigation sequence
 
-- GitHub `main` is `25400e4e13a215ecc47ae02ba5283dd77884548c`.
-- PR #1 corrected the OOM recovery position-refresh packet assertion.
-- PR #2 added reproducible development dependencies and offline CI.
-- PR #3 reconciled the continuity record with the recovery verification and CI evidence.
-- The merge-triggered main CI run for the continuity correction succeeded.
+1. Audit the native WHM source catalog and mechanics against the pinned LandSandBoat revision, including spells, job abilities, traits, skills, items/equipment-mediated actions, targeting, prerequisites, and restrictions.
+2. Map each capability to exact native command/action syntax and separately to existing companion terminal commands and typed interface operations.
+3. Define required character and runtime state, including what is observable, freshness, provenance, and unknown conditions.
+4. Separate game mechanics, character availability, controller support, runtime eligibility, tactical suitability, player authorization, and server-confirmed outcomes.
+5. Cross-check findings against implementation, tests, source provenance, and any revision-correlated live evidence. Synthetic tests, static source extraction, operator observations, and server-confirmed outcomes are distinct evidence classes.
+6. Present the capability/state model and unresolved decisions for review **before designing governance or changing implementation**.
 
-The historical `e2729907bdc80e80976b8df5242e3e74eac62ec4` checkpoint is an ancestor of current main, not an unmerged competing mainline. The branches `review/control-contract-phase-2` and `integration/reconcile-main-review-2026-12-20` still exist at that historical checkpoint; other historical branches also remain. Their existence is intentional preservation, not evidence that current main is still divergent.
+No implementation, controller launch, game-server contact, or live-game action is authorized by this investigation sequence.
 
-**Local checkout caveat:** the Steam Deck checkout was last explicitly confirmed at `cf8f037b6e2599b303d327fda746987e386fdfda`. It was not verified at the later `25400e4` status baseline. Do not claim that the physical checkout is synchronized until it has been checked.
+## 4. Validation and evidence boundaries
 
-### Documentation caveat
+The test suite covers several independent layers:
 
-The repository contains multiple status documents written at different times. In particular, `BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md` contains an older description of divergent branches and should be read as a historical snapshot, not current GitHub state. `PROJECT_CONTINUITY.md`, `JOB_CAPABILITY_CHECKPOINT.md`, and `RECONCILIATION_STATUS.md` each serve different purposes and should not be treated as identical sources of truth.
+- `tests/capabilities/test_white_mage.py`: modeled WHM resolution, evidence handling, and synthetic Cure cases.
+- `tests/capabilities/test_matrix.py`: matrix projection of the resolver.
+- `tests/capabilities/test_shadow.py`: sanitized replay, correlation, and comparison.
+- `tests/capabilities/test_live_capture.py`: bounded sanitized observation capture and replay isolation.
+- `tests/control/test_companion_gameplay.py`: controller behavior with constructed packets/state, including recovery, emergency Cure, follow, freshness, and cast lifecycle.
+- `tests/control/test_cast_timing.py`: configured cast durations and hold/release sequencing.
+- `tests/control/test_control_interface.py`: protocol, broker, execution/delivery state, shutdown races, journal health, and adapter behavior.
 
-The reconciliation ledger records 113 concepts, 42 decisions, and 58 open issues. It also notes that the original large design conversation was reviewed selectively rather than fully reconciled. Therefore, repository documentation reconciliation is **not complete** merely because the ledger exists. The extracted source conversations remain authoritative context for recovering intent and resolving contradictions.
+These tests establish local behavior under fixtures and simulations. They do not establish LandSandBoat runtime behavior, deployed configuration, or actual server outcomes. Historical counts (including 158, 174, and the later 177-pass report) belong to particular checkpoints. The orientation process did not rerun tests; do not report any of those as a fresh result for the current revision.
 
-## 5. Major product gaps
+Live-game evidence is separately documented in conversations and checkpoints. The shadow guide records that review of an authorized real trace through the current shadow pipeline remains outstanding. Do not conflate an operator's live observation with a revision-correlated capture or server-confirmed result.
 
-The following are not yet established as production implementations:
+No game process, server, account, or live configuration was contacted or changed during the orientation.
 
-1. Persistent companion identity, memory, relationship, and shared-experience services.
-2. The portal/out-of-game companion experience and its relationship to the Orchestrator.
-3. Multiple personal companions with coordinated roles and durable continuity.
-4. A complete player-facing permission and configuration experience.
-5. Broad game adapters and verified cross-game continuity.
-6. Full job/capability coverage and a dynamic model of what each game integration can observe and execute.
-7. A finished UI/operator workflow for starting, configuring, monitoring, and controlling companions.
-8. A reconciled architectural boundary between Game Substrate, companion runtime, Orchestrator, and related PSMS components.
+## 5. Repository and documentation state at this snapshot
 
-These gaps are product and architecture work, not reasons to discard the working FFXI integration.
+- Canonical GitHub `main` was observed at `25400e4e13a215ecc47ae02ba5283dd77884548c`.
+- PRs #1–#3 were merged into main; PR #3 includes the continuity-record reconciliation/correction and its merge-triggered CI passed.
+- PR #4, [Add project README and current status overview](https://github.com/blAIneaidotme/compAInion-game_substrate/pull/4), is the documentation branch containing `README.md`, `PROJECT_STATUS.md`, and the orientation record. It is open and targets `main`; these documents are not part of canonical main until merged.
+- The orientation worktree was `/tmp/compainion-recovery-phase2`, branch `integration/reconcile-main-review-2026-12-20`, commit `e2729907bdc80e80976b8df5242e3e74eac62ec4`, clean of tracked changes and ordinary untracked files at inspection.
+- That worktree's local `origin/main` ref was stale at `cf8f037`, while GitHub canonical main was `25400e4`. A separate local `main` checkout at `cf8f037` had untracked `__pycache__` directories.
+- The preserved `integration/reconcile-main-review-2026-12-20` and `review/control-contract-phase-2` checkpoints were at `e272990`; they are historical checkpoints, not canonical main.
+- The Steam Deck checkout was last explicitly confirmed at `cf8f037b6e2599b303d327fda746987e386fdfda`. It was not verified at the later GitHub main revision. Check the actual checkout before claiming synchronization.
 
-## 6. Important FFXI engineering questions
+These are dated facts from the orientation, not a substitute for checking current GitHub refs and local worktrees before future changes.
 
-### Observation freshness and healing responsiveness
+## 6. Historical records and audit limits
 
-Position and vitals freshness checks are safety gates and must remain meaningful. The controller has been changed to request observations ahead of their expiry rather than weakening the validity thresholds. The map transaction cadence and server response behavior still bound the actual update rate.
+The repository preserves exported conversations in `extracted_chats/`, as well as chronological engineering and reconciliation records. They are important source material for recovering user intent and decision provenance.
 
-A dedicated, target-specific party HP/MP query has **not** been verified. The suspected outgoing request opcode and response path must be checked against the exact pinned LandSandBoat source revision and handler behavior. Do not infer semantics from packet names or third-party packet tables alone. In particular, the historical `0x76` request label conflicts with standard packet references; `0x78` is documented as the party-list request, but the party structure response does not itself provide member vitals. The proposed targeted query/response path remains unproven until the pinned server source is inspected.
+The orientation inspected the major current engineering documents, relevant source/package APIs, test names and boundaries, the pinned LandSandBoat checkout, branch graph, and selected original conversations. It did **not** complete a line-by-line audit of every exported conversation or every local Codex archive. The Codex archive inventory found 83 files, 71 matching broad project keywords; those 71 session files were not fully read. The reconciliation ledger itself also acknowledges selective review of the original large design conversation.
 
-The desired healing decision cycle is to use passive/background observations for ongoing awareness, then obtain the freshest authoritative target HP information when the spell/recast and action gates permit a heal decision—if the server actually exposes a safe, supported request for it. If not, the implementation must continue to use validated observations and report the real latency limitation. Preserve recovery, emergency Cure, target identity, life, range, position, and cast-hold rules.
+Therefore:
+- Do not claim that the full project history has been reconciled.
+- Distinguish explicit user decisions from assistant proposals, implementation, tests, and live evidence.
+- When a requirement's provenance is unclear, locate the relevant exported conversation or Codex session rather than guessing.
+- Preserve historical snapshots and explain when newer evidence supersedes them; do not silently rewrite history.
 
-### Zone transitions
+The user is organizing exported chats from different ChatGPT accounts into separate folders to make account/source provenance easier to identify. This is an in-progress organization task, not yet a completed repository audit or a claim that every conversation has been classified.
 
-A zone change can leave the companion with stale state from the previous zone. Correct transition detection, invalidation of old observations, and safe re-acquisition are still areas to investigate. Do not assume that issuing arbitrary movement commands or blindly walking forward is a valid zone-transition mechanism.
+## 7. Important unresolved work beyond the immediate WHM investigation
 
-### Operator experience
+- Review an authorized real Hawtsforyou capture through the shadow pipeline and correlate it with the exact deployed source revision.
+- Verify whether a safe, supported targeted party HP/MP query exists in the pinned server source; preserve current freshness gates until evidence supports a change.
+- Investigate zone-transition detection, stale-state invalidation, and safe re-acquisition.
+- Improve the operator experience so startup, lifecycle, status, and mode controls are discoverable rather than dependent on memorized terminal commands.
+- Resolve the control-interface authentication question: same-UID peer credentials versus per-agent credentials/scopes.
+- Continue the broader architecture reconciliation for companion identity/continuity, Orchestrator, portal, substrate contracts, and future adapters after the WHM evidence model is reviewed.
 
-The user has explicitly identified the need for an interface so they do not have to remember login and mode commands. Startup, session lifecycle, configuration, status, and mode control should become discoverable and coherent rather than relying on memorized terminal commands.
+## 8. Engineering constraints
 
-## 7. Engineering principles and constraints
-
-- Keep the product vision broader than the current FFXI adapter.
-- Keep companion identity/personality separate from game job and tactical role.
-- Keep player preferences and permissions explicit; personality must not grant authority.
-- Keep the deterministic `Controls` implementation as the current gameplay decision-maker unless an explicit architectural change is designed and validated.
-- Preserve known-good behavior and regression coverage; do not relabel user-confirmed intended behavior as a bug.
-- Preserve historical source, branches, captures, and unique work during reconciliation. Inventory before any destructive or history-rewriting operation.
-- Separate offline verification, live-game observations, and unverified server assumptions.
-- Do not weaken freshness, target, range, life, recovery, or cast-hold safety gates to mask observation latency.
-- Do not launch live gameplay/controller/server operations or modify accounts without explicit authorization.
-- Do not claim cross-game support until a second adapter and its behavior are actually implemented and validated.
-
-## 8. Orientation and next engineering priorities
-
-The repository orientation report is now recorded in [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md). It establishes the current implementation boundaries and the discrepancies that must be kept visible. It does **not** claim that every historical conversation or Codex session has been fully audited.
-
-The immediate engineering objective is to establish what White Mage can actually do, how those capabilities are invoked, and what character/controller state is required to know whether each action is available. Governance must be designed around that verified capability and state model—not around imagined actions or abstract permission language.
-
-The next work sequence is:
-
-1. **Preserve and maintain project context.** Keep this status, README, orientation record, continuity record, reconciliation ledger, and capability checkpoint cross-referenced. Historical snapshots must be clearly dated and must not masquerade as current state.
-2. **Investigate the complete native WHM capability surface.** Audit the pinned LandSandBoat catalog and relevant source mechanics. Include spells, job abilities, traits, skills, items/equipment-mediated actions, targeting rules, prerequisites, and restrictions. The 302-entry extracted route is a starting inventory, not proof of completeness or executability.
-3. **Map native commands and companion commands.** Record exact command syntax and semantics separately for the game and the controller/interface. Distinguish commands that exist in FFXI from operations currently implemented by the companion.
-4. **Define the observable companion/character state needed for each capability.** Separate potential, learned/unlocked, equipped, mechanically available, controller-supported, currently eligible, requested, executed, and server-confirmed. Preserve unknown and stale observations as unknown; do not infer availability from missing evidence.
-5. **Cross-check findings against implementation, tests, source provenance, and live evidence.** Synthetic tests, static source extraction, operator observations, and server-confirmed outcomes are different evidence classes. Do not generalize one into another.
-6. **Present the resulting WHM capability and state model for review before designing governance or changing implementation.** Governance should refer to actual capabilities and explicit state predicates. No implementation or live-game action is authorized by this investigation sequence.
-7. **After the WHM model is reviewed, revisit broader architecture priorities** such as targeted HP observation, zone transitions, operator experience, shared companion/substrate contracts, and future adapters. Their ordering should follow the evidence and decisions produced by the WHM work.
-
-This is a working sequence grounded in the current orientation, not a declaration that unresolved product-level architecture decisions have been settled.
+- Keep the broader product vision distinct from the current FFXI implementation.
+- Keep identity/personality separate from job, role, and tactical strategy.
+- Keep mechanical capability, controller support, player authorization, and server outcome separate.
+- Keep deterministic `Controls` as the current gameplay decision-maker unless an explicit architectural change is reviewed and validated.
+- Preserve known-good behavior and regression coverage; do not reopen user-confirmed intended behavior without new evidence.
+- Preserve unknown and stale observations as unknown.
+- Separate offline tests, live observations, and server-confirmed outcomes.
+- Do not weaken freshness, target, range, life, recovery, or cast-hold gates to mask observation latency.
+- Do not launch the live controller, contact a game server, or change live gameplay/account state without explicit authorization.
+- Do not claim cross-game support until another adapter is implemented and validated.
 
 ## 9. Source documents
 
-- `README.md` — repository overview and entry point.
-- `PROJECT_CONTINUITY.md` — continuity and verification checkpoints.
-- `RECONCILIATION_STATUS.md` — living concept, decision, and open-issue ledger.
-- `JOB_CAPABILITY_CHECKPOINT.md` — job and capability progress.
-- `BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md` — historical account/project progress snapshot.
-- `docs/control-interface-architecture.md` — local control interface architecture.
-- `docs/control-contract-phase-2-remediation-plan.md` — control-contract remediation history and plan.
-- `docs/ffxi-controller-traceability.md` — controller behavior/source traceability.
-- `docs/job-capabilities.md` — job capability model and data.
-- `docs/whm-shadow.md` — capture and shadow-analysis behavior.
-- `extracted_chats/` — preserved source conversations and original context.
+- [README.md](README.md) — project overview and starting route.
+- [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — detailed orientation, implementation map, branch facts, discrepancies, and audit limits.
+- [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living concept/decision/open-issue ledger; not finalized architecture.
+- [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological capability and engineering history.
+- [PROJECT_CONTINUITY.md](PROJECT_CONTINUITY.md) — historical continuity and verification checkpoints; read chronologically.
+- [BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md](BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md) — historical account/project progress snapshot; contains stale repository-state claims.
+- [docs/control-interface-architecture.md](docs/control-interface-architecture.md) — local control-interface decisions, proposals, and implementation context.
+- [docs/control-contract-phase-2-remediation-plan.md](docs/control-contract-phase-2-remediation-plan.md) — remediation design/history; proposals are not implementation proof.
+- [docs/ffxi-controller-traceability.md](docs/ffxi-controller-traceability.md) — controller behavior/source traceability for an earlier baseline.
+- [docs/job-capabilities.md](docs/job-capabilities.md) — capability model and matrix.
+- [docs/whm-source-map.md](docs/whm-source-map.md) — pinned source provenance and extracted inventory.
+- [docs/whm-shadow.md](docs/whm-shadow.md) — capture/replay workflow and evidence limits.
+- `extracted_chats/` — exported source conversations; use when decision provenance needs recovery.
 
-When a statement in a historical status snapshot conflicts with current source, tests, or Git history, record the discrepancy and its provenance. Do not silently erase the history or promote an unverified assumption to fact.
+When records conflict, establish their date and scope, then trace the claim into current source, tests, Git history, and original user-authored conversations. Never treat a historical resume note or assistant-generated proposal as current approved state by default.
