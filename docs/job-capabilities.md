@@ -151,11 +151,16 @@ failure can still be reported in the presence of unresolved mechanics.
 
 The proposed healer profile labels healing, removal, resurrection, protection,
 enhancement, enfeebling, offense, travel and resource support. The Cure advice
-uses the existing 75% and 30% thresholds for a party ally. Advice is not an
-implementation of automatic recovery. Other roles are annotated without
-claiming a situational decision. Weakness itself does not block Cure. In the
-demo, simulated MP of 6 prevents it. An additional regression case verifies
-that 8 MP and a ready timer permit Cure under Weakness.
+uses the normal recommendation threshold below 75% and a priority boost at
+40% HP or less for a party ally, matching the current `white_mage.advice()`
+implementation. This advice ranking is not an automatic emergency-healing
+policy and does not itself execute Cure. The controller's separately approved
+emergency-Cure trigger is 40% HP or less, inclusive, subject to its own MP,
+target, freshness, range and controller-state gates. The older 30% wording was
+stale. Other roles are annotated without claiming a situational decision.
+Weakness itself does not block Cure. In the demo, simulated MP of 6 prevents
+it. An additional regression case verifies that 8 MP and a ready timer permit
+Cure under Weakness.
 
 ## Character capability matrix
 
