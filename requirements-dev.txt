@@ -1,0 +1,3 @@
+# Test and FFXI capability-catalog tooling dependencies.
+pytest>=8,<10
+PyYAML>=6,<7
