@@ -85,11 +85,11 @@ The original high-level design includes proposals that were never approved or im
 
 ### Current evidence and verification status · reconciled against main
 
-Canonical `main` is at `cf8f037b6e2599b303d327fda746987e386fdfda` (PR #2 merge). The local Steam Deck worktree was subsequently fast-forwarded to this exact commit; the user's reported status was `## main...origin/main`, with only untracked Python cache directories remaining. Those caches were deliberately left untouched.
+Canonical `main` is at `d0647c1be2a82198b2b3c98c639052401ecd5eef` (PR #3 squash merge). The user's local Steam Deck worktree was last confirmed at PR #2's commit `cf8f037b6e2599b303d327fda746987e386fdfda`; it has not yet been confirmed fast-forwarded to the latest documentation commit. Its untracked Python cache directories were deliberately left untouched.
 
 The recovery implementation is present in `psms_ffxi_control_v1.py`, including `EMERGENCY_HP = 40` and persistent `recovering` state. The current `tests/control/test_companion_gameplay.py` contains explicit regressions for the OOM quiet period and full recovery/follow resumption, the 41% versus 40% emergency threshold, emergency Cure followed by return to rest, cancellation when HP changes before stand confirmation, KO/Raise/Weakness recovery, manual rest/unknown state, and autorest-off behavior. Adjacent tests cover stale observations, preparation/revalidation, rejected MP, and cast/follow timing. This corrects the stale statement below that the recovery edge-case matrix had not been exercised at all.
 
-A local full-suite run reported by the user after the assertion correction passed **164 tests and 55 subtests**. The reproducible GitHub Actions workflow was added in PR #2; the push and pull-request checks passed, and the post-merge `main` workflow run `50738677944` also completed successfully on the exact commit above. The workflow's confirmed result is success; no test count is inferred from the run summary.
+A local full-suite run reported by the user after the assertion correction passed **164 tests and 55 subtests**. The reproducible GitHub Actions workflow was added in PR #2; the push and pull-request checks passed, and the post-merge `main` workflow run `50738677944` completed successfully on `cf8f037`. PR #3's two branch checks (`50739534891` and `50739528408`) also passed. The merge-triggered `main` run `50739673009` was queued at the time of this update; its result must be checked separately. No test count is inferred from CI summaries.
 
 This is strong offline regression and CI evidence, not live-game validation. It does not establish a real server's Cure timing, targetability, recast rules, or behavior under unrepresented runtime conditions. No live session or server operation was performed as part of this reconciliation.
 
@@ -108,10 +108,10 @@ The next evidence-dependent step is a real, operator-authorized Hawtsforyou trac
 1. Review a real, operator-authorized Hawtsforyou WHM diagnostic trace; offline recovery regressions and main-branch CI are now recorded above.
 2. Collect and replay a real, operator-authorized Hawtsforyou WHM diagnostic trace. No live trace has been verified; do not start a session without explicit operational authorization.
 3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
-4. Confirm any other local clones/worktrees independently. The two known worktrees were aligned, but that does not establish that every clone on the machine is aligned.
-5. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
-6. UI overlay rendering and interaction were not visually verified because PySide6/display access was unavailable. The configuration model/panel and overlay are separate from live FFXI control.
-7. The AzerothCore module/addon line is an earlier working prototype with its own repositories and deployment history; it is not the current implementation target.
+3. Confirm any other local clones/worktrees independently. The two known worktrees were aligned, but that does not establish that every clone on the machine is aligned.
+4. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
+5. UI overlay rendering and interaction were not visually verified because PySide6/display access was unavailable. The configuration model/panel and overlay are separate from live FFXI control.
+6. The AzerothCore module/addon line is an earlier working prototype with its own repositories and deployment history; it is not the current implementation target.
 
 ## Historical references and source-of-truth order
 
