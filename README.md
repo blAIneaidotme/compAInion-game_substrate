@@ -73,6 +73,7 @@ Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current implementation
 
 The repository also preserves several historical and working records:
 
+- [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — evidence-backed repository orientation, architecture boundaries, known discrepancies, and the limits of the historical audit.
 - [PROJECT_CONTINUITY.md](PROJECT_CONTINUITY.md) records continuity and specific verification checkpoints.
 - [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) is a living reconciliation ledger containing concepts, decisions, open issues, and material still requiring reconciliation.
 - [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) records capability and job-specific progress.
