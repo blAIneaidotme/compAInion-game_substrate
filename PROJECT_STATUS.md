@@ -150,16 +150,21 @@ The user has explicitly identified the need for an interface so they do not have
 
 ## 8. Orientation and next engineering priorities
 
-The next work should advance the product architecture without destabilizing the proven FFXI behavior:
+The repository orientation report is now recorded in [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md). It establishes the current implementation boundaries and the discrepancies that must be kept visible. It does **not** claim that every historical conversation or Codex session has been fully audited.
 
-1. **Finish source-of-truth reconciliation.** Read and cross-reference the preserved design conversations, reconciliation ledger, capability checkpoint, continuity record, and implementation. Resolve contradictions with provenance; do not flatten historical context into unsupported claims.
-2. **Close the FFXI observation-query investigation.** Obtain or locate the exact pinned LandSandBoat source and verify the outgoing request handler, target addressing, response behavior, rate limits, and party-member support. Only then design and test a targeted HP query and integrate it into the existing healing decision cycle.
-3. **Define the shared companion/substrate contracts.** Identify which concepts are game-neutral (identity, memory, relationships, permissions, capabilities, events, companion lifecycle) and which belong to a game adapter. Preserve the deterministic FFXI controller behind those boundaries.
-4. **Turn the existing configuration/interface work into a coherent operator experience.** Make startup, session status, configuration, and supported mode controls discoverable, while keeping permission boundaries explicit.
-5. **Prioritize the next FFXI reliability work from evidence.** Investigate zone transitions and observation freshness without weakening the existing safety checks.
-6. **Only then expand the adapter surface.** Treat another game as a deliberate adapter project with explicit contracts and tests, not as proof supplied by architectural similarity.
+The immediate engineering objective is to establish what White Mage can actually do, how those capabilities are invoked, and what character/controller state is required to know whether each action is available. Governance must be designed around that verified capability and state model—not around imagined actions or abstract permission language.
 
-This order is a working engineering priority, not a declaration that every product-level decision has already been made.
+The next work sequence is:
+
+1. **Preserve and maintain project context.** Keep this status, README, orientation record, continuity record, reconciliation ledger, and capability checkpoint cross-referenced. Historical snapshots must be clearly dated and must not masquerade as current state.
+2. **Investigate the complete native WHM capability surface.** Audit the pinned LandSandBoat catalog and relevant source mechanics. Include spells, job abilities, traits, skills, items/equipment-mediated actions, targeting rules, prerequisites, and restrictions. The 302-entry extracted route is a starting inventory, not proof of completeness or executability.
+3. **Map native commands and companion commands.** Record exact command syntax and semantics separately for the game and the controller/interface. Distinguish commands that exist in FFXI from operations currently implemented by the companion.
+4. **Define the observable companion/character state needed for each capability.** Separate potential, learned/unlocked, equipped, mechanically available, controller-supported, currently eligible, requested, executed, and server-confirmed. Preserve unknown and stale observations as unknown; do not infer availability from missing evidence.
+5. **Cross-check findings against implementation, tests, source provenance, and live evidence.** Synthetic tests, static source extraction, operator observations, and server-confirmed outcomes are different evidence classes. Do not generalize one into another.
+6. **Present the resulting WHM capability and state model for review before designing governance or changing implementation.** Governance should refer to actual capabilities and explicit state predicates. No implementation or live-game action is authorized by this investigation sequence.
+7. **After the WHM model is reviewed, revisit broader architecture priorities** such as targeted HP observation, zone transitions, operator experience, shared companion/substrate contracts, and future adapters. Their ordering should follow the evidence and decisions produced by the WHM work.
+
+This is a working sequence grounded in the current orientation, not a declaration that unresolved product-level architecture decisions have been settled.
 
 ## 9. Source documents
 
