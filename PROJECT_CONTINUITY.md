@@ -83,32 +83,29 @@ The original high-level design includes proposals that were never approved or im
 7. Preserve manual overrides, death handling, automatic Raise acceptance, Weakness-aware recovery, spell timing, and diagnostic capture.
 8. Add scenario regression tests, run the complete suite, update the engineering checkpoint, and report results.
 
-### Current evidence and verification status
+### Current evidence and verification status · reconciled against main
 
-The reconciled source includes `EMERGENCY_HP = 40`, a persistent `recovering` state, recovery-aware membership handling, emergency Cure eligibility checks, recovery/rest behavior, and recovery-related tests in `tests/control/test_companion_gameplay.py`.
+Canonical `main` is at `cf8f037b6e2599b303d327fda746987e386fdfda` (PR #2 merge). The local Steam Deck worktree was subsequently fast-forwarded to this exact commit; the user's reported status was `## main...origin/main`, with only untracked Python cache directories remaining. Those caches were deliberately left untouched.
 
-This is evidence that the feature is substantially represented in source. It is **not proof** that every requested edge case is covered or that a fresh full suite passed. Historical reports of 158 offline tests passed without skips, and other earlier test counts, are historical checkpoints only; they must not be represented as a current test result.
+The recovery implementation is present in `psms_ffxi_control_v1.py`, including `EMERGENCY_HP = 40` and persistent `recovering` state. The current `tests/control/test_companion_gameplay.py` contains explicit regressions for the OOM quiet period and full recovery/follow resumption, the 41% versus 40% emergency threshold, emergency Cure followed by return to rest, cancellation when HP changes before stand confirmation, KO/Raise/Weakness recovery, manual rest/unknown state, and autorest-off behavior. Adjacent tests cover stale observations, preparation/revalidation, rejected MP, and cast/follow timing. This corrects the stale statement below that the recovery edge-case matrix had not been exercised at all.
 
-Verification still needs to exercise:
-- exactly 40% HP and the immediately-above/below boundaries;
-- sufficient and insufficient MP;
-- dead, out-of-range, stale, and otherwise invalid target cases;
-- leader movement, combat, non-emergency damage, and leaving the resting radius;
-- casting, cooldown, and interruption followed by return to recovery while MP is above 8;
-- follow resumption only at full HP/MP;
-- preservation of manual overrides, death/Weakness behavior, Raise acceptance, and diagnostic behavior.
+A local full-suite run reported by the user after the assertion correction passed **164 tests and 55 subtests**. The reproducible GitHub Actions workflow was added in PR #2; the push and pull-request checks passed, and the post-merge `main` workflow run `50738677944` also completed successfully on the exact commit above. The workflow's confirmed result is success; no test count is inferred from the run summary.
+
+This is strong offline regression and CI evidence, not live-game validation. It does not establish a real server's Cure timing, targetability, recast rules, or behavior under unrepresented runtime conditions. No live session or server operation was performed as part of this reconciliation.
 
 Primary files:
 - `psms_ffxi_control_v1.py`
 - `tests/control/test_companion_gameplay.py`
 - `JOB_CAPABILITY_CHECKPOINT.md`
 - `RECONCILIATION_STATUS.md`
+- `.github/workflows/tests.yml`
+- `requirements-dev.txt`
 
-Update the durable engineering checkpoint only after running the relevant tests, and record exact commands and results. No test result should be inferred from source inspection.
+The next evidence-dependent step is a real, operator-authorized Hawtsforyou trace review. Do not launch a game session or restart a service without explicit operational authorization.
 
 ## Outstanding work and risks
 
-1. Validate/report the recovery-priority implementation and full test result using the matrix above.
+1. Review a real, operator-authorized Hawtsforyou WHM diagnostic trace; offline recovery regressions and main-branch CI are now recorded above.
 2. Collect and replay a real, operator-authorized Hawtsforyou WHM diagnostic trace. No live trace has been verified; do not start a session without explicit operational authorization.
 3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
 4. Confirm any other local clones/worktrees independently. The two known worktrees were aligned, but that does not establish that every clone on the machine is aligned.
