@@ -1,5 +1,7 @@
 # FFXI Trust behavior source investigation — checkpoint 01
 
+> Continue with [checkpoint 02](ffxi-trust-checkpoint-02.md), the [complete script catalog](ffxi-trust-catalog.md) and [offline evidence](ffxi-trust-evidence.md). This first checkpoint is historical. The later report corrects the roster, scheduling, healing and zoning interpretations.
+
 Date: 2026-12-21 (America/Phoenix)  
 Project: CompAInion Game Substrate (gameplay); PSMS remains the server/control-plane boundary.  
 Upstream: LandSandBoat/server @ `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc` (recorded image revision, not independently checked against the user's live container today).  
