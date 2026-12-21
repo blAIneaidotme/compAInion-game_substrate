@@ -56,7 +56,24 @@ position age and hold remainder. The initial snapshot and the prepared
 snapshot each get an independent prediction. The final comparison uses the
 prepared check when present. The live observer records manual requests,
 automatic selections and changed automatic blocker decisions. It does not
-record every idle tick. A normal trace can have fewer sends than decisions.
+record every idle controller tick, but it records each map send/reply while
+capture is enabled. Sanitized position telemetry records map reply wait time,
+position snapshot request age, position update processing duration, and
+changed follow/healing freshness-gate reasons. Vitals telemetry records
+accepted kind `0xdd`/`0xdf` observations, stale group-list requests, and the
+time the autorest MP threshold is recognized. It contains no entity IDs or
+coordinates. A normal Cure trace can have fewer sends than decisions.
+
+Position snapshots are requested once the cached position reaches two seconds
+of age, with retries at most once per second. The independent three-second
+position validity gate is unchanged; a request never refreshes an observation
+timestamp. Roster/vitals snapshots are requested at nine seconds of vitals age
+and retain the five-second minimum request interval; vitals older than ten
+seconds remain unusable. The pre-send 250 ms pause is skipped for these
+observation request frames while normal map-frame pacing remains unchanged.
+The client source does not establish a server-side minimum `CHARREQ` or
+`GROUP_LIST_REQ` interval, so the increased snapshot cadence should be checked
+against server behavior before live use.
 
 | Stage | Meaning |
 |---|---|

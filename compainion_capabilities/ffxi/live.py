@@ -10,7 +10,8 @@ import time
 
 from .diagnostics import snapshot
 from .extract import PIN, load
-from .observations import TRACE_VERSION, clean_snapshot, cure_evidence, sanitize
+from .observations import (POSITION_DIAGNOSTIC_STAGES, TRACE_VERSION,
+                           clean_snapshot, cure_evidence, sanitize)
 
 KEY = 'spell.cure'
 CATALOG = Path(__file__).resolve().parents[2] / 'generated' / 'whm.json'
@@ -30,7 +31,8 @@ def _sample(c, now):
     if gap is not None and not math.isfinite(gap):
         gap = None
     hold = None if c.cast_wait_until is None else max(0, c.cast_wait_until - now)
-    return dict(follow=c.follow, autoheal=c.autoheal, preparing=c.preparing is not None,
+    return dict(follow=c.follow, autoheal=c.autoheal, autorest=c.autorest,
+                preparing=c.preparing is not None,
                 casting=c.casting is not None, pending=c.cast_packet_pending,
                 hold=c.hold_for is not None, timing_missing=c.cast_wait_missing,
                 dead=c.dead, locked=c.lock, recovering=c.recovering,
@@ -90,6 +92,8 @@ class CureCapture:
         self.failed = False
         self.count = 0
         self.sequence = 0
+        self.command_sequence = 0
+        self.telemetry_sequence = 0
         self.active = None
         self.phase = None
         self.moved = False
@@ -146,7 +150,16 @@ class CureCapture:
                                     stage=stage, state=state, **extra))
 
     def observe(self, c, stage, now, **info):
-        if self.failed:
+        if self.failed or not hasattr(self, 'origin'):
+            return
+        if stage in POSITION_DIAGNOSTIC_STAGES:
+            self.telemetry_sequence += 1
+            self._emit(c, stage, now, ident=(1 << 51) + self.telemetry_sequence, **info)
+            return
+        if stage == 'command':
+            self.command_sequence += 1
+            self._emit(c, stage, now, ident=(1 << 52) + self.command_sequence,
+                       recognized=info['recognized'])
             return
         if stage == 'step':
             self.moved = True

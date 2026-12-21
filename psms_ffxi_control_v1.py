@@ -7,12 +7,15 @@ Use --enter NAME (optional --seconds 600) for interactive control. Optional --se
 import argparse
 from dataclasses import dataclass
 import getpass
+import hashlib
+import hmac
 import json
 import math
 from pathlib import Path
 import re
 import shutil
 import socket
+import secrets
 import ssl
 import struct
 import subprocess
@@ -315,6 +318,12 @@ def frame(seq, ack, payload, codec=None):
     return header + codec.transform(data + digest(data), False)
 
 
+def pace_map_frame(payload):
+    # Observation refreshes should use the next map transaction immediately.
+    if not payload or payload[0] not in (0x16, 0x76):
+        time.sleep(0.25)
+
+
 def zone_login(cid, name):
     req = bytearray(92)
     struct.pack_into('<BBH', req, 0, 10, 46, 1)
@@ -336,6 +345,11 @@ CURE_MP = 8
 CURE_RECAST = 5
 MAX_CURE_RETRIES = 2
 EMERGENCY_HP = 40
+POSITION_MAX_AGE = 3.0
+POSITION_REFRESH_AGE = 2.0
+POSITION_REFRESH_INTERVAL = 1.0
+VITALS_MAX_AGE = 10.0
+VITALS_REFRESH_AGE = 9.0
 
 
 def say(*words):
@@ -346,6 +360,8 @@ class Controls:
     """One command per map tick. Nothing from game chat is executed."""
     def __init__(self, cid, party_ready=False, spell_cast_times=None, shadow=None):
         self._capture = shadow
+        self._command_fingerprint_key = secrets.token_bytes(16)
+        self.last_command_recognized = None
         self.cid = cid
         self.spell_cast_times = dict(spell_cast_times or {})
         self.pos = None
@@ -377,6 +393,7 @@ class Controls:
         self.cure_failures = 0
         self.interrupted_target = None
         self.party_refresh_at = self.position_refresh_at = -100
+        self.position_gate_reasons = {}
         self.cure_wait_reason = None
         self.last_success = -100
         self.preparing = None
@@ -421,6 +438,43 @@ class Controls:
             except Exception:
                 self._capture.failed = True
                 self._capture = None
+
+    def position_unusable_reason(self, now):
+        uid = self.target
+        if not self.same_party_target(now):
+            return 'party_target_unavailable'
+        if uid in self.despawned:
+            return 'target_despawned'
+        if not self.indices.get(uid):
+            return 'target_index_missing'
+        if not self.pos:
+            return 'own_position_missing'
+        if len(self.pos) != 3 or not all(map(math.isfinite, self.pos)):
+            return 'own_position_invalid'
+        point, stamp = self.visible.get(uid, (None, None))
+        if point is None:
+            return 'target_position_missing'
+        if len(point) != 3 or not all(map(math.isfinite, point)):
+            return 'target_position_invalid'
+        if stamp is None:
+            return 'target_position_unobserved'
+        age = now - stamp
+        if age < 0:
+            return 'position_clock_regression'
+        if age > POSITION_MAX_AGE:
+            return 'target_position_stale'
+        if stamp <= self.range_rejected:
+            return 'awaiting_post_rejection_position'
+        return None
+
+    def _position_gate(self, context, now):
+        reason = self.position_unusable_reason(now) or 'usable'
+        if self.position_gate_reasons.get(context) != reason:
+            self.position_gate_reasons[context] = reason
+            stamp = self.visible.get(self.target, (None, None))[1]
+            age = None if stamp is None else now - stamp
+            self._shadow('position_gate', now, context=context, reason=reason, age=age)
+        return reason
 
     def party_observation_state(self, now=None):
         age = self.party_observation_age(now)
@@ -610,6 +664,8 @@ class Controls:
         if old and uid == self.cid and hp < old[0][0]:
             self.danger = now
         self.vitals[uid] = values, now
+        self._shadow('vitals_update', now, source_kind=kind, own=uid == self.cid,
+                     hp=hp, mp=mp, hp_percent=hpp, mp_percent=mpp)
         if uid == self.cid:
             if self.rest == 'resting' and old and (hp > old[0][0] or mp > old[0][1]):
                 self.rest_progress_at = now
@@ -752,25 +808,29 @@ class Controls:
                     self.status('Waiting for full HP and MP. Recovery remains active.')
             return self.refresh_observations(seq, now) or b''
 
-        if (not self.autorest or self.lock or self.preparing
-                or self.follow_suspended_for_cast(now)):
-            return None
-        if full:
-            if self.recovering:
-                self.recovering = self.announced = False
-                self.advance_cast_wait(now)
-                say('Recovery complete.')
+        if not self.autorest or self.lock:
             return None
         if not self.recovering:
             if not (own and own[0] and own[1] < CURE_MP and self.same_party_target(now)):
                 return None
             self.recovering = True
             self.reset_trail()
+            stamp = self.vitals.get(self.cid, (None, None))[1]
+            self._shadow('mp_threshold', now, mp=own[1], hp=own[0],
+                         vitals_age=None if stamp is None else now-stamp)
             if now - self.last_oom >= 60:
                 self.last_oom = now
                 self.announced = True
                 return self.alert(seq)
             return b''
+
+        if self.preparing or self.follow_suspended_for_cast(now):
+            return None
+        if full:
+            self.recovering = self.announced = False
+            self.advance_cast_wait(now)
+            say('Recovery complete.')
+            return None
 
         # No distance, pose or combat condition on Exotaru may release recovery.
         # The ordinary Cure checks revalidate the emergency before transmission.
@@ -849,6 +909,7 @@ class Controls:
             self.preparing = self.hold_for = None
             say('Position updated. Follow paused.')
         elif kind == 13 and len(b) >= 8:
+            position_started = time.perf_counter() if self._capture is not None else None
             uid, = struct.unpack_from('<I', b)
             if b[6] & 32:
                 if uid in self.party:
@@ -859,6 +920,10 @@ class Controls:
                 point = struct.unpack_from('<fff', b, 8)
                 if not idx or not all(map(math.isfinite, point)):
                     self.invalidate_member(uid)
+                    if position_started is not None:
+                        self._shadow('position_update', now,
+                                     processing_ms=(time.perf_counter()-position_started)*1000,
+                                     accepted=False)
                     return
                 self.despawned.discard(uid)
                 if uid in self.party:
@@ -866,6 +931,10 @@ class Controls:
                         self.invalidate_member(uid)
                     self.indices[uid] = idx
                 self.visible[uid] = (point, now)
+            if position_started is not None:
+                self._shadow('position_update', now,
+                             processing_ms=(time.perf_counter()-position_started)*1000,
+                             accepted=(uid in self.visible and self.visible[uid][1] == now))
 
     def same_party_target(self, now):
         uid = self.target
@@ -873,21 +942,16 @@ class Controls:
                 and self.cid in self.party and self.party.get(uid) == self.party[self.cid]
                 and self.party_observation_state(now) == 'fresh')
 
-    def target_distance(self, now):
+    def target_distance(self, now, context='distance'):
         uid = self.target
         point, stamp = self.visible.get(uid, (None, None))
-        if (not self.same_party_target(now) or uid in self.despawned
-                or not self.indices.get(uid) or not self.pos or not point
-                or len(point) != 3 or len(self.pos) != 3
-                or not all(map(math.isfinite, (*self.pos, *point)))
-                or stamp is None or not 0 <= now - stamp <= 3
-                or stamp <= self.range_rejected):
+        if self._position_gate(context, now) != 'usable':
             return None
         return math.dist(self.pos, point)
 
     def fresh_vitals(self, uid, now):
         values, stamp = self.vitals.get(uid, (None, None))
-        if (stamp is None or not 0 <= now - stamp <= 10 or stamp <= self.last_success
+        if (stamp is None or not 0 <= now - stamp <= VITALS_MAX_AGE or stamp <= self.last_success
                 or (uid == self.cid and stamp <= self.mp_rejected)):
             return None
         return values
@@ -901,17 +965,36 @@ class Controls:
                 or not (manual or self.autoheal or self.autorest or self.follow or self.rest == 'resting')):
             return None
         need_vitals = manual or self.autoheal or self.autorest or self.rest == 'resting'
-        if (not self.same_party_target(now) or not self.indices.get(uid)
-                or (need_vitals and (not self.fresh_vitals(self.cid, now)
-                                     or not self.fresh_vitals(uid, now)))):
+        own_vitals_stamp = self.vitals.get(self.cid, (None, None))[1]
+        target_vitals_stamp = self.vitals.get(uid, (None, None))[1]
+        vitals_refresh_due = need_vitals and (
+            not self.fresh_vitals(self.cid, now) or not self.fresh_vitals(uid, now)
+            or (own_vitals_stamp is not None
+                and now-own_vitals_stamp >= VITALS_REFRESH_AGE)
+            or (target_vitals_stamp is not None
+                and now-target_vitals_stamp >= VITALS_REFRESH_AGE))
+        if not self.same_party_target(now) or not self.indices.get(uid) or vitals_refresh_due:
             if now - self.party_refresh_at >= 5:
                 self.party_refresh_at = now
+                self._shadow('vitals_request', now, reason='party_or_vitals_refresh_due',
+                             own_age=None if own_vitals_stamp is None else now-own_vitals_stamp,
+                             target_age=None if target_vitals_stamp is None else now-target_vitals_stamp,
+                             roster_age=self.party_observation_age(now))
                 return struct.pack('<BBHB3x', 0x76, 4, seq, 0)  # GROUP_LIST_REQ
+        position_distance = self.target_distance(now) if (
+            self.same_party_target(now) and self.indices.get(uid) and self.pos) else None
+        position_stamp = self.visible.get(uid, (None, None))[1]
+        position_age = None if position_stamp is None else now-position_stamp
+        position_refresh_due = (position_distance is None or
+                                (position_age is not None
+                                 and position_age >= POSITION_REFRESH_AGE))
         if (self.same_party_target(now) and self.indices.get(uid) and self.pos
-                and self.target_distance(now) is None
-                and now - self.position_refresh_at >= 3):
+                and position_refresh_due
+                and now - self.position_refresh_at >= POSITION_REFRESH_INTERVAL):
             self.position_refresh_at = now
             self.reset_trail()
+            self._shadow('position_request', now,
+                         age=position_age)
             return struct.pack('<BBHH2x', 0x16, 4, seq, self.indices[uid])  # CHARREQ
         return None
 
@@ -931,7 +1014,7 @@ class Controls:
             return 'Wait for the current cast or recast timer.'
         if not self.same_party_target(now):
             return 'Waiting for Exotaru in a current same-zone party roster.'
-        distance = self.target_distance(now)
+        distance = self.target_distance(now, context='healing')
         if distance is None:
             return 'Waiting for a fresh Exotaru position and target index.'
         if distance > 19:
@@ -1154,6 +1237,7 @@ class Controls:
 
     def command(self, line, seq, now):
         cmd = line.strip().lower().lstrip('/')
+        self.last_command_recognized = True
         if cmd == 'raiseaccept':
             if self.dead is True and self.raise_offer:
                 self.raise_sent = False
@@ -1257,6 +1341,11 @@ class Controls:
             else:
                 self.quit = True
         else:
+            self.last_command_recognized = False
+            fingerprint = hmac.new(
+                self._command_fingerprint_key,
+                line.encode('utf-8', 'replace')[:4096], hashlib.sha256).hexdigest()[:12]
+            say(f'Unknown command rejected (session fingerprint {fingerprint}; input text suppressed). Use /help.')
             say('/raiseaccept retries a pending Raise. Automatic acceptance is enabled.')
             say('/sound party uses <scall1>. /sound local uses desktop audio or terminal bell. /sound off sends plain OOM.')
             say('/heal rests. /stand gets up. /autorest on announces OOM below 8 MP and rests when safe. /autorest off disables it.')
@@ -1269,6 +1358,11 @@ class Controls:
     def tick(self, seq, now, line=None):
         dt = max(0, min(now-self.last, 0.40))
         self.last = now
+
+        def record_command():
+            if line is not None:
+                self._shadow('command', now, recognized=self.last_command_recognized)
+
         self._shadow('check', now)
         self.advance_cast_wait(now)
         if (self.casting and self.casting[1] is not None
@@ -1284,13 +1378,17 @@ class Controls:
         if line is not None:
             payload = self.command(line, seq, now)
             if payload or self.quit:
+                record_command()
                 return payload
         if self.logout_after_rest and self.rest == 'idle':
             self.quit = True
+            record_command()
             return b''
         if self.dead is not False:
             if self.dead and self.autoraise:
+                record_command()
                 return self.accept_raise(seq)
+            record_command()
             return b''
         if self.auto_pending:
             self.auto_pending = False
@@ -1303,17 +1401,21 @@ class Controls:
             if uid == self.target:
                 action = self.request_cure(seq, now, settled=True)
                 if action:
+                    record_command()
                     return action
         if self.reply_due:
             self.reply_due = False
             if not (self.invite and self.accept and not self.target):
                 self.invite = False
                 say('Sending invitation decline.')
+                record_command()
                 return struct.pack('<BBHB3x', 0x74, 4, seq, 0)
             self.invite = self.accept = False
             say('Sending party acceptance. Waiting for roster.')
+            record_command()
             return struct.pack('<BBHB3x', 0x74, 4, seq, 1)
         recovery = self.rest_tick(seq, now)
+        record_command()
         if recovery is not None:
             return recovery
         if not self.pos or self.lock or not all(map(math.isfinite, self.pos)):
@@ -1364,7 +1466,7 @@ class Controls:
         if not self.same_party_target(now):
             self.reset_trail()
             return self.status('Paused — waiting for current same-zone party data.')
-        gap = self.target_distance(now)
+        gap = self.target_distance(now, context='follow')
         if gap is None:
             self.reset_trail()
             return self.status('Paused — waiting for a fresh leader position.')
@@ -1646,6 +1748,9 @@ def visit(port, cid, name, codec, codes, seconds, party_ready=False,
                     if shadow is not None:
                         controls._shadow('frame', sent_at, packet=payload[0] if payload else None,
                                          full=sent == len(request))
+                        controls._shadow('map_send', sent_at,
+                                         payload_kind=payload[0] if payload else None,
+                                         full=sent == len(request))
                 except OSError:
                     if shadow is not None:
                         controls._shadow('frame', time.monotonic(), packet=None, full=False)
@@ -1656,6 +1761,10 @@ def visit(port, cid, name, codec, codes, seconds, party_ready=False,
                     packet = udp.recv(8192)
                 except TimeoutError:
                     raise Failure('No map reply. Check the published UDP port. Session may need to time out.')
+                received_at = time.monotonic()
+                if shadow is not None:
+                    controls._shadow('map_reply', received_at,
+                                     wait_ms=max(0, received_at-sent_at)*1000)
                 require(len(packet) >= 49, 'Short map response.')
                 server, seen = struct.unpack_from('<HH', packet)
                 require(seen == seq and server == ((ack+1) & 65535), 'Map sequences out of sync.')
@@ -1724,7 +1833,7 @@ def visit(port, cid, name, codec, codes, seconds, party_ready=False,
                     payload = control_result.payload
                 heartbeat.beat()
                 request = frame(seq, ack, payload, codec)
-                time.sleep(0.25)
+                pace_map_frame(payload)
         finally:
             if pending_action is not None:
                 try:

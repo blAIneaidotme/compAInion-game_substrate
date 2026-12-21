@@ -262,3 +262,250 @@ include unobserved zone, statuses, global action readiness, actual server recast
 targetability and permission. The saved level and learning are historical.
 Unknown predictions can coexist with confirmed outcomes. No real gameplay
 trace has yet been collected. Stay focused on Hawtsforyou WHM only.
+
+## Hawtsforyou recovery-priority validation · 2026-12-20
+
+Added three focused tests in `tests/control/test_companion_gameplay.py`.
+They verify that recovery ignores Exotaru movement, combat and non-emergency
+damage; that emergency Cure is gated at 40% inclusive and blocked for 41%,
+insufficient MP, dead or out-of-zone target, out-of-range target and stale
+position; and that an interrupted emergency cast preserves recovery with 10 MP, respects the
+recast window, blocks follow while HP/MP are partial, and releases recovery
+only after full recovery and confirmed standing. The battle fixture accepts an
+actor ID so the combat case represents Exotaru attacking another target.
+
+No production code changed. Validation:
+
+```text
+python3 -B -m unittest tests.control.test_companion_gameplay -v
+Ran 21 tests — OK
+
+python3 -B -m unittest tests.control.test_control_interface tests.control.test_cast_timing -v
+Ran 63 tests — OK
+
+python3 -B -m unittest discover -v
+Ran 161 tests — OK
+```
+
+The first sandboxed combined-suite attempt was denied temporary Unix socket
+binds; the same command passed outside the sandbox. Full discovery also passed
+outside the sandbox. All tests use offline fixtures; no game or server was
+contacted. The active `main` checkout was not switched or edited; validation
+and edits took place in the isolated worktree for
+`review/control-contract-phase-2`.
+
+The tested cases establish the requested local recovery invariants, including
+the inclusive threshold and follower hold. They do not establish behavior in
+a live game. A real authorized Hawtsforyou trace remains outstanding.
+
+## Terminal autorest diagnosis and diagnostics · 2026-12-21
+
+### Original live findings and limits
+
+The reported live process was PID 978595, launched from this worktree with
+`python3 -B psms_ffxi_control_v1.py --enter Hawtsforyou --party
+--shadow-capture generated/hawtsforyou-20261221T012600Z.jsonl`. By the time of
+this investigation the PID was absent from `/proc`; no terminal input,
+descriptor, process environment, or loaded-code identity could be recovered.
+The earlier read-only process check had identified the requested script and
+worktree, but it could not preserve the input line or loaded Python code for
+later inspection.
+
+The capture contained 105 records, all `decision` events, from
+2026-12-21T01:26:21.709245Z through 01:28:44.641500Z. Records showed
+autoheal enabled, 2 MP, Exotaru at 52% HP, `recovering=false`, and snapshots
+with the target in the same party and zone and Hawtsforyou not resting. No
+terminal command or `autorest` value was recorded. At 2 MP, Cure was blocked
+by its 8 MP cost; at 52%, Exotaru was above the 40% emergency threshold.
+
+The inspected command parser accepts the exact normalized `autorest on` and
+prints the expected confirmation when a target is present. Its generic help
+is emitted by the unknown-command fallback. Therefore the reported help means
+the line reached that fallback or the process was running different loaded
+code. The capture and exited process do not establish which. The original
+live failure remains unexplained; no root cause is claimed.
+
+### Changes
+
+- Added an offline `Controls.tick()` regression for the exact
+  `/autorest on\n` input, a valid Exotaru party target, and 2 MP. It asserts
+  recognition, confirmation output, autorest enablement, and recovery entry.
+- Unknown-command output now gives a short per-process keyed HMAC fingerprint
+  and explicitly suppresses the input text. Raw terminal input is not written
+  to the diagnostic capture.
+- Diagnostic captures now record a sanitized command-recognition boolean and
+  autorest/recovery state at the end of the tick. Replay reports command
+  observations separately from Cure trials. Trace format is version 2; the
+  reader continues to accept version 1 traces.
+- Added regressions for unknown-command privacy, capture fields, command event
+  replay separation, and version 1 compatibility. No recovery decision logic
+  changed. No game or companion process was contacted or restarted.
+
+### Final validation
+
+```text
+python3 -B -m unittest tests.control.test_companion_gameplay tests.capabilities.test_live_capture tests.capabilities.test_shadow -v
+Ran 51 tests — OK
+
+python3 -B -m unittest tests.control.test_control_interface tests.control.test_cast_timing tests.capabilities.test_live_capture tests.capabilities.test_shadow -v
+Ran 91 tests — OK
+
+python3 -B -m unittest discover -v
+Ran 166 tests — OK
+
+git diff --check
+Passed
+```
+
+The socket-dependent suites required running outside the sandbox because
+temporary Unix-domain socket binds were denied inside it. The final adjacent
+and full-suite runs passed. The live command-input cause remains unverified;
+the new offline regression establishes the current source behavior only.
+
+## Position responsiveness · 2026-12-20
+
+### Protocol findings and change
+
+The active client sends one UDP map frame, waits for its matching map reply,
+decodes all contained messages and applies `Controls.receive()` before the next
+tick. Entity position observations are updated by inbound map message kind 13;
+the handler has no request ID correlation. Stale position recovery sends a
+`CHARREQ` (kind `0x16`) in the next map payload. The repository contains the
+client packet implementation but not the LandSandBoat server handler, and the
+recent capture has no prior request/reply timestamps. It therefore cannot
+prove whether kind 13 updates are unsolicited or determine a server-safe
+maximum snapshot request rate.
+
+The old source retried a stale-position snapshot every three seconds while
+also allowing positions up to three seconds old. The recent capture had 12 of
+84 decision snapshots over the freshness boundary (position age p90 3.187 s,
+maximum 5.602 s). It did not record CHARREQ or matching kind 13 timing. The
+position refresh interval is now a separate one-second retry while the
+three-second freshness gate remains unchanged. This permits at most one stale
+position snapshot request per second, bounded by the map reply loop (which
+also has its existing 250 ms sleep); it does not alter target identity,
+coordinates, range validation, HP/MP refresh, recovery, or emergency Cure
+policy.
+
+Opt-in sanitized capture now records map send and reply timestamps (and reply
+wait duration), position snapshot request age, kind 13 processing duration
+and acceptance, and changed position-gate reason/age for distance, follow and
+healing. It records no entity IDs or raw coordinates. These measures can
+separate controller retry delay from server/forwarder response delay in a
+future permitted live test. Source and replay tests do not establish the
+server's rate limit, unsolicited update behavior or real-world responsiveness.
+
+### Validation
+
+```text
+python3 -B -m unittest tests.control.test_companion_gameplay tests.capabilities.test_live_capture -v
+Ran 41 tests — OK
+
+python3 -B -m unittest tests.control.test_control_interface tests.control.test_cast_timing tests.capabilities.test_shadow tests.capabilities.test_live_capture -v
+Ran 92 tests — OK
+
+python3 -B -m unittest discover -v
+Ran 168 tests — OK
+
+git diff --check
+Passed
+```
+
+Socket-backed tests required running outside the sandbox because temporary
+Unix-domain socket binds were denied inside it. No game/controller was
+launched, stopped or contacted; no changes were committed.
+
+## HP/MP observation responsiveness · 2026-12-20
+
+Kind `0xdd` and `0xdf` both call the same `observe()` path. A valid packet
+updates the shared `(HP, MP, HP%, MP%, monotonic timestamp)` entry used by
+both `/vitals` and `fresh_vitals()`; `/vitals` prints changed values from that
+same entry. The packet handler runs synchronously before `tick()` on each map
+reply, with no extra observation queue or display poll. The client accepts
+these messages without request correlation, while it also sends a
+`GROUP_LIST_REQ` when vitals or roster data are absent/stale. No server source
+or packet trace establishes which updates are unsolicited or the server's
+response cadence.
+
+The existing five-second interval throttles repeated group-list requests
+after data becomes stale; comments say unchanged values need not be polled
+periodically. It is not a five-second delay applied to every incoming MP
+change. `fresh_vitals()` accepts data up to ten seconds old. The saved live
+capture has decision MP and vitals ages but no kind `0xdd`/`0xdf` timestamps,
+group-list request times or threshold-recognition time. It therefore cannot
+attribute the reported six-second observation delay. Its snapshots show MP 6
+with autorest already in recovery and vitals ages ranging from near zero to
+about 6.4 seconds. This establishes that the controller had recognized low MP
+by those decisions, not when the server-side MP crossed the threshold.
+
+Source did reveal a controller-side delay: while idle, `rest_tick()` returned
+before checking low MP whenever a cast, cast hold, or preparation was active.
+An accepted low-MP packet during that interval updated the displayed/cache
+value immediately but recovery entry waited until the action gate cleared.
+Recovery entry now occurs before that gate. The existing gate still blocks
+resting, follow movement and emergency Cure until the action permits them; MP
+threshold, freshness, party identity, range and emergency-Cure rules are
+unchanged.
+
+Opt-in diagnostics now record accepted vitals updates (packet kind and
+sanitized HP/MP values), stale group-list requests with observation ages, and
+the MP-threshold recognition time and vitals age. This can measure packet to
+recognition latency in a future live capture. No five-second refresh interval
+change was made because existing evidence does not prove it caused the six-
+second report. Remaining uncertainty is packet arrival/update cadence and
+whether the reported event occurred during a cast/hold or while cached vitals
+were stale.
+
+Validation for this change:
+
+```text
+python3 -B -m unittest tests.control.test_companion_gameplay tests.capabilities.test_live_capture -v
+Ran 43 tests — OK
+
+python3 -B -m unittest discover -v
+Ran 170 tests — OK
+
+git diff --check
+Passed
+```
+
+The new regressions prove that low MP from an accepted self-vitals packet
+starts recovery while a cast is active without clearing that cast, and that
+capture records packet kind/value, stale snapshot request age, and threshold
+recognition age. These offline checks do not measure live packet arrival or
+explain the six-second report conclusively.
+
+## Observation refresh timing · 2026-12-20
+
+Position snapshots now prefetch at two seconds of cached position age. The
+three-second position validity gate and one-second retry interval are
+unchanged. Roster/vitals snapshots now prefetch at nine seconds of vitals age,
+leaving one second for the measured map-cycle and reply latency; the ten-second
+validity gate and five-second request minimum are unchanged. Request timestamps
+do not update either cache. Only valid received observations can do that.
+
+The owner map loop skips its 250 ms pre-send sleep only when the next payload is
+a position (`0x16`) or roster/vitals (`0x76`) snapshot request. Ordinary map
+frames retain existing pacing; there is no faster global poll or extra receive
+thread. Existing recovery persistence, emergency Cure eligibility, target
+validation, cast timing and cast-hold release behavior were not changed.
+
+Validation:
+
+```text
+python3 -B -m unittest tests.control.test_companion_gameplay tests.capabilities.test_live_capture -v
+Ran 47 tests — OK
+
+python3 -B -m unittest tests.control.test_control_interface tests.control.test_cast_timing tests.capabilities.test_shadow -v
+Ran 75 tests — OK
+
+python3 -B -m unittest discover -v
+Ran 174 tests — OK
+
+git diff --check
+Passed
+```
+
+The socket-backed adjacent and full suites required the approved external
+socket permission. Protocol-side request limits remain unknown; no live
+controller or game was contacted, and no capture was modified.

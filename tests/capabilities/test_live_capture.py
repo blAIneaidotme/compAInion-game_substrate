@@ -30,7 +30,8 @@ class LiveCaptureTests(unittest.TestCase):
         self.profile.write_text(json.dumps(example()))
         self.writer = CureCapture(self.path, self.profile, self.catalog)
         self.c = self.controller(self.writer)
-        redirect = contextlib.redirect_stdout(io.StringIO())
+        self.output = io.StringIO()
+        redirect = contextlib.redirect_stdout(self.output)
         redirect.__enter__()
         self.addCleanup(redirect.__exit__, None, None, None)
 
@@ -176,6 +177,77 @@ class LiveCaptureTests(unittest.TestCase):
         for word in ('PRIVATE', '/cure', 'Hawtsforyou'):
             self.assertNotIn(word, self.path.read_text())
 
+    def test_command_capture_records_recognition_and_autorest_without_input(self):
+        self.c.receive(0xdf, struct.pack("<III4xHBB16x", 1, 100, 2, 3, 100, 7), 100)
+        command = "/autorest on\n"
+        with self.writer:
+            self.c.tick(1, 100, command)
+        report = self.report()
+        self.assertEqual(len(report['commands']), 1)
+        event = report['commands'][0]
+        self.assertTrue(event['recognized'])
+        self.assertTrue(event['state']['autorest'])
+        self.assertTrue(event['state']['recovering'])
+        self.assertNotIn(command.strip(), self.path.read_text())
+
+    def test_unknown_command_capture_is_redacted_and_does_not_enable_autorest(self):
+        command = "/unknown-command PRIVATE-CREDENTIAL-LIKE-TEXT\n"
+        with self.writer:
+            self.c.tick(1, 100, command)
+        report = self.report()
+        self.assertEqual(len(report['commands']), 1)
+        event = report['commands'][0]
+        self.assertFalse(event['recognized'])
+        self.assertFalse(event['state']['autorest'])
+        self.assertNotIn('PRIVATE-CREDENTIAL-LIKE-TEXT', self.path.read_text())
+        self.assertNotIn('PRIVATE-CREDENTIAL-LIKE-TEXT', self.output.getvalue())
+
+    def test_position_diagnostics_capture_sanitized_request_update_and_gate_timing(self):
+        self.c.visible[2] = ((4.0, 0.0, 0.0), 96.0)
+        self.c.position_refresh_at = 98.0
+        with self.writer:
+            self.assertEqual(self.c.refresh_observations(1, 100.0)[0], 0x16)
+            self.c.receive(13, position(5), 100.1)
+            self.c._position_gate('follow', 100.1)
+        report = self.report()
+        by_stage = {event['stage']: event for event in report['diagnostics']}
+        self.assertIn('position_request', by_stage)
+        self.assertEqual(by_stage['position_request']['diagnostic']['age'], 4.0)
+        self.assertTrue(by_stage['position_update']['diagnostic']['accepted'])
+        self.assertGreaterEqual(by_stage['position_update']['diagnostic']['processing_ms'], 0)
+        self.assertEqual(by_stage['position_gate']['diagnostic'],
+                         {'context': 'follow', 'reason': 'usable', 'age': 0.0})
+        for event in report['diagnostics']:
+            self.assertEqual(set(event['diagnostic']) & {'coordinates', 'uid', 'raw'}, set())
+
+    def test_vitals_capture_times_snapshot_and_immediate_mp_threshold_recognition(self):
+        self.c.autorest = True
+        self.c.vitals[1] = (self.c.vitals[1][0], 89.0)
+        self.c.vitals[2] = (self.c.vitals[2][0], 89.0)
+        self.c.party_refresh_at = 94.0
+        with self.writer:
+            self.assertEqual(self.c.refresh_observations(1, 100.0)[0], 0x76)
+            self.c.casting = (2, 99.0)
+            self.c.receive(0xdf, struct.pack('<III4xHBB16x', 1, 100, 7, 3, 100, 27), 100.1)
+            self.c.tick(2, 100.1)
+        diagnostics = self.report()['diagnostics']
+        by_stage = {event['stage']: event['diagnostic'] for event in diagnostics}
+        self.assertEqual(by_stage['vitals_request']['reason'], 'party_or_vitals_refresh_due')
+        self.assertEqual(by_stage['vitals_request']['own_age'], 11.0)
+        self.assertEqual(by_stage['vitals_update']['source_kind'], 0xdf)
+        self.assertTrue(by_stage['vitals_update']['own'])
+        self.assertEqual(by_stage['vitals_update']['mp'], 7)
+        self.assertEqual(by_stage['mp_threshold']['mp'], 7)
+        self.assertLess(by_stage['mp_threshold']['vitals_age'], 0.01)
+        self.assertTrue(self.c.casting)  # recognition does not bypass the cast hold
+
+    def test_version_one_capture_remains_replayable(self):
+        legacy = next(shadow.example_events())
+        legacy['version'] = 1
+        legacy['snapshot']['runtime']['facts'].pop('statuses', None)
+        self.assertEqual(shadow.summary(self.writer.bundle, [legacy])['trials'][0]['key'],
+                         'spell.cure')
+
     def test_overflow_does_not_change_gameplay(self):
         baseline = self.controller(None)
         with self.writer, patch.object(self.writer.events, 'put_nowait', side_effect=queue.Full), \
@@ -235,4 +307,7 @@ class LiveCaptureTests(unittest.TestCase):
         with self.writer, patch.object(shadow, 'resolve', side_effect=AssertionError):
             self.assertEqual(visit(self.writer), baseline)
         self.assertEqual(baseline[3][0], 0x1a)
-        self.assertEqual(self.report()['trials'][0]['outcome'], 'confirmed')
+        report = self.report()
+        self.assertEqual(report['trials'][0]['outcome'], 'confirmed')
+        self.assertGreaterEqual(sum(e['stage'] == 'map_send' for e in report['diagnostics']), 1)
+        self.assertGreaterEqual(sum(e['stage'] == 'map_reply' for e in report['diagnostics']), 1)

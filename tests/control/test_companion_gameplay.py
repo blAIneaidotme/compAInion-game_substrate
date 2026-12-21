@@ -3,6 +3,7 @@ import contextlib
 import io
 import struct
 import unittest
+from unittest.mock import patch
 
 from compainion_control.ffxi import FFXIAdapter
 from compainion_control.journal import EventJournal
@@ -27,8 +28,8 @@ def message(number, target=2, param=1, actor=1):
     return struct.pack("<III8xH2x", actor, target, param, number)
 
 
-def battle(category=4, action=1, target=2, amount=12, result=7):
-    bits = (1 << 8 | 1 << 40 | category << 50 | action << 54 | target << 118
+def battle(category=4, action=1, target=2, amount=12, result=7, actor=1):
+    bits = (actor << 8 | 1 << 40 | category << 50 | action << 54 | target << 118
             | 1 << 150 | amount << 181 | result << 198)
     return bits.to_bytes(26, "little")
 
@@ -39,7 +40,8 @@ class CompanionGameplayTests(unittest.TestCase):
         cls.mod = load_script("psms_ffxi_control_v1.py", "gameplay_test")
 
     def setUp(self):
-        output = contextlib.redirect_stdout(io.StringIO())
+        self.output = io.StringIO()
+        output = contextlib.redirect_stdout(self.output)
         output.__enter__()
         self.addCleanup(output.__exit__, None, None, None)
         self.c = self.mod.Controls(1, spell_cast_times={1: ("Cure", 2.0)})
@@ -153,6 +155,10 @@ class CompanionGameplayTests(unittest.TestCase):
         c.receive(0xc8, roster(), 108)
         self.assertIsNone(c.target)
 
+    def test_position_refresh_uses_one_second_retry_without_weakening_freshness(self):
+        c = self.c
+        c.visible[2] = ((4.0, 0.0, 0.0), 100.0)
+        self.assertEqual(c.target_distance(103.0), 4.0)
     def test_refresh_preempts_moving_follow_without_advancing_local_position(self):
         c = self.c
         c.receive(13, position(10), 111)

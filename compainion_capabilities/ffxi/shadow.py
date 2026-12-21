@@ -7,7 +7,7 @@ import sys
 
 from .diagnostics import example, snapshot
 from .extract import PIN, build, load
-from .observations import TRACE_VERSION, sanitize
+from .observations import POSITION_DIAGNOSTIC_STAGES, TRACE_VERSION, sanitize
 from .resolve import resolve
 
 
@@ -25,6 +25,8 @@ def compare(bundle, observations):
     trials = {}
     for raw in observations:
         event = sanitize(bundle, raw)
+        if event['stage'] == 'command' or event['stage'] in POSITION_DIAGNOSTIC_STAGES:
+            continue
         ident, key = event['attempt_id'], event['key']
         stage, at = event['stage'], event['at']
         trial = trials.get(ident)
@@ -132,13 +134,25 @@ def example_events():
 
 
 def summary(bundle, observations):
-    trials = compare(bundle, observations)
+    events = [sanitize(bundle, raw) for raw in observations]
+    commands = [event for event in events if event['stage'] == 'command']
+    diagnostics = [event for event in events if event['stage'] in POSITION_DIAGNOSTIC_STAGES]
+    trials = compare(bundle, [event for event in events
+                              if event['stage'] not in POSITION_DIAGNOSTIC_STAGES])
     mismatches = sum(len(t['discrepancies']) for t in trials)
     return dict(version=TRACE_VERSION, revision=PIN, job='whm', trials=trials,
-                discrepancies=mismatches, sends=sum(t['sent_at'] is not None for t in trials))
+                commands=commands, diagnostics=diagnostics, discrepancies=mismatches,
+                sends=sum(t['sent_at'] is not None for t in trials))
 
 
 def readable(report):
+    for event in report.get('diagnostics', ()):
+        yield (f"{event['at']} {event['stage']} " +
+               ' '.join(f"{k}={v}" for k, v in event.get('diagnostic', {}).items()))
+    for event in report.get('commands', ()):
+        state = event.get('state', {})
+        yield (f"{event['at']} terminal command recognized={event['recognized']} "
+               f"autorest={state.get('autorest')}")
     for trial in report['trials']:
         p = trial['prediction']
         yield (f"{trial['decision_at']} #{trial['attempt_id']} {trial['key']}  "

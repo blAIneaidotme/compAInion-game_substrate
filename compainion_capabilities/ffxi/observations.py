@@ -7,12 +7,21 @@ from .diagnostics import snapshot
 from .extract import PIN
 from .resolve import distance, number
 
-TRACE_VERSION = 1
+TRACE_VERSION = 2
 CURE_STAGES = ('movement_suspended', 'preparing', 'settle_sent', 'prepared', 'cancelled',
                'send_failed', 'timeout', 'casting_complete', 'hold_expired',
                'follow_released', 'movement_resumed', 'aborted')
+POSITION_DIAGNOSTIC_STAGES = ('map_send', 'map_reply', 'position_request',
+                              'position_update', 'position_gate', 'vitals_update',
+                              'vitals_request', 'mp_threshold')
 REASONS = ('unknown', 'automatic', 'tactical', 'disabled', 'recovery', 'healthy', 'preparing', 'lock',
            'hold', 'cooldown', 'stale', 'range', 'resources', 'status', 'target', 'manual')
+POSITION_REASONS = ('usable', 'party_target_unavailable', 'target_despawned',
+                    'target_index_missing', 'own_position_missing', 'own_position_invalid',
+                    'target_position_missing', 'target_position_invalid',
+                    'target_position_unobserved', 'position_clock_regression',
+                    'target_position_stale', 'awaiting_post_rejection_position')
+VITALS_REASONS = ('party_or_vitals_stale', 'party_or_vitals_refresh_due')
 ERRORS = {5, 16, 17, 18, 34, 40, 47, 48, 49, 71, 78, 94, 155, 217, 219, 313}
 
 
@@ -145,7 +154,7 @@ def cure_evidence(kind, body, caster, target):
 
 def sanitize(bundle, raw):
     """Normalize timestamps and rebuild events from trusted fields, including on replay."""
-    if (type(raw['version']) is not int or raw['version'] != TRACE_VERSION or
+    if (type(raw['version']) is not int or raw['version'] not in (1, TRACE_VERSION) or
             raw['revision'] != PIN or type(raw['attempt_id']) is not int
             or not 0 < raw['attempt_id'] < 2**53):
         raise ValueError('Invalid trace header')
@@ -156,7 +165,9 @@ def sanitize(bundle, raw):
     if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)', stamp):
         raise ValueError('Expected timestamp with timezone')
     instant = datetime.fromisoformat(stamp.replace('Z', '+00:00')).astimezone(timezone.utc)
-    event = dict(version=TRACE_VERSION, revision=PIN, key=key, stage=stage,
+    if stage == 'command' and raw['version'] != TRACE_VERSION:
+        raise ValueError('Command observations require trace version 2')
+    event = dict(version=raw['version'], revision=PIN, key=key, stage=stage,
                  attempt_id=raw['attempt_id'], at=instant.isoformat(timespec='microseconds'))
     if stage in CURE_STAGES and key != 'spell.cure':
         raise ValueError('Expected Cure lifecycle event')
@@ -164,14 +175,51 @@ def sanitize(bundle, raw):
         state = raw['state']
         if not isinstance(state, dict):
             raise ValueError('Expected stage observations')
-        safe = _values(state, ('follow', 'autoheal', 'automatic', 'preparing', 'casting',
+        safe = _values(state, ('follow', 'autoheal', 'autorest', 'automatic', 'preparing', 'casting',
                                'pending', 'hold', 'timing_missing', 'dead', 'locked',
                                'recovering', 'position_changed', 'profile_supplied'), _truth)
         safe.update(_values(state, ('elapsed', 'cast_seconds', 'hold_remaining', 'retry_remaining',
                                     'hp', 'mp', 'target_hp', 'distance', 'position_age',
                                     'vitals_age', 'target_vitals_age', 'roster_age'), _quantity))
         event['state'] = safe
-    if stage in ('decision', 'prepared'):
+    if stage == 'command':
+        if type(raw.get('recognized')) is not bool:
+            raise ValueError('Expected command recognition boolean')
+        event['recognized'] = raw['recognized']
+    elif stage in POSITION_DIAGNOSTIC_STAGES:
+        source = raw.get('diagnostic', raw)
+        if not isinstance(source, dict):
+            raise ValueError('Expected sanitized position diagnostic')
+        fields = _values(source, ('wait_ms', 'processing_ms', 'age', 'own_age',
+                                  'target_age', 'roster_age', 'hp', 'mp',
+                                  'hp_percent', 'mp_percent', 'vitals_age'), _quantity)
+        if 'full' in source:
+            fields['full'] = _truth(source['full'])
+        if 'accepted' in source:
+            fields['accepted'] = _truth(source['accepted'])
+        if 'own' in source:
+            fields['own'] = _truth(source['own'])
+        if 'payload_kind' in source:
+            value = source['payload_kind']
+            if value is not None and (type(value) is not int or not 0 <= value <= 255):
+                raise ValueError('Invalid map payload kind')
+            fields['payload_kind'] = value
+        if 'source_kind' in source:
+            value = source['source_kind']
+            if type(value) is not int or value not in (0xdd, 0xdf):
+                raise ValueError('Invalid vitals source kind')
+            fields['source_kind'] = value
+        if 'context' in source:
+            if source['context'] not in ('distance', 'follow', 'healing'):
+                raise ValueError('Invalid position gate context')
+            fields['context'] = source['context']
+        if 'reason' in source:
+            if (source['reason'] not in POSITION_REASONS
+                    and source['reason'] not in VITALS_REASONS):
+                raise ValueError('Invalid position gate reason')
+            fields['reason'] = source['reason']
+        event['diagnostic'] = fields
+    elif stage in ('decision', 'prepared'):
         reason = raw.get('reason')
         event.update(gate=_truth(raw.get('gate')), selected=_truth(raw.get('selected')),
                      reason=reason if reason in REASONS else 'unknown',
