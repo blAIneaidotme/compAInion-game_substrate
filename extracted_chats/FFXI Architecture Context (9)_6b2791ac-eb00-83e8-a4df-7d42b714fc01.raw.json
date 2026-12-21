@@ -1,0 +1,2403 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "4eeb575b-33f6-4ebc-abef-324b2db2d118",
+    "source_conversation_gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+    "source_conversation_id": "6b278d90-bda8-83e8-8d8f-450fa19121e1",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "FFXI Architecture Context (8)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b2791ac-eb00-83e8-a4df-7d42b714fc01",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "create_time": 1797755309.596023,
+  "current_node": "fa0ba21e-3e08-471b-b9d6-082dbc1a642e",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "0673bf12-15cd-4f3d-855f-90f9454c6ae0": {
+      "children": [
+        "bc270668-14c6-4a78-b785-03934a36b4df"
+      ],
+      "id": "0673bf12-15cd-4f3d-855f-90f9454c6ae0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": "api_tool.call_tool",
+          "role": "tool"
+        },
+        "channel": "commentary",
+        "content": {
+          "content_type": "multimodal_text",
+          "parts": [
+            "Page: turn0\nShowing 2 of 7 lines.\nResponse output was truncated at a line boundary to fit the tool response budget.",
+            "Citation Marker: fileciteturn0file0\n",
+            "[L1] {\n[L2]   \"content\": \"# CompAInion — Control Contract Validation\\n## Phase 2: Remediation Design (Inspection Only)\\n\\nThis document proposes a lifecycle remediation based on inspection of the current repository implementation. It is a design plan, not an implementation authorization. No source or test changes are included here.\\n\\n## 1. Executive summary\\n\\nThe current implementation has a useful atomic race between `QueuedRequest.claim()` and `cancel_if_queued()`, but it does not yet satisfy the request lifecycle contract. The principal defects are:\\n\\n1. **Shutdown/enqueue race:** `UnixControlServer.stop()` drains the queue separately from `_serve()` inserting into it, so a request can be inserted after the drain. See `stop()` and `_serve()` in [`compainion_control/server.py`](../compainion_control/server.py#L110-L146) and [lines 189–195](../compainion_control/server.py#L189-L195).\\n2. **Claimed work can be stranded:** `process_control_request()` catches `Exception`, not `BaseException`; failure before `item.complete()` leaves the item claimed. Adapter execution, response construction, and completion are nested in one expression at [`psms_ffxi_control_v1.py:1137–1146`](../psms_ffxi_control_v1.py#L1137-L1146).\\n3. **Mutation can be falsely reported as rejection:** the adapter invokes a setter and then builds a snapshot, journals, and encodes a response at [`compainion_control/ffxi.py:264–282`](../compainion_control/ffxi.py#L264-L282). A later failure can obscure an already committed state change.\\n4. **No request-ID deduplication:** IDs are syntax-checked in [`protocol.py:58–66`](../compainion_control/protocol.py#L58-L66), but no server-side identity table prevents same-ID retries from creating new queue items.\\n5. **Delivery is not independent:** send errors fall into a generic `rejected` event at [`server.py:218–231`](../compainion_control/server.py#L218-L231), even if the controller outcome already exists.\\n\\nThe proposed first implementation uses process-lifetime, in-memory deduplication; an admission lock that serializes enqueue with shutdown; one execution record per request ID; separate delivery-attempt records; and a setter commit boundary where an accepted setter result is captured before optional reporting work. It preserves the existing five setters and read operations and adds no capabilities.\\n\\nThe design does not promise exactly-once physical effects across process crashes. A permanently stalled owner loop cannot safely be forcibly cancelled while retaining owner-thread-only controller access. While stalled, the request remains claimed, visible as stalled/pending, and non-retryable under that ID.\\n\\n## 2. Proposed execution, delivery, and journal state diagrams\\n\\n### A. Request execution lifecycle\\n\\n```mermaid\\nstateDiagram-v2\\n    [*] --> received\\n    received --> rejected: malformed / unauthorized / unsupported\\n    received --> validated: schema valid\\n    validated --> rejected: authorization or admission failure\\n    validated --> authorized: same-UID authorization succeeds\\n    authorized --> rejected: duplicate conflict / queue full / shutdown\\n    authorized --> queued: indexed and admitted\\n    queued --> rejected: owner-loop lifecycle check fails before claim\\n    queued --> claimed: event loop wins atomic claim\\n    queued --> cancelled: timeout or shutdown wins atomic cancel\\n    claimed --> completed: controller outcome captured\\n    claimed --> indeterminate: owner execution exits and outcome cannot be known\\n    completed --> [*]\\n    rejected --> [*]\\n    cancelled --> [*]\\n    indeterminate --> [*]\\n```\\n\\n`received`, `validated`, and `authorized` are transient states. `completed`, `rejected`, `cancelled`, and `indeterminate` are terminal. A lifecycle rejection (not-ready, leaving, quit, or same-iteration terminal-write priority) is decided after dequeue but before claim, so it is `queued → rejected`; there is no `claimed → lifecycle_rejected` transition. Once claimed, cancellation and lifecycle rejection are illegal. A watchdog must not turn a possibly live operation into terminal `indeterminate`; it records a stall observation while execution remains claimed. `indeterminate` applies when owner execution has ended or the process has otherwise lost the ability to determine whether the operation committed.\\n\\n### B. Response delivery lifecycle\\n\\nThis state machine is per **delivery attempt**, because a completed execution can be replayed to a retrying client.\\n\\n```mermaid\\nstateDiagram-v2\\n    [*] --> pending\\n    pending --> delivered: sendall returns\\n    pending --> failed: definite send error\\n    pending --> unknown: close / shutdown prevents certainty\\n    delivered --> [*]\\n    failed --> [*]\\n    unknown --> [*]\\n```\\n\\n`delivered` means the local socket’s `sendall()` returned; it does not prove that the client application consumed the response. Delivery state never changes execution state and never triggers execution again.\\n\\n### C. Journal accounting lifecycle\\n\\nThe journal is an event stream describing transitions in the execution and delivery records, not a replacement for those records.\\n\\n```mermaid\\nstateDiagram-v2\\n    [*] --> request_received\\n    request_received --> request_validated\\n    request_received --> transport_rejected\\n    request_validated --> request_authorized\\n    request_validated --> transport_rejected\\n    request_authorized --> queue_inserted\\n    queue_inserted --> request_claimed\\n    queue_inserted --> lifecycle_rejected\\n    queue_inserted --> preclaim_cancelled\\n    request_claimed --> execution_completed\\n    request_claimed --> execution_indeterminate\\n    execution_completed --> response_pending\\n    lifecycle_rejected --> response_pending\\n    preclaim_cancelled --> response_pending\\n    response_pending --> response_delivered\\n    response_pending --> response_delivery_failed\\n    response_pending --> response_delivery_unknown\\n```\\n\\n## 3. Transition tables with lock/thread ownership\\n\\n### Execution transitions\\n\\n| Source → destination | Trigger | Responsible thread | Ownership / synchronization |\\n|---|---|---|---|\\n| Start → `received` | Complete frame received | Socket worker | Connection-local; no controller access |\\n| `received` → `validated` | `parse_request()` succeeds | Socket worker | Protocol validation only |\\n| `received`/`validated` → `rejected` | Parse, peer-authentication, schema, or admission failure | Socket worker | Admission lock if the request ID is known |\\n| `validated` → `authorized` | Same-UID authorization succeeds | Socket worker | Dedup/admission lock for identity registration |\\n| `authorized` → `queued` | Dedup record created and item inserted | Socket worker | Admission lock plus request state lock for ordered accounting |\\n| `queued` → `rejected` | Owner-loop lifecycle precondition fails before claim | Event-loop thread | Admission lock; per-request state lock; no controller call |\\n| `queued` → `claimed` | Lifecycle checks pass and owner loop wins claim | Event-loop thread | Admission lock, then per-request state lock; same state lock as cancellation |\\n| `queued` → `cancelled` | Timeout or shutdown wins cancellation | Socket worker or shutdown caller | Per-request state lock; cannot win after claim |\\n| `claimed` → `completed` | Owner loop captures controller outcome | Event-loop thread | Per-request state lock; one terminal transition |\\n| `claimed` → `indeterminate` | Owner execution ends without a knowable commit result | Event-loop thread / process recovery accounting | Per-request state lock; never used as a timeout cancellation |\\n| Terminal → terminal | Duplicate completion/cancel attempt | Any caller | Rejected as an illegal transition; no second terminal event |\\n\\nThe present `QueuedRequest` has states `queued`, `claimed`, `cancelled`, and `complete`; its lock makes claim and cancellation mutually exclusive ([`server.py:15–44`](../compainion_control/server.py#L15-L44)). It does not represent `received`, `authorized`, `rejected`, or `indeterminate` as a complete request lifecycle.\\n\\n### Delivery transitions\\n\\n| Source → destination | Trigger | Responsible thread | Ownership / synchronization |\\n|---|---|---|---|\\n| Start → `pending` | Response is available for a connection | Socket worker | New delivery-attempt record |\\n| `pending` → `delivered` | `sendall()` returns | Socket worker | Per-delivery lock or compare-and-set |\\n| `pending` → `failed` | Definite send exception | Socket worker | Per-delivery lock or compare-and-set |\\n| `pending` → `unknown` | Shutdown/disconnect races response write | Worker/shutdown coordination | Exactly one terminal delivery transition |\\n\\n### Journal transitions\\n\\nJournal append is performed by the thread that owns the underlying event, but it must not change that event’s execution classification if append fails. Controller events originate on the owner loop; transport and delivery events originate on the socket worker; shutdown cancellation is recorded by the thread that wins cancellation.\\n\\nThe current `EventJournal.append()` validates/copies details and appends under its own lock ([`journal.py:19–34`](../compainion_control/journal.py#L19-L34)). It has no vocabulary or terminal-cardinality enforcement.\\n\\n## 4. Shutdown synchronization design\\n\\n### Current lock and sequence\\n\\n`stop()` sets `_stop`, cancels `_active_item`, releases `_active_lock`, then drains the queue and later closes the listener and joins the worker ([`server.py:110–146`](../compainion_control/server.py#L110-L146)). `_serve()` only holds `_active_lock` around the queue insertion and active-item assignment ([`server.py:189–195`](../compainion_control/server.py#L189-L195)); it does not check `_stop` in that critical section. Consequently, queue draining and insertion do not share a boundary. The worker also clears active references under `_active_lock` in its `finally` block ([`server.py:230–235`](../compainion_control/server.py#L230-L235)).\\n\\n### Proposed exact boundary\\n\\nIntroduce an **admission lock** and an `accepting` boolean. The lock protects `accepting`, dedup lookup/creation, queue insertion/removal, active-item registration, and the shutdown queue-cancellation boundary. Every queue operation under this lock is nonblocking: producers use `put_nowait()` and consumers/drainers use `get_nowait()`. Handle `queue.Full` and `queue.Empty` explicitly; never call blocking `put()`, `get()`, or `join()` while holding this lock.\\n\\n**Worker admission critical section:**\\n\\n1. Acquire admission lock.\\n2. If `accepting` is false, reject with a correlated lifecycle event and do not enqueue.\\n3. Resolve the request ID in the dedup table. Existing same-fingerprint requests are replayed or reported in progress; conflicts are rejected.\\n4. For a new request, reserve its dedup record, call `put_nowait(item)`, and record insertion before releasing the boundary that permits the event loop to claim it. On `queue.Full`, retain the ID’s terminal rejected dedup record and do not leave a phantom queued entry; a same-ID retry replays that rejection rather than trying execution again.\\n5. Release admission lock.\\n\\n**Event-loop claim critical section:**\\n\\n1. Acquire the admission lock.\\n2. If admission is closed, do not dequeue; shutdown owns draining queued work.\\n3. Otherwise call `get_nowait()`. If it raises `queue.Empty`, release the lock and return without work.\\n4. While still holding admission lock, evaluate owner-loop lifecycle predicates (`ready`, `leaving`, `controls.quit`, and terminal-input precedence). If one fails, transition the dequeued item `queued → rejected` under its request state lock, record the lifecycle outcome, and do not call the adapter.\\n5. If lifecycle checks pass, call `item.claim()` under the request state lock while still holding admission lock. Then release admission lock before adapter/controller execution.\\n\\nThis prevents the event loop from dequeuing an item just before shutdown and then claiming it after shutdown’s drain. Lifecycle checks are explicitly before claim, so they cannot produce a claimed request that is later called a lifecycle rejection.\\n\\n**Shutdown critical section:**\\n\\n1. Acquire admission lock.\\n2. Set `accepting = false`.\\n3. Repeatedly call `get_nowait()` until `queue.Empty`. For each returned item call `cancel_if_queued()` under its request state lock. If cancellation wins, record `queued → cancelled`; an item already claimed cannot be in the queue under the prescribed event-loop critical section.\\n4. Capture active connection/listener references; do not wait or perform blocking I/O while holding the lock.\\n5. Release admission lock.\\n6. Close captured sockets, then join the transport worker outside every lock.\\n\\nThis creates the required race outcome: enqueue wins first and the item is subsequently either claimed or cancelled; shutdown wins first and enqueue is rejected. No request is inserted after the cancellation boundary.\\n\\n**Lock order:** worker admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admission lock, then request state lock, then (only for short in-memory appends) journal lock. No path holding a request state or journal lock may acquire admission lock. Queue operations are strictly `put_nowait()`/`get_nowait()` under the admission lock. Do not perform socket I/O, wait for an event, or join threads while holding admission lock. If journaling later becomes slow or durable, use a reservation/commit mechanism rather than weakening event order.\\n\\n### Disconnect before claim\\n\\nThe first implementation does **not** cancel a queued request merely because its client disconnects. The server does not monitor the client read side after receiving the complete request; while it waits for the event-loop item, it waits on `item.done` and `_stop` rather than polling for peer closure ([`server.py:202–221`](../compainion_control/server.py#L202-L221)). Therefore it cannot reliably distinguish an early disconnect from an idle client without adding a read-monitor mechanism. Under this plan, once authorized and queued, the operation proceeds unless queue timeout or shutdown wins cancellation. A later response write records delivery failed/unknown. This policy prevents an unobserved disconnect from silently changing execution. If cancellation-on-disconnect is desired later, it requires an explicit monitor (e.g. a dedicated connection reader or selector observing EOF) and a race test against `claim()`; it is not part of this remediation.\\n\\nThe current `stop()` already avoids holding `_active_lock` across `join()` ([`server.py:137–145`](../compainion_control/server.py#L137-L145)); retain that property.\\n\\n## 5. Claimed-request failure and indeterminate-outcome policy\\n\\n### `Exception` during adapter execution\\n\\nClassify based on commit knowledge. A failure before setter invocation/commit can be recorded as a completed controller rejection or pre-commit execution failure. A failure after a known setter commit must preserve the accepted outcome. Do not treat every exception as `internal_controller_error` rejection, as the current catch does ([`psms_ffxi_control_v1.py:1137–1146`](../psms_ffxi_control_v1.py#L1137-L1146)).\\n\\n### `BaseException` during execution\\n\\nUse an owner-loop `try`/`except`/`finally` boundary. Before re-raising a fatal `BaseException`, first construct/capture an immutable outcome and call the request completion transition from that captured outcome. If commit status is known, capture the completed accepted/rejected result; if the fatal exception interrupted work before status can be known, capture `indeterminate`. Then call `item.complete(captured_outcome)` (or equivalent atomic terminal-record completion), attempt best-effort journal accounting, and only after completion re-raise the original fatal exception. Never re-raise first and leave a claimed request without completion. The completion operation must not depend on response encoding or socket I/O.\\n\\n### Response construction fails after setter mutation\\n\\nThe setter’s accepted return is the local mutation commit point. Capture a minimal outcome immediately after that return, before full snapshot, journal detail generation, or JSON encoding. Failures after this capture affect reporting/delivery only; they cannot change execution to rejected. If a setter might mutate and then rais"
+          ]
+        },
+        "create_time": 1797755312.219583,
+        "end_turn": null,
+        "id": "0673bf12-15cd-4f3d-855f-90f9454c6ae0",
+        "metadata": {
+          "can_save": false,
+          "citation_metadata": {
+            "__connector_id": "connector_76869538009648d5b282a4bb21c3d157",
+            "created_at": null,
+            "id": "160d3871-743c-460f-9ffe-9b1b2fec15eb",
+            "last_modified_at": null,
+            "title": "control-contract-phase-2-remediation-plan.md",
+            "url": "https://github.com/blAIneaidotme/compAInion-game_substrate/blob/review/control-contract-phase-2/docs/control-contract-phase-2-remediation-plan.md"
+          },
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "invoked_plugin": {},
+          "invoked_resource": {
+            "app_name": "GitHub",
+            "publish_status": "published",
+            "resource_uri": "/connector_76869538009648d5b282a4bb21c3d157/link_6a6e7ba6fadc819195a733216e6702a8/fetch_file"
+          },
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "parent_id": "485d67f3-4756-4ac9-a2d5-8b9ecdf94884",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_title": "Fetching GitHub Remediation Plan",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755330.088787,
+        "weight": 1
+      },
+      "parent": "485d67f3-4756-4ac9-a2d5-8b9ecdf94884"
+    },
+    "06acdeda-c2cd-434f-80f7-a4f17baed606": {
+      "children": [
+        "39f9d45b-a79d-45fe-b69a-e716a6cec745"
+      ],
+      "id": "06acdeda-c2cd-434f-80f7-a4f17baed606",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "ae9e1dc0-755a-48db-a21f-10972f144bf5",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Fetched GitHub remediation plan"
+            }
+          ]
+        },
+        "create_time": 1797755320.38474,
+        "end_turn": false,
+        "id": "06acdeda-c2cd-434f-80f7-a4f17baed606",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "hide_inline_actions": true,
+          "inline_cot_expandable_content": {
+            "source_message_ids": [
+              "cfdf2807-dba5-4f31-8a8f-773fe0b546a9"
+            ]
+          },
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "bc270668-14c6-4a78-b785-03934a36b4df",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_status": "is_reasoning",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "/images/ecosystem/apps/github/icon.png"
+          ],
+          "tool_summary_type": "github",
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755320.38474,
+        "weight": 1
+      },
+      "parent": "bc270668-14c6-4a78-b785-03934a36b4df"
+    },
+    "11c08a51-4959-4d9c-a535-8eeb1dad3f79": {
+      "children": [
+        "fa0ba21e-3e08-471b-b9d6-082dbc1a642e"
+      ],
+      "id": "11c08a51-4959-4d9c-a535-8eeb1dad3f79",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797756430.574562,
+        "end_turn": false,
+        "id": "11c08a51-4959-4d9c-a535-8eeb1dad3f79",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "26b168e3-b355-48df-ba7f-bfa663a40f86",
+          "reasoning_end_time": 1797756430.5669293,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797756428.415959,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "b47c2fb1-ca4f-4aec-9192-83b0da19ff9e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c",
+          "turn_id": "4cae07d2-76c2-4ef6-b719-6ac8c6ce0505",
+          "working_turn_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756430.574562,
+        "weight": 1
+      },
+      "parent": "7f8d0163-7c05-452d-81b5-5d1066a3970e"
+    },
+    "1432ea22-7da4-43bb-98f8-ead566d9c07e": {
+      "children": [
+        "631c8942-6294-4b02-872b-c9c4155f6351"
+      ],
+      "id": "1432ea22-7da4-43bb-98f8-ead566d9c07e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Updated only docs/control-contract-phase-2-remediation-plan.md. `git diff --check` is clean. The revision remains **uncommitted and unpushed**; no tests were run, and no source or test files were modified.\n\n\n\nSections changed:\n\n- **§4:** Added the 4,096-entry dedup default and admission-failure consistency rules; defined process-local audit-health state and its same-UID `status` visibility; specified the event-loop heartbeat source, update point, observation cadence, and diagnostic-only 10-second stall threshold.\n- **§6:** Defined the configurable dedup bounds and fail-closed capacity behavior; explicitly made the expanded response a breaking protocol v2 change; separated ingress disposition from the original execution record in duplicate and conflict responses.\n- **§9:** Added tests for capacity bounds, protocol compatibility, audit-health visibility, heartbeat behavior, and journal failure during admission.\n- **§10:** Updated the implementation stages to include the v2 envelope, audit health, capacity policy, and heartbeat.\n- **§12:** Corrected the commit/push statement to say the prior revision was pushed and this revision remains uncommitted and unpushed.\n\nRemaining review decisions are operational: when v1 clients must migrate to v2, and whether disconnect-triggered cancellation should ever be added. The plan explicitly excludes that cancellation for now."
+          ]
+        },
+        "create_time": 1797755957.701,
+        "end_turn": null,
+        "id": "1432ea22-7da4-43bb-98f8-ead566d9c07e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "749f2a6a-ec15-4f1d-8585-0f5362f2b046",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb",
+          "turn_id": "82959941-225f-5a45-80bc-5e519bd9603b",
+          "working_turn_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755975.281031,
+        "weight": 1
+      },
+      "parent": "2581651c-b3d1-4b2f-9993-75776a2d1a16"
+    },
+    "1cbed96e-b808-42e6-baa9-72734a7a904d": {
+      "children": [
+        "ebd739ff-6e23-4feb-8581-51cccf2ca303"
+      ],
+      "id": "1cbed96e-b808-42e6-baa9-72734a7a904d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Executed the requested `git diff --no-ext-diff --unified=5 -- docs/control-contract-phase-2-remediation-plan.md` command."
+          ]
+        },
+        "create_time": 1797756039.36,
+        "end_turn": null,
+        "id": "1cbed96e-b808-42e6-baa9-72734a7a904d",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "495e460c-b396-4f1d-ba78-2c99fcd3c363",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "b856ec46-0a60-414e-83bb-bbcede166eba",
+          "turn_id": "a8d3c60f-c0a4-5987-9b23-d4a27bab56f5",
+          "working_turn_id": "b856ec46-0a60-414e-83bb-bbcede166eba"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756060.695139,
+        "weight": 1
+      },
+      "parent": "c5c30412-ea8c-4daa-9477-f803e1596378"
+    },
+    "2581651c-b3d1-4b2f-9993-75776a2d1a16": {
+      "children": [
+        "1432ea22-7da4-43bb-98f8-ead566d9c07e"
+      ],
+      "id": "2581651c-b3d1-4b2f-9993-75776a2d1a16",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The revision summary addresses all seven outstanding findings. The design is converging, and I agree with the direction of the changes.\n\nTwo distinctions matter before final approval:\n\n- **Protocol v2 migration:** This is an operational deployment decision, not a reason to retain an ambiguous v1 contract. The design should establish v2 as the required contract for the revised server and document that existing v1 clients must migrate before using it.\n- **Disconnect-triggered cancellation:** Keep it excluded. It is a separate future capability requiring connection monitoring and another race analysis, not a blocker for this remediation.\n\nI want to verify the actual wording of the revised sections before approving the plan. In particular, the 4,096-entry limit, admission failure atomicity, audit-health visibility, and heartbeat semantics need to be precise.\n\n**Next Codex command:**\n\n```bash\ngit diff -- docs/control-contract-phase-2-remediation-plan.md\n```\n\nHave Codex provide the complete diff without committing or pushing anything.\n\nSend me that diff. I'll perform the final design review against the original findings and the revised requirements. No implementation authorization yet."
+          ]
+        },
+        "create_time": 1797755627.368636,
+        "end_turn": true,
+        "id": "2581651c-b3d1-4b2f-9993-75776a2d1a16",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "g2sobe",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff -- docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 970,
+              "matched_text": "```bash\ngit diff -- docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 897,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "fd9c1ef3-3718-5045-9727-0f9e0efab1aa": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]))),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"])),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The revision summary addresses all seven outstanding findings. The design is converging, and I agree with the direction of the changes.",
+              "1": "Two distinctions matter before final approval:",
+              "2": "Protocol v2 migration:",
+              "3": " This is an operational deployment decision, not a reason to retain an ambiguous v1 contract. The design should establish v2 as the required contract for the revised server and document that existing v1 clients must migrate before using it.",
+              "4": "Disconnect-triggered cancellation:",
+              "5": " Keep it excluded. It is a separate future capability requiring connection monitoring and another race analysis, not a blocker for this remediation.",
+              "6": "I want to verify the actual wording of the revised sections before approving the plan. In particular, the 4,096-entry limit, admission failure atomicity, audit-health visibility, and heartbeat semantics need to be precise.",
+              "7": "Next Codex command:",
+              "8": "fd9c1ef3-3718-5045-9727-0f9e0efab1aa",
+              "9": null,
+              "10": "Have Codex provide the complete diff without committing or pushing anything.",
+              "11": "Send me that diff. I'll perform the final design review against the original findings and the revised requirements. No implementation authorization yet."
+            },
+            "fallbackMarkdown": "The revision summary addresses all seven outstanding findings. The design is converging, and I agree with the direction of the changes.\n\nTwo distinctions matter before final approval\\:\n\n- **Protocol v2 migration\\:** This is an operational deployment decision, not a reason to retain an ambiguous v1 contract. The design should establish v2 as the required contract for the revised server and document that existing v1 clients must migrate before using it.\n- **Disconnect-triggered cancellation\\:** Keep it excluded. It is a separate future capability requiring connection monitoring and another race analysis, not a blocker for this remediation.\n\nI want to verify the actual wording of the revised sections before approving the plan. In particular, the 4,096-entry limit, admission failure atomicity, audit-health visibility, and heartbeat semantics need to be precise.\n\n**Next Codex command\\:**\n\n```bash\ngit diff -- docs/control-contract-phase-2-remediation-plan.md\n```\n\nHave Codex provide the complete diff without committing or pushing anything.\n\nSend me that diff. I'll perform the final design review against the original findings and the revised requirements. No implementation authorization yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f932bb16-251c-43a2-961e-301e0b834e6d",
+          "request_id": "dca192cd-38d3-40fc-a1e3-49b00e991f2a",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "491dd176-e2c5-45db-acf1-6e658dbb96de",
+          "turn_id": "7b9889c5-3fa5-4355-abd8-e4eda8580f9d",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "491dd176-e2c5-45db-acf1-6e658dbb96de"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755647.125583,
+        "weight": 1
+      },
+      "parent": "f932bb16-251c-43a2-961e-301e0b834e6d"
+    },
+    "39f9d45b-a79d-45fe-b69a-e716a6cec745": {
+      "children": [
+        "d073adf1-f260-46cf-b404-a4b78af85a12"
+      ],
+      "id": "39f9d45b-a79d-45fe-b69a-e716a6cec745",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 9s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797755320.391781,
+        "end_turn": false,
+        "id": "39f9d45b-a79d-45fe-b69a-e716a6cec745",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 9,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "06acdeda-c2cd-434f-80f7-a4f17baed606",
+          "reasoning_end_time": 1797755320.375794,
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755320.391781,
+        "weight": 1
+      },
+      "parent": "06acdeda-c2cd-434f-80f7-a4f17baed606"
+    },
+    "3ff240fc-9883-4fbe-840c-599648f0ea1c": {
+      "children": [
+        "b9fa9abd-6767-4825-a2e1-f5835c706bca"
+      ],
+      "id": "3ff240fc-9883-4fbe-840c-599648f0ea1c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "2be09c48-bf52-4d2e-b7dc-342f26cc535a",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m checking atomic state transitions, exception handling, and lock ordering. The main concern is whether failures during reservation, insertion, or finalization can leave inconsistent state, especially if cleanup or journaling itself raises a fatal exception.",
+              "finished": true,
+              "summary": "Reviewing the excerpt"
+            },
+            {
+              "chunks": [],
+              "content": "I’m spotting a subtle race: a fatal interruption could occur after queue insertion but before the insertion marker updates, causing the record to be rejected while work remains queued. The design needs reconciliation that verifies actual queue membership before finalizing state.",
+              "finished": true,
+              "summary": "Identifying atomicity risk"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Reviewed excerpt and identified atomicity risk"
+            }
+          ]
+        },
+        "create_time": 1797756183.448316,
+        "end_turn": false,
+        "id": "3ff240fc-9883-4fbe-840c-599648f0ea1c",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2be09c48-bf52-4d2e-b7dc-342f26cc535a",
+          "reasoning_group_id": "cefe0755-46e8-47fe-a8fa-3bb89e437dd4",
+          "reasoning_start_time": 1797756180.7452624,
+          "reasoning_status": "is_reasoning",
+          "request_id": "7f49316a-71cb-4ec6-9968-2c84f9cec486",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "fa5bf71b-bc27-4944-8995-532525f30142",
+          "turn_id": "74e63a1a-07ea-41c0-8427-65474a600765",
+          "working_turn_id": "fa5bf71b-bc27-4944-8995-532525f30142"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756187.750654,
+        "weight": 1
+      },
+      "parent": "797121a0-acb7-42e2-9221-5b168e6b61c7"
+    },
+    "475821cc-6675-4c97-8db8-b5fb8317885f": {
+      "children": [
+        "ab8b7da0-16c2-46eb-ac66-394e8178e83e"
+      ],
+      "id": "475821cc-6675-4c97-8db8-b5fb8317885f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "That's fine. We can work around the output limit. No need to fight the terminal.\n\nHave Codex run these **one at a time**, and paste each result.\n\n**1. Deduplication and protocol contract (§6)**\n\n```bash\nsed -n '260,390p' docs/control-contract-phase-2-remediation-plan.md\n```\n\n**2. Audit health and heartbeat (§4)**\n\n```bash\ngrep -n -A45 -B8 -E 'audit.health|heartbeat|stall threshold|4,096|4096' docs/control-contract-phase-2-remediation-plan.md\n```\n\n**3. Tests and implementation stages (§9–10)**\n\n```bash\nsed -n '430,570p' docs/control-contract-phase-2-remediation-plan.md\n```\n\nIf a command produces more output than the terminal displays, split its line range in half.\n\nOne correction to my earlier review: the admission `BaseException` concern needs to be resolved explicitly, but we should not assume it is a defect until we see the complete proposed recovery logic.\n\nWe'll keep the document uncommitted and unpushed until the review is finished."
+          ]
+        },
+        "create_time": 1797756289.062426,
+        "end_turn": true,
+        "id": "475821cc-6675-4c97-8db8-b5fb8317885f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "hsh20f",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "ton0cf",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "jauuwn",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '260,390p' docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 275,
+              "matched_text": "```bash\nsed -n '260,390p' docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 196,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -n -A45 -B8 -E 'audit.health|heartbeat|stall threshold|4,096|4096' docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 451,
+              "matched_text": "```bash\ngrep -n -A45 -B8 -E 'audit.health|heartbeat|stall threshold|4,096|4096' docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 318,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '430,570p' docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 581,
+              "matched_text": "```bash\nsed -n '430,570p' docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 502,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "13acebd9-614a-5a96-a57e-38399d02375d": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "95861465-3f2b-53a8-88b1-f7cc56bb2c89": {
+                "isStreaming": false,
+                "refIndex": 2,
+                "status": "resolved"
+              },
+              "c6542cb5-c333-5d97-a536-c494b1093582": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"4\"])),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"])),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"10\"])),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:2\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:2\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:2\"},__dilConstants[\"12\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"]),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "That's fine. We can work around the output limit. No need to fight the terminal.",
+              "1": "Have Codex run these ",
+              "2": "one at a time",
+              "3": ", and paste each result.",
+              "4": "1. Deduplication and protocol contract (§6)",
+              "5": "c6542cb5-c333-5d97-a536-c494b1093582",
+              "6": null,
+              "7": "2. Audit health and heartbeat (§4)",
+              "8": "13acebd9-614a-5a96-a57e-38399d02375d",
+              "9": null,
+              "10": "3. Tests and implementation stages (§9–10)",
+              "11": "95861465-3f2b-53a8-88b1-f7cc56bb2c89",
+              "12": null,
+              "13": "If a command produces more output than the terminal displays, split its line range in half.",
+              "14": "One correction to my earlier review: the admission ",
+              "15": "BaseException",
+              "16": " concern needs to be resolved explicitly, but we should not assume it is a defect until we see the complete proposed recovery logic.",
+              "17": "We'll keep the document uncommitted and unpushed until the review is finished."
+            },
+            "fallbackMarkdown": "That's fine. We can work around the output limit. No need to fight the terminal.\n\nHave Codex run these **one at a time**, and paste each result.\n\n**1\\. Deduplication and protocol contract (§6)**\n\n```bash\nsed -n '260,390p' docs/control-contract-phase-2-remediation-plan.md\n```\n\n**2\\. Audit health and heartbeat (§4)**\n\n```bash\ngrep -n -A45 -B8 -E 'audit.health|heartbeat|stall threshold|4,096|4096' docs/control-contract-phase-2-remediation-plan.md\n```\n\n**3\\. Tests and implementation stages (§9–10)**\n\n```bash\nsed -n '430,570p' docs/control-contract-phase-2-remediation-plan.md\n```\n\nIf a command produces more output than the terminal displays, split its line range in half.\n\nOne correction to my earlier review: the admission `BaseException` concern needs to be resolved explicitly, but we should not assume it is a defect until we see the complete proposed recovery logic.\n\nWe'll keep the document uncommitted and unpushed until the review is finished.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4bc6e8c4-0816-4baf-9413-e92886282ea7",
+          "request_id": "f266b9e0-4165-483f-892d-a27388f1f550",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "c4b202cc-6d6b-4b66-9ee1-b6276c386b2c",
+          "turn_id": "2a099859-3458-4244-80e2-6c6ed90c78df",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "c4b202cc-6d6b-4b66-9ee1-b6276c386b2c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756307.899299,
+        "weight": 1
+      },
+      "parent": "d1e27ea6-ee89-4da4-8b02-404564b98f40"
+    },
+    "485d67f3-4756-4ac9-a2d5-8b9ecdf94884": {
+      "children": [
+        "0673bf12-15cd-4f3d-855f-90f9454c6ae0"
+      ],
+      "id": "485d67f3-4756-4ac9-a2d5-8b9ecdf94884",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": "api_tool.call_tool",
+          "role": "tool"
+        },
+        "channel": "commentary",
+        "content": {
+          "content_type": "code",
+          "language": "json",
+          "response_format_name": null,
+          "text": ""
+        },
+        "create_time": 1797755312.109186,
+        "end_turn": null,
+        "id": "485d67f3-4756-4ac9-a2d5-8b9ecdf94884",
+        "metadata": {
+          "can_save": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "invoked_plugin": {},
+          "invoked_resource": {
+            "app_name": "GitHub",
+            "publish_status": "published",
+            "resource_uri": "/connector_76869538009648d5b282a4bb21c3d157/link_6a6e7ba6fadc819195a733216e6702a8/fetch_file"
+          },
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "parent_id": "df777e75-53ee-4e80-9759-ebfab1fea43e",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_title": "Fetching GitHub Remediation Plan",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755330.016076,
+        "weight": 1
+      },
+      "parent": "cfdf2807-dba5-4f31-8a8f-773fe0b546a9"
+    },
+    "4eeb575b-33f6-4ebc-abef-324b2db2d118": {
+      "children": [
+        "f8fbf363-221a-440f-8053-4b40f8ae0004"
+      ],
+      "id": "4eeb575b-33f6-4ebc-abef-324b2db2d118",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Give Codex this instruction:\n\n```text\nPush the revised Phase 2 remediation plan for remote review.\n\n1. Inspect current Git status, branch, and upstream.\n2. Confirm the only intended change is:\n   docs/control-contract-phase-2-remediation-plan.md\n3. Do not discard, reset, stash, or overwrite any work.\n4. Commit only that documentation file.\n5. Push the commit to the existing branch:\n   review/control-contract-phase-2\n6. Do not merge into main or push main.\n7. Do not include unrelated staged, unstaged, or untracked files.\n8. Verify the remote branch points to the new commit.\n\nDo not modify the plan or implementation during this operation.\nDo not run tests.\nDo not contact, inspect, or interact with any live companion or game process.\n\nReport:\n- Commit SHA\n- Branch\n- Files committed\n- Push result\n- Remote verification result\n```\n\nOnce Codex reports success, send me the commit SHA. I’ll review the updated plan directly from GitHub."
+          ]
+        },
+        "create_time": 1797755238.878114,
+        "end_turn": true,
+        "id": "4eeb575b-33f6-4ebc-abef-324b2db2d118",
+        "metadata": {
+          "branching_from_conversation_id": "6b278d90-bda8-83e8-8d8f-450fa19121e1",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "FFXI Architecture Context (8)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "rpchl2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "Push the revised Phase 2 remediation plan for remote review.\n\n1. Inspect current Git status, branch, and upstream.\n2. Confirm the only intended change is:\n   docs/control-contract-phase-2-remediation-plan.md\n3. Do not discard, reset, stash, or overwrite any work.\n4. Commit only that documentation file.\n5. Push the commit to the existing branch:\n   review/control-contract-phase-2\n6. Do not merge into main or push main.\n7. Do not include unrelated staged, unstaged, or untracked files.\n8. Verify the remote branch points to the new commit.\n\nDo not modify the plan or implementation during this operation.\nDo not run tests.\nDo not contact, inspect, or interact with any live companion or game process.\n\nReport:\n- Commit SHA\n- Branch\n- Files committed\n- Push result\n- Remote verification result",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 837,
+              "matched_text": "```text\nPush the revised Phase 2 remediation plan for remote review.\n\n1. Inspect current Git status, branch, and upstream.\n2. Confirm the only intended change is:\n   docs/control-contract-phase-2-remediation-plan.md\n3. Do not discard, reset, stash, or overwrite any work.\n4. Commit only that documentation file.\n5. Push the commit to the existing branch:\n   review/control-contract-phase-2\n6. Do not merge into main or push main.\n7. Do not include unrelated staged, unstaged, or untracked files.\n8. Verify the remote branch points to the new commit.\n\nDo not modify the plan or implementation during this operation.\nDo not run tests.\nDo not contact, inspect, or interact with any live companion or game process.\n\nReport:\n- Commit SHA\n- Branch\n- Files committed\n- Push result\n- Remote verification result\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 31,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bf76b707-2e7f-5e1a-a60c-6a12915c7d03": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Give Codex this instruction:",
+              "1": "bf76b707-2e7f-5e1a-a60c-6a12915c7d03",
+              "2": null,
+              "3": "Once Codex reports success, send me the commit SHA. I’ll review the updated plan directly from GitHub."
+            },
+            "fallbackMarkdown": "Give Codex this instruction\\:\n\n```text\nPush the revised Phase 2 remediation plan for remote review.\n\n1. Inspect current Git status, branch, and upstream.\n2. Confirm the only intended change is:\n   docs/control-contract-phase-2-remediation-plan.md\n3. Do not discard, reset, stash, or overwrite any work.\n4. Commit only that documentation file.\n5. Push the commit to the existing branch:\n   review/control-contract-phase-2\n6. Do not merge into main or push main.\n7. Do not include unrelated staged, unstaged, or untracked files.\n8. Verify the remote branch points to the new commit.\n\nDo not modify the plan or implementation during this operation.\nDo not run tests.\nDo not contact, inspect, or interact with any live companion or game process.\n\nReport:\n- Commit SHA\n- Branch\n- Files committed\n- Push result\n- Remote verification result\n```\n\nOnce Codex reports success, send me the commit SHA. I’ll review the updated plan directly from GitHub.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "c87f3f92-64aa-46cd-96a4-75db42032e1f",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "c9689498-de57-4689-9a71-7b74030f3a29"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755247.660995,
+        "weight": 1
+      },
+      "parent": "84dc1707-33ca-46a8-b5bd-98c41a0bcdd7"
+    },
+    "5657723e-06d0-4a71-a223-716c19f43551": {
+      "children": [
+        "68f091e4-75a8-46c9-99f4-7e1ad1e8df54"
+      ],
+      "id": "5657723e-06d0-4a71-a223-716c19f43551",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "You're right. I was making this unnecessarily difficult.\n\n**From now on:**\n- One command per response.\n- One command produces a small, targeted output.\n- You paste the result.\n- I review it before giving you the next command.\n- No batches, no command lists, no giant terminal dumps.\n\nWe'll proceed one step at a time."
+          ]
+        },
+        "create_time": 1797756392.905598,
+        "end_turn": true,
+        "id": "5657723e-06d0-4a71-a223-716c19f43551",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"1\"])),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"]))),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "You're right. I was making this unnecessarily difficult.",
+              "1": "From now on:",
+              "2": "One command per response.",
+              "3": "One command produces a small, targeted output.",
+              "4": "You paste the result.",
+              "5": "I review it before giving you the next command.",
+              "6": "No batches, no command lists, no giant terminal dumps.",
+              "7": "We'll proceed one step at a time."
+            },
+            "fallbackMarkdown": "You're right. I was making this unnecessarily difficult.\n\n**From now on\\:**\n\n- One command per response.\n- One command produces a small, targeted output.\n- You paste the result.\n- I review it before giving you the next command.\n- No batches, no command lists, no giant terminal dumps.\n\nWe'll proceed one step at a time.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "20376f5d-969a-49d8-8902-c1d8cfcaf315",
+          "request_id": "68561060-5966-42d1-b963-46d68edefe6e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "1ef306c9-c967-4406-89e0-1f2e4d45cbee",
+          "turn_id": "ffb56f38-5122-470e-9d04-2ab9cc3aea21",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "1ef306c9-c967-4406-89e0-1f2e4d45cbee"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756420.835064,
+        "weight": 1
+      },
+      "parent": "bdd43c10-b79e-4d48-8004-32e78792c58e"
+    },
+    "56fe9ed1-8e0f-4b3d-ae24-cbd8963d76d3": {
+      "children": [
+        "f932bb16-251c-43a2-961e-301e0b834e6d"
+      ],
+      "id": "56fe9ed1-8e0f-4b3d-ae24-cbd8963d76d3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Updated only docs/control-contract-phase-2-remediation-plan.md. `git diff --check` is clean. The revision remains **uncommitted and unpushed**; no tests were run, and no source or test files were modified.\n\n\n\nSections changed:\n\n- **§4:** Added the 4,096-entry dedup default and admission-failure consistency rules; defined process-local audit-health state and its same-UID `status` visibility; specified the event-loop heartbeat source, update point, observation cadence, and diagnostic-only 10-second stall threshold.\n- **§6:** Defined the configurable dedup bounds and fail-closed capacity behavior; explicitly made the expanded response a breaking protocol v2 change; separated ingress disposition from the original execution record in duplicate and conflict responses.\n- **§9:** Added tests for capacity bounds, protocol compatibility, audit-health visibility, heartbeat behavior, and journal failure during admission.\n- **§10:** Updated the implementation stages to include the v2 envelope, audit health, capacity policy, and heartbeat.\n- **§12:** Corrected the commit/push statement to say the prior revision was pushed and this revision remains uncommitted and unpushed.\n\nRemaining review decisions are operational: when v1 clients must migrate to v2, and whether disconnect-triggered cancellation should ever be added. The plan explicitly excludes that cancellation for now."
+          ]
+        },
+        "create_time": 1797755624.391,
+        "end_turn": null,
+        "id": "56fe9ed1-8e0f-4b3d-ae24-cbd8963d76d3",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "dca192cd-38d3-40fc-a1e3-49b00e991f2a",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "491dd176-e2c5-45db-acf1-6e658dbb96de",
+          "turn_id": "cd404cdb-c309-5a0d-846e-c42538bf965a",
+          "working_turn_id": "491dd176-e2c5-45db-acf1-6e658dbb96de"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755647.12621,
+        "weight": 1
+      },
+      "parent": "d073adf1-f260-46cf-b404-a4b78af85a12"
+    },
+    "631c8942-6294-4b02-872b-c9c4155f6351": {
+      "children": [
+        "c5c30412-ea8c-4daa-9477-f803e1596378"
+      ],
+      "id": "631c8942-6294-4b02-872b-c9c4155f6351",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a second",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797755959.125936,
+        "end_turn": false,
+        "id": "631c8942-6294-4b02-872b-c9c4155f6351",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 0,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "053e261f-4e68-4a20-b054-54b1ab42e5e6",
+          "reasoning_end_time": 1797755959.1202266,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797755958.4464636,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "749f2a6a-ec15-4f1d-8585-0f5362f2b046",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb",
+          "turn_id": "37316c78-d8ed-4c04-8d4d-73367cf621a0",
+          "working_turn_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755959.125936,
+        "weight": 1
+      },
+      "parent": "1432ea22-7da4-43bb-98f8-ead566d9c07e"
+    },
+    "667aea83-a09c-44e3-a2ca-1333c0285394": {
+      "children": [
+        "d1e27ea6-ee89-4da4-8b02-404564b98f40"
+      ],
+      "id": "667aea83-a09c-44e3-a2ca-1333c0285394",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The visible portion improves the admission design, particularly by making journal failure observational rather than transactional. The queue insertion and dedup record are now explicitly treated as one admission commit protected from event-loop and shutdown races.\n\nThere is, however, one important edge case still to resolve.\n\n**The fatal-exception recovery guarantee is not yet proven.** A `BaseException` could occur after `put_nowait(item)` has inserted the item but before the worker records that insertion succeeded in its local state. The `finally` path could then classify the request as rejected even though it remains in the queue. That would create an executable item whose dedup record says terminal rejected.\n\nThe plan needs a precise reconciliation mechanism for that interruption window—not merely a statement that `finally` will leave the state coherent. This is especially important because the design explicitly promises accounting before fatal exceptions propagate.\n\nPlease paste the remainder of the diff. The excerpt ends partway through §4, so I cannot yet assess the protocol v2 envelope, dedup bounds, audit-health interface, heartbeat, or final test and implementation stages.\n\nI'll review the remaining sections and then give you one consolidated list of required corrections—or final Phase 2 approval if the contract holds. Keep it uncommitted and unpushed."
+          ]
+        },
+        "create_time": 1797756186.327062,
+        "end_turn": true,
+        "id": "667aea83-a09c-44e3-a2ca-1333c0285394",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The visible portion improves the admission design, particularly by making journal failure observational rather than transactional. The queue insertion and dedup record are now explicitly treated as one admission commit protected from event-loop and shutdown races.",
+              "1": "There is, however, one important edge case still to resolve.",
+              "2": "The fatal-exception recovery guarantee is not yet proven.",
+              "3": " A ",
+              "4": "BaseException",
+              "5": " could occur after ",
+              "6": "put_nowait(item)",
+              "7": " has inserted the item but before the worker records that insertion succeeded in its local state. The ",
+              "8": "finally",
+              "9": " path could then classify the request as rejected even though it remains in the queue. That would create an executable item whose dedup record says terminal rejected.",
+              "10": "The plan needs a precise reconciliation mechanism for that interruption window—not merely a statement that ",
+              "11": "finally",
+              "12": " will leave the state coherent. This is especially important because the design explicitly promises accounting before fatal exceptions propagate.",
+              "13": "Please paste the remainder of the diff. The excerpt ends partway through §4, so I cannot yet assess the protocol v2 envelope, dedup bounds, audit-health interface, heartbeat, or final test and implementation stages.",
+              "14": "I'll review the remaining sections and then give you one consolidated list of required corrections—or final Phase 2 approval if the contract holds. Keep it uncommitted and unpushed."
+            },
+            "fallbackMarkdown": "The visible portion improves the admission design, particularly by making journal failure observational rather than transactional. The queue insertion and dedup record are now explicitly treated as one admission commit protected from event-loop and shutdown races.\n\nThere is, however, one important edge case still to resolve.\n\n**The fatal-exception recovery guarantee is not yet proven.** A `BaseException` could occur after `put_nowait(item)` has inserted the item but before the worker records that insertion succeeded in its local state. The `finally` path could then classify the request as rejected even though it remains in the queue. That would create an executable item whose dedup record says terminal rejected.\n\nThe plan needs a precise reconciliation mechanism for that interruption window—not merely a statement that `finally` will leave the state coherent. This is especially important because the design explicitly promises accounting before fatal exceptions propagate.\n\nPlease paste the remainder of the diff. The excerpt ends partway through §4, so I cannot yet assess the protocol v2 envelope, dedup bounds, audit-health interface, heartbeat, or final test and implementation stages.\n\nI'll review the remaining sections and then give you one consolidated list of required corrections—or final Phase 2 approval if the contract holds. Keep it uncommitted and unpushed.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d28a3a9f-1cd9-44fe-b85a-e988d124d98f",
+          "request_id": "7f49316a-71cb-4ec6-9968-2c84f9cec486",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fa5bf71b-bc27-4944-8995-532525f30142",
+          "turn_id": "74e63a1a-07ea-41c0-8427-65474a600765",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "fa5bf71b-bc27-4944-8995-532525f30142"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756189.331864,
+        "weight": 1
+      },
+      "parent": "d28a3a9f-1cd9-44fe-b85a-e988d124d98f"
+    },
+    "68f091e4-75a8-46c9-99f4-7e1ad1e8df54": {
+      "children": [
+        "fbf3b004-d145-4c87-a313-540487623aeb"
+      ],
+      "id": "68f091e4-75a8-46c9-99f4-7e1ad1e8df54",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "NEXT COMMAND"
+          ]
+        },
+        "create_time": 1797756404.635,
+        "end_turn": null,
+        "id": "68f091e4-75a8-46c9-99f4-7e1ad1e8df54",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "c6031a29-1b5c-485b-a20f-379c44bc4a32",
+          "turn_exchange_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0",
+          "turn_id": "3060ff30-8f55-5ea2-accc-757dd624c7cb",
+          "working_turn_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756424.598257,
+        "weight": 1
+      },
+      "parent": "5657723e-06d0-4a71-a223-716c19f43551"
+    },
+    "797121a0-acb7-42e2-9221-5b168e6b61c7": {
+      "children": [
+        "3ff240fc-9883-4fbe-840c-599648f0ea1c"
+      ],
+      "id": "797121a0-acb7-42e2-9221-5b168e6b61c7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "**diff --git a/docs/control-contract-phase-2-remediation-plan.md b/docs/control-contract-phase-2-remediation-plan.md** \\\n**index dba753b..87d8fe7 100644** \\\n**--- a/docs/control-contract-phase-2-remediation-plan.md** \\\n**+++ b/docs/control-contract-phase-2-remediation-plan.md** \\\n@@ -133,11 +133,11 @@ Introduce an \\*\\*admission lock\\*\\* and an \\`accepting\\` boolean. The lock protects \\`a \\\n&#x20;\\*\\*Worker admission critical section:\\*\\* \\\n&#x20; \\\n&#x20;1\\. Acquire admission lock. \\\n&#x20;2\\. If \\`accepting\\` is false, reject with a correlated lifecycle event and do not enqueue. \\\n&#x20;3\\. Resolve the request ID in the dedup table. Existing same-fingerprint requests are replayed or reported in progre\\\nss; conflicts are rejected. \\\n-4. For a new request, reserve its dedup record, call \\`put_nowait(item)\\`, and record insertion before releasing the \\\nboundary that permits the event loop to claim it. On \\`queue.Full\\`, retain the ID’s terminal rejected dedup record an\\\nd do not leave a phantom queued entry; a same-ID retry replays that rejection rather than trying execution again. \\\n+4. For a new request, allocate the execution record and item before insertion. Under the lock, reserve the ID as \\`a\\\ndmitting\\`, then call \\`put_nowait(item)\\`. If \\`queue.Full\\` occurs, change the reservation to terminal rejected (\\`reque\\\nst_queue_full\\`) and retain it; no item was inserted. If insertion succeeds, set the dedup record and item to \\`queued\\\n\\` before the event loop can acquire the lock. Then append \\`queue_inserted\\` through a best-effort wrapper. Ordinary j\\\nournal exceptions increment audit health and are contained; they cannot undo insertion or escape while leaving the r\\\necord \\`admitting\\`. A fatal \\`BaseException\\` must run a \\`finally\\` path that leaves the record/item coherently queued b\\\nefore propagation; the owner loop may still claim and finish the request, while delivery may be lost. A same-ID retr\\\ny replays the recorded queue-full rejection rather than trying execution again. \\\n&#x20;5\\. Release admission lock. \\\n&#x20; \\\n&#x20;\\*\\*Event-loop claim critical section:\\*\\* \\\n&#x20; \\\n&#x20;1\\. Acquire the admission lock. \\\n@@ -157,18 +157,32 @@ This prevents the event loop from dequeuing an item just before shutdown and the \\\n&#x20;5\\. Release admission lock. \\\n&#x20;6\\. Close captured sockets, then join the transport worker outside every lock. \\\n&#x20; \\\n&#x20;This creates the required race outcome: enqueue wins first and the item is subsequently either claimed or cancelled\\\n; shutdown wins first and enqueue is rejected. No request is inserted after the cancellation boundary. \\\n&#x20; \\\n-\\*\\*Lock order:\\*\\* worker admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admission\\\n&#x20;lock, then request state lock, then (only for short in-memory appends) journal lock. No path holding a request stat\\\ne or journal lock may acquire admission lock. Queue operations are strictly \\`put_nowait()\\`/\\`get_nowait()\\` under the \\\nadmission lock. Do not perform socket I/O, wait for an event, or join threads while holding admission lock. If journ\\\naling later becomes slow or durable, use a reservation/commit mechanism rather than weakening event order. \\\n+\\*\\*Lock order:\\*\\* worker admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admission\\\n&#x20;lock → request state lock (when needed) → journal lock (for short in-memory append) → audit-health lock only on app\\\nend failure. No path holding request-state, journal, or audit-health lock may acquire admission lock. Queue operatio\\\nns are strictly \\`put_nowait()\\`/\\`get_nowait()\\` under admission lock. Do not perform socket I/O, wait for an event, or\\\n&#x20;join threads while holding admission lock. If journaling later becomes slow or durable, use a reservation/commit me\\\nchanism rather than weakening event order. \\\n\\+ \\\n+Admission consistency rule: queue insertion and the dedup record’s transition to \\`queued\\` are committed while the e\\\nvent loop and shutdown are excluded by admission lock. A journal append is observational only. Its failure never rol\\\nls back the queue or leaves a dedup entry in \\`admitting\\`; normal exceptions are recorded in audit health and swallow\\\ned by the append wrapper. A fatal exception propagates only after a \\`finally\\` block has left the request either term\\\ninally rejected (if not inserted) or coherently queued (if inserted). The latter remains executable by the owner loo\\\np; if the transport worker then terminates, delivery is unknown, not execution-stranded. \\\n&#x20; \\\n&#x20;\\### Disconnect before claim \\\n&#x20; \\\n&#x20;The first implementation does \\*\\*not\\*\\* cancel a queued request merely because its client disconnects. The server doe\\\ns not monitor the client read side after receiving the complete request; while it waits for the event-loop item, it \\\nwaits on \\`item.done\\` and \\`\\_stop\\` rather than polling for peer closure ([\\`server.py:202–221\\`]\\(../compainion_control/s\\\nerver.py#L202-L221)). Therefore it cannot reliably distinguish an early disconnect from an idle client without addin\\\ng a read-monitor mechanism. Under this plan, once authorized and queued, the operation proceeds unless queue timeout\\\n:\\\n&#x20;\\"
+          ]
+        },
+        "create_time": 1797756180.017,
+        "end_turn": null,
+        "id": "797121a0-acb7-42e2-9221-5b168e6b61c7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7f49316a-71cb-4ec6-9968-2c84f9cec486",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "fa5bf71b-bc27-4944-8995-532525f30142",
+          "turn_id": "d6ce2d81-a00b-5c75-af0a-e9f7b8fb9d30",
+          "working_turn_id": "fa5bf71b-bc27-4944-8995-532525f30142"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756199.252859,
+        "weight": 1
+      },
+      "parent": "ebd739ff-6e23-4feb-8581-51cccf2ca303"
+    },
+    "7f8d0163-7c05-452d-81b5-5d1066a3970e": {
+      "children": [
+        "11c08a51-4959-4d9c-a535-8eeb1dad3f79"
+      ],
+      "id": "7f8d0163-7c05-452d-81b5-5d1066a3970e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "136-2. If \\`accepting\\` is false, reject with a correlated lifecycle event and do not enqueue. \\\n137-3. Resolve the request ID in the dedup table. Existing same-fingerprint requests are replayed or reported in pro\\\ngress; conflicts are rejected. \\\n138:4. For a new request, allocate the execution record and item before insertion. Under the lock, reserve the ID as\\\n&#x20;\\`admitting\\`, then call \\`put_nowait(item)\\`. If \\`queue.Full\\` occurs, change the reservation to terminal rejected (\\`re\\\nquest_queue_full\\`) and retain it; no item was inserted. If insertion succeeds, set the dedup record and item to \\`que\\\nued\\` before the event loop can acquire the lock. Then append \\`queue_inserted\\` through a best-effort wrapper. Ordinar\\\ny journal exceptions increment **audit health** and are contained; they cannot undo insertion or escape while leaving th\\\ne record \\`admitting\\`. A fatal \\`BaseException\\` must run a \\`finally\\` path that leaves the record/item coherently queue\\\nd before propagation; the owner loop may still claim and finish the request, while delivery may be lost. A same-ID r\\\netry replays the recorded queue-full rejection rather than trying execution again. \\\n139-5. Release admission lock. \\\n140- \\\n\\-- \\\n160-This creates the required race outcome: enqueue wins first and the item is subsequently either claimed or cancel\\\nled; shutdown wins first and enqueue is rejected. No request is inserted after the cancellation boundary. \\\n161- \\\n162:\\*\\*Lock order:\\*\\* worker admission, event-loop dequeue/claim, and shutdown acquire locks in the same order: admiss\\\nion lock → request state lock (when needed) → journal lock (for short in-memory append) → **audit-health** lock only on \\\nappend failure. No path holding request-state, journal, or **audit-health** lock may acquire admission lock. Queue opera\\\ntions are strictly \\`put_nowait()\\`/\\`get_nowait()\\` under admission lock. Do not perform socket I/O, wait for an event,\\\n&#x20;or join threads while holding admission lock. If journaling later becomes slow or durable, use a reservation/commit\\\n&#x20;mechanism rather than weakening event order. \\\n163- \\\n164:Admission consistency rule: queue insertion and the dedup record’s transition to \\`queued\\` are committed while th\\\ne event loop and shutdown are excluded by admission lock. A journal append is observational only. Its failure never \\\nrolls back the queue or leaves a dedup entry in \\`admitting\\`; normal exceptions are recorded in **audit health** and swal\\\nlowed by the append wrapper. A fatal exception propagates only after a \\`finally\\` block has left the request either t\\\nerminally rejected (if not inserted) or coherently queued (if inserted). The latter remains executable by the owner \\\nloop; if the transport worker then terminates, delivery is unknown, not execution-stranded. \\\n165- \\\n166-### Disconnect before claim \\\n\\-- \\\n174-Create one process-local \\`AuditHealth\\` record next to the \\`EventJournal\\` and dedup table in \\`visit()\\`, and pass \\\nthe same reference to the control server and FFXI adapter. It is diagnostic state, not a journal event and not contr\\\noller state. Protect it with its own short-held lock. Every journal append goes through one wrapper: on an append ex\\\nception, increment \\`append_failures_total\\`, increment a per-event-type count (using a safe fallback key if the event\\\n&#x20;type is unavailable), and update monotonic/UTC last-failure timestamps plus the exception class name. Do not store \\\nexception text, credentials, or request payloads. Never try to report an append failure by recursively appending to \\\nthe failed journal. The counter itself is best-effort in memory and cannot survive process crash or guarantee increm\\\nent under \\`MemoryError\\`. \\\n175- \\\n176:Authorized same-UID clients can inspect the health snapshot through the existing \\`status\\` read response; add an \\\n\\`**audit_health**\\` object containing the total, per-event-type counts, last failure timestamps/type, and a boolean \\`heal\\\nthy\\` derived from whether the count is zero. This adds fields to the v2 status result, not a new operation. Because \\\nstatus is processed on the owner loop, the view may be delayed while that loop is stalled. An operator with local ac\\\ncess uses the same authenticated socket and status operation; no separate unauthenticated file or shell interface is\\\n&#x20;proposed. \\\n177- \\\n178:### Event-loop **heartbeat** and stall observation \\\n179- \\\n180:Add a process-local **heartbeat** record owned by the visit/event-loop thread. Initialize its monotonic timestamp an\\\nd iteration counter when \\`visit()\\` establishes the loop, before entering the map loop. Update exactly once per compl\\\neted map-loop iteration, immediately after \\`process_control_request()\\` returns and before constructing the next fram\\\ne/sleeping. This update indicates completed loop progress (receive handling, terminal/tick handling when eligible, a\\\nnd one external request decision), not game-server confirmation. Expected cadence is one update per loop cycle: nomi\\\nnally about 250 ms plus UDP response/receive handling. The current receive timeout is six seconds, so the stall thre\\\nshold is \\*\\***10 second**s without a completed-iteration **heartbeat**\\*\\* to avoid treating one normal receive timeout interva\\\nl as a stall. \\\n181- \\\n182:The existing socket worker is the observer: check **heartbeat** age on each listener \\`accept()\\` timeout and every 10\\\n0 ms in the claimed-request wait loop. During request-frame reads, use a 250 ms socket read timeout and retry until \\\na separate 30-second whole-frame deadline so the observer is not blocked for the current 30-second socket timeout. W\\\nhen age first exceeds **10 second**s, append \\`event_loop_stall_observed\\` best-effort and expose \\`stalled: true\\`, age, an\\\nd last **heartbeat** timestamp through \\`status.event_loop_health\\`; emit no repeated stall event until **heartbeat** advances\\\n, then clear the episode. The observer never claims, cancels, completes, retries, or takes controller ownership. Thi\\\ns threshold and cadence are initial constants, not a guarantee that every long network delay is a controller stall; \\\nthe event is explicitly diagnostic only. \\\n183- \\\n184-## 5. Claimed-request failure and indeterminate-outcome policy \\\n\\-- \\\n198-### Event-loop stall or indefinitely stalled operation \\\n199- \\\n200:A watchdog may compare the last owner-loop **heartbeat** with a threshold and append \\`event_loop_stall_observed\\`. It\\\n&#x20;must not take controller ownership, cancel the request, or mutate its execution state. While the owner loop might r\\\nesume and act, keep the execution state claimed/stalled and prevent all retries from executing. Client-facing status\\\n&#x20;can say \\`in_progress\\` or \\`outcome_pending\\`; delivery may independently become unknown. \\\n201- \\\n202-There is no safe bounded cancellation of arbitrary owner-thread work without a cooperative cancellation point an\\\nd proof that no later mutation can happen. If the event loop permanently stalls, the request can remain unresolved f\\\nor the lifetime of that process. That is preferable to false cancellation or duplicate execution. \\\n\\-- \\\n276-2. \\*\\*Mutation/commit:\\*\\* a setter’s \\`accepted=True\\` return marks the local mutation committed. A rejected setter \\\nis pre-commit. If setter semantics cannot establish this, strengthen the setter result contract before relying on it\\\n. \\\n277-3. \\*\\*Outcome capture:\\*\\* immediately save a minimal immutable result: request ID, operation, requested boolean, a\\\nccepted/rejected, reason, and the directly known resulting mode. This capture must not depend on a full snapshot. \\\n278:4. \\*\\*Outcome recording:\\*\\* save the result in the in-memory execution/dedup record before best-effort enrichment.\\\n&#x20;Journal failure raises an **audit-health** condition but cannot rewrite committed success as rejection. \\\n279-5. \\*\\*Response construction:\\*\\* build a response from the captured result. Snapshot enrichment is optional and sep\\\narately represented. Encoding failure cannot trigger controller execution again. \\\n280-6. \\*\\*Delivery:\\*\\* the socket worker handles an independent delivery attempt and outcome. \\\n\\-- \\\n364-| Protocol v1 request after v2 upgrade | Reject as unsupported version in the v2 envelope; do not silently emit \\\nthe old v1 schema or start a dual listener. | \\\n365-| Conflicting ingress envelope | \\`ingress.disposition=conflict\\`, \\`execution=null\\`, original record unchanged, re\\\nsponse correlated by ingress ID. | \\\n366:| Audit-health inspection | Same-UID \\`status\\` returns append-failure totals/details and event-loop **heartbeat** hea\\\nlth without new operation. | \\\n367:| Heartbeat stall threshold | Fake monotonic clock verifies update after loop iteration and one diagnostic stall\\\n&#x20;after **10 second**s; no execution state transition occurs. | \\\n368-| Admission journal failure | Inject failure after successful \\`put_nowait\\`; dedup and queue remain \\`queued\\`, own\\\ner loop can claim once, health counter increments, no stranded item. | \\\n369-| Journal truncation | Cursor identifies truncation; retained sequence remains coherent. | \\\n\\-- \\\n376-| Stage | Files | Behavior and invariant | Tests | Dependency / risk | \\\n377-|---|---|---|---|---| \\\n378:| 1. Explicit records, v2 envelope, and health state | \\`server.py\\`, \\`protocol.py\\`, \\`journal.py\\`, \\`ffxi.py\\`, test\\\ns | Separate execution and delivery records; protocol v2 only; define best-effort journal and inspectable **audit-heal**\\\n**th** state. | Envelope compatibility/rejection, illegal transition, record cardinality, journal append/health tests. |\\\n&#x20;Foundation. Risk: clients must upgrade; no v1 response compatibility. | \\\n379-| 2. Admission/shutdown gate | \\`server.py\\`, tests | One admission lock serializes dedup reservation, nonblocking\\\n&#x20;insertion/removal, journal attempt, and shutdown drain boundary. Append failure cannot strand admission state. | De\\\nterministic enqueue/shutdown and append-failure/no-stranded-item tests. | Stage 1. Risk: lock ordering; no I/O/join \\\nwhile locked. | \\\n380-| 3. Process-lifetime dedup | \\`server.py\\`, optionally a pure fingerprint helper in \\`protocol.py\\`, tests | Defaul\\\nt cap 4,096, permitted configuration 256–16,384, fail closed at capacity, no eviction. | Duplicate queued/claimed/co\\\nmpleted/indeterminate, conflict, retry-after-loss, capacity bounds. | Stage 1 records; coordinate admission with sta\\\nge 2. Risk: memory use; fixed cap. | \\\n381:| 4. Owner-loop completion, lifecycle attribution, and **heartbeat** | \\`psms_ffxi_control_v1.py\\`, \\`server.py\\`, \\`ffxi\\\n.py\\`, tests | Every claimed path resolves completed/indeterminate; lifecycle rejects precede claim; **heartbeat** update\\\ns once per completed loop and only diagnoses stalls. | Exception, BaseException, stall threshold/resume, logout/not-\\\nready precedence. | Stages 1–2. Risk: **heartbeat** age can reflect network delay; threshold is diagnostic only. | \\\n382-| 5. Setter commit boundary | \\`ffxi.py\\`, possibly successor setter result contract, tests | Accepted setter retu\\\nrn captures minimal committed result before snapshot/reporting; later failures cannot become false rejection. | Sett\\\ner mutation then snapshot/journal/encoding failure. | Stage 4. Risk: clarify whether each setter’s return reliably i\\\ndentifies commit. | \\\n383-| 6. Independent delivery tracking | \\`server.py\\`, \\`protocol.py\\` if response metadata changes, tests | Each respo\\\nnse attempt has its own outcome; delivery failure does not change execution or retry it. | Send failure, disconnect,\\\n&#x20;shutdown race, replay. | Stages 1, 3, 5. Risk: \\`sendall()\\` is only local delivery evidence. |\\\n&#x20;\\"
+          ]
+        },
+        "create_time": 1797756426.757,
+        "end_turn": null,
+        "id": "7f8d0163-7c05-452d-81b5-5d1066a3970e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "b47c2fb1-ca4f-4aec-9192-83b0da19ff9e",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c",
+          "turn_id": "84eb5e11-a68b-504c-8fe8-7d8d3dec3680",
+          "working_turn_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756433.587438,
+        "weight": 1
+      },
+      "parent": "f585e4be-bf9a-4cd5-b2b6-6443d85f0491"
+    },
+    "84dc1707-33ca-46a8-b5bd-98c41a0bcdd7": {
+      "children": [
+        "4eeb575b-33f6-4ebc-abef-324b2db2d118"
+      ],
+      "id": "84dc1707-33ca-46a8-b5bd-98c41a0bcdd7",
+      "message": null,
+      "parent": null
+    },
+    "ab8b7da0-16c2-46eb-ac66-394e8178e83e": {
+      "children": [
+        "e4caf1b6-d879-4973-bc2c-b7ed594fca72"
+      ],
+      "id": "ab8b7da0-16c2-46eb-ac66-394e8178e83e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\### Current setter behavior\\\n\\\nThe five setters can mutate more than one field:\\\n\\\n\\- \\`Controls.set_follow()\\` clears preparation/hold fields, changes \\`follow\\`, and resets the trail ([\\`psms_ffxi_control_v1.py:351–368\\`]\\(../psms_ffxi_control_v1.py#L351-L368)).\\\n\\- \\`set_party_accept()\\` changes \\`accept\\` after precondition checks ([lines 370–382]\\(../psms_ffxi_control_v1.py#L370-L382)).\\\n\\- \\`set_autoheal(False)\\` calls \\`disable_auto()\\`; enabling changes \\`autoheal\\`, \\`watch_vitals\\`, \\`low_mp\\`, and \\`cure_wait_reason\\` ([lines 384–404]\\(../psms_ffxi_control_v1.py#L384-L404)).\\\n\\- \\`set_autorest()\\` changes \\`autorest\\`, \\`quiet_since\\`, and possibly \\`watch_vitals\\` ([lines 406–425]\\(../psms_ffxi_control_v1.py#L406-L425)).\\\n\\- \\`set_raise_accept()\\` changes \\`autoraise\\` ([lines 427–433]\\(../psms_ffxi_control_v1.py#L427-L433)).\\\n\\\n\\`FFXIAdapter.execute()\\` calls the setter, then obtains a mode snapshot, journals, and encodes the response ([\\`ffxi.py:264–282\\`]\\(../compainion_control/ffxi.py#L264-L282)). Therefore a snapshot/journal/encoding exception after an accepted setter can currently escape after mutation.\\\n\\\n\\### Proposed boundary\\\n\\\n1\\. \\*\\*Validation/preconditions:\\*\\* protocol validates shape; controller setter remains authoritative for live prerequisites. No mutation occurs in this stage.\\\n2\\. \\*\\*Mutation/commit:\\*\\* a setter’s \\`accepted=True\\` return marks the local mutation committed. A rejected setter is pre-commit. If setter semantics cannot establish this, strengthen the setter result contract before relying on it.\\\n3\\. \\*\\*Outcome capture:\\*\\* immediately save a minimal immutable result: request ID, operation, requested boolean, accepted/rejected, reason, and the directly known resulting mode. This capture must not depend on a full snapshot.\\\n4\\. \\*\\*Outcome recording:\\*\\* save the result in the in-memory execution/dedup record before best-effort enrichment. Journal failure raises an audit-health condition but cannot rewrite committed success as rejection.\\\n5\\. \\*\\*Response construction:\\*\\* build a response from the captured result. Snapshot enrichment is optional and separately represented. Encoding failure cannot trigger controller execution again.\\\n6\\. \\*\\*Delivery:\\*\\* the socket worker handles an independent delivery attempt and outcome.\\\n\\\nBoolean mode setters are generally close to idempotent, but repeated \\`set_autoheal(False)\\` calls invoke \\`disable_auto()\\` each time ([\\`psms_ffxi_control_v1.py:389–391\\`]\\(../psms_ffxi_control_v1.py#L389-L391)); this should be checked for side effects before claiming strict no-op idempotence. Future actions such as Cure, emotes, or packet-producing commands must be treated as non-idempotent unless they have action-level idempotency and correlation.\\\n\\\nThe in-memory journal cannot guarantee survival of process crash or \\`MemoryError\\`. The design can guarantee that an ordinary post-commit reporting exception does not produce a false rejection while the process remains alive; it cannot make the mutation and in-memory audit record crash-atomic.\\\n\\\n\\## 8. Journal event schema\\\n\\\n\\### Common fields\\\n\\\nEach event should include:\\\n\\\n\\- \\`cursor\\`, UTC timestamp, and monotonic timestamp\\\n\\- \\`event_type\\`\\\n\\- \\`request_id\\` and \\`operation\\` when known\\\n\\- \\`execution_attempt\\` (one per deduplicated request)\\\n\\- \\`delivery_attempt_id\\` for delivery events\\\n\\- \\`connection_id\\` where helpful\\\n\\- structured, JSON-compatible \\`details\\`; no credentials, tokens, or raw packet data\\\n\\\n\\### Event vocabulary\\\n\\\n\\| Event | Meaning / owner |\\\n\\|---|---|\\\n\\| \\`request_received\\` | Complete frame received; transport worker; ID may be unavailable. |\\\n\\| \\`request_validated\\` | Protocol validation succeeded; transport worker. |\\\n\\| \\`request_authorized\\` | Peer UID authorization succeeded; transport worker. |\\\n\\| \\`transport_rejected\\` | Authentication, parse, protocol, overload, or admission failure; never a controller rejection. |\\\n\\| \\`queue_inserted\\` | Request became visible to the event loop; transport worker under admission boundary. |\\\n\\| \\`request_claimed\\` | Event loop won claim. |\\\n\\| \\`preclaim_cancelled\\` | Timeout or shutdown won before claim. |\\\n\\| \\`lifecycle_rejected\\` | Not-ready, shutdown, or terminal-priority rule rejected work without calling the adapter. |\\\n\\| \\`controller_rejected\\` | Controller setter rejected the request before commit. |\\\n\\| \\`execution_completed\\` | One final controller outcome was captured, including accepted or rejected sub-outcome. |\\\n\\| \\`execution_indeterminate\\` | Claimed outcome cannot be known after owner execution/process loss. |\\\n\\| \\`event_loop_stall_observed\\` | Watchdog observation only; does not terminate execution. |\\\n\\| \\`response_pending\\` | A delivery attempt began. |\\\n\\| \\`response_delivered\\` | \\`sendall()\\` returned locally. |\\\n\\| \\`response_delivery_failed\\` | Definite send failure. |\\\n\\| \\`response_delivery_unknown\\` | Disconnect/shutdown makes delivery unknowable. |\\\n\\| \\`audit_recording_failed\\` | Best-effort diagnostic if an append failure can itself be recorded; otherwise increment a separate in-memory audit-failure counter because the journal cannot guarantee recording its own failure. Execution outcome remains separate. |\\\n\\\n\\### Cardinality and reconstruction\\\n\\\nFor each admitted request, the \\*\\*execution record\\*\\* must have exactly one terminal outcome once it resolves: completed (including controller rejection), lifecycle-rejected, preclaim-cancelled, or indeterminate. The execution record’s atomic transition is authoritative and must not depend on journal success. The journal should append one corresponding execution-terminal event, but that append is best effort: an append exception can leave the journal without the terminal event even though the execution record is terminal. In that case, increment an out-of-band in-memory audit-failure counter/health flag and preserve the execution record; do not claim the missing event was recorded. Each response attempt similarly has one delivery-record terminal state, while its journal event is best effort. Ring truncation and journal append failure are distinct loss modes.\\\n\\\nCurrent journal storage is a bounded deque of 512 events; \\`read()\\` reports \\`truncated\\` and cursors ([\\`journal.py:11–48\\`]\\(../compainion_control/journal.py#L11-L48)). After truncation, clients can detect missing earlier events but cannot reconstruct them. After process restart, the in-memory journal and dedup table are gone. Durable audit and cross-restart replay require a separate design.\\\n\\\n\\## 9. Complete test matrix\\\n\\\nUse offline fake adapters/controllers, barriers/events, a fake response sender, and bounded waits. Never start \\`visit()\\` or a game connection. Existing lifecycle tests are in [\\`tests/control/test_control_interface.py:482–645\\`]\\(../tests/control/test_control_interface.py#L482-L645); the rows below identify additions or stronger replacements.\\\n\\\n\\| Test case | Expected assertion |\\\n\\|---|---|\\\n\\| Valid request lifecycle | Correlated transition order; exactly one execution-record terminal outcome. Journal terminal-event append is tested separately as best effort. |\\\n\\| Malformed frame / unauthorized peer | \\`transport_rejected\\`; no queue item and no controller call. |\\\n\\| Queue full | Correlated overload response/event; no execution. |\\\n\\| Shutdown lock wins enqueue race | Rejected before insertion; queue unchanged. |\\\n\\| Enqueue lock wins shutdown race | Request is visible and then claimed or cancelled; never stranded. |\\\n\\| Repeated shutdown/enqueue race | Every request accounted; no post-boundary queue insertion. |\\\n\\| Shutdown drains queued requests | Each queued request cancelled once; no executable cancelled item remains. |\\\n\\| Cancellation races claim | Exactly one transition wins; cancelled request cannot execute. |\\\n\\| Claim wins race | Cancellation fails; operation completes or becomes indeterminate, never cancelled. |\\\n\\| Ordinary exception before commit | One completed rejection/pre-commit failure; no state mutation. |\\\n\\| Ordinary exception after commit | Committed acceptance retained; no false rejection. |\\\n\\| \\`BaseException\\` before commit | Claimed request gets the defined terminal classification; fatal exception is re-raised. |\\\n\\| \\`BaseException\\` after commit | Captured commit remains accepted; otherwise indeterminate, never ordinary rejection. |\\\n\\| Event-loop stall | Watchdog records stall; request remains claimed; no cancellation or second execution. |\\\n\\| Event loop resumes after stall | Original request completes once. |\\\n\\| Duplicate same ID while queued | One queue item; duplicate reports in progress. |\\\n\\| Duplicate same ID while claimed | One controller invocation; duplicate reports in progress. |\\\n\\| Duplicate same ID after completion | Cached execution result replayed with new delivery attempt; no second call. |\\\n\\| Same ID, different arguments/operation | \\`request_id_conflict\\`; original result unchanged. |\\\n\\| Retry after response loss | Replay cached outcome; setter call count remains one. |\\\n\\| Retry after indeterminate | Indeterminate replay; no new queue item. |\\\n\\| Response send failure | Correlated delivery failure/unknown; execution outcome unchanged. |\\\n\\| Setter mutation then snapshot failure | Accepted committed result retained. |\\\n\\| Setter mutation then journal failure | Dedup record retains commit; audit fault separate; no false rejection. |\\\n\\| Not-ready / shutdown / terminal precedence | \\`lifecycle_rejected\\`; no \\`controller_rejected\\`; controller not called. |\\\n\\| Disconnect before claim | Queued operation still executes under the selected policy; response delivery later records failure/unknown. Assert no implicit disconnect cancellation. |\\\n\\| Disconnect after claim | Controller work proceeds once; delivery separately failed/unknown. |\\\n\\| Disconnect after completion | Execution stays completed; retry replays. |\\\n\\| Dedup capacity reached | New ID fails closed; existing IDs still replay or conflict. |\\\n\\| Dedup capacity configuration | Default 4,096; valid configured endpoints 256 and 16,384; reject bool, non-integer, and out-of-range startup values. |\\\n\\| Protocol v1 request after v2 upgrade | Reject as unsupported version in the v2 envelope; do not silently emit the old v1 schema or start a dual listener. |\\\n\\| Conflicting ingress envelope | \\`ingress.disposition=conflict\\`, \\`execution=null\\`, original record unchanged, response correlated by ingress ID. |\\\n\\| Audit-health inspection | Same-UID \\`status\\` returns append-failure totals/details and event-loop heartbeat health without new operation. |\\\n\\| Heartbeat stall threshold | Fake monotonic clock verifies update after loop iteration and one diagnostic stall after 10 seconds; no execution state transition occurs. |\\\n\\| Admission journal failure | Inject failure after successful \\`put_nowait\\`; dedup and queue remain \\`queued\\`, owner loop can claim once, health counter increments, no stranded item. |\\\n\\| Journal truncation | Cursor identifies truncation; retained sequence remains coherent. |\\\n\\| Execution-record terminal cardinality | Exactly one terminal state per resolved admitted request, independent of journal behavior. |\\\n\\| Journal append failure | Inject terminal-event append failure; execution record remains terminal and audit-failure health indicator increments, with no false claim that a journal event exists. |\\\n\\| Delivery-record terminal cardinality | Exactly one delivery terminal state per attempt; journal event is best effort. |\\\n\\\n\\## 10. Ordered implementation plan\\\n\\\n\\| Stage | Files | Behavior and invariant | Tests | Dependency / risk |\\\n\\|---|---|---|---|---|\\\n\\| 1. Explicit records, v2 envelope, and health state | \\`server.py\\`, \\`protocol.py\\`, \\`journal.py\\`, \\`ffxi.py\\`, tests | Separate execution and delivery records; protocol v2 only; define best-effort journal and inspectable audit-health state. | Envelope compatibility/rejection, illegal transition, record cardinality, journal append/health tests. | Foundation. Risk: clients must upgrade; no v1 response compatibility. |\\\n\\| 2. Admission/shutdown gate | \\`server.py\\`, tests | One admission lock serializes dedup reservation, nonblocking insertion/removal, journal attempt, and shutdown drain boundary. Append failure cannot strand admission state. | Deterministic enqueue/shutdown and append-failure/no-stranded-item tests. | Stage 1. Risk: lock ordering; no I/O/join while locked. |\\\n\\| 3. Process-lifetime dedup | \\`server.py\\`, optionally a pure fingerprint helper in \\`protocol.py\\`, tests | Default cap 4,096, permitted configuration 256–16,384, fail closed at capacity, no eviction. | Duplicate queued/claimed/completed/indeterminate, conflict, retry-after-loss, capacity bounds. | Stage 1 records; coordinate admission with stage 2. Risk: memory use; fixed cap. |\\\n\\| 4. Owner-loop completion, lifecycle attribution, and heartbeat | \\`psms_ffxi_control_v1.py\\`, \\`server.py\\`, \\`ffxi.py\\`, tests | Every claimed path resolves completed/indeterminate; lifecycle rejects precede claim; heartbeat updates once per completed loop and only diagnoses stalls. | Exception, BaseException, stall threshold/resume, logout/not-ready precedence. | Stages 1–2. Risk: heartbeat age can reflect network delay; threshold is diagnostic only. |\\\n\\| 5. Setter commit boundary | \\`ffxi.py\\`, possibly successor setter result contract, tests | Accepted setter return captures minimal committed result before snapshot/reporting; later failures cannot become false rejection. | Setter mutation then snapshot/journal/encoding failure. | Stage 4. Risk: clarify whether each setter’s return reliably identifies commit. |\\\n\\| 6. Independent delivery tracking | \\`server.py\\`, \\`protocol.py\\` if response metadata changes, tests | Each response attempt has its own outcome; delivery failure does not change execution or retry it. | Send failure, disconnect, shutdown race, replay. | Stages 1, 3, 5. Risk: \\`sendall()\\` is only local delivery evidence. |\\\n\\| 7. Complete offline race suite | \\`tests/control/test_control_interface.py\\` | Exercise all transitions and interactions with controlled synchronization. | Full matrix in Section 9. | All prior stages. Risk: avoid sleep-driven nondeterminism; use events/barriers. |\\\n\\\nEach stage should be reviewed before the next. No historical script changes are required. Keep the approved successor \\`psms_ffxi_control_v1.py\\` as the only controller integration target.\\\n\\\n\\## 11. Remaining limitations and guarantees that cannot be made\\\n\\\nWithin one server process, the design can guarantee:\\\n\nhow about one at a time jackass"
+          ]
+        },
+        "create_time": 1797756330.108,
+        "end_turn": null,
+        "id": "ab8b7da0-16c2-46eb-ac66-394e8178e83e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4fc7dd49-0938-4e21-bebd-c9da7df0da47",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "30eb698f-51be-4191-996f-ba9aa8325280",
+          "turn_id": "63f443bb-8200-5c4c-ac9d-c5a8b025a8f3",
+          "working_turn_id": "30eb698f-51be-4191-996f-ba9aa8325280"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756346.258718,
+        "weight": 1
+      },
+      "parent": "475821cc-6675-4c97-8db8-b5fb8317885f"
+    },
+    "b9fa9abd-6767-4825-a2e1-f5835c706bca": {
+      "children": [
+        "d28a3a9f-1cd9-44fe-b85a-e988d124d98f"
+      ],
+      "id": "b9fa9abd-6767-4825-a2e1-f5835c706bca",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "eb04eef1-4e9b-44e7-afb8-93d20c98fcc9",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1797756187.759096,
+        "end_turn": false,
+        "id": "b9fa9abd-6767-4825-a2e1-f5835c706bca",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2a750504-ba0d-48c8-947e-deedbf78124b",
+          "reasoning_group_id": "cefe0755-46e8-47fe-a8fa-3bb89e437dd4",
+          "reasoning_start_time": 1797756180.7452624,
+          "reasoning_status": "is_reasoning",
+          "request_id": "7f49316a-71cb-4ec6-9968-2c84f9cec486",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fa5bf71b-bc27-4944-8995-532525f30142",
+          "turn_id": "74e63a1a-07ea-41c0-8427-65474a600765",
+          "working_turn_id": "fa5bf71b-bc27-4944-8995-532525f30142"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1797756187.792256,
+        "weight": 1
+      },
+      "parent": "3ff240fc-9883-4fbe-840c-599648f0ea1c"
+    },
+    "bc270668-14c6-4a78-b785-03934a36b4df": {
+      "children": [
+        "06acdeda-c2cd-434f-80f7-a4f17baed606"
+      ],
+      "id": "bc270668-14c6-4a78-b785-03934a36b4df",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "df777e75-53ee-4e80-9759-ebfab1fea43e",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m identifying remaining ambiguities: deduplication capacity and eviction policy, response-version compatibility, heartbeat source and threshold, and how journal-failure health signals become observable. The state transitions otherwise appear coherent, including terminal outcomes and lifecycle checks.",
+              "finished": true,
+              "summary": "Reviewing unresolved details"
+            },
+            {
+              "chunks": [],
+              "content": "I’m flagging a few operational edge cases: disconnected transport-rejection transitions, rollback behavior when journaling fails after enqueueing, and clear handling when cancellation races with dequeue-before-claim. Lock ordering appears consistent, but these failure paths need explicit rules.",
+              "finished": true,
+              "summary": "Checking consistency gaps"
+            }
+          ]
+        },
+        "create_time": 1797755315.107983,
+        "end_turn": false,
+        "id": "bc270668-14c6-4a78-b785-03934a36b4df",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "edf4c102-7781-4501-a681-454b449d8099",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_status": "is_reasoning",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [
+            "/images/ecosystem/apps/github/icon.png"
+          ],
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755318.185009,
+        "weight": 1
+      },
+      "parent": "0673bf12-15cd-4f3d-855f-90f9454c6ae0"
+    },
+    "bdd43c10-b79e-4d48-8004-32e78792c58e": {
+      "children": [
+        "5657723e-06d0-4a71-a223-716c19f43551"
+      ],
+      "id": "bdd43c10-b79e-4d48-8004-32e78792c58e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "PLEASE GIVE ME ONE FUCKING COMMAND AT TIME INSTEAD OF GIVING ME 100 COMMANDS THAT PRODUCE HUNDREDS OF LINES PER COMMAND, AND EXPECTING ME TO SCROLL UP AND GET THEM EACH TIME"
+          ]
+        },
+        "create_time": 1797756391.507,
+        "end_turn": null,
+        "id": "bdd43c10-b79e-4d48-8004-32e78792c58e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "68561060-5966-42d1-b963-46d68edefe6e",
+          "turn_exchange_id": "1ef306c9-c967-4406-89e0-1f2e4d45cbee",
+          "turn_id": "1e4acb6f-d28d-5c5d-ad51-c6fb1c80a277",
+          "working_turn_id": "1ef306c9-c967-4406-89e0-1f2e4d45cbee"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756394.507886,
+        "weight": 1
+      },
+      "parent": "e4caf1b6-d879-4973-bc2c-b7ed594fca72"
+    },
+    "c5c30412-ea8c-4daa-9477-f803e1596378": {
+      "children": [
+        "1cbed96e-b808-42e6-baa9-72734a7a904d"
+      ],
+      "id": "c5c30412-ea8c-4daa-9477-f803e1596378",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This is the same change summary, not the actual diff. It tells me what Codex changed, but not whether the revised contract is internally consistent.\n\nThe revision remains uncommitted and unpushed, which is correct.\n\nRun this in Codex:\n\n```bash\ngit diff --no-ext-diff --unified=5 -- docs/control-contract-phase-2-remediation-plan.md\n```\n\nHave Codex return the complete output, without truncating it or making further edits.\n\nI specifically need to inspect:\n- Whether admission remains consistent if journal recording fails.\n- Whether dedup capacity and configuration bounds are unambiguous.\n- Whether protocol v2 cleanly separates ingress disposition from execution state.\n- Whether the heartbeat can distinguish a slow operation from a stalled event loop.\n- Whether audit-health state remains inspectable when the journal itself fails.\n\nI won't approve implementation based on a change summary alone."
+          ]
+        },
+        "create_time": 1797755959.133569,
+        "end_turn": true,
+        "id": "c5c30412-ea8c-4daa-9477-f803e1596378",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "fuyer6",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff --no-ext-diff --unified=5 -- docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 336,
+              "matched_text": "```bash\ngit diff --no-ext-diff --unified=5 -- docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 237,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c5225860-3ece-504c-b016-7988da9bc3ec": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"]))),__dil.jsx(\"text\",null,__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This is the same change summary, not the actual diff. It tells me what Codex changed, but not whether the revised contract is internally consistent.",
+              "1": "The revision remains uncommitted and unpushed, which is correct.",
+              "2": "Run this in Codex:",
+              "3": "c5225860-3ece-504c-b016-7988da9bc3ec",
+              "4": null,
+              "5": "Have Codex return the complete output, without truncating it or making further edits.",
+              "6": "I specifically need to inspect:",
+              "7": "Whether admission remains consistent if journal recording fails.",
+              "8": "Whether dedup capacity and configuration bounds are unambiguous.",
+              "9": "Whether protocol v2 cleanly separates ingress disposition from execution state.",
+              "10": "Whether the heartbeat can distinguish a slow operation from a stalled event loop.",
+              "11": "Whether audit-health state remains inspectable when the journal itself fails.",
+              "12": "I won't approve implementation based on a change summary alone."
+            },
+            "fallbackMarkdown": "This is the same change summary, not the actual diff. It tells me what Codex changed, but not whether the revised contract is internally consistent.\n\nThe revision remains uncommitted and unpushed, which is correct.\n\nRun this in Codex\\:\n\n```bash\ngit diff --no-ext-diff --unified=5 -- docs/control-contract-phase-2-remediation-plan.md\n```\n\nHave Codex return the complete output, without truncating it or making further edits.\n\nI specifically need to inspect\\:\n\n- Whether admission remains consistent if journal recording fails.\n- Whether dedup capacity and configuration bounds are unambiguous.\n- Whether protocol v2 cleanly separates ingress disposition from execution state.\n- Whether the heartbeat can distinguish a slow operation from a stalled event loop.\n- Whether audit-health state remains inspectable when the journal itself fails.\n\nI won't approve implementation based on a change summary alone.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "631c8942-6294-4b02-872b-c9c4155f6351",
+          "request_id": "749f2a6a-ec15-4f1d-8585-0f5362f2b046",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb",
+          "turn_id": "37316c78-d8ed-4c04-8d4d-73367cf621a0",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "0ee7020c-04ca-4f38-bd00-5e3fc9c052cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756165.013433,
+        "weight": 1
+      },
+      "parent": "631c8942-6294-4b02-872b-c9c4155f6351"
+    },
+    "cfdf2807-dba5-4f31-8a8f-773fe0b546a9": {
+      "children": [
+        "485d67f3-4756-4ac9-a2d5-8b9ecdf94884"
+      ],
+      "id": "cfdf2807-dba5-4f31-8a8f-773fe0b546a9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "code",
+          "language": "python3",
+          "response_format_name": null,
+          "text": "{\"path\":\"/GitHub/link_6a6e7ba6fadc819195a733216e6702a8/fetch_file\",\"args\":{\"repository_full_name\":\"blAIneaidotme/compAInion-game_substrate\",\"path\":\"docs/control-contract-phase-2-remediation-plan.md\",\"ref\":\"review/control-contract-phase-2\",\"encoding\":\"utf-8\"}}"
+        },
+        "create_time": 1797755311.995094,
+        "end_turn": false,
+        "id": "cfdf2807-dba5-4f31-8a8f-773fe0b546a9",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "connector_tool_payload": "{\"path\":\"docs/control-contract-phase-2-remediation-plan.md\"}",
+          "content_references": [],
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "db2267fb-b64b-4ba5-8432-c851ab61c5dd",
+          "reasoning_start_time": 1797755310.533582,
+          "reasoning_title": "Fetching GitHub Remediation Plan",
+          "reasoning_titles": [
+            "Fetching GitHub Remediation Plan"
+          ],
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "/images/ecosystem/apps/github/icon.png"
+          ],
+          "tool_invoked_message": "Received app response",
+          "tool_invoking_message": "Running app request",
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "api_tool.call_tool",
+        "status": "finished_successfully",
+        "update_time": 1797755311.995094,
+        "weight": 1
+      },
+      "parent": "f8fbf363-221a-440f-8053-4b40f8ae0004"
+    },
+    "d073adf1-f260-46cf-b404-a4b78af85a12": {
+      "children": [
+        "56fe9ed1-8e0f-4b3d-ae24-cbd8963d76d3"
+      ],
+      "id": "d073adf1-f260-46cf-b404-a4b78af85a12",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "I fetched and reviewed the revised document from `review/control-contract-phase-2`.\n\n<row align=\"center\" gap={2}>\n  <badge color=\"success\">Remote verified</badge>\n  <text color=\"secondary\" size=\"xs\">Commit `a2c215c3efd4ad36b0a958d24f26a6c3d4e812b0`</text>\n</row>\n\nThe revision addresses the major lifecycle problems from Phase 1. The admission/shutdown boundary is substantially clearer, claimed work is no longer casually cancelled, execution and delivery outcomes are separated, and the setter commit boundary is explicitly defined.\n\n**My assessment: conditionally acceptable, but not implementation-ready yet.** I found five points to resolve.\n\n## Required corrections\n\n1. **Deduplication capacity — specify an actual limit.**\n\n   The policy says fixed maximum, no eviction, and fail closed. That is the right approach. But it never defines the maximum. Specify a concrete initial capacity and make it configurable only within a bounded range. Also define what happens if the process reaches capacity while requests are still active.\n\n2. **Protocol compatibility — explicitly decide the versioning policy.**\n\n   The proposed response envelope adds `ingress_id`, `delivery_attempt_id`, `execution`, and `duplicate` to protocol version 1. That is a meaningful response-contract change. The plan needs to state whether:\n   - existing v1 clients are guaranteed compatibility;\n   - the protocol version is incremented; or\n   - request and response versions are independently negotiated.\n\n   Do not assume adding fields is backward-compatible without establishing how existing clients parse responses.\n\n3. **Journal failure visibility — define an observable interface.**\n\n   An out-of-band audit-failure counter and health flag are mentioned, but not where they live or how an authorized client or operator can inspect them. Define the owning component, counter semantics, and read path. The failure must remain visible even when the journal cannot record the failure itself.\n\n4. **Heartbeat — define its owner and timing.**\n\n   The plan says to compare the last owner-loop heartbeat against a threshold, but does not specify:\n   - which exact event-loop location updates it;\n   - whether it updates on every iteration or only successful iterations;\n   - how the threshold relates to the nominal 250 ms loop interval;\n   - how a stalled request is distinguished from a stalled loop.\n\n   The watchdog must remain diagnostic. It must never change execution state or authorize retry.\n\n5. **Conflicting request IDs — separate ingress rejection from execution state.**\n\n   The conflict response currently uses `execution.state: \"rejected\"` even though the original request's execution record remains unchanged and no new execution record is created. That makes the response ambiguous.\n\n   I recommend separate fields for the incoming submission's disposition and the original request's execution state. A conflicting ingress should not appear to create a second execution outcome for the same request ID.\n\n## Two additional corrections\n\n- **Admission journal failure:** Section 4 says queue insertion and insertion journaling happen inside the admission boundary. It should explicitly guarantee that a journal append exception cannot interrupt admission halfway through, strand a dedup reservation, or leave a queue item without a coherent execution record. Journal writes must be best-effort at this boundary too.\n- **Safety confirmation:** Section 12 says no commit or push was performed. That is now factually stale: this revision was committed and pushed. Update the statement to describe the inspection and implementation status without contradicting the Git history.\n\n## What I would preserve\n\nThese are sound design decisions and should not be weakened:\n\n- Nonblocking queue operations under the admission lock.\n- Consistent lock order: admission → request state → journal.\n- Lifecycle checks before claim.\n- No cancellation merely because a client disconnects.\n- No forced cancellation of claimed owner-thread work.\n- Same-ID retries never cause a second execution.\n- A committed setter result cannot become a false rejection due to later reporting failure.\n- Journal accounting is best-effort; execution records remain authoritative.\n- Fatal exceptions are accounted for before being re-raised.\n\n## Next Codex command\n\nThis remains a documentation-only review. Give Codex the following:\n\n```text\nRevise docs/control-contract-phase-2-remediation-plan.md to resolve the remaining design-review findings.\n\n1. Specify a concrete initial deduplication capacity, bounded configuration policy, and fail-closed behavior at capacity.\n2. Explicitly define protocol compatibility and versioning for the expanded response envelope. Do not assume v1 compatibility without establishing it.\n3. Define where audit-health state lives, how append failures increment it, and how authorized operators/clients can inspect it.\n4. Define the event-loop heartbeat source, update location, cadence, and stall threshold. Keep watchdog behavior diagnostic only.\n5. Separate conflicting-ingress disposition from the original request's execution state in the response contract.\n6. Ensure journal append failure during admission cannot leave partially registered dedup state, an incoherent queue entry, or a stranded request.\n7. Correct Section 12's statement that no commit or push was performed, since this revision has been committed and pushed.\n\nPreserve the existing architecture and all safety constraints.\n\nDo not modify source or test files.\nDo not run tests.\nDo not implement any remediation.\nDo not merge into main.\nDo not contact, inspect, or interact with any live companion, terminal, socket, or FFXI server.\n\nAfter editing, report the exact sections changed and any remaining unresolved design decisions. Leave the revision uncommitted for review.\n```\n\n**I would not authorize implementation yet.** Once those points are settled, we can perform the final Phase 2 review and then authorize the implementation stages individually."
+          ]
+        },
+        "create_time": 1797755320.397062,
+        "end_turn": true,
+        "id": "d073adf1-f260-46cf-b404-a4b78af85a12",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "fu8swc",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "Revise docs/control-contract-phase-2-remediation-plan.md to resolve the remaining design-review findings.\n\n1. Specify a concrete initial deduplication capacity, bounded configuration policy, and fail-closed behavior at capacity.\n2. Explicitly define protocol compatibility and versioning for the expanded response envelope. Do not assume v1 compatibility without establishing it.\n3. Define where audit-health state lives, how append failures increment it, and how authorized operators/clients can inspect it.\n4. Define the event-loop heartbeat source, update location, cadence, and stall threshold. Keep watchdog behavior diagnostic only.\n5. Separate conflicting-ingress disposition from the original request's execution state in the response contract.\n6. Ensure journal append failure during admission cannot leave partially registered dedup state, an incoherent queue entry, or a stranded request.\n7. Correct Section 12's statement that no commit or push was performed, since this revision has been committed and pushed.\n\nPreserve the existing architecture and all safety constraints.\n\nDo not modify source or test files.\nDo not run tests.\nDo not implement any remediation.\nDo not merge into main.\nDo not contact, inspect, or interact with any live companion, terminal, socket, or FFXI server.\n\nAfter editing, report the exact sections changed and any remaining unresolved design decisions. Leave the revision uncommitted for review.",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 5761,
+              "matched_text": "```text\nRevise docs/control-contract-phase-2-remediation-plan.md to resolve the remaining design-review findings.\n\n1. Specify a concrete initial deduplication capacity, bounded configuration policy, and fail-closed behavior at capacity.\n2. Explicitly define protocol compatibility and versioning for the expanded response envelope. Do not assume v1 compatibility without establishing it.\n3. Define where audit-health state lives, how append failures increment it, and how authorized operators/clients can inspect it.\n4. Define the event-loop heartbeat source, update location, cadence, and stall threshold. Keep watchdog behavior diagnostic only.\n5. Separate conflicting-ingress disposition from the original request's execution state in the response contract.\n6. Ensure journal append failure during admission cannot leave partially registered dedup state, an incoherent queue entry, or a stranded request.\n7. Correct Section 12's statement that no commit or push was performed, since this revision has been committed and pushed.\n\nPreserve the existing architecture and all safety constraints.\n\nDo not modify source or test files.\nDo not run tests.\nDo not implement any remediation.\nDo not merge into main.\nDo not contact, inspect, or interact with any live companion, terminal, socket, or FFXI server.\n\nAfter editing, report the exact sections changed and any remaining unresolved design decisions. Leave the revision uncommitted for review.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 4314,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "56133a96-653a-5a2a-bab0-e454a5bf20c0": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"row\",{\"align\":\"center\",\"gap\":2},__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"3\"]),__dil.jsx(\"text\",{\"color\":\"secondary\",\"size\":\"xs\"},__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]))),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"9\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"10\"])),__dil.jsx(\"text\",null,__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"12\"])),__dil.jsx(\"text\",null,__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"],__dil.jsx(\"code\",null,__dilConstants[\"18\"]),__dilConstants[\"19\"],__dil.jsx(\"code\",null,__dilConstants[\"20\"]),__dilConstants[\"21\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"22\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"23\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"24\"]))),__dil.jsx(\"text\",null,__dilConstants[\"25\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"26\"])),__dil.jsx(\"text\",null,__dilConstants[\"27\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"28\"])),__dil.jsx(\"text\",null,__dilConstants[\"29\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"31\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"32\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"33\"]))),__dil.jsx(\"text\",null,__dilConstants[\"34\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"35\"])),__dil.jsx(\"text\",null,__dilConstants[\"36\"],__dil.jsx(\"code\",null,__dilConstants[\"37\"]),__dilConstants[\"38\"]),__dil.jsx(\"text\",null,__dilConstants[\"39\"]))),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"40\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"41\"]),__dilConstants[\"42\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"43\"]),__dilConstants[\"44\"]))),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"45\"]),__dil.jsx(\"text\",null,__dilConstants[\"46\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"47\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"48\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"49\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"50\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"51\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"52\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"53\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"54\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"55\"]))),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"56\"]),__dil.jsx(\"text\",null,__dilConstants[\"57\"]),(__dilConstants[\"59\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"58\"]}):__dilConstants[\"59\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"59\"].value}):__dilConstants[\"59\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"59\"].value):null),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"60\"]),__dilConstants[\"61\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "I fetched and reviewed the revised document from ",
+              "1": "review/control-contract-phase-2",
+              "2": ".",
+              "3": "Remote verified",
+              "4": "Commit ",
+              "5": "a2c215c3efd4ad36b0a958d24f26a6c3d4e812b0",
+              "6": "The revision addresses the major lifecycle problems from Phase 1. The admission/shutdown boundary is substantially clearer, claimed work is no longer casually cancelled, execution and delivery outcomes are separated, and the setter commit boundary is explicitly defined.",
+              "7": "My assessment: conditionally acceptable, but not implementation-ready yet.",
+              "8": " I found five points to resolve.",
+              "9": "Required corrections",
+              "10": "Deduplication capacity — specify an actual limit.",
+              "11": "The policy says fixed maximum, no eviction, and fail closed. That is the right approach. But it never defines the maximum. Specify a concrete initial capacity and make it configurable only within a bounded range. Also define what happens if the process reaches capacity while requests are still active.",
+              "12": "Protocol compatibility — explicitly decide the versioning policy.",
+              "13": "The proposed response envelope adds ",
+              "14": "ingress_id",
+              "15": ", ",
+              "16": "delivery_attempt_id",
+              "17": ", ",
+              "18": "execution",
+              "19": ", and ",
+              "20": "duplicate",
+              "21": " to protocol version 1. That is a meaningful response-contract change. The plan needs to state whether:",
+              "22": "existing v1 clients are guaranteed compatibility;",
+              "23": "the protocol version is incremented; or",
+              "24": "request and response versions are independently negotiated.",
+              "25": "Do not assume adding fields is backward-compatible without establishing how existing clients parse responses.",
+              "26": "Journal failure visibility — define an observable interface.",
+              "27": "An out-of-band audit-failure counter and health flag are mentioned, but not where they live or how an authorized client or operator can inspect them. Define the owning component, counter semantics, and read path. The failure must remain visible even when the journal cannot record the failure itself.",
+              "28": "Heartbeat — define its owner and timing.",
+              "29": "The plan says to compare the last owner-loop heartbeat against a threshold, but does not specify:",
+              "30": "which exact event-loop location updates it;",
+              "31": "whether it updates on every iteration or only successful iterations;",
+              "32": "how the threshold relates to the nominal 250 ms loop interval;",
+              "33": "how a stalled request is distinguished from a stalled loop.",
+              "34": "The watchdog must remain diagnostic. It must never change execution state or authorize retry.",
+              "35": "Conflicting request IDs — separate ingress rejection from execution state.",
+              "36": "The conflict response currently uses ",
+              "37": "execution.state: \"rejected\"",
+              "38": " even though the original request's execution record remains unchanged and no new execution record is created. That makes the response ambiguous.",
+              "39": "I recommend separate fields for the incoming submission's disposition and the original request's execution state. A conflicting ingress should not appear to create a second execution outcome for the same request ID.",
+              "40": "Two additional corrections",
+              "41": "Admission journal failure:",
+              "42": " Section 4 says queue insertion and insertion journaling happen inside the admission boundary. It should explicitly guarantee that a journal append exception cannot interrupt admission halfway through, strand a dedup reservation, or leave a queue item without a coherent execution record. Journal writes must be best-effort at this boundary too.",
+              "43": "Safety confirmation:",
+              "44": " Section 12 says no commit or push was performed. That is now factually stale: this revision was committed and pushed. Update the statement to describe the inspection and implementation status without contradicting the Git history.",
+              "45": "What I would preserve",
+              "46": "These are sound design decisions and should not be weakened:",
+              "47": "Nonblocking queue operations under the admission lock.",
+              "48": "Consistent lock order: admission → request state → journal.",
+              "49": "Lifecycle checks before claim.",
+              "50": "No cancellation merely because a client disconnects.",
+              "51": "No forced cancellation of claimed owner-thread work.",
+              "52": "Same-ID retries never cause a second execution.",
+              "53": "A committed setter result cannot become a false rejection due to later reporting failure.",
+              "54": "Journal accounting is best-effort; execution records remain authoritative.",
+              "55": "Fatal exceptions are accounted for before being re-raised.",
+              "56": "Next Codex command",
+              "57": "This remains a documentation-only review. Give Codex the following:",
+              "58": "56133a96-653a-5a2a-bab0-e454a5bf20c0",
+              "59": null,
+              "60": "I would not authorize implementation yet.",
+              "61": " Once those points are settled, we can perform the final Phase 2 review and then authorize the implementation stages individually."
+            },
+            "fallbackMarkdown": "I fetched and reviewed the revised document from `review/control-contract-phase-2`\\.\n\n(Remote verified) Commit `a2c215c3efd4ad36b0a958d24f26a6c3d4e812b0`\n\nThe revision addresses the major lifecycle problems from Phase 1. The admission/shutdown boundary is substantially clearer, claimed work is no longer casually cancelled, execution and delivery outcomes are separated, and the setter commit boundary is explicitly defined.\n\n**My assessment: conditionally acceptable, but not implementation-ready yet.** I found five points to resolve.\n\n## Required corrections\n\n1. **Deduplication capacity — specify an actual limit.**\n   \n   The policy says fixed maximum, no eviction, and fail closed. That is the right approach. But it never defines the maximum. Specify a concrete initial capacity and make it configurable only within a bounded range. Also define what happens if the process reaches capacity while requests are still active.\n2. **Protocol compatibility — explicitly decide the versioning policy.**\n   \n   The proposed response envelope adds `ingress_id`, `delivery_attempt_id`, `execution`, and `duplicate` to protocol version 1. That is a meaningful response-contract change. The plan needs to state whether\\:\n   \n   - existing v1 clients are guaranteed compatibility;\n   - the protocol version is incremented; or\n   - request and response versions are independently negotiated.\n   \n   Do not assume adding fields is backward-compatible without establishing how existing clients parse responses.\n3. **Journal failure visibility — define an observable interface.**\n   \n   An out-of-band audit-failure counter and health flag are mentioned, but not where they live or how an authorized client or operator can inspect them. Define the owning component, counter semantics, and read path. The failure must remain visible even when the journal cannot record the failure itself.\n4. **Heartbeat — define its owner and timing.**\n   \n   The plan says to compare the last owner-loop heartbeat against a threshold, but does not specify\\:\n   \n   - which exact event-loop location updates it;\n   - whether it updates on every iteration or only successful iterations;\n   - how the threshold relates to the nominal 250 ms loop interval;\n   - how a stalled request is distinguished from a stalled loop.\n   \n   The watchdog must remain diagnostic. It must never change execution state or authorize retry.\n5. **Conflicting request IDs — separate ingress rejection from execution state.**\n   \n   The conflict response currently uses `execution.state: \"rejected\"` even though the original request's execution record remains unchanged and no new execution record is created. That makes the response ambiguous.\n   \n   I recommend separate fields for the incoming submission's disposition and the original request's execution state. A conflicting ingress should not appear to create a second execution outcome for the same request ID.\n\n## Two additional corrections\n\n- **Admission journal failure\\:** Section 4 says queue insertion and insertion journaling happen inside the admission boundary. It should explicitly guarantee that a journal append exception cannot interrupt admission halfway through, strand a dedup reservation, or leave a queue item without a coherent execution record. Journal writes must be best-effort at this boundary too.\n- **Safety confirmation\\:** Section 12 says no commit or push was performed. That is now factually stale: this revision was committed and pushed. Update the statement to describe the inspection and implementation status without contradicting the Git history.\n\n## What I would preserve\n\nThese are sound design decisions and should not be weakened\\:\n\n- Nonblocking queue operations under the admission lock.\n- Consistent lock order: admission → request state → journal.\n- Lifecycle checks before claim.\n- No cancellation merely because a client disconnects.\n- No forced cancellation of claimed owner-thread work.\n- Same-ID retries never cause a second execution.\n- A committed setter result cannot become a false rejection due to later reporting failure.\n- Journal accounting is best-effort; execution records remain authoritative.\n- Fatal exceptions are accounted for before being re-raised.\n\n## Next Codex command\n\nThis remains a documentation-only review. Give Codex the following\\:\n\n```text\nRevise docs/control-contract-phase-2-remediation-plan.md to resolve the remaining design-review findings.\n\n1. Specify a concrete initial deduplication capacity, bounded configuration policy, and fail-closed behavior at capacity.\n2. Explicitly define protocol compatibility and versioning for the expanded response envelope. Do not assume v1 compatibility without establishing it.\n3. Define where audit-health state lives, how append failures increment it, and how authorized operators/clients can inspect it.\n4. Define the event-loop heartbeat source, update location, cadence, and stall threshold. Keep watchdog behavior diagnostic only.\n5. Separate conflicting-ingress disposition from the original request's execution state in the response contract.\n6. Ensure journal append failure during admission cannot leave partially registered dedup state, an incoherent queue entry, or a stranded request.\n7. Correct Section 12's statement that no commit or push was performed, since this revision has been committed and pushed.\n\nPreserve the existing architecture and all safety constraints.\n\nDo not modify source or test files.\nDo not run tests.\nDo not implement any remediation.\nDo not merge into main.\nDo not contact, inspect, or interact with any live companion, terminal, socket, or FFXI server.\n\nAfter editing, report the exact sections changed and any remaining unresolved design decisions. Leave the revision uncommitted for review.\n```\n\n**I would not authorize implementation yet.** Once those points are settled, we can perform the final Phase 2 review and then authorize the implementation stages individually.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "39f9d45b-a79d-45fe-b69a-e716a6cec745",
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "8a525c9f-fc61-4b74-b6de-3682f4e9b4a3",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755335.254319,
+        "weight": 1
+      },
+      "parent": "39f9d45b-a79d-45fe-b69a-e716a6cec745"
+    },
+    "d1e27ea6-ee89-4da4-8b02-404564b98f40": {
+      "children": [
+        "475821cc-6675-4c97-8db8-b5fb8317885f"
+      ],
+      "id": "d1e27ea6-ee89-4da4-8b02-404564b98f40",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "ya, I can't do that. it only displays what it displays buddy"
+          ]
+        },
+        "create_time": 1797756287.949,
+        "end_turn": null,
+        "id": "d1e27ea6-ee89-4da4-8b02-404564b98f40",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f266b9e0-4165-483f-892d-a27388f1f550",
+          "turn_exchange_id": "c4b202cc-6d6b-4b66-9ee1-b6276c386b2c",
+          "turn_id": "3f563ba4-a6a2-587a-85ab-a90b2652d73e",
+          "working_turn_id": "c4b202cc-6d6b-4b66-9ee1-b6276c386b2c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756307.899924,
+        "weight": 1
+      },
+      "parent": "667aea83-a09c-44e3-a2ca-1333c0285394"
+    },
+    "d28a3a9f-1cd9-44fe-b85a-e988d124d98f": {
+      "children": [
+        "667aea83-a09c-44e3-a2ca-1333c0285394"
+      ],
+      "id": "d28a3a9f-1cd9-44fe-b85a-e988d124d98f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797756187.765429,
+        "end_turn": false,
+        "id": "d28a3a9f-1cd9-44fe-b85a-e988d124d98f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "b9fa9abd-6767-4825-a2e1-f5835c706bca",
+          "reasoning_end_time": 1797756187.7556455,
+          "reasoning_group_id": "cefe0755-46e8-47fe-a8fa-3bb89e437dd4",
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1797756180.7452624,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "7f49316a-71cb-4ec6-9968-2c84f9cec486",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fa5bf71b-bc27-4944-8995-532525f30142",
+          "turn_id": "74e63a1a-07ea-41c0-8427-65474a600765",
+          "working_turn_id": "fa5bf71b-bc27-4944-8995-532525f30142"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756187.765429,
+        "weight": 1
+      },
+      "parent": "b9fa9abd-6767-4825-a2e1-f5835c706bca"
+    },
+    "e4caf1b6-d879-4973-bc2c-b7ed594fca72": {
+      "children": [
+        "bdd43c10-b79e-4d48-8004-32e78792c58e"
+      ],
+      "id": "e4caf1b6-d879-4973-bc2c-b7ed594fca72",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "One at a time. You're right.\n\nI'll review only what you just pasted.\n\n**Assessment: §§7–10**\n\n- **§7 — Setter commit boundary:** Sound. Capturing the accepted result before snapshots, journaling, and response encoding addresses the post-mutation false-rejection problem.\n- **§8 — Journal schema:** Sound separation between authoritative execution records and best-effort journal events. The audit-health counter is appropriate.\n- **§9 — Test matrix:** Good coverage. The admission journal-failure test is particularly important.\n- **§10 — Implementation stages:** Logical sequencing. Reviewing each stage before proceeding is the right constraint.\n\nOne unresolved technical issue: the `BaseException` admission window identified earlier. The new test matrix covers journal failure after insertion, but does not explicitly cover a fatal exception immediately after `put_nowait()` and before the dedup state transition.\n\nThat needs a dedicated test and recovery rule.\n\n**Next, just §4's heartbeat and audit-health additions.** Paste that section when ready. I won't ask for multiple sections again."
+          ]
+        },
+        "create_time": 1797756331.242155,
+        "end_turn": true,
+        "id": "e4caf1b6-d879-4973-bc2c-b7ed594fca72",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"])),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]))),__dil.jsx(\"text\",null,__dilConstants[\"11\"],__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "One at a time. You're right.",
+              "1": "I'll review only what you just pasted.",
+              "2": "Assessment: §§7–10",
+              "3": "§7 — Setter commit boundary:",
+              "4": " Sound. Capturing the accepted result before snapshots, journaling, and response encoding addresses the post-mutation false-rejection problem.",
+              "5": "§8 — Journal schema:",
+              "6": " Sound separation between authoritative execution records and best-effort journal events. The audit-health counter is appropriate.",
+              "7": "§9 — Test matrix:",
+              "8": " Good coverage. The admission journal-failure test is particularly important.",
+              "9": "§10 — Implementation stages:",
+              "10": " Logical sequencing. Reviewing each stage before proceeding is the right constraint.",
+              "11": "One unresolved technical issue: the ",
+              "12": "BaseException",
+              "13": " admission window identified earlier. The new test matrix covers journal failure after insertion, but does not explicitly cover a fatal exception immediately after ",
+              "14": "put_nowait()",
+              "15": " and before the dedup state transition.",
+              "16": "That needs a dedicated test and recovery rule.",
+              "17": "Next, just §4's heartbeat and audit-health additions.",
+              "18": " Paste that section when ready. I won't ask for multiple sections again."
+            },
+            "fallbackMarkdown": "One at a time. You're right.\n\nI'll review only what you just pasted.\n\n**Assessment: §§7–10**\n\n- **§7 — Setter commit boundary\\:** Sound. Capturing the accepted result before snapshots, journaling, and response encoding addresses the post-mutation false-rejection problem.\n- **§8 — Journal schema\\:** Sound separation between authoritative execution records and best-effort journal events. The audit-health counter is appropriate.\n- **§9 — Test matrix\\:** Good coverage. The admission journal-failure test is particularly important.\n- **§10 — Implementation stages\\:** Logical sequencing. Reviewing each stage before proceeding is the right constraint.\n\nOne unresolved technical issue: the `BaseException` admission window identified earlier. The new test matrix covers journal failure after insertion, but does not explicitly cover a fatal exception immediately after `put_nowait()` and before the dedup state transition.\n\nThat needs a dedicated test and recovery rule.\n\n**Next, just §4's heartbeat and audit-health additions.** Paste that section when ready. I won't ask for multiple sections again.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c98f4dfb-2172-4e9f-a221-8bbd0bf9246e",
+          "request_id": "4fc7dd49-0938-4e21-bebd-c9da7df0da47",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "30eb698f-51be-4191-996f-ba9aa8325280",
+          "turn_id": "c4ebefdc-a630-4a95-a0ee-026a0fa5d1c0",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "30eb698f-51be-4191-996f-ba9aa8325280"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756370.14332,
+        "weight": 1
+      },
+      "parent": "ab8b7da0-16c2-46eb-ac66-394e8178e83e"
+    },
+    "ebd739ff-6e23-4feb-8581-51cccf2ca303": {
+      "children": [
+        "797121a0-acb7-42e2-9221-5b168e6b61c7"
+      ],
+      "id": "ebd739ff-6e23-4feb-8581-51cccf2ca303",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Paste the command's complete output here. I don't have access to Codex's terminal output unless you provide it in the conversation.\n\nKeep the revision uncommitted and unpushed. I'll review the actual diff before making the Phase 2 approval decision."
+          ]
+        },
+        "create_time": 1797756040.433899,
+        "end_turn": true,
+        "id": "ebd739ff-6e23-4feb-8581-51cccf2ca303",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Paste the command's complete output here. I don't have access to Codex's terminal output unless you provide it in the conversation.",
+              "1": "Keep the revision uncommitted and unpushed. I'll review the actual diff before making the Phase 2 approval decision."
+            },
+            "fallbackMarkdown": "Paste the command's complete output here. I don't have access to Codex's terminal output unless you provide it in the conversation.\n\nKeep the revision uncommitted and unpushed. I'll review the actual diff before making the Phase 2 approval decision.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5cb2bd16-d558-4c39-8e67-ca04eaf528e4",
+          "request_id": "495e460c-b396-4f1d-ba78-2c99fcd3c363",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b856ec46-0a60-414e-83bb-bbcede166eba",
+          "turn_id": "82f0af07-7cf8-48b8-ac5c-eaa8dd66277d",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "b856ec46-0a60-414e-83bb-bbcede166eba"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756060.68101,
+        "weight": 1
+      },
+      "parent": "1cbed96e-b808-42e6-baa9-72734a7a904d"
+    },
+    "f585e4be-bf9a-4cd5-b2b6-6443d85f0491": {
+      "children": [
+        "7f8d0163-7c05-452d-81b5-5d1066a3970e"
+      ],
+      "id": "f585e4be-bf9a-4cd5-b2b6-6443d85f0491",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Run this single command to show only the §4 heartbeat and audit-health passages:\n\n```bash\nrg -n -C 2 'heartbeat|audit.health|audit failure|10.second|10 seconds' docs/control-contract-phase-2-remediation-plan.md\n```\n\nPaste the output."
+          ]
+        },
+        "create_time": 1797756407.076671,
+        "end_turn": true,
+        "id": "f585e4be-bf9a-4cd5-b2b6-6443d85f0491",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "5vqlk8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "rg -n -C 2 'heartbeat|audit.health|audit failure|10.second|10 seconds' docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 215,
+              "matched_text": "```bash\nrg -n -C 2 'heartbeat|audit.health|audit failure|10.second|10 seconds' docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 83,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "7ece57c3-6cb0-51d4-a3d9-f239b26bf599": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Run this single command to show only the §4 heartbeat and audit-health passages:",
+              "1": "7ece57c3-6cb0-51d4-a3d9-f239b26bf599",
+              "2": null,
+              "3": "Paste the output."
+            },
+            "fallbackMarkdown": "Run this single command to show only the §4 heartbeat and audit-health passages\\:\n\n```bash\nrg -n -C 2 'heartbeat|audit.health|audit failure|10.second|10 seconds' docs/control-contract-phase-2-remediation-plan.md\n```\n\nPaste the output.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "fbf3b004-d145-4c87-a313-540487623aeb",
+          "request_id": "c6031a29-1b5c-485b-a20f-379c44bc4a32",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0",
+          "turn_id": "91df4012-4d40-4d41-b802-d980f9dd28be",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756424.597683,
+        "weight": 1
+      },
+      "parent": "fbf3b004-d145-4c87-a313-540487623aeb"
+    },
+    "f8fbf363-221a-440f-8053-4b40f8ae0004": {
+      "children": [
+        "cfdf2807-dba5-4f31-8a8f-773fe0b546a9"
+      ],
+      "id": "f8fbf363-221a-440f-8053-4b40f8ae0004",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "- **Commit SHA:** `a2c215c3efd4ad36b0a958d24f26a6c3d4e812b0`\n- **Branch:** `review/control-contract-phase-2`\n- **File committed:** `docs/control-contract-phase-2-remediation-plan.md`\n- **Push result:** Succeeded.\n- **Remote verification:** `origin/review/control-contract-phase-2` points to the same SHA. Untracked files remain untouched and uncommitted."
+          ]
+        },
+        "create_time": 1797755309.798,
+        "end_turn": null,
+        "id": "f8fbf363-221a-440f-8053-4b40f8ae0004",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a055fb1c-04c1-48f6-abde-c43a2e1a1a9c",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "5061fb70-5022-4f96-9025-ab226ac120e1",
+          "turn_id": "e28ba119-0517-5f88-a08b-2126218e3d75",
+          "working_turn_id": "5061fb70-5022-4f96-9025-ab226ac120e1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755330.211533,
+        "weight": 1
+      },
+      "parent": "4eeb575b-33f6-4ebc-abef-324b2db2d118"
+    },
+    "f932bb16-251c-43a2-961e-301e0b834e6d": {
+      "children": [
+        "2581651c-b3d1-4b2f-9993-75776a2d1a16"
+      ],
+      "id": "f932bb16-251c-43a2-961e-301e0b834e6d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797755627.359116,
+        "end_turn": false,
+        "id": "f932bb16-251c-43a2-961e-301e0b834e6d",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "e27a17d6-9241-4ed5-b98f-66c57fcba46c",
+          "reasoning_end_time": 1797755627.3505526,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797755625.205544,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "dca192cd-38d3-40fc-a1e3-49b00e991f2a",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "491dd176-e2c5-45db-acf1-6e658dbb96de",
+          "turn_id": "7b9889c5-3fa5-4355-abd8-e4eda8580f9d",
+          "working_turn_id": "491dd176-e2c5-45db-acf1-6e658dbb96de"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797755627.359116,
+        "weight": 1
+      },
+      "parent": "56fe9ed1-8e0f-4b3d-ae24-cbd8963d76d3"
+    },
+    "fa0ba21e-3e08-471b-b9d6-082dbc1a642e": {
+      "children": [],
+      "id": "fa0ba21e-3e08-471b-b9d6-082dbc1a642e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Two issues remain in this excerpt:\n\n1. **Admission recovery is asserted, not specified.** The `finally` path must reliably distinguish “`put_nowait()` succeeded” from “it did not.” A fatal exception can occur between the queue insertion and the dedup transition. The plan needs a concrete recovery mechanism for that boundary, not just the required end state.\n\n2. **Heartbeat visibility during a stall is unclear.** The worker observes the stall, but `status` is described as an owner-loop operation. If that loop is stalled, a client cannot obtain the updated `event_loop_health` through that operation until the loop resumes. The plan should distinguish recorded diagnostic state from when clients can actually read it.\n\nNext, retrieve the duplicate-request response contract:\n\n```bash\nsed -n '205,255p' docs/control-contract-phase-2-remediation-plan.md\n```\n\nPaste that output."
+          ]
+        },
+        "create_time": 1797756430.59006,
+        "end_turn": true,
+        "id": "fa0ba21e-3e08-471b-b9d6-082dbc1a642e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xomzyd",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '205,255p' docs/control-contract-phase-2-remediation-plan.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 860,
+              "matched_text": "```bash\nsed -n '205,255p' docs/control-contract-phase-2-remediation-plan.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 781,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "d791b769-4013-548d-a0b4-06ac133325d7": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]))),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),(__dilConstants[\"15\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"14\"]}):__dilConstants[\"15\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"15\"].value}):__dilConstants[\"15\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"15\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"16\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Two issues remain in this excerpt:",
+              "1": "Admission recovery is asserted, not specified.",
+              "2": " The ",
+              "3": "finally",
+              "4": " path must reliably distinguish “",
+              "5": "put_nowait()",
+              "6": " succeeded” from “it did not.” A fatal exception can occur between the queue insertion and the dedup transition. The plan needs a concrete recovery mechanism for that boundary, not just the required end state.",
+              "7": "Heartbeat visibility during a stall is unclear.",
+              "8": " The worker observes the stall, but ",
+              "9": "status",
+              "10": " is described as an owner-loop operation. If that loop is stalled, a client cannot obtain the updated ",
+              "11": "event_loop_health",
+              "12": " through that operation until the loop resumes. The plan should distinguish recorded diagnostic state from when clients can actually read it.",
+              "13": "Next, retrieve the duplicate-request response contract:",
+              "14": "d791b769-4013-548d-a0b4-06ac133325d7",
+              "15": null,
+              "16": "Paste that output."
+            },
+            "fallbackMarkdown": "Two issues remain in this excerpt\\:\n\n1. **Admission recovery is asserted, not specified.** The `finally` path must reliably distinguish “`put_nowait()` succeeded” from “it did not.” A fatal exception can occur between the queue insertion and the dedup transition. The plan needs a concrete recovery mechanism for that boundary, not just the required end state.\n2. **Heartbeat visibility during a stall is unclear.** The worker observes the stall, but `status` is described as an owner-loop operation. If that loop is stalled, a client cannot obtain the updated `event_loop_health` through that operation until the loop resumes. The plan should distinguish recorded diagnostic state from when clients can actually read it.\n\nNext, retrieve the duplicate-request response contract\\:\n\n```bash\nsed -n '205,255p' docs/control-contract-phase-2-remediation-plan.md\n```\n\nPaste that output.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "11c08a51-4959-4d9c-a535-8eeb1dad3f79",
+          "request_id": "b47c2fb1-ca4f-4aec-9192-83b0da19ff9e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c",
+          "turn_id": "4cae07d2-76c2-4ef6-b719-6ac8c6ce0505",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "4903bbb2-da7d-41b3-ab91-99bc95e1a18c"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756436.19918,
+        "weight": 1
+      },
+      "parent": "11c08a51-4959-4d9c-a535-8eeb1dad3f79"
+    },
+    "fbf3b004-d145-4c87-a313-540487623aeb": {
+      "children": [
+        "f585e4be-bf9a-4cd5-b2b6-6443d85f0491"
+      ],
+      "id": "fbf3b004-d145-4c87-a313-540487623aeb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797756407.070972,
+        "end_turn": false,
+        "id": "fbf3b004-d145-4c87-a313-540487623aeb",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "11f597bc-3bdc-4d3f-a004-6020b47b7de1",
+          "reasoning_end_time": 1797756407.0660577,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797756405.3198085,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "c6031a29-1b5c-485b-a20f-379c44bc4a32",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0",
+          "turn_id": "91df4012-4d40-4d41-b802-d980f9dd28be",
+          "working_turn_id": "b4e3be16-95fb-4b12-84ed-889fc44f6dc0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797756407.070972,
+        "weight": 1
+      },
+      "parent": "68f091e4-75a8-46c9-99f4-7e1ad1e8df54"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "FFXI Architecture Context (9)",
+  "update_time": 1797756436.236119,
+  "voice": null
+}

@@ -692,3 +692,43 @@ Experiment · Hold location, camera, settings and workload constant. Measure ser
 
 ## Limitations
 This initial ledger consolidates the reconciliation findings already reported in the active conversation; it is not a fresh independent re-audit of every earlier line. Source range provenance is currently section-level; refine to precise evidence when consolidating. No claim that any of the seven chats is fully reconciled. No code or existing project status file is changed by this ledger.
+
+## Engineering update · 2026-12-20 · White Mage reference
+
+This branch restored the preceding historical ledger from GitHub main blob
+e824c9cfae34d0fd05df75e9e00fd85bd5c4b13f. The earlier resume checkpoint
+describes the initial reconciliation. For gameplay engineering resume at
+[JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md).
+
+The user selected FFXI White Mage only for the first Job Capability System.
+This narrows the earlier all-job request. No other job templates were produced.
+Exotaru is the human and Hawtsforyou the independent headless character.
+The successor and its 98 tests remain intact. The read-only evaluator adds
+28 passing tests. The combined 126-test run used simulated game events and
+temporary Unix sockets. No live gameplay validation is claimed.
+
+DEC-015 remains in force. Proposed tactics, personality and permission are
+separate. OPEN-009 and OPEN-039 are partially exercised by a local source
+adapter and diagnostic contract. PSMS retains infrastructure management.
+No dispatch or controller ownership has transferred. Confirmed database
+progression is separate from runtime availability. The unresolved original
+design questions remain open. See the [source map](docs/whm-source-map.md)
+and [interface guide](docs/job-capabilities.md) for the scope and evidence.
+
+## Engineering update · WHM matrix and shadow validation
+
+The [capability matrix](docs/job-capabilities.md#character-capability-matrix)
+projects the existing resolver. [WHM shadow replay](docs/whm-shadow.md) compares
+sanitized decision, send and server evidence independently. All 145 offline
+tests passed including the prior 126. The movement preparation comparison
+illustrates a timing distinction requiring review in a future trace. No live
+producer, controller integration or gameplay validation has been performed.
+See [the engineering checkpoint](JOB_CAPABILITY_CHECKPOINT.md) for resumption.
+
+## Engineering update · Hawtsforyou diagnostic connection
+
+The controlled successor now provides optional one-way WHM Cure observations.
+The earlier detached-only limitation is superseded. See the [launch and review
+guide](docs/whm-shadow.md) and [checkpoint](JOB_CAPABILITY_CHECKPOINT.md).
+A simulated map loop emitted identical payloads with diagnostics on and off.
+All 158 offline tests passed. The next live test remains outstanding.
