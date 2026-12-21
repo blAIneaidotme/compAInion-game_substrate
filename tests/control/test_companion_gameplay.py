@@ -294,7 +294,7 @@ class CompanionGameplayTests(unittest.TestCase):
         self.assertEqual(c.tick(3, 102)[0], 0xe8)
         self.pose(33, 102.5)
         self.own(103, 12, 46)
-        self.assertEqual(c.tick(4, 103), b"")
+        self.assertEqual(c.tick(4, 103), struct.pack("<BBHH2x", 0x16, 4, 4, 4))
         self.own(104, 26, 100)
         self.assertEqual(c.tick(5, 104), struct.pack("<BBHI", 0xe8, 4, 5, 2))
         self.assertEqual(c.tick(6, 104.25), b"")
