@@ -1,88 +1,101 @@
 # CompAInion Game Substrate
 
-CompAInion is intended to be a persistent, configurable cast of AI companions who can participate in supported games, help and guide players, and build distinct identities and shared histories over time. The long-term product is broader than any one game, character, job, controller, or server.
+CompAInion is intended to be a persistent, configurable cast of AI companions that can guide or participate in supported games, develop distinct identities and relationships, and carry appropriate continuity across experiences. The product direction is broader than FFXI, any one job, or one controller.
 
-This repository contains the **game-substrate and early companion-control work** supporting that direction. Its most developed implementation is currently an FFXI companion controller. FFXI is the proving ground, not the product boundary.
+This repository is currently a **prototype and evidence boundary for FFXI companion control and White Mage (WHM) capability evaluation**. FFXI is the proving ground, not the product boundary. This is not yet a production multi-game companion platform or the shared companion-intelligence runtime.
+
+## Start here
+
+For a new ChatGPT, Codex, or human contributor, read these in order:
+
+1. [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — evidence-backed project orientation, architecture map, repository facts at the checkpoint, known discrepancies, and audit limits.
+2. [PROJECT_STATUS.md](PROJECT_STATUS.md) — current implementation snapshot, evidence boundaries, immediate engineering objective, and next work.
+3. [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living record of recovered concepts, decisions, and unresolved issues. It is not a finalized architecture and its original conversation review was selective.
+4. [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological engineering and capability history. Later entries supersede earlier resume notes and test counts.
+5. The specific source, tests, architecture documents, and exported conversations relevant to the task.
+
+Before changing anything, verify the current GitHub default branch and PR state, then inspect the actual local checkout's branch, commit, and working tree. Historical branch names and local refs are not proof of current state. Do not assume a Steam Deck checkout is synchronized with GitHub.
 
 ## Product direction
 
-The broader CompAInion experience is intended to bring together:
+The intended product brings together:
 
-- **Distinct companions:** persistent identities, personalities, roles, and relationships. A companion's personality is not the same thing as its current game job or tactical role.
-- **Shared continuity:** appropriately scoped memory of players, companions, and shared experiences, with the ability to carry relevant continuity between supported games and experiences.
-- **Game awareness and capabilities:** a structured understanding of what a game, character, job, and environment expose and what a companion can actually do there.
-- **Player direction and governance:** players configure preferences and grant permissions. Personality or inferred intent must never silently grant authority to take consequential actions.
-- **A common substrate with game-specific adapters:** reusable companion concepts and contracts should not be entangled with one game's packet protocol or job mechanics.
-- **A broader companion experience:** the design conversations include a portal, an Orchestrator, multiple personal companions, and other forms of game guidance and participation. These are product directions, not claims that production implementations already exist.
+- **Distinct personal companions:** persistent identity, personality, roles, and relationships. Personality is separate from a companion's current game job or tactical role.
+- **Continuity:** appropriately scoped memory of players, companions, and shared experiences.
+- **Game awareness and capabilities:** a structured account of what a game, character, job, and environment expose, what can be observed, and what can actually be invoked.
+- **Player direction and governance:** player preferences and permissions are explicit. Personality, inferred intent, and technical capability do not grant authority.
+- **Reusable substrate contracts and game-specific adapters:** common concepts should not be coupled to one game's packet protocol or job mechanics.
+- **A broader companion experience:** design work includes an Orchestrator, portal/out-of-game experience, and multiple companions. These are product directions, not claims of completed production systems.
 
-The product also distinguishes personal companions from simulated world NPCs. Their relationship and consequence models need not be the same. The exact boundaries between the Orchestrator, companion runtime, Game Substrate, and related PSMS work remain subjects for explicit architectural reconciliation; this README does not declare those questions settled.
+Personal companions and simulated world NPCs are distinct concepts with different relationship and consequence requirements. The later reconciliation treats PSMS server management and the Game Substrate as independent projects; do not assume a shared runtime or that the Game Substrate is a PSMS subsystem. Boundaries among the Game Substrate, companion runtime, and Orchestrator remain subject to explicit architectural reconciliation.
 
-## What is implemented today
+## What exists in this repository
 
-### FFXI control and companion behavior
+### FFXI controller
 
-The most mature end-to-end proving ground is **Hawtsforyou**, a White Mage companion supporting the player character Exotaru.
+The active controlled successor is `psms_ffxi_control_v1.py`. Its deterministic `Controls` logic remains the gameplay decision-maker. It handles the current FFXI control loop, observations, controller commands, party/follow behavior, Cure, cast timing, recovery, and KO/Raise-related behavior.
 
-The current controlled successor is `psms_ffxi_control_v1.py`. Its deterministic `Controls` logic remains the gameplay decision-maker. The implementation includes party handling, following, healing, resting/recovery, cast timing and holds, emergency Cure, and observation freshness checks.
+The controller has been exercised offline and in operator-run live gameplay. Recorded live observations include party acceptance/follow, automatic Cure, resting/recovery, emergency Cure, and KO/recovery behavior. These are bounded observations, not proof that every current source revision is identical to a historical live process or that every scenario has been reproducibly verified. The shadow/capture pipeline still needs review of an authorized real trace.
 
-The FFXI work has been exercised both offline and in live gameplay. Recorded successful behavior includes party acceptance, follow and movement holds, server-confirmed Cure, automatic resting and recovery, emergency Cure, and KO/recovery handling. These are bounded claims about the current FFXI implementation; they do not establish that every feature is complete or that another game is supported.
+### Local control interface
 
-### Control interface and configuration
+`compainion_control/` implements a local protocol-v2 control boundary with typed allowlisted operations, request handling/deduplication, lifecycle and journal/health tracking, an FFXI adapter, and a narrow CLI.
 
-- `compainion_control/` contains the local control interface and supporting protocol, request handling, FFXI integration, and journaling.
-- The interface work includes authenticated same-user local IPC, bounded request handling, deduplication, lifecycle tracking, and audit/health information.
-- `compainion_config/` contains configuration models and early panel/overlay implementations. These are prototypes, not a completed production companion UI or a fully integrated live settings experience.
+The interface exposes read snapshots and five independent mode setters. The CLI's currently implemented command surface is narrower than the adapter; it includes a party-leave operation. The mode setters change local controller state and do not themselves prove a game action or server outcome. Generic `supported_command` dispatch and direct Cure execution were deferred. The existing controller event loop retains ownership of `Controls`; the interface is not a second gameplay brain and does not expose shell/Python execution, raw packets, or the FFXI socket.
 
-### Capability model and diagnostics
+### WHM capability evaluator
 
-- `compainion_capabilities/` contains game/job capability contracts and FFXI-specific extraction, resolution, and White Mage material.
-- The current FFXI White Mage capability matrix contains 302 entries. Cure is the only entry currently modeled as a controller binding; the matrix is not yet a complete dynamic capability system.
-- Optional diagnostic capture and offline shadow analysis are designed to observe and assess behavior without becoming a second gameplay decision-maker. Capture is disabled by default, sanitized, and one-way. Offline replay must not dispatch gameplay actions.
+`compainion_capabilities/` contains game-neutral capability contracts and FFXI-specific source extraction, resolution, matrix projection, sanitized observations, and Cure capture/replay.
+
+The extracted WHM route contains 302 entries across spells, abilities, shared weapon skills, traits, skills, and Trust rows, sourced from the LandSandBoat revision pinned in [docs/whm-source-map.md](docs/whm-source-map.md). Generated catalog output is local/ignored, not a tracked repository catalog. Cure is the only active capability row with a controller binding. This is not a general capability-driven action dispatcher.
+
+The evaluator is read-only and does not send actions, schedule actions, authenticate requests, or write into the controller. Potential, progression/learning, equipment, mechanical availability, controller support, runtime eligibility, execution, server confirmation, and player authorization are distinct. Missing or stale evidence remains unknown.
+
+### Diagnostics and configuration prototypes
+
+- Optional WHM capture and offline shadow replay are designed to be bounded, sanitized, and one-way. Capture is disabled by default; replay does not dispatch gameplay actions.
+- `compainion_config/` contains a game-neutral in-memory profile model and early Tk/Qt/LayerShell UI prototypes. These are not a persistent personality/memory service, finished portal, or integrated production settings experience.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `psms_ffxi_control_v1.py` | Current controlled FFXI controller successor |
-| `compainion_control/` | Local control protocol, service, FFXI bridge, and journal |
-| `compainion_config/` | Configuration model and early UI/overlay prototypes |
-| `compainion_capabilities/` | Capability contracts and FFXI capability data/tooling |
-| `tests/` | Offline regression tests for control, capabilities, diagnostics, and configuration |
-| `docs/` | Architecture, control-contract, traceability, and capability documentation |
-| `extracted_chats/` | Preserved source conversations that document product intent, design decisions, and engineering history |
-| `generated/` | Generated artifacts and captures; inspect provenance and sensitivity before sharing |
+| `psms_ffxi_control_v1.py` | Controlled FFXI controller successor |
+| `compainion_control/` | Local control protocol, service, adapter, CLI, and journal |
+| `compainion_capabilities/` | Capability contracts and FFXI extraction, resolution, and diagnostics |
+| `compainion_config/` | In-memory configuration model and UI prototypes |
+| `tests/` | Offline tests for controller, control interface, capabilities, diagnostics, and configuration |
+| `docs/` | Architecture, traceability, capability, source-map, and shadow guides |
+| `extracted_chats/` | Exported source conversations preserving product intent and engineering history |
+| `generated/` | Ignored local generated catalogs and captures; inspect provenance and sensitivity before sharing |
 
-Historical controller iterations are retained as project history. Do not assume that every `psms_ffxi_*.py` file is the active implementation; use the controlled successor and current documentation when tracing the live path.
+Historical `psms_ffxi_*.py` iterations are retained as development history. Do not assume every such file is active or that a traceability baseline is identical to a previously running process.
 
-## Development and tests
+## Development and validation
 
-The repository provides a reproducible offline test setup:
+Install development dependencies and run the offline suite:
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-The GitHub Actions workflow in `.github/workflows/tests.yml` runs the offline pytest suite on Python 3.12. A passing offline suite verifies the covered code paths; it does **not** prove live-server behavior, packet semantics on an unverified server revision, or cross-game compatibility.
+GitHub Actions runs the offline pytest suite on Python 3.12. Test counts in historical records belong to specific commits/checkpoints; they are not a current test count unless rerun against the revision being discussed.
 
-Do not launch the live controller, connect to a game server, alter a player account, or change live gameplay state as part of routine offline development or documentation work. Live testing is a separate, explicitly authorized activity.
+Offline tests establish only the behavior covered by their fixtures and simulations. They do not prove LandSandBoat runtime behavior, deployed configuration, live-server outcomes, or compatibility with another game. Live gameplay/controller/server activity is separate and requires explicit authorization.
 
-## How to read project status and history
+## Evidence and documentation rules
 
-Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current implementation snapshot, evidence boundaries, and next engineering questions.
+Keep these categories distinct:
 
-The repository also preserves several historical and working records:
+- implemented in current source;
+- covered by offline tests;
+- observed during operator-run live gameplay;
+- correlated with a server-confirmed outcome;
+- proposed or planned;
+- deferred or superseded;
+- unresolved or unknown.
 
-- [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — evidence-backed repository orientation, architecture boundaries, known discrepancies, and the limits of the historical audit.
-- [PROJECT_CONTINUITY.md](PROJECT_CONTINUITY.md) records continuity and specific verification checkpoints.
-- [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) is a living reconciliation ledger containing concepts, decisions, open issues, and material still requiring reconciliation.
-- [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) records capability and job-specific progress.
-- [BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md](BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md) and `extracted_chats/` preserve earlier progress snapshots and source conversations.
+Do not promote assistant suggestions or historical proposals into user-approved requirements without source evidence. Do not collapse unknown into false, true, available, or authorized. When documents disagree, trace the claim to current source, tests, Git history, and the relevant original conversation; record chronology and provenance rather than silently erasing history.
 
-These documents were written at different points in the project. Treat dated snapshots as historical evidence, not as interchangeable current status. When statements conflict, prefer the latest verifiable repository state and the original source evidence; update the relevant records rather than silently discarding history.
-
-## Current limitations
-
-This repository is not yet a production multi-game companion platform. In particular, production-grade persistent identity/memory/relationship services, the portal and Orchestrator experience, autonomous multi-companion coordination, broad game adapters, full job capability coverage, and a finished integrated user interface remain future work or unresolved design. No second game adapter is claimed as implemented.
-
-The project is intentionally being built from a working, testable game integration toward reusable substrate contracts. Preserve known-good gameplay behavior and its regression coverage while expanding the architecture; do not weaken safety gates merely to make an interaction appear more responsive.
+This repository is not yet a production multi-game companion platform. Persistent identity/memory/relationship services, the production Orchestrator and portal, broad game adapters, full job capability coverage, a dynamic capability-to-action system, and a finished integrated operator experience remain future work or unresolved design.
