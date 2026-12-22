@@ -7,6 +7,12 @@
 
 This is the concise current-state and resumption record. It does not replace the detailed [orientation](PROJECT_ORIENTATION.md), [reconciliation ledger](RECONCILIATION_STATUS.md), [capability checkpoint](JOB_CAPABILITY_CHECKPOINT.md), or source conversations.
 
+## FFXI Trust research
+
+[Resumption record](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) · [Source findings](docs/ffxi-trust-checkpoint-02.md) · [Validation ledger](docs/ffxi-trust-live-results.md)
+
+The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. Resume with F1 in both summon orders when footage is available. Existing PC tests and traces provide a separate baseline.
+
 ## 1. Project objective and repository role
 
 CompAInion's long-term direction is a persistent, configurable cast of AI companions with distinct identities, personalities, roles, relationships, and continuity, able to guide or participate in supported games. The intended product includes a reusable Game Substrate, game-specific adapters, player-governed permissions, persistent companion continuity, an Orchestrator, a portal/out-of-game experience, and multiple companions.

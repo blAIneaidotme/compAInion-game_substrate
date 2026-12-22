@@ -588,3 +588,109 @@ bundle. Only `spell.cure` has a controller binding. All seven
 `python3 -B -m unittest tests.capabilities.test_matrix` tests passed.
 Character availability, deployment parity, polling limits and action outcomes
 still need separate evidence. No changes to refresh policy or gameplay.
+
+## Trust resumption · 2026-12-22
+
+Start with `git worktree list`, `git status -sb` and `git log -4 --oneline`.
+Use local `integration/ffxi-trust-resumption` for this continuation. Its base
+is the recovered WHM review `5df5e26` over PR #4, joined here with
+`origin/main` and the research tip. This integrates documentation locally.
+The original working directory is still on `main`. Later dated entries
+below supersede this intake snapshot.
+
+### Git and files at intake
+
+Checked all eight GitHub heads on Dec 22. Fetched the two missing histories.
+Before this continuation no local branch contained an unpushed commit.
+
+| Branches | State before new work |
+|---|---|
+| main | Local `cf8f037` behind GitHub `7a3badb` by three documentation commits (`d0647c1`, `25400e4`, `7a3badb`). |
+| research/ffxi-trust-behavior | Local and remote `a8fd566`. Common base with GitHub main `e272990`. Eight commits exclusive to main, three to research, all three research commits documentation only. |
+| integration/reconcile-main-review-2026-12-20 and review/control-contract-phase-2 | Both local and remote at `e272990`, already ancestors of main. The old recovery and research worktrees are missing from /tmp. Their Git registrations remain. |
+| docs/project-readme-and-status | Remote `33866ca`, open PR #4, ten commits beyond `25400e4`. Source of README, status, orientation and advice correction. |
+| docs/reconcile-recovery-verification | Remote `36f09f1`, same tree as squash `d0647c1`. |
+| test/oom-recovery-charreq-assertion and chore/reproducible-offline-tests | Remote `6cbda25` and `ce36b86`, merged on main. |
+
+Original checkout had nothing staged. The 56 added lines in
+`psms_ffxi_control_v1.py`, untracked `compainion_control/ffxi_events.py`
+and `tests/control/test_fields_of_valor.py` implement a manual FoV exchange
+including explicit repeat choice and page-mask cancellation. No observer,
+mirror or proven registration. Another 39 untracked files were bytecode.
+The five ignored generated artifacts comprise a WHM catalog, character
+snapshot, synthetic JSONL and report, and a separate 145-event Cure trace.
+Keep them private. No Trust recordings or populated worksheet found here.
+The later 105-decision autorest trace described above is a different capture.
+
+Stash `57ae9bf` remains intact. Its Python tree differs from main only
+in `tests/control/test_companion_gameplay.py`. Thirteen tests survived there
+alongside an obsolete assertion. Preserve main's CHARREQ assertion and
+recover only missing tests. This explains the earlier 177 vs 164 counts.
+The historical 174 run predates three Cure readiness tests.
+
+### What the sessions establish
+
+The Dec 20–21 WHM and recovery session recorded the review diff recovered
+above. The interrupted FoV thread and Dec 21 direction document describe a
+separate line of work. The Dec 21 Codex session **Review FFXI Trust
+architecture** began in PSMS and used a separate CGS worktree. Its last
+request was to prepare validation, preserve checkpoint 02, and defer
+companion behavior. Its final report and Git push reflog agree on checkpoint
+03. No subsequent Trust implementation or scored run surfaced in the
+accessible local records. Missing temporary worktrees, remote-only
+conversations and deployment history cannot be reconstructed from Git.
+
+* `455b7e4` traced shared behavior and 12 examples.
+  [Checkpoint 02](docs/ffxi-trust-checkpoint-02.md) at `1ce180c`
+  completed the 12-area source pass and [catalog](docs/ffxi-trust-catalog.md).
+* [Checkpoint 03](docs/ffxi-trust-live-validation.md) at `a8fd566` added
+  12 cases across eight areas and a [blank ledger](docs/ffxi-trust-live-results.md).
+  It completed preparation. **F1 is the first missing observation**. Review
+  an authorized recording of the marked turn, stop and return with Naji
+  first, then Kupipi first. Record both adjacent gaps, leader gap, turn
+  order and timing uncertainty. No qualifying recording is available here.
+  Leave counts at zero. New play requires separate authorization.
+* [Offline evidence](docs/ffxi-trust-evidence.md) and session command
+  output agree on 24,156 Lua profile invocations (122 × 99 × 2), 39 listener
+  and 34 TP-setting sites. The stub probed callbacks and registrations.
+  It did not execute C++ combat. Historical unittest results were 163/164
+  on research, 171/171 on dirty main including seven FoV tests, and
+  26/27 vs 27/27 on targeted runs. The single failure was the old OOM
+  refresh expectation fixed on main. No rerun of those historical trees.
+* Rechecked clean local LandSandBoat `38d0a402` read-only. Matched all
+  122 files to summon IDs and all 440 active registration lines across
+  61 scripts. Checked 151 specific-magic requests against assigned YAML
+  lists and the recovered inventory. See the [nine exceptions](docs/ffxi-trust-evidence.md#specific-magic-cross-check).
+  Verified the 12 protocol IDs against the zero-count ledger. The merged
+  Python tree matches GitHub main. No live or database checks.
+
+### Design, implementation and proof
+
+| Area | Designed or learned from source | Implemented in CGS | Evidence and remaining gap |
+|---|---|---|---|
+| Identity and direction | PSMS manages servers. CGS supplies gameplay infrastructure. Each ImAgInary Friend plays an independent PC with account, inventory, jobs, progression and memory. | Headless selected-character session, in-memory profile, character snapshot. | Configuration tests and historical operator observations. No durable personality, learning or multi-account coordinator. [DEC-042](RECONCILIATION_STATUS.md#decision-register) keeps current player settings authoritative. |
+| Position and lifecycle | Predecessor spacing bands, role distances, bounded replanning. Summoner zoning clears Trusts. Ordinary PC party membership can reload. | Single-leader trail, position and roster checks, regroup pause, KO and Raise acceptance. Map transfer stops the session. | Offline movement and invalidation fixtures plus operator follow observations. No peer formation, hostile assist or verified transfer continuation. Retain stable identity across zones but discard local targets, paths and pending actions before reacquisition. |
+| Evaluation | Ordered gambits may attempt several actions per pass. Target order, suppression by other casts, TP, chains and bursts depend on current observations. | [WHM matrix](docs/job-capabilities.md), [source map](docs/whm-source-map.md), resolver and advisory healer profile. Controls handles one Cure recipient, below 75% normally and at most 40% during recovery. | Matrix tests verify projection. No imported gambit engine, tier chooser, party triage, peer reservations or policy integration. Summon rows describe spells. They confer no NPC skills. |
+| Execution | Candidate, selection, final check, send, result and measured effect need separate evidence. | [Owner loop](docs/control-interface-architecture.md), typed v2 requests, retries, post-result freshness, one-way [shadow replay](docs/whm-shadow.md). Cure alone has a binding and result decoder. | [Traceability](docs/ffxi-controller-traceability.md) covers an older baseline. Controller fixtures and operator Cure, rest, emergency and KO reports support specific PC behavior. They cannot prove Trust outcomes or deployed revision. |
+
+### Resume sequence
+
+1. Preserve the existing controller comparison baseline by restoring the
+   missing observation, Cure, recovery and command regressions. Run gameplay,
+   timing, matrix, replay and full offline tests with temporary local sockets.
+2. While native F1 evidence is missing, exercise the **PC side** of F1
+   in the existing gameplay fixtures and A1 in existing shadow replay.
+   Compare a cropped attempt to the complete result. A send or timer
+   alone leaves success unknown. Never enter PC or synthetic evidence
+   in Trust trial counts.
+3. Score native observations in worksheet order as material becomes
+   available. Split deployments, account for missing settings and record
+   exclusions. Resolve conflicts with the pinned predictions first.
+4. Proposed first decision experiment after validation and review is
+   offline Cure comparison using existing snapshots, resolver and advice.
+   Contrast Kupipi's combat-only strict 25/75 thresholds with PC 40/75,
+   including 24/25, 40/41, 74/75, unknown combat, stale evidence, low MP,
+   recast and rejection. Keep profile preferences subordinate to evidence,
+   permission and controller revalidation. Do not feed replay into Controls.
+   Multi-recipient ranking, peer intent expiry, role formation and zone
+   reconciliation each need their own evidence before execution changes.

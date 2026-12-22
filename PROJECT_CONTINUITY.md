@@ -70,7 +70,9 @@ Optional shadow diagnostics capture sanitized, timestamped lifecycle evidence wi
 
 The original high-level design includes proposals that were never approved or implemented (full persistent memory, social simulation, cross-game portal, AI inference, mod marketplace, and broad world-pressure controls). Treat them as product exploration, not current architecture.
 
-## Latest substantive request: recovery priority
+## Historical recovery priority request
+
+For subsequent work see the [Trust resumption checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22).
 
 ### Required behavior
 

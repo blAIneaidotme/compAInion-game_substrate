@@ -4,6 +4,8 @@ CompAInion is intended to be a persistent, configurable cast of AI companions th
 
 This repository is currently a **prototype and evidence boundary for FFXI companion control and White Mage (WHM) capability evaluation**. FFXI is the proving ground, not the product boundary. This is not yet a production multi-game companion platform or the shared companion-intelligence runtime.
 
+For ongoing FFXI work, start at the [Trust resumption checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22). The source audit is complete. All 12 native validation cases await evidence. The controller still uses its existing player-character policies.
+
 ## Start here
 
 For a new ChatGPT, Codex, or human contributor, read these in order:

@@ -1,0 +1,202 @@
+# Trust live validation · checkpoint 03
+
+**Prepared, zero live trials.** This is the field protocol for the deployed LandSandBoat instance. The [results sheet](ffxi-trust-live-results.md) tracks each condition separately. The baseline remains [checkpoint 02](ffxi-trust-checkpoint-02.md) at `1ce180cb4fb532adf54541751f436bcb12475fbe`. Its [catalog](ffxi-trust-catalog.md) and [offline checks](ffxi-trust-evidence.md) establish script registration and source behavior. Deployment parity is open.
+
+| Question | Trials | Most useful comparison |
+|---|---|---|
+| Who does each Trust follow? | F1 | Reverse summon order on the same corner |
+| When do attacks begin and stop? | E1, E2 | Target selection, draw, first swing, disengage and a live target change |
+| Which injured player gets priority? | H1, H2 | 75 vs 74 percent, then two recipients competing at 25 vs 24 percent |
+| Did the action actually resolve? | A1 | Matched Cure result vs interruption or missing result |
+| What restores MP? | R1 | Uninterrupted roaming vs a second combat interval |
+| Do two healers avoid overlap? | P1 | Single healers vs both orders, above and below the same-target veto |
+| What persists across a boundary? | Z1 | Ordinary party member crosses first vs master crosses first |
+| Who can recover after KO? | K1, K2, K3 | Trust, owner and other player have different outcomes |
+
+## How to collect comparable runs
+
+1. **Scope.** Use existing authorized recordings under a no-change constraint. The steps below describe events to find or reproduce during separately authorized normal play. Even a summon can update a quest or record. Do not start a session as part of preparation, change settings, inspect the database, deploy code, send synthetic traffic or use admin commands. Use ordinary client views and existing permitted read-only records only. Keep raw material private. Use aliases in notes.
+2. **Identify the run.** Record UTC, deployment alias, known build and settings with provenance, client/log language, log filters, capture rate, timestamp precision and any gaps. Enter `unknown` for an unverified build, modules, Trust engagement option or inaccessible state. Local predictions use LandSandBoat `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. Never relabel that hash as the deployed build without evidence. Split cohorts at build, setting or party changes.
+3. **Set the baseline.** M is party leader and summoner, B is a consenting ordinary player. Form the PC party first when B is needed. Use the same jobs, levels, equipment, zone, terrain, enemy species and con estimate within a comparison. Default to a level 10 M, ordinary open ground in West Ronfaure, no level sync, battlefield, alliance, pets, extra Trusts or outside assistance. Where a different level or site is needed, record it and match controls. Use only learned summons in an enabled area, out of enmity, no seeking, with free slots and at least 120 s since the last party join. Confirm recasts ready and each actual roster addition in order. A blocked summon ends that condition. See `scripts/globals/trust.lua:283–411`.
+4. **Observe.** Include the party pane, both PCs' views when applicable, status icons, enemy identity, combat messages including misses and interruptions, and continuous movement. Synchronize views on a shared visible event. Use elapsed seconds from a named marker. Preserve at least 5 s of lead-in and 10 s after the last relevant event where possible. Record each change, including a zero count over a measured window. Carry forward neither missing vitals nor a zone-local target index. `src/map/packets/s2c/0x0df_group_attr.cpp:57–73` includes Trust HP, MP, TP and percentages. Use only values actually visible in the recording. A bar alone cannot resolve an exact threshold.
+5. **Control the comparison.** Repeat each ordinary condition three times with independent encounters or traversals. Alternate which condition runs first. Reset position, HP/MP, effects, cooldowns and combat state to the documented baseline or log differences and split the sample. Do not assume resummoning is immediately available. For incident-only conditions, use all qualifying incidents and publish the sample size. Never arrange a KO, seek danger, delay aid or hold combat open for data. End sampling on danger, third-party interference, disconnect or lost visibility. Keep incomplete attempts.
+6. **Score each claim separately.** Use the [worksheet](ffxi-trust-live-results.md) to separate observed outcomes from explanations. Numerical boundaries need values bracketing the decision with no intervening change. Where only animation is visible, score direction or posture separately. Compare time ranges using measured capture uncertainty. A missing action in a short window alone cannot establish a failed rule. Retain outliers and explain conflicts before proposing changes.
+
+**Source key.** TC means `src/map/ai/controllers/trust_controller.cpp`, G means `src/map/ai/helpers/gambits_container.cpp`. Named Trust scripts are under `scripts/actions/spells/trust/`. Controller lines refer to `psms_ffxi_control_v1.py` at checkpoint 02. Compare against that source or an existing independent PC trace, never an automated healer in the Trust trial. The PC controller follows a designated player, Exotaru. Its shadow events describe its own actions.
+
+**Matrix key.** The [job matrix](job-capabilities.md) is a WHM projection. Of 302 rows, only `spell.cure` has an execution binding. Each `trust.*` entry here is an unsupported summon spell with a nominal 2 s cast and 240 s recast. It identifies the scenario actor. It grants no NPC behavior to the PC. Spell costs and levels below are WHM base data. Check the Trust's own spell list, level, available MP and recasts separately. Availability on a particular account remains unknown without current evidence.
+
+## Following and formation
+
+### F1 · Turn, stop and reverse the order
+
+**Procedure.** Mark an unobstructed L-shaped route with three fixed landmarks roughly 12 yalms apart. Record the landmarks and camera view. Summon Naji then Kupipi. Wait 10 s, walk the first leg at normal speed, turn 90 degrees, walk the second and stop for 10 s. Walk back along the same route. Repeat with Kupipi then Naji. Keep everyone roaming.
+
+**Expected Trust behavior.** Slot one follows M. Slot two follows slot one. Below 1 or above 2 yalms the first tries to separate or approach. Later slots use 1.5 and 3.5. Approach radii are 1.5 and 3, separation aims 0.5 farther, and the in-band branch clears an active path. Final gaps can vary with pathing. TC 356–444, 688–700.
+
+**Observable evidence.** At each turn, stop and restart, record who turned first, both adjacent gaps and the second-to-M gap, start/stop times, overshoot and repeated circling. The clearest discriminator is a second Trust remaining still within its predecessor's band while outside that band relative to M. Check that the pattern follows the slot after reversal. Separate path obstruction, jumps and loss of view. Without measured positions score the order only.
+
+**Controller.** `Controls.step` (1460–1543) uses one fresh same-zone leader trail, jump and height checks, pauses beyond 35 units and closes to a 2.2-unit gap. It has no predecessor chain or NPC warp.
+
+**Matrix.** `trust.naji` (897), `trust.kupipi` (898). No follow, formation or pathfinding row.
+
+## Combat engagement and disengagement
+
+### E1 · Draw, swing and disengage
+
+**Procedure.** Use Naji and Moogle, with Moogle as the passive control. After at least 5 s idle, select one safe enemy for 3 s. Draw while outside melee reach for 3 s if feasible, then approach normally. Record the first attempted swing, including a miss. Compare a normal defeat with an ordinary disengage while the enemy is still alive and safely handled. Observe the next 10 s or until combat resumes.
+
+**Expected Trust behavior.** Selection alone is insufficient. By default M needs engagement, a battle target and an attack attempt less than 1 s old. `TrustEngageType=1` removes the attempt gate. Naji should join on the same target and disengage when M does. An action in progress can finish. Moogle follows passively during combat. TC 102–188, 268–388, `src/map/entities/char_entity.cpp:1511–1520`, `moogle.lua:20–40`.
+
+**Observable evidence.** Record target, draw, first M attempt, first Naji combat stance and attributed attack or Provoke, M disengage, target survival, last Naji action and return to following. Distinguish a newly started attack sequence from a late result. Compare early engagement against both setting branches if unknown. A follow step or Moogle animation cannot confirm an attack. If Moogle is unavailable, score Naji alone and leave the passive control blocked.
+
+**Controller.** `Controls.tick` and `step` (1358–1543) implement movement and support without autonomous melee assist. Movement toward the leader says nothing about hostile target choice.
+
+**Matrix.** `trust.naji`, `trust.moogle` (931). Auto-attack, disengage and Naji's Provoke have no corresponding WHM action row.
+
+### E2 · Switch between two living enemies
+
+**Procedure.** Incident only. Find a normal two-enemy encounter with Naji attacking X. Compare moving the selection cursor to Y while still fighting X with M actually switching to Y and landing an action on Y. Require X to remain alive and visible throughout the switch.
+
+**Expected Trust behavior.** TC 140–188 requests a switch when M's new battle target has an active enmity entry for M with positive combined enmity. Some work on the previous target can still occur in that pass.
+
+**Observable evidence.** Trace M's and Naji's next two attributable hostile actions by target, with both enemies' life state and the interval between changes. A switch before X dies supports retargeting. A death or ambiguous enemy name loses the comparison. The internal enmity gate remains unverified from client views.
+
+**Controller.** `same_party_target` (939–944) identifies a friendly anchor. There is no hostile target change policy or enmity table.
+
+**Matrix.** `trust.naji` identifies the actor. No WHM row conveys target selection or enemy enmity.
+
+## Healing and emergency decisions
+
+Use Kupipi alone, with sufficient MP, an active enemy except in the roaming control, recipients alive, same zone and comfortably within 15 yalms. Record TP, recent spells, recasts, other missing HP, Sleep, Silence and movement. Prefer TP below 1000 and no competing effects. G 106–319 checks busy states, schedules roughly 2–3 s evaluations with a slot adjustment and can select a TP skill first. A visible 10 s window is a sampling convention. It cannot reveal the exact decision tick. For every cast, apply A1.
+
+### H1 · Routine threshold and combat gate
+
+**Procedure.** Compare naturally stable single-recipient windows at 75% and 74% HP during combat. Include a below-75% roaming control with no outstanding cast. Begin at the first reliable HP reading. End at 10 s, the first Cure start or any eligibility change. At level 10 only Cure I is in Kupipi's Cure progression. Optionally repeat at 11 with sufficient MP and both tiers ready.
+
+**Expected Trust behavior.** The routine rule is strict below 75. With no other trigger, 75% alone does not prompt Cure. At 74% the first matching member is eligible for the highest available family member. At 11 that can be Cure II. No roaming gambit pass starts a new heal. `kupipi.lua:31–42`, `data/mob_spell_lists.yaml:1419–1449`, TC 184–265, 356–468.
+
+**Observable evidence.** Record HP and maximum or exact reported HPP, combat state, cast start, named tier, target and outcome. Compare starts per eligible window. A fresh Cure on a stable 75% target merits review for Sleep, prior HP or intervening events. A cast finishing after disengagement belongs to its start window.
+
+**Controller.** `cure_blocker` and `needs_cure` (1009–1050) gate normal autoheal below 75% on Exotaru only, including outside combat. They require same-zone membership, fresh position and vitals, distance at most 19, a living unlocked caster, valid posture, recast readiness and at least 8 MP.
+
+**Matrix.** `trust.kupipi`, `spell.cure` (1, WHM 1, 8 MP), `spell.cure_ii` (2, WHM 11, 24 MP), `spell.protectra` (125, WHM 7, 9 MP) as a competing action.
+
+### H2 · Emergency priority over a routine patient
+
+**Procedure.** Incident only. Use two ordinary members with stable order. Establish a control where both are routinely injured, e.g. A at 60% and D at 35%, and A consistently receives the first Cure. Compare A at 60% with D at 25%, then D at 24%. A and D name the earlier and later candidates among M and B. Require no Sleep or other critical candidate. Never wait for a percentage before providing care.
+
+**Expected Trust behavior.** Kupipi tests below 25% before Sleep I/II and then below 75%. With known A-first traversal, D at 25 competes in the routine rule and A should win. D at 24 qualifies first for the critical rule. A lone 25% recipient can still be cured. `kupipi.lua:31–38`, G 146–319, `src/map/entities/char_entity.h:477–504` and `battle_entity.cpp:291–305` in that directory.
+
+**Observable evidence.** Record both HP histories, range, effects and the first new cast's target before either changes. Compare recipient order against the control. Display order alone cannot prove traversal order. Flag uncertain ordering or rounded bars as inconclusive for the boundary. Report less precise critical incidents separately.
+
+**Controller.** During recovery `needs_cure` narrows eligibility to Exotaru at or below 40%. `rest_tick` (779–842) can request standing and revalidate before healing. It never ranks two patients.
+
+**Matrix.** `trust.kupipi` and `spell.cure`. Both priorities use the same spell family. The matrix has no emergency-priority entry.
+
+## Action execution confirmation
+
+### A1 · Reconstruct one Cure from start to effect
+
+**Procedure.** Reuse an H1 recording with one healer, one wounded target and no concurrent recovery. Mark each cast separately from 5 s before start through 10 s after the last result. Compare a completed cast with a naturally interrupted attempt if available. As a scoring control, review only the opening frames of a completed cast, hide its ending, then reveal it.
+
+**Expected Trust behavior.** Selecting a gambit or starting the animation need not produce healing. Magic state checks costs, eligibility, target and interruption again. A successful resolution on an injured target can restore HP. A confirmed interruption yields no healing from that attempt. G 534–542, TC 601–674, `src/map/ai/states/magic_state.cpp:151–351,363–514` and `src/map/entities/trust_entity.cpp:218–228`.
+
+**Observable evidence.** Assign an attempt ID and match caster, named spell, recipient and chronological result. Record start, finish or explicit failure, recovery message with amount, HP before/after and concurrent damage or healing. Confirm resolution and measured HP gain separately. Without other changes the reported recovery should explain the HP increase up to cap. A zero-effect finish differs from an interruption. A cropped start, MP drop, animation, unrelated heal or ambiguous overlap leaves success unknown. Retain late results against their original attempt.
+
+**Controller.** `Controls.cast_result` (1185–1237) correlates own actor, spell and target. A matching MagicFinish message 7 confirms Cure. Interrupts, rejections and timeouts have separate paths. In an existing [shadow trace](whm-shadow.md), compare `prepared`, `sent`, `server`, `casting_complete`, `hold_expired` and `follow_released`. A send or expired timer alone is insufficient. See `tests/control/test_cast_timing.py:74–174` and `tests/control/test_companion_gameplay.py:204–274`.
+
+**Matrix.** `trust.kupipi`, `spell.cure` (base 2 s cast, 5 s recast). The timing metadata cannot supply a result or a Trust acknowledgement.
+
+## MP recovery
+
+### R1 · Identify both recovery phases and a reset
+
+**Procedure.** Track one Kupipi continuously from summon S, including the initial full MP value. Find a fight ending at E with at least 30% MP missing. Exclude Refresh, Moogle, outside restores, MP skills, level changes and rest inhibitors. Log last damage taken, last attack, disengagement and every MP change for 70 s of safe roaming or until full. Use a second encounter on the same summon after fast recovery begins, with fresh MP deficit at E2. Observe the next 30 s.
+
+**Expected Trust behavior.** TC 61–76, 151, 446–468 requires roaming, rest eligibility, missing resources and over 15 s since last attacked. With E approximating the last combat tick, use this source prediction for uninterrupted eligibility.
+
+| Phase | Earliest qualifying point on the summon clock | Per-point MP before cap |
+|---|---|---|
+| Slow | First S + 10n at or after E + 15 s, while elapsed combat-free time is below 45 s | floor(max MP / 33) |
+| Fast | First S + 3n at or after E + 45 s | floor(max MP / 20) |
+
+For E at S + 12 s, predicted slow points are S + 30, 40 and 50 s, then fast at S + 57 and 60 s. E2 restarts the delays while S stays fixed. Delayed updates can skip points. Compare `scripts/tests/systems/trusts/recovery.lua:83–132` as source only.
+
+**Observable evidence.** For each gain tabulate elapsed time from S and E, previous and new MP, delta, predicted point, uncertainty and remaining deficit. Test two uncapped increments per phase when available. With normal timing the first slow point falls 15 to under 25 s after E and first fast point 45 to under 48 s after E. Use the last combat and spawn observation ranges, including UI latency. A capped bar ends that phase's useful sample. Percentage-only views can establish cadence. The exact divisor needs numeric MP. Check for a renewed quiet interval after E2.
+
+**Controller.** `rest_tick` (779–842) with autorest enabled enters recovery under 8 MP with a current party target, holds follow, waits for 10 quiet seconds and requests rest. Emergency standing requires revalidation. Ordinary release checks confirmed posture, full HP and MP percentages and at least 8 actual MP. See `tests/control/test_companion_gameplay.py:286–390`. The research branch has a [known assertion mismatch](ffxi-trust-evidence.md) at line 297. It expects silence where the controller requests a position refresh. Count an actual follow step separately from that refresh.
+
+**Matrix.** `trust.kupipi`, `spell.cure` and `spell.protectra` identify expenditure. `trust.moogle`, `weapon_skill.starlight` (163) and `weapon_skill.moonlight` (164) flag alternate MP sources. No row implements the roaming timer or PC rest posture.
+
+## Party cooperation
+
+### P1 · Overlapping healers on one recipient
+
+**Procedure.** Use level 10 to isolate Cure I. Compare Kupipi alone, Mihli Aliapoh alone, both in that order, then both reversed. Keep one injured PC in range of both. Match windows at 51% and 50% HP if available, otherwise report only the bands 51–74 and 25–50. Record both casters' MP, TP, recasts, effects and other actions. Include single-healer controls at each band. Exclude changes in HP before a second start or classify the window using the new HP with a separate record.
+
+**Expected Trust behavior.** Both scripts can choose Cure. TC 601–674 checks other Trusts currently casting. For a requested Cure, a cast already targeting that same recipient above 50% blocks it, even if the ongoing spell is different. At 50% or below that particular veto drops. Other checks and unsynchronized decisions still apply. See `kupipi.lua:31–40`, `mihli_aliapoh.lua:28–38`, G 106–145, `src/map/spell.cpp:148–210`.
+
+**Observable evidence.** Draw two timelines of start, target, finish or interruption. Count eligible first casts, then second starts strictly inside each first interval on that recipient. Count uncertain ties separately. Compare overlapping starts per eligible first cast by band and order. A clear overlap above 50% is a discrepancy to investigate. An overlap below supports permissive behavior. An absence of overlap cannot prove rejection or coordination. Two sequential heals or a teamwork greeting give no overlap evidence.
+
+**Controller.** `Controls.tick` (1358–1448) serializes its own work and checks local pending Cure state. It has no peer cast reservation or access to another actor's AI state.
+
+**Matrix.** `trust.kupipi`, `trust.mihli_aliapoh` (909), `spell.cure`. `ability.afflatus_solace` (245, WHM 40) is a competing Mihli rule in higher-level comparisons. No coordination row.
+
+## Zone transitions
+
+### Z1 · Separate party persistence from Trust lifetime
+
+**Procedure.** Form M+B before summoning Naji. Record both views on the West Ronfaure side of the Southern San d'Oria gate. In one run B crosses first while M stays with Naji. In the other M crosses first while B watches the origin. After the first destination roster settles, record both sides for 10 s, then let the other PC cross. Check both rosters again, return normally to the field and observe before any new summon. Use `data/zones/west_ronfaure/zone.yaml:3–17` and `data/zones/southern_san_doria/zone.yaml:25–29`. No forced transition or invalid boundary request.
+
+**Expected Trust behavior.** The crossing character clears its owned Trusts on the ordinary zone request. B crossing alone should leave M's Naji with M. M crossing should remove Naji, with no automatic restoration on return. PC membership can survive while the destination reloads the character and party. See `src/map/packets/c2s/0x05e_maprect.cpp:155–165` and `src/map/utils/charutils.cpp:6497–6620,6792–6851,7525–7644`.
+
+**Observable evidence.** Record last origin sighting, who owns Naji, loading interval, zone names, origin and destination roster changes, first usable destination position, leadership, party continuity without reinvite and any explicit new summon. Use stable PC aliases across the crossing. Check origin removal independently of the traveler's loss of view. Temporary blank rosters during loading are inconclusive. A city-only absence leaves the field-return check open.
+
+**Controller.** `receive` (843–898) invalidates stale party observations. `step` pauses without fresh same-zone data. `visit` (1777–1801) stops on an unexpected map transition. The current controller cannot follow the group through a handoff. See `tests/control/test_companion_gameplay.py:82–158`.
+
+**Matrix.** `trust.naji` marks a potential new summon. `spell.cure` depends on a valid current recipient. There is no zone traversal, party restoration or identity binding row.
+
+## KO and resurrection
+
+All three trials are **incident only**. Index from the first confirmed zero HP or death message through recovery, a location change or the end of available evidence. Record who died, who owned each Trust, other deaths, prior Reraise, intervening player actions and whether engagement continued. Do not confuse manual release, zoning or fading with KO.
+
+### K1 · Trust KO while the owner survives
+
+**Procedure.** Find Naji reaching zero HP while M lives and stays in zone. Compare an ordinary living release recording. Observe the next stable roster and any later legal resummon.
+
+**Expected Trust behavior.** Death breaks ownership and removes the Trust. A later summon creates a new entity. A living release has its own delayed removal path. `src/map/entities/trust_entity.cpp:135–166,207–216`, `src/map/packets/c2s/0x01a_action.cpp:208–245`.
+
+**Observable evidence.** Match death message or HP zero to disappearance and roster removal. Record release evidence, time to removal and a separate new summon, including initial resources. Similar fade animations or a reused local index cannot establish revival.
+
+**Controller.** A player at zero HP enters `death_state` (676–705), clears movement and pending actions and waits for recovery. There is no player despawn-and-resummon operation.
+
+**Matrix.** `trust.naji` is the fresh summon. `spell.raise` applies to the ordinary player comparison. No Trust revival capability is implied.
+
+### K2 · Owner KO with a healer present
+
+**Procedure.** Find M dying with Ferreous Coffin present and B alive in the same zone. Compare K3. Capture B's view of the party, any offer to M, acceptance and return to life or home point.
+
+**Expected Trust behavior.** Owner death clears owned Trusts before recovery. Ferreous Coffin cannot remain as M's autonomous rescuer. Reraise or help from a surviving player can independently restore M. `src/map/entities/char_entity.cpp:2548–2606` and `src/map/ai/states/death_state.cpp:92–136`.
+
+**Observable evidence.** Establish that the healer was alive before M's KO. Record removal of all owned Trusts, the attributed source of any offer, returned HP, status and location. Check for earlier in-flight actions. An unattributed menu leaves the source unknown.
+
+**Controller.** Own KO locks movement and clears queued casting. If Exotaru alone dies, `cure_blocker` rejects zero HP. The companion account has no owner-linked dismissal or automatic Raise casting.
+
+**Matrix.** `trust.ferreous_coffin` (944), `spell.reraise` (135, WHM 25) and `spell.raise` (12, WHM 25). A pre-existing effect and an external cast are separate explanations.
+
+### K3 · Another PC dies while the owner keeps fighting
+
+**Procedure.** Find M alive with Ferreous Coffin engaged, B dead in close casting range, no pending offer or Reraise, and at least 150 MP available. Prefer level 25–39 for the first tier, then separate 56–69 and 70+ samples. Log higher-priority cures, debuffs, Haste, other casters and target loss. Compare an idle interval with B already dead and no cast in flight. Never defer player assistance.
+
+**Expected Trust behavior.** A combat gambit can target a dead ordinary member and request the highest available Raise after earlier rules. The spell list permits three tiers despite the script comment. No roaming Raise search is predicted. A successful offer still requires player acceptance. `ferreous_coffin.lua:29–48`, `data/mob_spell_lists.yaml:1914–1934`, G 184–202, `src/map/packets/c2s/0x01a_action.cpp:396–412` and `src/map/entities/char_entity.cpp:2228–2324`.
+
+**Observable evidence.** Record enemy presence, caster, tier, recipient, start, interruption or finish, B's menu, acceptance or decline, first positive HP, Weakness and restored control. Score targeting, offer and revival independently. An observed Raise I at an eligible low level tests the script comment directly. A missed opportunity with an unknown cooldown is inconclusive.
+
+**Controller.** `death_state`, `accept_raise` and `tick` (676–713, 1358–1448) allow one acceptance per pending offer when enabled, then wait for positive HP. Follow stays off after revival. `tests/control/test_companion_gameplay.py:331–361` covers KO and a reduced MP cap.
+
+**Matrix.** `trust.ferreous_coffin`, `spell.raise`, `spell.raise_ii` (13, WHM 56) and `spell.raise_iii` (140, WHM 70). Each Raise costs 150 base MP. `spell.haste` (57, WHM 40) can compete. `spell.reraise` is a confounder. Accepting an offer has no spell row.
+
+## Resume and report
+
+Start with the first missing condition in the [results sheet](ffxi-trust-live-results.md). Reuse a recording across questions by referencing the same run and attempt IDs. Count each opportunity only once per comparison. For each cohort report qualifying trials, exclusions, outcomes, timing range, conflicts, unresolved internal gates and the smallest remaining observation needed. Keep source predictions separate from deployment findings. This checkpoint changes no controller logic.
