@@ -44,6 +44,75 @@ The intended reusable flow is:
 
 This design should support more than Fields of Valor. It can become a general mechanism for mirroring appropriate leader actions while preserving independent execution and verification for each companion.
 
+## Formation System
+
+**Design decision · 2026-12-22.** In a CGS formation, every companion uses the same player as its movement reference. Each gets a distinct position relative to that player. A peer can influence spacing or preference, but never supplies the next link in a follow chain. **Native** delegates formation entirely to the game where supported. The Formation System is a game-independent design with FFXI as the first integration target. No new movement, settings or control operations are implemented. See the [capability register](RECONCILIATION_STATUS.md#formation-capabilities) and [roadmap](#formation-roadmap).
+
+### Responsibilities and authority
+
+| Component | Responsibility | Output |
+|---|---|---|
+| Formation Manager | Select the saved exploration or combat preset, track the roster, assign and reassign slots, resolve feasible destinations for the group. | One plan tied to player, scene, roster and settings revisions, with a destination or reason to wait for each actor. |
+| Positioning Engine | Transform offsets from the player's frame, generate alternatives, check spacing and score role fit. | Ranked candidates with clearance, radius and conflict information. |
+| Movement Coordinator | Translate accepted destinations into movement requests, check current authority and native route support, suppress churn and monitor progress. | Request, wait, yield or replan decisions and observed outcomes. |
+| Companion Preference Interface | Read scoped user settings and optional ImAgInary Friends preferences. Keep personality separate from the current character's role. | Soft preferences with neutral defaults for missing information. |
+| Game Adapter | Report supported operations per actor, current party identity and order, player and companion poses, activity, movement restrictions, navigation queries and outcomes. Convert game coordinates, units and time. | Fresh observations, reachable endpoints and paths where available, or explicit unknowns. Forward only authorized actions through the existing movement owner. |
+
+The Manager plans from one coherent snapshot. It asks the adapter about candidate terrain and routes before committing slots. The Coordinator rechecks the plan against current observations before dispatch. The game decides actual motion. Track requested, accepted and observed positions separately. Reject stale plans on a roster, binding, zone, control or profile change. A plan cannot grant permission to move.
+
+### Preset library
+
+**Proposed starting geometry.** Each versioned preset supplies a slot generator, a separation floor, preferred spacing, radius cap, movement and replanning tolerances, and an obstruction policy. Custom presets use the same constraints. These symbols describe tunable parameters. Calibration per game is open.
+
+For `n` eligible companions, number slots `i = 0 … n−1`. An empty roster has no goals. Offsets `(x, b)` mean right and behind the player. Use `player + x × right − b × forward` in the local travel plane. Use stable travel direction while moving and retain it through stops and small heading changes. Use reliable facing for initial placement. Wait if the frame is unknown. Recompute on movement, sustained turns and restarts, then project to walkable terrain.
+
+- `m` is the minimum safe center distance, covering player and peer footprints plus clearance. Use the largest required pair clearance as a conservative floor. `s` is the profile's preferred gap in game units scaled by the user and bounded below by `m`. Close uses `c = max(m, closeFactor × s)` with `0 < closeFactor < 1`. Spread uses `w = spreadFactor × s` with `spreadFactor > 1`.
+- For gap `g`, columns alternate left and right at `(±g/2, (floor(i/2)+1) × g)`. The arc spans a proposed 60° centered behind the player. For one slot use `(0,g)`. Otherwise use `a = 60°/(n−1)`, `θ = i × a − 30°`, `r = max(g, g/(2 sin(a/2)))` and `(r sin θ, r cos θ)`. Adjacent chord lengths are at least `g`.
+- `R` is the lesser of the game limit and the configured preset radius. Require a finite configured cap even if the game has no limit. Check the actual projected endpoints against `R` and `m`. If they cannot fit, try the listed alternatives, then wait and report the blocked slots. Never collapse several slots onto a boundary point.
+- `T(g)` contains a stop tolerance, a larger start tolerance, a goal-drift threshold and a minimum replan interval for that preset and gap. Start when error to the reachable slot exceeds the outer tolerance. Stop at or inside the inner tolerance. Between them retain the prior movement state. Replace a moving goal only after sufficient drift and elapsed time. Check actual clearance even inside the tolerance band. If actors would crowd one another, reserve safe alternatives or pause the conflicting moves. Unsafe routes and revoked authority interrupt immediately.
+
+| Preset | Player-relative offsets | Minimum | Preferred | Maximum radius | Tolerances | If obstructed |
+|---|---|---|---|---|---|---|
+| Single File | `(0, (i+1) × s)` | `m` | `s` | `R` | `T(s)` | Try a nearby reachable point along the player's route while preserving order. |
+| Two Columns | Columns at `s` | `m` | `s` | `R` | `T(s)` | Stagger rows, then merge to Single File. |
+| Arc | Shallow arc at `s` | `m` | `s` | `R` | `T(s)` | Move blocked ends inward where clearance permits, then use columns or file. |
+| Close | Compact columns at `c` | `m` | `c` | `R` | `T(c)` | Use a compact file. Never shrink below `m`. |
+| Spread | Wider arc at `w` | `m` | `w` | `R` | `T(w)` | Reduce toward normal Arc spacing, then use file. |
+| Native | Game-selected targets | Game | Game | Game | Game | Leave pathing, spacing and recovery to the native owner. |
+
+Native parameters may be unknown or absent. Expose only verified controls. The CGS spacing guarantees apply to planned CGS destinations. Collision avoidance during travel depends on the game's navigation and current observations.
+
+### Assignment and adaptation
+
+1. **Filter for feasibility.** Preserve essential movement, safety, lifecycle and navigation restrictions. Exclude unavailable actors from dispatch and account for their occupied space. Reject unreachable terrain, unsafe routes and overlapping endpoints, including points the game redirects to the same location. Check travel conflicts as well as endpoints. Stagger conflicting departures or wait when safe passage is unknown.
+2. **Assign once per group.** Match each participating actor to at most one slot and each slot to at most one actor. Prefer feasible user assignments. Optional role scoring favors forward slots for tanks and protected rear slots for healers. In combat favor safe target reach for melee and suitable standoff ranges for ranged and magic damage dealers. Flexible members fill gaps. Keep attack targets separate from the player anchor.
+3. **Personalize within constraints.** Accept preferred following distance, slot, proximity to named friends, crowding comfort, willingness to range ahead or lag behind, and different combat and exploration preferences. Score these against feasible group arrangements. A preference to lead can select a forward slot only when the layout and game permit it. Ignore absent peers. Prefer retaining valid assignments and short moves, then break ties by stable identity. Show why a preference could not be met.
+4. **Adapt without reshuffling the party.** On a confirmed join or departure, release obsolete reservations and retain compatible slots. Reassign only as needed. Narrow passages can temporarily select a file with every offset still anchored to the player. Require sustained clearance before expanding again. Temporary combat repositioning expires when its reason ends. Revalidate the saved formation before resuming it.
+5. **Recover safely.** On separation or stalled progress, reacquire the player and seek a reachable rejoining route with bounded retries. Keep the destination inside the allowed radius even if the actor starts outside. If no route is known, suspend the request and expose the reason. Never infer teleport capability. Yield to takeover, stop, casting, recovery, forced movement and zone changes. Resume only with fresh state and continuing permission.
+
+### Formation Manager settings
+
+Offer a preview of slots, effective spacing, role assignments, unavailable capabilities and blocked preferences. Let users select and switch exploration and combat presets, tune spacing, edit individual preferences, enable role placement and save named custom layouts. Persist versioned profiles per game, named party and companion group, with per-companion overrides. Store stable identities and relative offsets. Rebuild transient actor bindings, paths and reservations each session. Show which profile supplied each value. Profile precedence and migration remain open.
+
+**Restore Native** retires pending CGS goals, relinquishes movement through the authorized owner and confirms handoff before reporting Native active. Preserve saved layouts for later use. If the actor has no native formation, mark Native unavailable and allow CGS positioning to be disabled. Never start follow, resume a stopped actor or enable combat through a settings change.
+
+### FFXI integration boundary
+
+**Source-confirmed at LandSandBoat `38d0a402d0`.** In `src/map/ai/controllers/trust_controller.cpp`, `GetPartyPosition` (688–700) scans the owner's active `PTrusts` vector. `DoRoamTick` (390–444) follows the master at index zero and the preceding surviving Trust otherwise. Removal compacts that vector. Preserve it and the full native party order independently of CGS slots. The inclusive 3D hold bands are 1–2 and 1.5–3.5 yalms respectively. The controller reevaluates each tick. Combat and noncombat dispatch have separate rules. See the [native execution path](docs/ffxi-trust-live-validation.md#native-execution-path) and [spacing and path decisions](docs/ffxi-trust-live-validation.md#spacing-and-path-decisions).
+
+**Evidence limits.** The [F1 worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) distinguishes the player's qualitative report from measured trials. The [offline native build](docs/ffxi-trust-live-validation.md#isolated-native-build) checked diagnostic equivalence. The [PC replay](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) checks one leader trail. Neither establishes a multi-companion PC route interface or a live formation result.
+
+**Proposed integration study.** First compare player-relative goals against recorded poses without dispatch. For a future authorized server experiment, evaluate an optional goal selection point inside eligible roaming after lifecycle and engagement checks. Leave Native on the original branch. Evaluate native `ValidPosition`, `PathTo` and `FollowPath` for a projected slot. Check the mesh, route and resolved endpoint because a null mesh can accept validity and fail routing. Applying `PathAround` with the native stop-short radius to an already offset slot would add another gap. Preserve scripted paths and native control of engagement, stepping, recovery and zoning. No controller rewrite is assumed.
+
+The headless PC has a separate authority boundary. Server pathfinder functions and Trust warp behavior are not PC capabilities. Require an adapter to demonstrate safe routing, cancellation and handoff for the specific actor before allowing active positioning. Until then keep proposals advisory and preserve [existing control semantics](docs/control-interface-architecture.md#goals-and-boundaries).
+
+### Formation roadmap
+
+1. **Capability review.** Resolve the [open formation questions](RECONCILIATION_STATUS.md#open-issue-register) for each actor type. Identify observation freshness, navigation evidence and the single movement owner. Record unsupported operations.
+2. **Offline design validation.** In future fixtures check all presets, empty and changing rosters, odd columns, turns, jitter, blocked routes, converging endpoints, narrow passages, role conflicts, separation and stale plans. Require distinct reachable slots or explicit waits, bounded replanning and unchanged party order.
+3. **Advisory comparison.** Compare predicted endpoints with authorized traces. Check that Native emits no CGS movement and existing stop and recovery gates dominate. Keep native F1 evidence in its own worksheet.
+4. **Future opt-in integration.** Only after capability and authority review, evaluate one adapter in isolation. Verify cancellation, Native restoration and unchanged baseline decisions before considering controlled runtime trials. Validate combat switching and saved profiles separately.
+
 ## Current implementation and investigation
 
 ### Headless companion session
@@ -135,6 +204,8 @@ Therefore, the end-to-end mirror has not yet been implemented. Adding only a rel
 The next investigation should identify the actual integration available alongside Exotaru's client (Windower, Ashita, another local integration, or none). If an existing player-side integration is available, reuse it rather than creating a parallel observer unnecessarily.
 
 ## Recommended next steps
+
+For the Formation System use the [formation roadmap](#formation-roadmap). The following steps cover leader-action mirroring and Trust research.
 
 1. Identify the actual Exotaru client environment and any existing addon/plugin or local integration that can observe completed player actions.
 2. Define a reusable semantic event contract for leader actions, including correlation/identity, action type, parameters, and completion status. For FoV this must include the selected objective and repeat/non-repeat choice.

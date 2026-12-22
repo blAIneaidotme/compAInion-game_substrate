@@ -787,3 +787,20 @@ indexes the archive and records the manifest hash. The executable is
 `SHA256SUMS.txt` verified. The existing builder and 22 dependency revisions
 were verified in place. Keep `/var/tmp/cgs-f1-bcb20c0-38d0a402/server`
 for the native link test. No runtime was provisioned and F1 remains unrun.
+
+## Formation System design · 2026-12-22
+
+On `integration/ffxi-trust-resumption` after `55a32a0`, [CGS-114](RECONCILIATION_STATUS.md#formation-capabilities)
+and [DEC-043–044](RECONCILIATION_STATUS.md#decision-register) record the
+[Formation System](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system).
+CGS slots share a player reference. Native retains the game's own behavior
+where available. Geometry, tuning and the FFXI integration point are proposals.
+No movement, control, capture or server changes were made.
+
+**Resume design review** at [roadmap step 1](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap).
+For Trusts and headless PCs separately, record which pose, route, endpoint,
+cancellation and handoff capabilities are confirmed, missing or unknown.
+Resolve [OPEN-059–061](RECONCILIATION_STATUS.md#open-issue-register) before
+depending on those capabilities or persisted profiles. Keep the preceding
+WD5T checkpoint for native F1. The [worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status)
+still has zero qualifying trials. This design authorizes no runtime work.

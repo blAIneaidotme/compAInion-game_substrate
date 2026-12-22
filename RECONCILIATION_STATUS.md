@@ -1,6 +1,6 @@
 # CompAInion Game Substrate — Living Reconciliation Status
 
-Updated 2026-12-20. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+Updated 2026-12-22. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
 
 ## Repository synchronization and engineering status · 2026-12-20
 
@@ -448,6 +448,18 @@ Test the next similar hunt with identical game history and different replies. A 
 
 - CGS-113 · User proposal · Resource-efficient simultaneous accounts with one visible client. See the multiboxing evaluation below.
 
+### Formation capabilities
+
+- CGS-114 · User requirement · 2026-12-22 · [Formation System](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system). The following capabilities belong to group movement and remain separate from the job action catalog.
+
+| Feature | Required capability | Current evidence |
+|---|---|---|
+| Native baseline | Preserve game-owned formation, party order, navigation and movement. Offer explicit restoration where supported. | [F1 source and offline build](docs/ffxi-trust-live-validation.md#isolated-native-build) cover Trusts. CGS handoff and live validation remain open. |
+| Coordinated travel | Give every companion a distinct player-relative slot in Single File, Two Columns, Arc, Close or Spread. | Design only. The [PC replay](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) covers one follower. |
+| Role and personality | Apply optional role and ImAgInary Friends preferences within hard constraints. | Design only. No movement authority comes from a preference. |
+| Adaptation | Reassign on roster changes, negotiate obstacles and passages, recover separation and restore positions after combat. | Design only. Needs route and progress evidence per adapter. |
+| Formation Manager | Preview, select, tune and save custom presets and scoped group and companion settings for exploration and combat. | Design only. Persistence and UI remain future work. |
+
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
 - DEC-002: Reconcile persona designs against original personality architecture.
@@ -508,6 +520,9 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - DEC-041 · The user approved the twenty-four-hour line and dry humor as the Orchestrator’s first inherited personality trait. The joke is affectionate and recognizes the creator’s ambition. Player-designed friends retain their own personalities.
 
 - DEC-042 · User resolution of OPEN-048 · Personal ImAgInary Friends follow the player’s current settings, including when playing a follower. They do not permanently abandon the party over fictional decisions, even within one save. An explicitly selected abrasive style can affect expression. It grants no authority to leave, penalize the relationship or override changes to the sliders. Ordinary world NPCs retain their own consequences. Test by lowering antagonism during play and verifying that subsequent responses respect the change without resetting history or losing the friend.
+
+- DEC-043 · User direction · 2026-12-22 · CGS-114 uses one player reference for every managed slot. Preserve native party order and offer Native as the original game behavior where available. Safety, navigation and essential movement take precedence over role and personality.
+- DEC-044 · Architecture · Separate formation selection and assignment, geometry, movement coordination, preference input and game adaptation. Keep one authorized movement owner per actor. The [preset formulas](PROJECT_DIRECTION_AND_PROGRESS.md#preset-library) are proposals for evaluation.
 
 ## Open issue register
 - OPEN-001: Personality complexity scaling
@@ -580,6 +595,10 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-057 · Chat 06 · 1–1889 · Partially resolved by DEC-039 at the story level. For any given session, does the portal narrator represent one selected friend, a separate host, or a role any friend can assume?
 - OPEN-058 · Chat 06 · 1–1889 · Which offline conversations are simulated live versus reconstructed and how are they labeled?
 
+- OPEN-059 · CGS-114 · Which actor types expose fresh poses, route checks, resolved endpoints, progress, cancellation and confirmed Native handoff? Can an eligible Trust accept a roaming goal without disturbing scripted or combat paths? What can the PC actually request?
+- OPEN-060 · CGS-114 · How should each game calibrate heading stability, footprint clearance, radius, start and stop errors, retry and replan limits, and passage expansion? Which combat states permit temporary positioning?
+- OPEN-061 · CGS-114 · How do we identify a saved party across roster changes, merge conflicting party, group and individual profiles, and migrate custom slots across games or versions?
+
 ## Preliminary technical material to recover in full
 Historical schemas (not finalized): Event, Entity/ActorEntity, WorldState, MemoryRecord, ReputationRecord, Settlement, RoleProfile, PersonalityProfile; AI output taxonomy; Core Substrate Contract v0.1. Event examples: PLAYER_HELPED_ACTOR, PLAYER_ATTACKED_ACTOR, PLAYER_KILLED_ACTOR, PLAYER_RECRUITED_ACTOR, ACTOR_JOINED_SETTLEMENT, ACTOR_LEFT_SETTLEMENT, SETTLEMENT_UNDER_THREAT, RESOURCE_SHORTAGE_DETECTED, FACTION_REPUTATION_CHANGED, DISCOVERY_MADE, LOCATION_ENTERED, QUEST_COMPLETED, WITNESS_OBSERVED_EVENT. Memory fields: memory ID, subject, event ID, type, emotional weight, confidence, visibility, decay, creation time. Reputation fields: subject, observer group, axis, value, evidence IDs. Roles include leader, scout, gatherer, defender, healer, crafter, engineer, scientist, trader, diplomat, advisor. Personality fields include values, fears, temperament, moral priorities, risk tolerance, loyalty bias, conflict style and reaction triggers; moral reaction triggers are not automatically applicable to personal companions.
 
@@ -604,6 +623,7 @@ Historical fifteen-question defaults remain proposals: scope, runtime control, f
 | Friends and characters | Chats 01, 02 and 06, DEC-007–015 and 042 | CGS owns friend identity and preference history. Bind game roles separately. A current slider setting governs subsequent behavior. A shared model has no independent right to share memories. |
 | Private servers | Chats 04 and 06, PSMS foundation | PSMS manages hosting, accounts, sessions, availability and control leases. CGS proposes play and social plans within the permitted session. Keep one owner for each schedule and one active controller. |
 | Games without PSMS | Chats 01–04 | Support portal and guidance independently of hosting. Verify each adapter’s observation and action capabilities. External advice can remain available where character control is absent. |
+| Formation | CGS-114, DEC-043–044 | CGS proposes slots and spacing. The adapter exposes native movement capabilities and confirms outcomes. |
 | Native outcomes | Chats 01 and 06 | Game or server resolves movement, inventory, combat and progression. Adapters report actual outcomes. A generated plan or spoken line is insufficient evidence of completion. |
 | World simulation | Chat 01 and DEC-006, 008, 042 | World NPCs can develop local loyalties and leave. Preserve witness knowledge and bounded generation. No automatic authority over personal friends. VTCOP remains independent. |
 | Campaigns and memory | Chats 01, 06 and 07 | Keep profile, campaign, save, character, session and party histories distinguishable. Reuse event references with audience rules. Apply crossover preferences when presenting local knowledge. |
@@ -652,6 +672,7 @@ All OPEN numbers below retain their original wording above. These are proposed w
 | 008, 038, 053–055 | Build per-edition evidence for permission, platform, capture, visibility, player slots and latency. Separate actual measurements from historical claims and commercial terms. |
 | 009, 013–020, 025, 026, 039 | Verify binding uniqueness, controller revocation, native outcome provenance and version negotiation. Reject unsupported actions. Keep VTCOP independent. |
 | 044, 045 | Move a profile to reduced hardware and restore it. Preserve explicit preferences and distinguish disabled features from unavailable ones. |
+| 059–061 | Follow the [formation roadmap](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap). Check adapter authority and navigation, replay blocked and changing groups, then test profile conflicts and restoration. |
 | 033 | Compare the candidate starts below after validating dependencies. |
 
 **Evidence checks.** An isolated in-memory exercise passed eight assertions: identity after unlinking one of two game bindings, unchanged permissions after a courage edit, authorized follow, denial at lease expiry, denial of unapproved trade, denial of a queued action after takeover, exclusion of unknown outcomes and deduplication of a confirmed event. The exercise used temporary JavaScript objects. It did not execute the legacy code or test real persistence, inference, latency or server integration.

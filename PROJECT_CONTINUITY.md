@@ -105,7 +105,7 @@ Primary files:
 
 ## Outstanding work and risks
 
-1. Review the first missing formation condition in the [Trust worksheet](docs/ffxi-trust-live-results.md) when an authorized recording is available.
+1. Keep the [CGS Formation System design](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separate from native F1 evidence. Review adapter capabilities before movement work. Native F1 still needs isolated runtime verification before an authorized trace can be assessed in the [Trust worksheet](docs/ffxi-trust-live-results.md).
 2. The [existing PC replay](docs/whm-shadow.md#a1-player-comparison--2026-12-22) lacks deployment provenance and measured Cure amounts. Keep any future evidence tied to verified versions. A live session requires operational authorization.
 3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
 4. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.

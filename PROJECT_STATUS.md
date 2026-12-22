@@ -13,6 +13,10 @@ This is the concise current-state and resumption record. It does not replace the
 
 The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. The [native F1 audit and diagnostic](docs/ffxi-trust-live-validation.md#native-execution-path) supersede the manual predecessor comparison. The [isolated map build](docs/ffxi-trust-live-validation.md#isolated-native-build) linked successfully and passed the native capture checks. All 12 synthetic movement states matched the original controller. The next step is a separate test environment with its own database, services and zone meshes for startup and capture verification. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 182 tests and 61 subtests, including 13 restored regressions. The native link test passed separately. Manual Fields of Valor work remains in the original checkout.
 
+## Formation System · design only
+
+[CGS-114](RECONCILIATION_STATUS.md#formation-capabilities) records five player-centered layouts and a Native option where supported. The [architecture](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separates slot assignment, spacing, movement, preferences and game integration. Existing PC follow and native Trust behavior remain unchanged. No formation UI, persistence or movement binding exists. Resume with the [adapter capability review](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap) before implementation. Native F1 remains a separate, unrun validation task.
+
 ## 1. Project objective and repository role
 
 CompAInion's long-term direction is a persistent, configurable cast of AI companions with distinct identities, personalities, roles, relationships, and continuity, able to guide or participate in supported games. The intended product includes a reusable Game Substrate, game-specific adapters, player-governed permissions, persistent companion continuity, an Orchestrator, a portal/out-of-game experience, and multiple companions.
@@ -188,6 +192,7 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 - Match future authorized traces to the running controller and deployment revisions, with independent recovery measurements.
 - Reassess the existing `0x076` party-vitals refresh cadence only after deployment parity, cadence/rate, freshness, and observation-correlation questions are answered. Do not treat the source finding as an approved request strategy.
 - Review the detailed WHM report and select any further action-specific source investigation; keep unresolved mechanics and unknown character state explicit.
+- Resolve formation authority and navigation evidence per actor, spacing calibration and profile identity in [OPEN-059–061](RECONCILIATION_STATUS.md#open-issue-register).
 - Investigate zone-transition detection, stale-state invalidation, and safe re-acquisition.
 - Improve the operator experience so startup, lifecycle, status, and mode controls are discoverable rather than dependent on memorized terminal commands.
 - Resolve the control-interface authentication question: same-UID peer credentials versus per-agent credentials/scopes.
@@ -209,6 +214,7 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 ## 9. Source documents
 
 - [README.md](README.md) — project overview and starting route.
+- [PROJECT_DIRECTION_AND_PROGRESS.md](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) — Formation System architecture, preset library and roadmap.
 - [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — detailed orientation, implementation map, branch facts, discrepancies, and audit limits.
 - [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living concept/decision/open-issue ledger; not finalized architecture.
 - [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological capability and engineering history.

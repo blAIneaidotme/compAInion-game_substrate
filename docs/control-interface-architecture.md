@@ -36,6 +36,10 @@ Companion adapter ---> existing Controls object
 
 The transport must not expose shell execution, Python execution, raw packets, or FFXI network sockets. It forwards only validated typed operations to the companion's existing event loop. The FFXI server remains authoritative for game outcomes.
 
+### Formation boundary
+
+The proposed [Formation System](../PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) may supply desired slots. The existing PC event loop and `Controls` retain gameplay authority. Preset selection grants no movement permission. Keep follow, stop, party acceptance, healing, rest and Raise controls independent. A future adapter must discard superseded goals and yield to stop, recovery, cast holds and human takeover. No formation operation or new transport is added to protocol v2.
+
 ## Confirmed architectural decisions
 
 These decisions were explicitly requested and confirmed:
