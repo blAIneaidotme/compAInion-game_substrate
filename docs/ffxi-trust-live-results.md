@@ -1,6 +1,6 @@
 # Trust live validation · results sheet
 
-**Unrun.** Use the [protocol and predictions](ffxi-trust-live-validation.md) at checkpoint 03. No deployed revision or observed behavior has been entered. Keep identifying information and original recordings private. Copy the blank blocks for each run. Retain an earlier attempt when adding a repeat.
+**Unrun.** Use the [protocol and predictions](ffxi-trust-live-validation.md) at checkpoint 03. No deployed revision or qualifying trial has been entered. Keep identifying information and original recordings private. Copy the blank blocks for each run. Retain an earlier attempt when adding a repeat.
 
 ## Coverage ledger
 
@@ -8,7 +8,7 @@ Record each condition separately, even if the same clip answers several question
 
 | ID | Conditions still needed | Qualifying count | Status | Run IDs |
 |---|---|---:|---|---|
-| F1 | Naji first, Kupipi first, forward and return turns | 0 | unrun | — |
+| F1 | Native decision trace, spacing, turns, stops and restarts | 0 | unrun | — |
 | E1 | Select, draw, swing, live disengage, defeat, passive control | 0 | unrun | — |
 | E2 | Cursor only, actual switch with both enemies alive | 0 | unrun | — |
 | H1 | 75%, 74%, roaming below 75%, optional level 11 | 0 | unrun | — |
@@ -20,6 +20,13 @@ Record each condition separately, even if the same clip answers several question
 | K1 | Trust KO, living release control, new summon if available | 0 | unrun | — |
 | K2 | Owner KO, healer removal, independent recovery source | 0 | unrun | — |
 | K3 | Other PC KO, combat and idle, tier, offer and revival | 0 | unrun | — |
+
+## F1 evidence status
+
+- **Source-confirmed.** The [native audit and probe](ffxi-trust-live-validation.md#native-execution-path) establish how the pinned code selects the current predecessor and applies the two spacing bands.
+- **Player report.** The player has seen sequential formation instead of stacking. This qualitative report has no run ID, measured gaps or decision trace. It contributes zero qualifying trials.
+- **Runtime evidence needed.** Link an authorized trace by private alias, sequence range and tick markers. Include roster changes, selected target, movement request, pre/post positions, path outcome and timing uncertainty. Convert raw IDs to stable run-local aliases. Count traversals or opportunities separately from tick rows. Record incomplete windows.
+- **Unknown.** Deployed revision, effective settings, mesh, actual timing, realized distances and path outcomes remain unverified. The optional diagnostic has only been exercised in an isolated harness. No live verdict.
 
 ## Run record
 
@@ -51,7 +58,7 @@ Use the relevant rows per condition. Keep raw observations above so another revi
 
 | Cases | Measurements to retain | Values |
 |---|---|---|
-| Formation | Slot, adjacent and master gaps at turn/stop, direction and latency | |
+| Formation | Slot, selected target, adjacent and master gaps, direction, latency, path requests, stops and restarts | |
 | Combat | Draw to first attempt, first assist relative to swing, last attack relative to disengage, X/Y action sequence | |
 | Healing | HP windows for each patient, order evidence, eligibility duration, first target and tier | |
 | Confirmation | Attempt ID, start, explicit result, amount, net HP change, other sources, censored review | |

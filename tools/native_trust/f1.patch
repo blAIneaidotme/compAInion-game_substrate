@@ -1,0 +1,57 @@
+--- a/src/map/ai/controllers/trust_controller.cpp
++++ b/src/map/ai/controllers/trust_controller.cpp
+@@ -35,4 +35,5 @@
+
+ #include <tuple>
++#include "f1_trace.h"
+
+ namespace
+@@ -400,4 +401,5 @@
+     const float followTarget    = isFirstTrust ? 1.5f : 3.0f; // Ideal follow distance
+
++    f1::Sample sample(*PMaster, *POwner, *PFollowTarget);
+     // Handle formation movement based on distance thresholds
+     if (currentDistance < declumpDistance)
+@@ -408,6 +410,8 @@
+         const auto spacedPos      = nearPosition(awayFromTarget, followTarget + 0.5f, 0.0f);
+
+-        if (POwner->PAI->PathFind->ValidPosition(spacedPos) &&
+-            POwner->PAI->PathFind->PathTo(spacedPos, PATHFLAG_RUN))
++        sample.action = "separate";
++        sample.goal = spacedPos;
++        if (sample.checked(POwner->PAI->PathFind->ValidPosition(spacedPos)) &&
++            sample.requested(POwner->PAI->PathFind->PathTo(spacedPos, PATHFLAG_RUN)))
+         {
+             POwner->PAI->PathFind->FollowPath(m_Tick);
+@@ -420,10 +424,12 @@
+         {
+             // Warp if extremely too far
++            sample.action = "warp";
+             POwner->PAI->PathFind->WarpTo(PFollowTarget->loc.p);
+         }
+         else
+         {
++            sample.action = "approach";
+             // Path or step closer to follow target
+-            if (currentDistance < RoamDistance * 3.0f && POwner->PAI->PathFind->PathAround(PFollowTarget->loc.p, followTarget, PATHFLAG_RUN))
++            if (currentDistance < RoamDistance * 3.0f && sample.requested(POwner->PAI->PathFind->PathAround(PFollowTarget->loc.p, followTarget, PATHFLAG_RUN)))
+             {
+                 POwner->PAI->PathFind->FollowPath(m_Tick);
+@@ -431,4 +437,5 @@
+             else if (POwner->GetSpeed() > 0)
+             {
++                sample.action = "step";
+                 POwner->PAI->PathFind->StepTo(PFollowTarget->loc.p, true);
+             }
+@@ -440,8 +447,11 @@
+         if (POwner->PAI->PathFind->IsFollowingPath())
+         {
++            sample.action = "clear";
+             POwner->PAI->PathFind->Clear();
+         }
+     }
+
++    sample.finish(m_Tick, *POwner, currentPartyPos, currentDistance,
++                  declumpDistance, followMax, followTarget, RoamDistance * 3.0f, WarpDistance);
+     if (POwner->CanRest() && m_Tick - POwner->LastAttacked > slowRecoveryDelay &&
+         (POwner->health.hp != POwner->health.maxhp || POwner->health.mp != POwner->health.maxmp))

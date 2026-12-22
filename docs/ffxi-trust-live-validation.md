@@ -4,7 +4,7 @@
 
 | Question | Trials | Most useful comparison |
 |---|---|---|
-| Who does each Trust follow? | F1 | Reverse summon order on the same corner |
+| How does the formation execute on the deployed build? | F1 | Relate native roaming decisions to measured displacement |
 | When do attacks begin and stop? | E1, E2 | Target selection, draw, first swing, disengage and a live target change |
 | Which injured player gets priority? | H1, H2 | 75 vs 74 percent, then two recipients competing at 25 vs 24 percent |
 | Did the action actually resolve? | A1 | Matched Cure result vs interruption or missing result |
@@ -28,17 +28,77 @@
 
 ## Following and formation
 
-### F1 · Turn, stop and reverse the order
+### F1 · Native Trust formation and positional hysteresis
 
-**Procedure.** Mark an unobstructed L-shaped route with three fixed landmarks roughly 12 yalms apart. Record the landmarks and camera view. Summon Naji then Kupipi. Wait 10 s, walk the first leg at normal speed, turn 90 degrees, walk the second and stop for 10 s. Walk back along the same route. Repeat with Kupipi then Naji. Keep everyone roaming.
+**Current objective.** Establish the native roaming algorithm from the pinned source, then measure its execution where a deployment can supply evidence. The player already reports a sequential formation instead of stacking. This supports the visible pattern only. No timestamped run, measured spacing, target ID or deployed build accompanies that report. [F1 remains unrun](ffxi-trust-live-results.md#coverage-ledger).
 
-**Expected Trust behavior.** Slot one follows M. Slot two follows slot one. Below 1 or above 2 yalms the first tries to separate or approach. Later slots use 1.5 and 3.5. Approach radii are 1.5 and 3, separation aims 0.5 farther, and the in-band branch clears an active path. Final gaps can vary with pathing. TC 356–444, 688–700.
+#### Native execution path
 
-**Observable evidence.** At each turn, stop and restart, record who turned first, both adjacent gaps and the second-to-M gap, start/stop times, overshoot and repeated circling. The clearest discriminator is a second Trust remaining still within its predecessor's band while outside that band relative to M. Check that the pattern follows the slot after reversal. Separate path obstruction, jumps and loss of view. Without measured positions score the order only.
+References below use LandSandBoat `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. C++ paths are relative to `src/map/` unless otherwise marked. TC is `ai/controllers/trust_controller.cpp`.
 
-**Controller.** `Controls.step` (1460–1543) uses one fresh same-zone leader trail, jump and height checks, pauses beyond 35 units and closes to a 2.2-unit gap. It has no predecessor chain or NPC warp.
+1. **Cast and creation.** `ai/states/magic_state.cpp:93,305` calls the casting check and, on completion, `OnCastFinished`. Follow `entities/char_entity.cpp:1522–1543`, `entities/battle_entity.cpp:2390–2512` and `lua/luautils.cpp:3543–3559,4944` to the spell callbacks. Both `scripts/actions/spells/trust/naji.lua:7–22` and `kupipi.lua:7–22` use `xi.trust.canCast` and `xi.trust.spawn` in `scripts/globals/trust.lua:283–411`. The latter passes the spell ID to `CLuaBaseEntity::spawnTrust` (`lua/lua_base_entity.cpp:16261–16270`), which requires a PC and calls `trustutils::SpawnTrust`.
+2. **Insertion.** `utils/trustutils.cpp:167–200,329–360` calls `LoadTrust` and returns early on failure. The constructor installs the master, AI, pathfinder and controller (`entities/trust_entity.cpp:51–68`). Initial placement uses `nearPosition(master, 3 × (1 + prior count), π)`, a facing-relative offset despite the nearby comment about randomness. If needed, the server creates and marks a Trust-formed party. It appends to the owner's `std::vector<CTrustEntity*> PTrusts`, then inserts into the zone, spawns and reloads the party. See `zone.cpp:688–690`, `zone_entities.cpp:341–363,684–734` for dynamic ID assignment and `entities/trust_entity.cpp:150–166` for spawn callbacks. Dynamic IDs can be reused.
+3. **Three orders.** The vector preserves successful insertion order among surviving Trusts. `entities/char_entity.h:474–504` iterates PCs first, then each owner's Trusts in `ForPartyWithTrusts`. `party.cpp:873–972` sends the leader's vector inside the resolved-PC list loop. `packets/s2c/0x0c8_group_tbl.cpp:46–99` appends it after PC rows when enabled. Full party indices, historical summon numbers and zero-based formation indices are not interchangeable. Tick traversal uses a separate hash map keyed by zone target ID (`zone.h:157`, `zone_entities.h:151`). A predecessor may already have moved during that zone tick.
+4. **Dispatch.** `map_constants.h:44–50` and `zone.cpp:1015–1019,1135–1138` schedule nominal 400 ms logic updates. `CZoneEntities::ZoneServer` snapshots the Trust map and awaits each `trustTick` (`zone_entities.cpp:1899–1914,2037–2049`). `CAIContainer::Tick` calls the enabled controller after entity and queue work (`ai/ai_container.cpp:480–524`). TC 102–138 exits on missing master and despawns on charm. An engaged master with a NON_COMBAT Trust uses `DoNonCombatTick` (TC 268–354, guarded predecessor lookup, 3-yalm follow distance and separate sidestep logic). Engaged Trusts otherwise use combat positioning (TC 140–267). A living unengaged Trust takes `DoRoamTick`. Its engagement check can call `Internal_Engage` and still reach formation in that tick (TC 356–392).
+5. **Selection.** `CTrustController::GetPartyPosition` scans the master's current vector for the Trust's entity ID. Both a first match at index zero and no match return zero (TC 688–700). TC 390–392 calls the lookup twice, selects `PMaster` at zero and `PMaster->PTrusts.at(i - 1)` otherwise. The selected pointer is local. Thus M leads T1, T1 leads T2, T2 leads T3, and so on. Current target coordinates are read each time. No player trail, turn detector or stationary-target timer participates.
+6. **Removal.** A normal release marks the Trust and queues a 2 s delayed lookup with an ownership check (`packets/c2s/0x01a_action.cpp:208–245`). Death calls `RemoveTrust` from `entities/trust_entity.cpp:135–147`. `entities/char_entity.cpp:1116–1143` guards on spawn state, despawns and erases a found pointer, compacting the vector. The next roaming lookup uses the new predecessor, or M for the promoted first Trust. An animation or release request alone does not establish erasure. `ClearTrusts` clears the whole vector, including on leadership transfer (`party.cpp:1096–1115`) and zone request (`packets/c2s/0x05e_maprect.cpp:160`).
 
-**Matrix.** `trust.naji` (897), `trust.kupipi` (898). No follow, formation or pathfinding row.
+#### Spacing and path decisions
+
+TC 390–444 and `ai/controllers/trust_controller.h:53–56` use pre-move **3D Euclidean distance** d, including Y (`src/common/utils.h:90–101`). All distances below are in yalms.
+
+| Follow target | Separate | Separation goal radius | Hold or clear | Approach | PathAround radius |
+|---|---|---:|---|---|---:|
+| M at index 0 | d < 1 | 2 | 1 ≤ d ≤ 2 | d > 2 | 1.5 |
+| Previous Trust at index i > 0 | d < 1.5 | 3.5 | 1.5 ≤ d ≤ 3.5 | d > 3.5 | 3 |
+
+The controller uses a dead band with inclusive endpoints. There is no latched pursuit mode. Every roaming decision reevaluates d, even after a turn, stop or restart. Reentry clears an active path immediately, so a Trust can stop before reaching the requested radius. Final gaps and turn order depend on pathing and tick timing.
+
+Path references below use `ai/helpers/pathfind/` and PF means `pathfind.cpp`.
+
+- **Too close.** `worldAngle(target, trust)` uses the XZ bearing, falling back to target facing within 0.1 horizontally. `nearPosition` projects from the target at its Y with radius + 0.5 (`src/common/utils.cpp:94–104,184–198`). Only successful `ValidPosition` and `PathTo(..., PATHFLAG_RUN)` lead to `FollowPath`. No direct step fallback here. Validity can be cached for under 10 s within 0.05. `PathTo` protects existing scripted paths (PF 119–132,209–238).
+- **Too far.** Above 30, `WarpTo` clears the path, writes a point 2 yalms behind the target, resets the movement counter and faces it (PF 174–193, `pathfind.h:80`). Otherwise, below 9, `PathAround` clears and requests a new path to the current target with the specified stopping radius. Success calls `FollowPath`. Failure or **9 through 30 inclusive** permits `StepTo(target, true)` only with positive speed. This direct step uses the pathfinder's current stop-short value, normally zero after a clear (PF 85–99,150–158,393–431,621–645).
+- **Route and movement.** PF 433–487 calls `NavPathBuilder::findPath` (`path_builder.cpp:37–89`) with hitbox clearance and nearest-valid endpoint fallbacks. `navmesh/detour_navmesh.cpp:323–400,483–504` searches polygons and generates waypoints. `zone.cpp:95,529–555` starts with a null mesh and can install Detour. `navmesh/null_navmesh.cpp:24–42` accepts validity checks but returns no path, which can prevent separation while approach falls back to stepping.
+- **Stopping.** PF 253–391,399–414,568–603,694–765 handles pauses, waits, waypoint consumption, partial-path continuation and clearing. The movement budget uses speed / 17 × nominal tick seconds before caps. A ranged path can finish within radius + 0.2 and caps advance by remaining distance beyond the radius. Ordinary waypoints use 0.1 tolerance. `pathfind_step.cpp:33–97` uses horizontal distance for zero stop-short and 3D otherwise, turns toward the point and adjusts height. `GetDestination` can return the eventual chunk goal. Path activity, animation counter and actual displacement are separate measurements.
+
+#### Existing observability
+
+Use only existing authorized evidence under the no-change constraint. None of these facilities was enabled during preparation.
+
+| Interface | Available evidence and limits |
+|---|---|
+| `zone_entities.cpp:1899–1905`, `settings/default/logging.lua:52`, `src/common/logging.h:222`, PF 453,743 | Trace can identify a Trust tick. Optional navmesh debug output includes coordinates, failures and stalls. It cannot tie every query or stationary decision to the selected predecessor. `tools/capture.py:1–18` collects Tracy profiling data. |
+| `scripts/commands/pos.lua:34–65`, `lua/lua_base_entity.cpp:1750,2266–2274,2407–2416,3461–3470,6106,11876–11893,16802,19174–19187` | Position inspection and Lua access to IDs, names, XYZ, master, membership and path activity. `hasFollowTarget` requires TYPE_MOB and `getTarget` resolves a battle target. Neither reads the local roaming pointer. A new listener or module would require server setup. |
+| `utils/moduleutils.h:63–64`, `zone_entities.cpp:2270` | A C++ zone hook could sample state after updates, including active path destinations. It misses transient requests, before-move coordinates and cleared paths. |
+| `modules/tools/packetcap/packetcap.cpp:4–5,59–93,98–145`, `packets/s2c/0x0dd_group_list.cpp:82–112`, `packets/entity_update.cpp:324–334` | Already authorized captures may contain timestamped roster IDs, names, member numbers, XYZ, facing and movement counters. Enabling PacketCap uses a character variable. `entity_path_owner.cpp:44–68` marks position updates and `entities/trust_entity.cpp:101–124` gates dirty updates with a 250 ms timer. Packets omit internal target selection, branch and destination. Silence cannot prove a stop. |
+
+#### Dedicated F1 diagnostic
+
+The [optional patch](../tools/native_trust/f1.patch) and [writer](../tools/native_trust/f1_trace.h) observe only TC 390–444. This is an offline-tested integration artifact. The pinned source tree and running server remain unchanged. A separate diagnostic build is necessary to read the actual local target, thresholds, path attempts and branch before those locals disappear.
+
+**Offline check.** From the CGS root with `LSB_SOURCE` pointing to the pinned checkout, run `python3 -B -m pytest -p no:cacheprovider -q tests/test_native_trust_probe.py tests/test_native_trust_review.py`. The C++23 test applies the patch to a temporary file, compiles the original and patched lookup and movement blocks with test doubles and compares call sequences. It skips without `LSB_SOURCE`. It does not exercise a real map server or navmesh.
+
+**Staging only.** For a separately authorized, disposable build tree at the same pin, set `DIAG_TREE` to that tree and `PROBE` to the absolute CGS `tools/native_trust` directory. Check the patch, copy the header alongside the controller, apply the patch and build the map target in that tree.
+
+```bash
+(
+    set -eu
+    cd "${DIAG_TREE:?}"
+    test "$(git rev-parse HEAD)" = 38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc
+    git apply --check "${PROBE:?}/f1.patch"
+    cp "$PROBE/f1_trace.h" src/map/ai/controllers/
+    git apply "$PROBE/f1.patch"
+    python3 tools/build.py --target xi_map
+)
+```
+
+**Enable and disable.** The diagnostic map process reads its environment once on first roaming use. Set both `F1_OWNER_ID` (one positive decimal character ID) and `F1_JSONL` (new absolute local file in a private directory, process umask 077) before starting that build. Omit both on the next launch to disable. No runtime settings, commands or PC tooling are involved. An invalid owner or failed exclusive file creation disables output. The writer buffers local file writes, flushes every 16 rows and closes at 4,500 rows or normal shutdown. Check stderr for failure or cutoff. A crash can lose buffered rows. File I/O can affect timing. Keep IDs and raw files private.
+
+**Read the trace.** `python3 -B tools/native_trust/review.py "$F1_JSONL"` emits derived JSONL to standard output. Preserve the original file. Each `f1.roam.1` row records sequence, UTC epoch milliseconds at write, monotonic zone tick microseconds, zone, master and XYZ, pre-decision roster IDs, zero-based slot, Trust ID/name, selected ID and XYZ, before/after XYZ, d, thresholds, action, requested goal, validity, path result, active destinations before/after and remaining chunk count. A null request result means no request. False means a failed request. A failed approach may end in `step`. A speed-blocked approach may have no movement. Warp goal denotes its reference point. Use `after` for its landing.
+
+The reader compares actual and roster-derived targets, flags missing membership separately, computes both gaps and reports changes in per-decision displacement across adjacent observed ticks with continuous positions and stable membership. Check elapsed time and recording gaps before scoring. A warp resets movement comparison. Repeated path requests are visible even if the goal is unchanged. The probe cannot count individual Detour retries, show every intermediate waypoint, explain missing controller ticks or establish client interpolation.
+
+**Remaining validation.** First verify the diagnostic build, deployment revision, effective modules and mesh availability. Then use authorized traces to quantify actual tick intervals, movement start/stop timing, final gaps, turns, retries and roster changes where present. Keep controller requests separate from measured XYZ movement and client presentation. No repeat formation demonstration is needed. For interpreting older recordings only, the original CGS `5847c0b` comparison used both Naji/Kupipi orders, a 10 s wait, two roughly 12-yalm legs with a 90° corner, a 10 s stop and the same route back. Only attributable native evidence belongs in the [worksheet](ffxi-trust-live-results.md#run-record). Keep `trust.naji` and `trust.kupipi` as actor identifiers only.
 
 ## Combat engagement and disengagement
 

@@ -739,3 +739,17 @@ Final checks passed for whitespace against GitHub main and 238 relative
 Markdown links (including heading targets) outside fenced code in changed
 documents. All 47 original local file checksums matched. The pinned source
 checkout remained clean.
+
+## F1 native formation audit · 2026-12-22
+
+The [native source trace](docs/ffxi-trust-live-validation.md#native-execution-path)
+supersedes the earlier request for a manual predecessor comparison. The
+pinned code uses the owner's active Trust vector and a 3D spacing band.
+The reported sequential formation is qualitative. [F1 has zero qualifying
+trials](docs/ffxi-trust-live-results.md#f1-evidence-status).
+
+The [diagnostic](docs/ffxi-trust-live-validation.md#dedicated-f1-diagnostic)
+is packaged in CGS only. The isolated C++ probe test compares the original
+and instrumented decision blocks with simulated path operations. Resume
+with isolated map build verification before any live collection. No
+LandSandBoat checkout, running server or PC capture changes.

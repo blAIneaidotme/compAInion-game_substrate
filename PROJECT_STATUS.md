@@ -11,7 +11,7 @@ This is the concise current-state and resumption record. It does not replace the
 
 [Resumption record](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) · [Source findings](docs/ffxi-trust-checkpoint-02.md) · [Validation ledger](docs/ffxi-trust-live-results.md)
 
-The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. Resume with F1 in both summon orders when footage is available. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 178 tests and 55 subtests, including 13 restored regressions. Manual Fields of Valor work remains in the original checkout.
+The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. The [native F1 audit and diagnostic](docs/ffxi-trust-live-validation.md#native-execution-path) supersede the manual predecessor comparison. The next step is an isolated map build and capture verification. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 178 tests and 55 subtests, including 13 restored regressions. Manual Fields of Valor work remains in the original checkout.
 
 ## 1. Project objective and repository role
 
