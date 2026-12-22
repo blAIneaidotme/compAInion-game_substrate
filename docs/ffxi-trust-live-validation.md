@@ -106,6 +106,21 @@ The reader compares actual and roster-derived targets, flags missing membership 
 
 #### Isolated native build
 
+**Persistent WD5T checkpoint.** The PSMS archive for CGS `44718e1` is at
+`/run/media/deck/WD5T/data_archive/project_data/psms/games/final_fantasy_xi/builds/landsandboat/f1-38d0a402-bcb20c0/`.
+Use this copy for recovery. The temporary build below was retained.
+
+| Relative path | Contents |
+|---|---|
+| `xi_map`, `runtime-elf.txt` | Verified executable, ELF loader, shared libraries and version requirements |
+| `tools/native_trust/`, `build/` | Patch, writer, reader, patched controller, generated version, CMake and Ninja records, compile commands and dependency pins |
+| `logs/build.log`, `logs/deps.log` | Successful build and 22 resolved Git revisions. The other logs cover superseded fetch attempts. |
+| `README.md`, `tests/`, `docs/`, `JOB_CAPABILITY_CHECKPOINT.md` | Recovery commands, fixtures, prior verification results and source references at preservation time |
+
+The 26 copied files matched their originals. All 28 payload files passed the manifest check, including the recovery notes and ELF report. The manifest SHA-256 is `3265c017ca689e1fcebecf9796fce0928dc095a7fc93ac176202602c4f34e4b8`. From the archive root, run `sha256sum -c SHA256SUMS.txt`.
+
+The existing PSMS `acquisitions/dependencies/cmake/cpm/` cache matched all 22 pins. The cached `acquisitions/containers/ffxi-builder-38d0a402.tar` matched its recorded checksum. Both remain in place under the same FFXI game directory. The archive omits duplicate dependencies, the source clone and intermediate objects. The native link test requires the retained build tree or a fresh build using the commands below.
+
 On 2026-12-22 the build used CGS diagnostic input `bcb20c08df7d1f284c4ac8a0b40ae34152a3ffd8` (parent `5847c0b`). The isolated root is `/var/tmp/cgs-f1-bcb20c0-38d0a402` on this host. Its `server/` directory is an independent local clone of the [pinned checkout](whm-source-map.md) with no hardlinks, no remote and detached HEAD `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. Git reports `38d0a402d0-dirty` in CMake because the probe is applied. Only `src/map/ai/controllers/trust_controller.cpp` and its new neighbor `f1_trace.h` differ. The private tree is disposable. No binaries, credentials or captures belong in Git.
 
 **Preparation.** The patch above passed `git apply --check` and applied unchanged. Reverse check, header comparison and `git diff --check` passed. The host lacked CMake and complete development headers. The local Podman image `localhost/psms-ffxi-builder:38d0a402` supplied GCC/G++ 15.2.0, Ninja 1.13.2, CMake 4.2.3 and Python 3.14.4. The initial default preset began fetching Git tags. That configure and a parallel archive fallback were stopped once the matching PSMS cache was found. Neither incomplete dependency tree supplied the build.

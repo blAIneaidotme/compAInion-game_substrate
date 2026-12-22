@@ -776,3 +776,14 @@ Verify map startup there before collecting any authorized runtime trace.
 No server session, deployment or gameplay test occurred. The
 [worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) still has
 zero qualifying F1 trials.
+
+## F1 persistent build checkpoint · 2026-12-22
+
+Preserved the diagnostic verified at CGS `44718e1` on WD5T under
+`/run/media/deck/WD5T/data_archive/project_data/psms/games/final_fantasy_xi/builds/landsandboat/f1-38d0a402-bcb20c0/`.
+The [canonical build record](docs/ffxi-trust-live-validation.md#isolated-native-build)
+indexes the archive and records the manifest hash. The executable is
+`xi_map`. All 26 copied files matched their originals and all 28 entries in
+`SHA256SUMS.txt` verified. The existing builder and 22 dependency revisions
+were verified in place. Keep `/var/tmp/cgs-f1-bcb20c0-38d0a402/server`
+for the native link test. No runtime was provisioned and F1 remains unrun.
