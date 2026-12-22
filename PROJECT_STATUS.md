@@ -1,5 +1,9 @@
 # CompAInion Project Status
 
+## Unified development checkpoint · 2026-12-22
+
+`integration/cgs-unified` combines the preserved Trust/formation and manual Fields of Valor branches without merge conflicts. The user-reported combined offline suite discovered 214 tests: 213 passed, one skipped (reason not established), zero failures. Staged and unstaged whitespace checks produced no diagnostics. The original branches remain preserved; canonical main has not been merged. Formation remains advisory/offline; live navigation, FoV registration confirmation, event timeout/recovery and leader-action observation remain open. Historical counts below refer to earlier checkpoints.
+
 **Status snapshot:** 2026-12-22
 **Repository:** `blAIneaidotme/compAInion-game_substrate`
 **GitHub main at resumption** — `7a3badb`
@@ -11,7 +15,7 @@ This is the concise current-state and resumption record. It does not replace the
 
 [Resumption record](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) · [Source findings](docs/ffxi-trust-checkpoint-02.md) · [Validation ledger](docs/ffxi-trust-live-results.md)
 
-The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. The [native F1 audit and diagnostic](docs/ffxi-trust-live-validation.md#native-execution-path) supersede the manual predecessor comparison. The [isolated map build](docs/ffxi-trust-live-validation.md#isolated-native-build) linked successfully and passed the native capture checks. All 12 synthetic movement states matched the original controller. The next step is a separate test environment with its own database, services and zone meshes for startup and capture verification. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 182 tests and 61 subtests, including 13 restored regressions. The native link test passed separately. Manual Fields of Valor work remains in the original checkout.
+The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. The [native F1 audit and diagnostic](docs/ffxi-trust-live-validation.md#native-execution-path) supersede the manual predecessor comparison. The [isolated map build](docs/ffxi-trust-live-validation.md#isolated-native-build) linked successfully and passed the native capture checks. All 12 synthetic movement states matched the original controller. The next step is a separate test environment with its own database, services and zone meshes for startup and capture verification. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 182 tests and 61 subtests, including 13 restored regressions. The native link test passed separately. Manual Fields of Valor work has since been preserved and merged into the unified development branch.
 
 ## Formation System · offline validation
 
