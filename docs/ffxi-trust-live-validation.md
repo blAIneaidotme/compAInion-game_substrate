@@ -74,21 +74,27 @@ Use only existing authorized evidence under the no-change constraint. None of th
 
 #### Dedicated F1 diagnostic
 
-The [optional patch](../tools/native_trust/f1.patch) and [writer](../tools/native_trust/f1_trace.h) observe only TC 390–444. This is an offline-tested integration artifact. The pinned source tree and running server remain unchanged. A separate diagnostic build is necessary to read the actual local target, thresholds, path attempts and branch before those locals disappear.
+The [optional patch](../tools/native_trust/f1.patch) and [writer](../tools/native_trust/f1_trace.h) observe only TC 390–444. The isolated diagnostic build reads the actual local target, thresholds, path attempts and branch before those locals disappear. The original source checkout and running server remain unchanged.
 
 **Offline check.** From the CGS root with `LSB_SOURCE` pointing to the pinned checkout, run `python3 -B -m pytest -p no:cacheprovider -q tests/test_native_trust_probe.py tests/test_native_trust_review.py`. The C++23 test applies the patch to a temporary file, compiles the original and patched lookup and movement blocks with test doubles and compares call sequences. It skips without `LSB_SOURCE`. It does not exercise a real map server or navmesh.
 
-**Staging only.** For a separately authorized, disposable build tree at the same pin, set `DIAG_TREE` to that tree and `PROBE` to the absolute CGS `tools/native_trust` directory. Check the patch, copy the header alongside the controller, apply the patch and build the map target in that tree.
+**Apply once to a new clone.** From the integration worktree, set `LSB_SOURCE` to the original checkout and `DIAG_TREE` to a new, unused directory. The build below already has this patch. Do not reapply it there.
 
 ```bash
 (
     set -eu
-    cd "${DIAG_TREE:?}"
+    umask 077
+    PROBE="$PWD/tools/native_trust"
+    test ! -e "${DIAG_TREE:?}"
+    git clone --local --no-hardlinks --no-checkout "${LSB_SOURCE:?}" "$DIAG_TREE"
+    cd "$DIAG_TREE"
+    git checkout --detach 38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc
+    git remote remove origin
     test "$(git rev-parse HEAD)" = 38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc
     git apply --check "${PROBE:?}/f1.patch"
     cp "$PROBE/f1_trace.h" src/map/ai/controllers/
     git apply "$PROBE/f1.patch"
-    python3 tools/build.py --target xi_map
+    git diff --check
 )
 ```
 
@@ -98,7 +104,62 @@ The [optional patch](../tools/native_trust/f1.patch) and [writer](../tools/nativ
 
 The reader compares actual and roster-derived targets, flags missing membership separately, computes both gaps and reports changes in per-decision displacement across adjacent observed ticks with continuous positions and stable membership. Check elapsed time and recording gaps before scoring. A warp resets movement comparison. Repeated path requests are visible even if the goal is unchanged. The probe cannot count individual Detour retries, show every intermediate waypoint, explain missing controller ticks or establish client interpolation.
 
-**Remaining validation.** First verify the diagnostic build, deployment revision, effective modules and mesh availability. Then use authorized traces to quantify actual tick intervals, movement start/stop timing, final gaps, turns, retries and roster changes where present. Keep controller requests separate from measured XYZ movement and client presentation. No repeat formation demonstration is needed. For interpreting older recordings only, the original CGS `5847c0b` comparison used both Naji/Kupipi orders, a 10 s wait, two roughly 12-yalm legs with a 90° corner, a 10 s stop and the same route back. Only attributable native evidence belongs in the [worksheet](ffxi-trust-live-results.md#run-record). Keep `trust.naji` and `trust.kupipi` as actor identifiers only.
+#### Isolated native build
+
+On 2026-12-22 the build used CGS diagnostic input `bcb20c08df7d1f284c4ac8a0b40ae34152a3ffd8` (parent `5847c0b`). The isolated root is `/var/tmp/cgs-f1-bcb20c0-38d0a402` on this host. Its `server/` directory is an independent local clone of the [pinned checkout](whm-source-map.md) with no hardlinks, no remote and detached HEAD `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. Git reports `38d0a402d0-dirty` in CMake because the probe is applied. Only `src/map/ai/controllers/trust_controller.cpp` and its new neighbor `f1_trace.h` differ. The private tree is disposable. No binaries, credentials or captures belong in Git.
+
+**Preparation.** The patch above passed `git apply --check` and applied unchanged. Reverse check, header comparison and `git diff --check` passed. The host lacked CMake and complete development headers. The local Podman image `localhost/psms-ffxi-builder:38d0a402` supplied GCC/G++ 15.2.0, Ninja 1.13.2, CMake 4.2.3 and Python 3.14.4. The initial default preset began fetching Git tags. That configure and a parallel archive fallback were stopped once the matching PSMS cache was found. Neither incomplete dependency tree supplied the build.
+
+**Dependency provenance.** In the isolated root, `stage.py` resolved each of the 22 `GIT_TAG` values in `ext/CMakeLists.txt` and `src/test/CMakeLists.txt` against the existing `acquisitions/dependencies/cmake/cpm` Git caches under the same PSMS game directory. It exported each commit with `git archive` to `server/build-local/<name>`. `deps.log` records resolved hashes. `server/build-local/pins.cmake` sets each `CPM_<name>_SOURCE` to that export inside the container. The CPM 0.40.2 bootstrap matched both the project SHA-256 and the local copy. The final configure and build used no network. The [portable staging helper](../tests/native_trust/stage_cache.py) reproduced the bootstrap, dependency manifest and CMake pins byte-for-byte. To restage from the CGS root after patching a fresh clone, use absolute paths and a new manifest destination. The existing build already has these outputs.
+
+```bash
+(
+    set -euo pipefail
+    set -C
+    umask 077
+    cache="$LSB_SOURCE/../../acquisitions/dependencies/cmake/cpm"
+    python3 -B tests/native_trust/stage_cache.py "$DIAG_TREE" "$cache" > "$DIAG_TREE/../deps.log"
+)
+```
+
+Mesh submodules were omitted, consistent with the Ubuntu build recipe.
+
+**Build command.** Only the clone was mounted writable. The commands below use the retained path. For a fresh build, substitute the new clone for `tree`. The single-config Ninja Release build follows `docker/ubuntu.Dockerfile` with precompiled headers, C++23 and warnings as errors. C++ optimization and IPO were disabled to limit resource use. This build is unsuitable for performance comparisons with an optimized deployment. The full log is `build.log`.
+
+```bash
+image=a7c848a185b5ffdb53e74e3cc83a2301328b620148671562ec5a056788a4d35f
+tree=/var/tmp/cgs-f1-bcb20c0-38d0a402/server
+podman run --pull=never --rm --network=none --entrypoint /bin/bash \
+  -v "$tree:/server:rw" -w /server -e CCACHE_DISABLE=1 "$image" -ec '
+    cmake -G Ninja -S /server -B /server/build-f1 -C /server/build-local/pins.cmake \
+      -DCMAKE_BUILD_TYPE=Release -DENABLE_IPO=OFF -DPCH_ENABLE=ON -DTRACY_ENABLE=OFF \
+      -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG"
+    cmake --build build-f1 --target xi_map --parallel 3
+  '
+```
+
+**Native verification.** From the CGS integration root with the same `tree` and `image`, the [link test](../tests/native_trust/verify_map.py) substitutes a [test main](../tests/native_trust/roam.cpp) for the application entry point. It links the exact instrumented controller object from the map target and, separately, the original controller compiled from the pinned Git blob with the same flags. Both use the native controller tick and pathfinder, in-memory entities, and the pinned test suite's flat mesh and stub path owner adapted to share entity coordinates. The test never starts the map engine, loads accounts, connects to a database or summons a Trust in game. Each run creates a private temporary directory.
+
+```bash
+podman run --pull=never --rm --network=none --entrypoint /bin/bash \
+  -v "$tree:/server:ro" -v "$PWD/tests/native_trust:/cgs/tests/native_trust:ro" \
+  -v "$PWD/tools/native_trust:/cgs/tools/native_trust:ro" -w /server "$image" \
+  -ec 'python3 -B /cgs/tests/native_trust/verify_map.py'
+```
+
+| Check | Isolated result |
+|---|---|
+| Patch and configure | Passed without compatibility edits. CMake identified `38d0a402d0-dirty` and generated Ninja files in `build-f1/`. |
+| Native compilation and link | Passed. `build-f1/src/map/xi_map` and staged `xi_map` matched byte-for-byte. SHA-256 `7be747c4939386587bed74364682ef58527d54f3392f4e96d3618ba1cb45e664`. |
+| Binary checks in builder | `ldd -r ./xi_map` reported no missing libraries or symbols. `./xi_map --version` returned `HEAD (38d0a402d0-dirty)`. `./xi_map --help` printed map options. Neither started the game engine. |
+| Activation and filtering | No new files with variables unset. Output path alone produced no file. An unmatched owner produced an empty file. The selected owner produced 12 records. |
+| JSONL and safety | All 12 selected IDs matched the expected predecessors or master, including after roster compaction. Checked sequence, injected 400 ms ticks, post-move XYZ, path presence, requests and chunk counts. Exclusive re-open failed and the bytes stayed identical. 4,501 calls yielded exactly 4,500 parseable rows. |
+| Gameplay comparison | The 12 synthetic decisions produced byte-identical state output with original code, capture disabled, owner filtered and capture enabled. Compared IDs, XYZ, rotations, movement counters, active paths, destinations and chunk counts. State output SHA-256 `e2fd84ef692f131f9c671c5f7dbea3124b8f5240748e9b7c1f1998e9eb26ecf2`. This covers the selected inputs only. |
+| Existing offline F1 tests | Four tests and six subtests passed, including simulated request failures. The native link test above runs separately from pytest. |
+
+**Fixture issues resolved.** The initial baseline process faulted in the logging fallback for a missing `map.ENMITY_CAP` during `CEnmityContainer` construction. The fixture now seeds the pinned default of 30,000 from `settings/default/map.lua:66`. A second run matched movement but exposed a bad test expectation. The sloped step finished its path within the final waypoint tolerance (PF 583–588). The next decision was `hold`. The corrected test checks for no active path on both sides of that boundary. The final link test passed. Neither issue required changing the diagnostic or gameplay code.
+
+**Remaining validation.** In a separate disposable test environment, first provision a test-only database, matching services, settings and verified zone meshes at the same revision. Keep all live credentials, volumes and endpoints out of the test environment. Smoke-test map startup there and confirm the diagnostic writes to a new private file for one authorized test character. Verify deployed revision, effective modules and mesh availability separately. Then use authorized traces to quantify actual tick intervals, movement start/stop timing, final gaps, turns, retries and roster changes where present. Keep controller requests separate from measured XYZ movement and client presentation. No repeat formation demonstration is needed. For interpreting older recordings only, the original CGS `5847c0b` comparison used both Naji/Kupipi orders, a 10 s wait, two roughly 12-yalm legs with a 90° corner, a 10 s stop and the same route back. Only attributable native evidence belongs in the [worksheet](ffxi-trust-live-results.md#run-record). Keep `trust.naji` and `trust.kupipi` as actor identifiers only.
 
 ## Combat engagement and disengagement
 

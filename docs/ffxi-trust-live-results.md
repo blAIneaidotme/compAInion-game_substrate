@@ -26,7 +26,7 @@ Record each condition separately, even if the same clip answers several question
 - **Source-confirmed.** The [native audit and probe](ffxi-trust-live-validation.md#native-execution-path) establish how the pinned code selects the current predecessor and applies the two spacing bands.
 - **Player report.** The player has seen sequential formation instead of stacking. This qualitative report has no run ID, measured gaps or decision trace. It contributes zero qualifying trials.
 - **Runtime evidence needed.** Link an authorized trace by private alias, sequence range and tick markers. Include roster changes, selected target, movement request, pre/post positions, path outcome and timing uncertainty. Convert raw IDs to stable run-local aliases. Count traversals or opportunities separately from tick rows. Record incomplete windows.
-- **Unknown.** Deployed revision, effective settings, mesh, actual timing, realized distances and path outcomes remain unverified. The optional diagnostic has only been exercised in an isolated harness. No live verdict.
+- **Unknown.** Deployed revision, effective settings, mesh, actual timing, realized distances and path outcomes remain unverified. The [instrumented map build and controller-object tests](ffxi-trust-live-validation.md#isolated-native-build) passed offline using synthetic inputs and a flat mesh. The map engine has not been exercised with a test database, real zone mesh or client. No live verdict.
 
 ## Run record
 

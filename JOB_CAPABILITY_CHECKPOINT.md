@@ -753,3 +753,26 @@ is packaged in CGS only. The isolated C++ probe test compares the original
 and instrumented decision blocks with simulated path operations. Resume
 with isolated map build verification before any live collection. No
 LandSandBoat checkout, running server or PC capture changes.
+
+## F1 isolated map build and verification · 2026-12-22
+
+On `integration/ffxi-trust-resumption` after `bcb20c0`, the
+[isolated build and verification record](docs/ffxi-trust-live-validation.md#isolated-native-build)
+supersedes the previous build handoff. The unchanged diagnostic applied to
+LandSandBoat `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. The retained binary
+is `/var/tmp/cgs-f1-bcb20c0-38d0a402/server/xi_map`. It identifies itself as
+`HEAD (38d0a402d0-dirty)` and uses unoptimized C++ with IPO disabled.
+
+CMake configuration, native link, shared-library resolution, CLI checks
+and the separate map-object test passed. Twelve synthetic movement states
+matched the uninstrumented controller. The reader confirmed all 12 target
+relationships. Default-off behavior, filtering, exclusive creation and the
+4,500-row limit passed. The full offline suite passed 182 tests and 61
+subtests with the pinned source and temporary Unix sockets.
+
+**Resume with isolated runtime setup.** Provision a disposable test database,
+services and matching zone meshes disconnected from the live environment.
+Verify map startup there before collecting any authorized runtime trace.
+No server session, deployment or gameplay test occurred. The
+[worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) still has
+zero qualifying F1 trials.
