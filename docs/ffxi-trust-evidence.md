@@ -187,3 +187,19 @@ inclusive 40% gate and recovery after interruption. For A1 they require a
 new vitals observation after a result before repeating Cure. Refer to the
 test names in `tests/control/test_companion_gameplay.py` on this branch.
 Original line numbers above describe the earlier trees.
+
+## Player comparisons for checkpoint 03
+
+**F1** · `test_follow_tracks_leader_trail_around_corner_stop_and_return`
+in `tests/control/test_companion_gameplay.py` supplies fresh same-zone
+leader positions at 250 ms intervals over two perpendicular 12-unit legs,
+a ten-second stop and the return. Local output packets follow the trail,
+hold at a 2.2-unit gap and return to 2.2 units from the start. At two units
+beyond the corner the follower is still on the first leg. This checks
+path distance with one anchor. It cannot score predecessor choice, spacing
+bands, server acceptance or collision avoidance.
+
+**A1** · [Cure replay](whm-shadow.md#a1-player-comparison--2026-12-22)
+compares six complete attempts with the same six prefixes before result.
+All six changed from unobserved to confirmed. The observed effect size and
+deployment remain unknown. Neither comparison supplies a native trial.

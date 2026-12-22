@@ -38,7 +38,7 @@ Personal companions and simulated world NPCs are distinct concepts with differen
 
 The active controlled successor is `psms_ffxi_control_v1.py`. Its deterministic `Controls` logic remains the gameplay decision-maker. It handles the current FFXI control loop, observations, controller commands, party/follow behavior, Cure, cast timing, recovery, and KO/Raise-related behavior.
 
-The controller has been exercised offline and in operator-run live gameplay. Recorded live observations include party acceptance/follow, automatic Cure, resting/recovery, emergency Cure, and KO/recovery behavior. These are bounded observations, not proof that every current source revision is identical to a historical live process or that every scenario has been reproducibly verified. The shadow/capture pipeline still needs review of an authorized real trace.
+The controller has been exercised offline and in operator-run live gameplay. Recorded live observations include party acceptance/follow, automatic Cure, resting/recovery, emergency Cure, and KO/recovery behavior. These are bounded observations, not proof that every current source revision is identical to a historical live process or that every scenario has been reproducibly verified. The [offline comparison](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) covers a player trail fixture and six recorded Cure finishes. Exact deployment versions and native Trust outcomes remain unknown.
 
 ### Local control interface
 

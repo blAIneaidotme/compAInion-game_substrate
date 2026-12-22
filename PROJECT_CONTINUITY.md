@@ -1,6 +1,6 @@
 # CompAInion / Game Substrate — Project Continuity
 
-**Updated:** 2026-12-20  
+**Updated** 2026-12-22
 **Purpose:** Preserve the project's design and engineering context while distinguishing reconciled repository state from work that still requires verification. This is a continuity record, not authorization to operate a live game session.
 
 ## Executive summary
@@ -9,7 +9,7 @@ CompAInion is a persistent, configurable companion concept intended to add memor
 
 The FFXI work established a deterministic controller with a same-user local control interface, a WHM-only capability catalog/resolver/matrix, and optional read-only shadow capture. The existing `Controls` object remains the sole gameplay decision-maker.
 
-The latest substantive behavior request is **persistent recovery priority**: recovery remains an obligation once begun, emergency Cure is allowed at **40% HP or less (inclusive)** subject to MP and target eligibility, and following resumes only after full recovery. The source contains substantial implementation and recovery tests. The requested edge-case matrix and a fresh full-suite result have **not been established by the continuity evidence available here**. Do not describe this feature as fully verified until those checks are run.
+The player controller prioritizes recovery until full HP and MP, with an emergency Cure exception at 40% HP or less. The [Dec 22 checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) documents restored regressions, offline player comparisons and the first missing native Trust observation. Older counts below belong to their original checkouts.
 
 ## Repository reconciliation — 2026-12-20
 
@@ -103,14 +103,11 @@ Primary files:
 - `.github/workflows/tests.yml`
 - `requirements-dev.txt`
 
-The next evidence-dependent step is a real, operator-authorized Hawtsforyou trace review. Do not launch a game session or restart a service without explicit operational authorization.
-
 ## Outstanding work and risks
 
-1. Review a real, operator-authorized Hawtsforyou WHM diagnostic trace; offline recovery regressions and main-branch CI are now recorded above.
-2. Collect and replay a real, operator-authorized Hawtsforyou WHM diagnostic trace. No live trace has been verified; do not start a session without explicit operational authorization.
+1. Review the first missing formation condition in the [Trust worksheet](docs/ffxi-trust-live-results.md) when an authorized recording is available.
+2. The [existing PC replay](docs/whm-shadow.md#a1-player-comparison--2026-12-22) lacks deployment provenance and measured Cure amounts. Keep any future evidence tied to verified versions. A live session requires operational authorization.
 3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
-3. Confirm any other local clones/worktrees independently. The two known worktrees were aligned, but that does not establish that every clone on the machine is aligned.
 4. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
 5. UI overlay rendering and interaction were not visually verified because PySide6/display access was unavailable. The configuration model/panel and overlay are separate from live FFXI control.
 6. The AzerothCore module/addon line is an earlier working prototype with its own repositories and deployment history; it is not the current implementation target.

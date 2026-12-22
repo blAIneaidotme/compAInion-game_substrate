@@ -708,3 +708,34 @@ and main checks all eight bytes. No controller changes were needed.
 `python3 -B -m unittest tests.control.test_companion_gameplay tests.control.test_cast_timing`
 passed 27 tests before restoration and 40 after. `git diff --check` passed.
 These are offline fixtures for the PC comparison, with no live samples.
+
+## Player comparisons for F1 and A1 · 2026-12-22
+
+Local `integration/ffxi-trust-resumption` after `3697015`. Locate the
+current checkpoint commit with `git log -1 integration/ffxi-trust-resumption -- JOB_CAPABILITY_CHECKPOINT.md`.
+The branch is durable even if the temporary worktree disappears. Inspect
+worktrees before resuming. Keep the original dirty main separate.
+
+Added the [F1 player trail fixture](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03)
+and extended the late-result test with the A1 cropped control. Reviewed the
+existing [Cure trace and synthetic control](docs/whm-shadow.md#a1-player-comparison--2026-12-22)
+in memory. Six matching finishes, zero measurable effect amounts. The
+capture cannot attest the running versions. The current controller,
+capability rows, tactical thresholds and shadow data format are unchanged.
+
+`python3 -B -m pytest -p no:cacheprovider -q` with temporary Unix sockets
+passed **178 tests and 55 subtests** on this branch, including the 13
+restored regressions and the new F1 fixture. This excludes the separate
+seven FoV tests. Verified original local file checksums and preserved the
+stash. No launches, server or database access, upstream edits or push.
+
+**Resume at native F1.** The [worksheet](docs/ffxi-trust-live-results.md)
+still has zero samples across all 12 cases. Obtain the authorized paired
+formation observations described above before scoring. Retain unknown
+deployment facts. For A1 still seek native full, cropped and interrupted
+casts with independent HP evidence. No policy change follows from PC replay.
+
+Final checks passed for whitespace against GitHub main and 238 relative
+Markdown links (including heading targets) outside fenced code in changed
+documents. All 47 original local file checksums matched. The pinned source
+checkout remained clean.

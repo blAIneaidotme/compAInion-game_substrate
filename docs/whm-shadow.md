@@ -201,3 +201,31 @@ The caster is labeled observer. The target label preserves only the distinction
 between Exotaru, other and unknown. Unknown status names become unrecognized.
 A sanitized snapshot is scoped to its own key. Never use it as a full character
 inventory. Ages are relative to the decision instant and remain fixed on replay.
+
+## A1 player comparison · 2026-12-22
+
+Replayed the existing Dec 20 22:45:41 UTC version 1 capture offline with
+the matching local catalog. The time identifies the file, not a deployment.
+The 145 observations yielded 86 decisions, 80 without a send and six sent
+Cures. All six had a prepared check and a correlated MagicFinish message 7.
+Send to result ranged from 2.201 to 2.564 seconds. Five results followed
+hold expiry and one preceded it. All six released follow after both events.
+Five recorded subsequent movement. The absent sixth movement is inconclusive.
+
+For each sent attempt, select its records by attempt ID in file order. Call
+`shadow.summary` on the prefix ending just before the first server event,
+then on the complete attempt. All six prefixes returned `unobserved`. All
+six complete attempts returned `confirmed` with unchanged predictions.
+Availability and executability stayed unknown for all six. Examples of
+missing evidence include server cooldown and targetability. Zero reported
+discrepancies does not measure prediction accuracy here. Separately, the
+four-event synthetic control produced two decisions, one send and the one
+expected rejection discrepancy.
+
+The pin identifies the catalog. Exact running controller code, deployed
+server version, raw correlation and independent HP changes cannot be
+verified from this file. The decoder records the result message without a
+recovery amount. No interrupted attempt appeared in the six. The existing
+offline late-result test in `tests/capabilities/test_live_capture.py` now
+checks the cropped control and an unrelated target. Keep this PC evidence
+separate from [native A1](ffxi-trust-live-validation.md#a1--reconstruct-one-cure-from-start-to-effect).

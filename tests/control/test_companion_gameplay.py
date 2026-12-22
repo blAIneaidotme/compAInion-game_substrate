@@ -20,8 +20,8 @@ def member(uid, hp, mp, mpp, *, index=None):
                        hp, mpp, name)
 
 
-def position(x=4, index=4, flags=5, pose=0):
-    return struct.pack("<IHBxfff7xB", 2, index, flags, x, 0, 0, pose)
+def position(x=4, index=4, flags=5, pose=0, *, z=0):
+    return struct.pack("<IHBxfff7xB", 2, index, flags, x, 0, z, pose)
 
 
 def message(number, target=2, param=1, actor=1):
@@ -91,6 +91,35 @@ class CompanionGameplayTests(unittest.TestCase):
         c.receive(0xc8, roster(), 3)
         self.assertEqual(c.target, 2)
         self.assertNotIn(2, c.vitals)
+
+    def test_follow_tracks_leader_trail_around_corner_stop_and_return(self):
+        # F1 player comparison. Feed one same-zone leader, one unit per tick.
+        c = self.c
+        c.autoheal = False
+        c.last = 100
+        route = ([(x, 0) for x in range(1, 13)] +
+                 [(12, z) for z in range(1, 13)])
+        positions = []
+        for seq, (x, z) in enumerate(route + [(12, 12)] * 40 +
+                                     route[-2::-1] + [(0, 0)], 1):
+            now = 100 + seq * .25
+            c.receive(13, position(x, z=z), now)
+            packet = c.tick(seq, now)
+            self.assertEqual(packet[0], 0x15)
+            px, py, pz = struct.unpack_from("<fff", packet, 4)
+            self.assertEqual(py, 0)
+            positions.append((px, pz))
+
+        # The gap follows the trail, including across the corner.
+        self.assertAlmostEqual(positions[11][0], 9.8, places=5)
+        self.assertEqual(positions[13][1], 0)
+        self.assertEqual(positions[14][0], 12)
+        self.assertAlmostEqual(positions[14][1], .8, places=5)
+        self.assertEqual(positions[23][0], 12)
+        self.assertAlmostEqual(positions[23][1], 9.8, places=5)
+        self.assertEqual(positions[24:64], [positions[23]] * 40)
+        self.assertAlmostEqual(positions[-1][0], 2.2, places=5)
+        self.assertEqual(positions[-1][1], 0)
 
     def test_stale_future_and_nonfinite_position_block_all_actions(self):
         c = self.c

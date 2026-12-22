@@ -1,7 +1,7 @@
 # CompAInion Project Status
 
 **Status snapshot:** 2026-12-22
-**Repository:** `blAIneaidotme/compAInion-game_substrate`  
+**Repository:** `blAIneaidotme/compAInion-game_substrate`
 **GitHub main at resumption** — `7a3badb`
 **Documentation work:** PR #4, `docs/project-readme-and-status`, remains an open documentation branch targeting `main`. The local resumption branch also includes the recovered [WHM review](docs/whm-capability-and-state-investigation.md). All 302 inventory rows matched the pinned extractor.
 
@@ -11,7 +11,7 @@ This is the concise current-state and resumption record. It does not replace the
 
 [Resumption record](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) · [Source findings](docs/ffxi-trust-checkpoint-02.md) · [Validation ledger](docs/ffxi-trust-live-results.md)
 
-The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. Resume with F1 in both summon orders when footage is available. Existing PC tests and traces provide a separate baseline.
+The source audit covers 122 scripts and 440 gambit registration sites. Nine requests fail the assigned NPC spell-list check. The PC matrix remains at 302 rows. All 12 live cases are unrun. Resume with F1 in both summon orders when footage is available. The [PC baseline](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) now covers the turn and return and a cropped Cure replay. The local integration suite passed 178 tests and 55 subtests, including 13 restored regressions. Manual Fields of Valor work remains in the original checkout.
 
 ## 1. Project objective and repository role
 
@@ -153,7 +153,7 @@ The test suite covers several independent layers:
 
 These tests establish local behavior under fixtures and simulations. They do not establish LandSandBoat runtime behavior, deployed configuration, or actual server outcomes. Historical counts (including 158, 174, and the later 177-pass report) belong to particular checkpoints. The orientation process did not rerun tests; do not report any of those as a fresh result for the current revision.
 
-Live-game evidence is separately documented in conversations and checkpoints. The shadow guide records that review of an authorized real trace through the current shadow pipeline remains outstanding. Do not conflate an operator's live observation with a revision-correlated capture or server-confirmed result.
+Live-game evidence is separately documented in conversations and checkpoints. The [historical trace review](docs/whm-shadow.md#a1-player-comparison--2026-12-22) found six correlated finishes. Exact running revisions and HP gains remain unknown. Do not conflate an operator's live observation with a revision-correlated capture or server-confirmed result.
 
 No game process, server, account, or live configuration was contacted or changed during the orientation.
 
@@ -185,8 +185,8 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 
 ## 7. Important unresolved work beyond the immediate WHM investigation
 
-- Review an authorized real Hawtsforyou capture through the shadow pipeline and correlate it with the exact deployed source revision.
-- Decide whether and how to use the pinned-source `0x076` party-vitals refresh after deployment parity, cadence/rate, freshness, and observation-correlation questions are answered. Do not treat the source finding as an approved request strategy.
+- Match future authorized traces to the running controller and deployment revisions, with independent recovery measurements.
+- Reassess the existing `0x076` party-vitals refresh cadence only after deployment parity, cadence/rate, freshness, and observation-correlation questions are answered. Do not treat the source finding as an approved request strategy.
 - Review the detailed WHM report and select any further action-specific source investigation; keep unresolved mechanics and unknown character state explicit.
 - Investigate zone-transition detection, stale-state invalidation, and safe re-acquisition.
 - Improve the operator experience so startup, lifecycle, status, and mode controls are discoverable rather than dependent on memorized terminal commands.

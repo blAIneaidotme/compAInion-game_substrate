@@ -1,7 +1,7 @@
 # Project Orientation and Repository Reality
 
-**Orientation checkpoint:** 2026-12-20  
-**Repository:** `blAIneaidotme/compAInion-game_substrate`  
+**Orientation checkpoint:** 2026-12-20
+**Repository:** `blAIneaidotme/compAInion-game_substrate`
 **Purpose:** Durable entry point for a new ChatGPT/Codex session to reconstruct the project's actual state without relying on prior conversation memory.
 
 This is an evidence-backed orientation checkpoint, not a finalized architecture specification and not a claim that the entire historical record has been audited. Read this document together with [README.md](README.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md), [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md), and the relevant source, tests, and original conversations.
@@ -150,6 +150,8 @@ report and CSV inventory have been added in an uncommitted review change set
 based on PR #4's recorded head. README, status, orientation, and related
 documents in that local change set now link to the report. The remote PR head
 has not been changed; no commit or push was made.
+
+For the recovered WHM review, Trust research and subsequent offline comparisons, see the [Dec 22 checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22).
 
 ## 10. Required starting procedure for a new session
 

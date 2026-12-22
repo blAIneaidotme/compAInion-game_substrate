@@ -106,14 +106,28 @@ class LiveCaptureTests(unittest.TestCase):
         self.assertEqual([d['code'] for d in t['discrepancies']], ['early_movement'])
 
     def test_late_server_result_after_hold_expiry(self):
+        # A1 scoring control. Replay the same attempt before and after its result.
         with self.writer:
             self.begin()
             self.c.tick(3, 102.6)
+            self.c.receive(0x28, battle(target=3), 102.8)
             self.c.receive(0x28, battle(), 103)
-        t = self.report()['trials'][0]
-        self.assertEqual([e['stage'] for e in t['timeline']][-4:],
+
+        events = [json.loads(line) for line in self.path.read_text().splitlines()]
+        cut = next(i for i, event in enumerate(events) if event['stage'] == 'server')
+        cropped = shadow.summary(self.writer.bundle, events[:cut])['trials'][0]
+        complete = self.report()['trials'][0]
+        self.assertEqual(cropped['timeline'][-1]['stage'], 'hold_expired')
+        self.assertEqual(cropped['outcome'], 'unobserved')
+        self.assertEqual(cropped['server'], [])
+        self.assertEqual(cropped['sent_at'], complete['sent_at'])
+        self.assertEqual(cropped['prediction'], complete['prediction'])
+        self.assertIsNone(complete['prediction']['executable'])
+        self.assertFalse(complete['discrepancies'])
+        self.assertEqual([e['stage'] for e in complete['timeline']][-4:],
                          ['hold_expired', 'server', 'casting_complete', 'follow_released'])
-        self.assertFalse(t['discrepancies'])
+        self.assertEqual(complete['outcome'], 'confirmed')
+        self.assertEqual([e['message'] for e in complete['server']], [7])
 
     def test_rejected_cast_and_retry_have_independent_ids(self):
         with self.writer:
