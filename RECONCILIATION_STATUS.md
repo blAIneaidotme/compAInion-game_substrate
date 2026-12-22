@@ -455,10 +455,10 @@ Test the next similar hunt with identical game history and different replies. A 
 | Feature | Required capability | Current evidence |
 |---|---|---|
 | Native baseline | Preserve game-owned formation, party order, navigation and movement. Offer explicit restoration where supported. | [F1 source and offline build](docs/ffxi-trust-live-validation.md#isolated-native-build) cover Trusts. CGS handoff and live validation remain open. |
-| Coordinated travel | Give every companion a distinct player-relative slot in Single File, Two Columns, Arc, Close or Spread. | Design only. The [adapter review](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) found no supported mixed-group slot dispatch. |
-| Role and personality | Apply optional role and ImAgInary Friends preferences within hard constraints. | Design only. No movement authority comes from a preference. |
-| Adaptation | Reassign on roster changes, negotiate obstacles and passages, recover separation and restore positions after combat. | Design only. Needs route and progress evidence per adapter. |
-| Formation Manager | Preview, select, tune and save custom presets and scoped group and companion settings for exploration and combat. | Design only. Persistence and UI remain future work. |
+| Coordinated travel | Give every companion a distinct player-relative slot in Single File, Two Columns, Arc, Close or Spread. | [Offline geometry](PROJECT_DIRECTION_AND_PROGRESS.md#offline-formation-validation) passed through 64 simulated actors. The [adapter review](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) found no supported mixed-group slot dispatch. |
+| Role and personality | Apply optional role and ImAgInary Friends preferences within hard constraints. | Offline weighted role and personal preferences obey hard constraints. ImAgInary Friends input remains future work. |
+| Adaptation | Reassign on roster changes, negotiate obstacles and passages, recover separation and restore positions after combat. | Offline revisions, interruption, hysteresis and cooldown tested. Needs route and progress evidence per adapter. |
+| Formation Manager | Preview, select, tune and save custom presets and scoped group and companion settings for exploration and combat. | Editable version 1 layouts and custom slots in memory. Persistence and UI remain future work. |
 
 ## Decision register
 - DEC-001: AI companionship and game-world augmentation are distinct functional aspects.
@@ -597,6 +597,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 
 - OPEN-059 · CGS-114 · Which actor types expose fresh poses, route checks, resolved endpoints, progress, cancellation and confirmed Native handoff? Can an eligible Trust accept a roaming goal without disturbing scripted or combat paths? What can the PC actually request?
   - **Partially resolved by source inspection, 2026-12-22.** [Capability matrix](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) and [source trace](docs/ffxi-controller-traceability.md#open-059-movement-evidence). Trusts own separate native paths but can replace a scripted goal. V2 can toggle PC trail follow, with no destination or authority transfer. Keep open for [per-actor validation](PROJECT_DIRECTION_AND_PROGRESS.md#remaining-validation-for-open-059), including endpoint accuracy, cancellation, restoration and independent PC session addressing.
+  - **Offline evidence, 2026-12-22.** [Replay fixtures](PROJECT_DIRECTION_AND_PROGRESS.md#offline-results) distinguish proposals from movement authority. Protected owners, stale bindings, missing navigation evidence and partial routes retire simulated requests. PC refresh and stop timing remain observable limitations. No live adapter, confirmed arrival or handoff has been demonstrated.
 - OPEN-060 · CGS-114 · How should each game calibrate heading stability, footprint clearance, radius, start and stop errors, retry and replan limits, and passage expansion? Which combat states permit temporary positioning?
 - OPEN-061 · CGS-114 · How do we identify a saved party across roster changes, merge conflicting party, group and individual profiles, and migrate custom slots across games or versions?
 
@@ -673,7 +674,7 @@ All OPEN numbers below retain their original wording above. These are proposed w
 | 008, 038, 053–055 | Build per-edition evidence for permission, platform, capture, visibility, player slots and latency. Separate actual measurements from historical claims and commercial terms. |
 | 009, 013–020, 025, 026, 039 | Verify binding uniqueness, controller revocation, native outcome provenance and version negotiation. Reject unsupported actions. Keep VTCOP independent. |
 | 044, 045 | Move a profile to reduced hardware and restore it. Preserve explicit preferences and distinguish disabled features from unavailable ones. |
-| 059 | Start with offline adapter checks. Measure route outcomes and cancellation separately for each actor before any mixed trial. |
+| 059 | Offline checks cover synthetic inputs. Verify actual endpoint, cancellation and restoration evidence separately per actor before any mixed trial. |
 | 060–061 | Follow the [formation roadmap](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap). Calibrate spacing on blocked and changing groups, then test profile conflicts and restoration. |
 | 033 | Compare the candidate starts below after validating dependencies. |
 

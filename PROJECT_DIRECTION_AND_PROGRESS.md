@@ -46,7 +46,7 @@ This design should support more than Fields of Valor. It can become a general me
 
 ## Formation System
 
-**Design decision · 2026-12-22.** In a CGS formation, every companion uses the same player as its movement reference. Each gets a distinct position relative to that player. A peer can influence spacing or preference, but never supplies the next link in a follow chain. **Native** delegates formation entirely to the game where supported. The Formation System is a game-independent design with FFXI as the first integration target. No new movement, settings or control operations are implemented. See the [capability register](RECONCILIATION_STATUS.md#formation-capabilities) and [roadmap](#formation-roadmap).
+**Design decision · 2026-12-22.** In a CGS formation, every companion uses the same player as its movement reference. Each gets a distinct position relative to that player. A peer can influence spacing or preference, but never supplies the next link in a follow chain. **Native** delegates formation entirely to the game where supported. The Formation System is a game-independent design with FFXI as the first integration target. The [offline prototype](#offline-formation-validation) accepts in-memory settings and produces advisory requests. Gameplay and control operations are unchanged. See the [capability register](RECONCILIATION_STATUS.md#formation-capabilities) and [roadmap](#formation-roadmap).
 
 ### Responsibilities and authority
 
@@ -55,7 +55,8 @@ This design should support more than Fields of Valor. It can become a general me
 | Formation Manager | Select the saved exploration or combat preset, track the roster, assign and reassign slots, resolve feasible destinations for the group. | One plan tied to player, scene, roster and settings revisions, with a destination or reason to wait for each actor. |
 | Positioning Engine | Transform offsets from the player's frame, generate alternatives, check spacing and score role fit. | Ranked candidates with clearance, radius and conflict information. |
 | Movement Coordinator | Translate accepted destinations into movement requests, check current authority and native route support, suppress churn and monitor progress. | Request, wait, yield or replan decisions and observed outcomes. |
-| Companion Preference Interface | Read scoped user settings and optional ImAgInary Friends preferences. Keep personality separate from the current character's role. | Soft preferences with neutral defaults for missing information. |
+| Preference Resolver and Companion Preference Interface | Reconcile player instructions, configurable roles and optional ImAgInary Friends input. Keep personality separate from current character role. | Constraints and weighted preferences with neutral defaults. |
+| Configuration Manager | Validate layout versions and eventually save, load and migrate scoped settings. | A validated profile with explicit provenance. |
 | Game Adapter | Report supported operations per actor, current party identity and order, player and companion poses, activity, movement restrictions, navigation queries and outcomes. Convert game coordinates, units and time. | Fresh observations, reachable endpoints and paths where available, or explicit unknowns. Forward only authorized actions through the existing movement owner. |
 
 The Manager plans from one coherent snapshot. It asks the adapter about candidate terrain and routes before committing slots. The Coordinator rechecks the plan against current observations before dispatch. The game decides actual motion. Track requested, accepted and observed positions separately. Reject stale plans on a roster, binding, zone, control or profile change. A plan cannot grant permission to move.
@@ -141,11 +142,66 @@ Invalidate pending intents and their trail on stop, correction, owner loss, expi
 - **PCs.** Correlate local steps, selected payloads, sends and independent server poses across a refresh, stop, correction, blocked route and zone transition. Measure residual movement after cancellation. Check that cast timing, recovery and explicit stop survive interruption. Before multi-PC support, prove session isolation and rejection of stale or misaddressed goals.
 - **Mixed group.** Only after each actor passes its own checks, verify synchronized player identity and pose age, distinct reachable endpoints, travel clearance and restoration under roster changes. The existing [native F1 worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) remains specific to native evidence.
 
+### Offline formation validation
+
+**Implemented in memory · 2026-12-22.** [Formation planning](tools/formation.py) and [actor replay](tools/formation_replay.py) are offline tools. They have no controller, server, file, network or command output. A request describes a desired slot. A selection describes what the simulated coordinator would consider. Neither grants gameplay authority.
+
+#### Editable layouts and assignments
+
+`PRESETS` provides initial `Layout` values. Close starts with compact columns and Spread with a wider arc. Use `dataclasses.replace` to change a layout without editing the preset. Native returns no requests, even with geometry overrides. It preserves the original Trust AI or the PC's existing mode. Fixture values for gap, clearance, radius, freshness, timing and weights carry no game calibration.
+
+A custom layout supplies a tuple of local `(right, up, back)` slots in gap units. Group and individual offsets use world units in that local frame. Heading and additional rotation are radians from +X toward +Z. Distance sets the file or column front row, shifts the arc centerline, or adds depth to a custom layout. The arc angle is configurable. `minimum` protects player and peer centers. `maximum` caps pairwise companion distances. Radius caps the 3D distance from the player. Gap controls nominal geometry. Explicit offsets can change preferred gaps within the hard limits.
+
+For example, a caller with a simulated player and two actor bindings can propose a staggered pair.
+
+```python
+from dataclasses import replace
+from tools.formation import Actor, Layout, Player, Preference, propose
+
+player = Player('lead', 100, (10, 0, 10), heading=0, observed_at=10)
+actors = (Actor('a', 'trust', 'spawn-1', 100), Actor('b', 'pc', 'session-2', 100))
+pair = Layout('custom', slots=((-1, 0, 1), (1, 0, 2)), role_slots=(('support', 1),))
+wider = replace(pair, gap=4, radius=15)
+requests = propose(wider, actors, player, revision=2, now=10, ttl=2, max_age=1,
+                   preferences={actors[0].companion_id: Preference(role='support')})
+```
+
+1. **Formation Manager** receives the active layout, one observed player frame, roster and revision. It validates the whole batch before creating requests. Invalid data, conflicting constraints or insufficient slots reject the batch. The caller must retire superseded work even if replanning fails.
+2. **Preference Resolver** applies mandatory player slots and individual offsets first. Higher priority actors choose earlier within each class. Configurable role-to-slot scores compete with weighted personal slot, distance, peer affinity and personal space preferences. No role or personality grants movement authority. Peer scoring uses already placed companions. Among equal scores prefer the previous valid slot, then slot index. The deterministic greedy pass can decline a group that a global solver could fit.
+3. **Positioning Engine** transforms relative offsets, checking finite coordinates, unique occupancy, radius and separation before terrain projection. Reuse previous assignments on joins, departures, role edits or layout changes. Recompute against the new player frame and review each new goal independently. Actual routes between old and new slots, crossing avoidance and terrain projection remain unverified.
+
+#### Ownership and transitions
+
+The **Movement Coordinator** keeps one `Replay` per actor binding. The **Actor Adapters** share the review logic with separate capability declarations. Trust evidence may describe a native path. The PC fixture supplies a hypothetical route explicitly labeled `simulated_route`. Protocol v2 exposes no such route operation. Both fixtures require matching actor, session or spawn, zone, revision, player frame, fresh independent actor pose and complete route to the requested endpoint.
+
+| Input state | Who retains control | Offline result |
+|---|---|---|
+| Native AI roaming or PC follow | Corresponding baseline owner | Consider only that actor's advisory slot. |
+| Formation request selected | Same baseline owner | Retain one proposal for recheck. No movement writer is installed. |
+| Combat, scripted or emergency movement | Existing combat, script or emergency authority | Retire the proposal. Never replace the protected path. |
+| Casting, healing, recovery, rest or explicit stop | Existing gameplay restrictions | Retire the proposal. No automatic rearm. |
+| Missing actor, unknown authority, stale evidence, zoning or disconnect | No authority inferred | Reject or retire the proposal. Rebind after a session or spawn change. |
+| Blocked, redirected, partial or failed route | Existing movement owner | Hold or recommend replanning according to the profile. No fallback step or warp. |
+
+Call `review` at selection and again immediately before a hypothetical dispatch. Validity is `issued ≤ now < expires` on the fixture clock. The caller advances revision for a new arrangement, changed binding or changed control context. `cancel(revision)` retires that generation and earlier ones, including work awaiting selection. Newer proposals supersede old ones. A delayed cancellation cannot withdraw a newer selection. Native or roster removal clears the current proposal. After an interruption the old generation stays retired. A fresh request needs restored baseline authority and current evidence. These checks cannot retract a PC payload the existing controller already selected.
+
+Outside the start tolerance a proposal can be selected after cooldown. Inside the band retain an existing selection or hold. At or inside the stop tolerance require an independent observation at or after issue and, for a selected proposal, later than selection. Arrival records proximity only. Predicted coordinates, sent payloads and completion callbacks alone cannot establish it. The caller supplies time and samples. No unattended scheduler expires requests. Recheck every time a decision is consumed.
+
+#### Profile persistence and remaining design
+
+A future **Configuration Manager** should save named versioned layouts and separate game, group, party and companion overrides. Use stable `CompanionIdentity.companion_id` keys at the [existing configuration boundary](compainion_config/model.py). Reconstruct session bindings on load. Validate a migrated copy before activation, retain the prior profile on failure and show the source of each effective setting. The prototype accepts in-memory version 1 only. It rejects unknown versions. Durable storage, migration, cross-scope precedence and party identity remain OPEN-061. Live ImAgInary Friends input, automatic activity switching, heading stabilization, route-aware adaptation and calibration remain future work.
+
+#### Offline results
+
+Run `python3 -B -m unittest tests.test_formation tests.test_formation_replay` from the repository root. [Layout fixtures](tests/test_formation.py) and [authority and replay fixtures](tests/test_formation_replay.py) passed **25 tests**. The 42 preset and size combinations cover 1, 2, 5, 6, 8, 16 and 64 simulated companions. Large groups are geometry stress cases. They imply no FFXI party limit or navigation support.
+
+The existing F1 reader reconstructed synthetic predecessor changes. Separate simulated route evidence exercised path replacement and failure. The unchanged PC controller reproduced cast and recovery holds, a move selected before external stop and a local step replaced by a refresh payload. Only the in-memory fake sender received payloads. Native mode preserved the reviewed synthetic relationships and the compared PC payloads. [OPEN-059 runtime requirements](#remaining-validation-for-open-059) still apply.
+
 ### Formation roadmap
 
 1. **Capability review.** The [source comparison](#formation-adapter-capabilities) is complete. [OPEN-059](RECONCILIATION_STATUS.md#open-issue-register) remains open for navigation, ownership and runtime evidence.
-2. **Next milestone · offline adapter checks.** Replay separate Trust and PC observations without dispatch. Require explicit unknowns for missing leader heading, unavailable routes and unconfirmed arrival. Include a stalled partial route, selected movement followed by stop, and a refresh that replaces movement. Verify zero writes and unchanged Native decisions before testing layouts.
-3. **Offline design validation.** In future fixtures check all presets, empty and changing rosters, odd columns, turns, jitter, blocked routes, converging endpoints, narrow passages, role conflicts, separation and stale plans. Require distinct reachable slots or explicit waits, bounded replanning and unchanged party order.
+2. **Offline adapter checks complete for simulated inputs.** See [ownership and transitions](#ownership-and-transitions) and [test results](#offline-results).
+3. **Next milestone · group transition replay.** Extend the tested endpoint geometry with recorded or synthetic route sequences. Check near-simultaneous swaps, converging endpoints, narrow passages, heading jitter and delayed observations. Measure reassignment churn and reject unsafe transitions without dispatch.
 4. **Advisory comparison.** Compare predicted endpoints with authorized traces. Check that Native emits no CGS movement and existing stop and recovery gates dominate. Keep native F1 evidence in its own worksheet.
 5. **Future opt-in integration.** Only after capability and authority review, evaluate one adapter in isolation. Verify cancellation, Native restoration and unchanged baseline decisions before considering controlled runtime trials. Validate combat switching and saved profiles separately.
 

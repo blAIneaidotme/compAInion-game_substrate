@@ -107,9 +107,13 @@ Primary files:
 
 The [OPEN-059 source review](docs/ffxi-controller-traceability.md#open-059-movement-evidence) at CGS `f8d41bb` and LandSandBoat `38d0a402d0` found two distinct movement owners. Each Trust controller can replace its path. The PC event loop follows Exotaru and selects a payload before processing external writes. Offline checks reproduced local position advancement on a refresh tick and follow-off after a move was selected. Keep predicted pose, actual output and server observation separate.
 
+### Offline formation checkpoint
+
+After `c05db8b`, [in-memory layout and replay fixtures](PROJECT_DIRECTION_AND_PROGRESS.md#offline-formation-validation) check proposals against separate Trust and PC evidence. Preserve caller-supplied monotonic revisions and observation times. Route and pose inputs are simulated. An actor retains its native or controller owner throughout. Newer settings cannot bypass cast, rest or other protected states. Configuration persistence and real navigation remain open.
+
 ## Outstanding work and risks
 
-1. Keep the [CGS Formation System design](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separate from native F1 evidence. Next, use [offline adapter fixtures](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap) to test missing evidence and interruptions without dispatch. Native F1 still needs isolated runtime verification before an authorized trace can be assessed in the [Trust worksheet](docs/ffxi-trust-live-results.md).
+1. Keep the [CGS Formation System design](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separate from native F1 evidence. Next, review [group transition replay](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap) for competing routes and roster churn without dispatch. Native F1 still needs isolated runtime verification before an authorized trace can be assessed in the [Trust worksheet](docs/ffxi-trust-live-results.md).
 2. The [existing PC replay](docs/whm-shadow.md#a1-player-comparison--2026-12-22) lacks deployment provenance and measured Cure amounts. Keep any future evidence tied to verified versions. A live session requires operational authorization.
 3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
 4. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
