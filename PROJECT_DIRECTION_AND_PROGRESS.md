@@ -324,7 +324,7 @@ For the Formation System use the [formation roadmap](#formation-roadmap). The fo
 
 **FoV source research:** Initial investigation completed; party-credit semantics and registration verification remain open.
 
-**Manual FoV** — The original dirty main checkout now requires `/fov PAGE NPC_INDEX repeat|nonrepeat` and includes seven offline tests. Its files remain outside this branch. Confirmation of live registration and the leader relay remain open.
+**Manual FoV** — The unified branch includes the manual `/fov PAGE NPC_INDEX repeat|nonrepeat` and `/fov status` implementation and seven offline tests. The repeat flag and unavailable-page cancellation are covered by fixtures. Live registration, timeout/recovery behavior and the leader relay remain open.
 
 **Leader-action mirror:** Architecture agreed, but end-to-end implementation is blocked on identifying/creating the Exotaru-side observer and event source.
 
