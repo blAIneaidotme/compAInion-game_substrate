@@ -455,7 +455,7 @@ Test the next similar hunt with identical game history and different replies. A 
 | Feature | Required capability | Current evidence |
 |---|---|---|
 | Native baseline | Preserve game-owned formation, party order, navigation and movement. Offer explicit restoration where supported. | [F1 source and offline build](docs/ffxi-trust-live-validation.md#isolated-native-build) cover Trusts. CGS handoff and live validation remain open. |
-| Coordinated travel | Give every companion a distinct player-relative slot in Single File, Two Columns, Arc, Close or Spread. | Design only. The [PC replay](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) covers one follower. |
+| Coordinated travel | Give every companion a distinct player-relative slot in Single File, Two Columns, Arc, Close or Spread. | Design only. The [adapter review](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) found no supported mixed-group slot dispatch. |
 | Role and personality | Apply optional role and ImAgInary Friends preferences within hard constraints. | Design only. No movement authority comes from a preference. |
 | Adaptation | Reassign on roster changes, negotiate obstacles and passages, recover separation and restore positions after combat. | Design only. Needs route and progress evidence per adapter. |
 | Formation Manager | Preview, select, tune and save custom presets and scoped group and companion settings for exploration and combat. | Design only. Persistence and UI remain future work. |
@@ -596,6 +596,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-058 · Chat 06 · 1–1889 · Which offline conversations are simulated live versus reconstructed and how are they labeled?
 
 - OPEN-059 · CGS-114 · Which actor types expose fresh poses, route checks, resolved endpoints, progress, cancellation and confirmed Native handoff? Can an eligible Trust accept a roaming goal without disturbing scripted or combat paths? What can the PC actually request?
+  - **Partially resolved by source inspection, 2026-12-22.** [Capability matrix](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) and [source trace](docs/ffxi-controller-traceability.md#open-059-movement-evidence). Trusts own separate native paths but can replace a scripted goal. V2 can toggle PC trail follow, with no destination or authority transfer. Keep open for [per-actor validation](PROJECT_DIRECTION_AND_PROGRESS.md#remaining-validation-for-open-059), including endpoint accuracy, cancellation, restoration and independent PC session addressing.
 - OPEN-060 · CGS-114 · How should each game calibrate heading stability, footprint clearance, radius, start and stop errors, retry and replan limits, and passage expansion? Which combat states permit temporary positioning?
 - OPEN-061 · CGS-114 · How do we identify a saved party across roster changes, merge conflicting party, group and individual profiles, and migrate custom slots across games or versions?
 
@@ -672,7 +673,8 @@ All OPEN numbers below retain their original wording above. These are proposed w
 | 008, 038, 053–055 | Build per-edition evidence for permission, platform, capture, visibility, player slots and latency. Separate actual measurements from historical claims and commercial terms. |
 | 009, 013–020, 025, 026, 039 | Verify binding uniqueness, controller revocation, native outcome provenance and version negotiation. Reject unsupported actions. Keep VTCOP independent. |
 | 044, 045 | Move a profile to reduced hardware and restore it. Preserve explicit preferences and distinguish disabled features from unavailable ones. |
-| 059–061 | Follow the [formation roadmap](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap). Check adapter authority and navigation, replay blocked and changing groups, then test profile conflicts and restoration. |
+| 059 | Start with offline adapter checks. Measure route outcomes and cancellation separately for each actor before any mixed trial. |
+| 060–061 | Follow the [formation roadmap](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap). Calibrate spacing on blocked and changing groups, then test profile conflicts and restoration. |
 | 033 | Compare the candidate starts below after validating dependencies. |
 
 **Evidence checks.** An isolated in-memory exercise passed eight assertions: identity after unlinking one of two game bindings, unchanged permissions after a courage edit, authorized follow, denial at lease expiry, denial of unapproved trade, denial of a queued action after takeover, exclusion of unknown outcomes and deduplication of a confirmed event. The exercise used temporary JavaScript objects. It did not execute the legacy code or test real persistence, inference, latency or server integration.

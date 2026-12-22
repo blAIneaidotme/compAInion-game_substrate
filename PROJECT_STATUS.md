@@ -15,7 +15,7 @@ The source audit covers 122 scripts and 440 gambit registration sites. Nine requ
 
 ## Formation System · design only
 
-[CGS-114](RECONCILIATION_STATUS.md#formation-capabilities) records five player-centered layouts and a Native option where supported. The [architecture](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separates slot assignment, spacing, movement, preferences and game integration. Existing PC follow and native Trust behavior remain unchanged. No formation UI, persistence or movement binding exists. Resume with the [adapter capability review](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap) before implementation. Native F1 remains a separate, unrun validation task.
+[CGS-114](RECONCILIATION_STATUS.md#formation-capabilities) records five player-centered layouts and a Native option where supported. The [architecture](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separates slot assignment, spacing, movement, preferences and game integration. Existing PC follow and native Trust behavior remain unchanged. No formation UI, persistence or movement binding exists. The [source comparison](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) found no safe mixed-group dispatch. OPEN-059 remains open. Next are offline adapter checks with no movement output. Native F1 remains a separate, unrun validation task.
 
 ## 1. Project objective and repository role
 
@@ -223,7 +223,7 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 - [BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md](BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md) — historical account/project progress snapshot; contains stale repository-state claims.
 - [docs/control-interface-architecture.md](docs/control-interface-architecture.md) — local control-interface decisions, proposals, and implementation context.
 - [docs/control-contract-phase-2-remediation-plan.md](docs/control-contract-phase-2-remediation-plan.md) — remediation design/history; proposals are not implementation proof.
-- [docs/ffxi-controller-traceability.md](docs/ffxi-controller-traceability.md) — controller behavior/source traceability for an earlier baseline.
+- [docs/ffxi-controller-traceability.md](docs/ffxi-controller-traceability.md) — historical controller audit and [current formation movement evidence](docs/ffxi-controller-traceability.md#open-059-movement-evidence).
 - [docs/job-capabilities.md](docs/job-capabilities.md) — capability model and matrix.
 - [docs/whm-source-map.md](docs/whm-source-map.md) — pinned source provenance and extracted inventory.
 - [docs/whm-shadow.md](docs/whm-shadow.md) — capture/replay workflow and evidence limits.

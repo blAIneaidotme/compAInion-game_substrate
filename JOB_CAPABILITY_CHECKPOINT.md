@@ -804,3 +804,9 @@ Resolve [OPEN-059–061](RECONCILIATION_STATUS.md#open-issue-register) before
 depending on those capabilities or persisted profiles. Keep the preceding
 WD5T checkpoint for native F1. The [worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status)
 still has zero qualifying trials. This design authorizes no runtime work.
+
+## OPEN-059 adapter source review · 2026-12-22
+
+On `integration/ffxi-trust-resumption` after `f8d41bb`, the [capability matrix and contracts](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) and [source evidence](docs/ffxi-controller-traceability.md#open-059-movement-evidence) complete the source portion of roadmap step 1. LandSandBoat `38d0a402d0` owns Trust routing. Existing PC controls expose trail follow without slot or route input. Neither offers a confirmed movement-only handoff. OPEN-059 remains partially resolved. OPEN-060 and OPEN-061 remain open.
+
+**Resume at [roadmap step 2](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap).** Use offline, read-only fixtures for native path replacement and stalled completion, PC refresh versus actual payload, and stop after payload selection. Verify unsupported operations stay disabled. Keep [runtime evidence](PROJECT_DIRECTION_AND_PROGRESS.md#remaining-validation-for-open-059) separate. No movement implementation, server changes or F1 trials occurred. The preserved native build and zero-count worksheet are unchanged.

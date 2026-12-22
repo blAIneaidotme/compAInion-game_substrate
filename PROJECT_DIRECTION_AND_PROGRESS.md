@@ -102,16 +102,52 @@ Offer a preview of slots, effective spacing, role assignments, unavailable capab
 
 **Evidence limits.** The [F1 worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) distinguishes the player's qualitative report from measured trials. The [offline native build](docs/ffxi-trust-live-validation.md#isolated-native-build) checked diagnostic equivalence. The [PC replay](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) checks one leader trail. Neither establishes a multi-companion PC route interface or a live formation result.
 
-**Proposed integration study.** First compare player-relative goals against recorded poses without dispatch. For a future authorized server experiment, evaluate an optional goal selection point inside eligible roaming after lifecycle and engagement checks. Leave Native on the original branch. Evaluate native `ValidPosition`, `PathTo` and `FollowPath` for a projected slot. Check the mesh, route and resolved endpoint because a null mesh can accept validity and fail routing. Applying `PathAround` with the native stop-short radius to an already offset slot would add another gap. Preserve scripted paths and native control of engagement, stepping, recovery and zoning. No controller rewrite is assumed.
+### Formation adapter capabilities
 
-The headless PC has a separate authority boundary. Server pathfinder functions and Trust warp behavior are not PC capabilities. Require an adapter to demonstrate safe routing, cancellation and handoff for the specific actor before allowing active positioning. Until then keep proposals advisory and preserve [existing control semantics](docs/control-interface-architecture.md#goals-and-boundaries).
+**OPEN-059 · Source review, 2026-12-22.** The current interfaces cannot safely assign independent slots to a mixed group. Trusts have per-actor native navigation, but their controller owns goal selection. The headless PC follows one named player's trail and has no supported route or destination input. The safe common scope today is offline comparison using available observations. None of Single File, Two Columns, Arc, Close or Spread has an active adapter. Native means leaving Trust AI in control. A PC's existing CGS trail follow is a separate baseline.
+
+Evidence keys link to [T1–T4, native source](docs/ffxi-controller-traceability.md#native-trust-evidence) and [P1–P4, PC source](docs/ffxi-controller-traceability.md#headless-pc-evidence). **Confirmed** means confirmed existing, **Limited** means existing with limitations, **Extension** means possible through an extension, **Architecture** means requires architectural changes, **Unsupported** means not currently supported and **Unknown** means runtime validation is required. An extension describes a candidate integration point only.
+
+| Capability | Native Trust | Headless PC |
+|---|---|---|
+| Follow target selection | Confirmed · master then current predecessor in roaming (T1) | Limited · same-zone Exotaru only (P1) |
+| Independent positioning | Limited · separate controller and path per Trust, shared native rules (T1–T3) | Extension · local step calculation exists, needs independent goals and route evidence (P2) |
+| Destination assignment | Limited · server paths can be queued, no durable slot override (T2, T4) | Unsupported · no waypoint or offset operation (P2, P4) |
+| Navigation/pathfinding | Limited · native mesh routing, partial paths and direct fallback (T2) | Unsupported · trail interpolation only (P2) |
+| Obstacle handling | Limited · clearance and endpoint substitution, direct steps possible (T2) | Limited · jump and height guards, no obstacle or stall feedback (P2) |
+| Movement cancellation | Limited · clear or pause a path, AI may move again (T4) | Limited · disable future follow steps, selected payload may remain (P4) |
+| Combat interruption | Limited · combat replaces roam, action gates differ by state (T3) | Limited · cast, recovery, life and lock gates, no universal combat hold (P3) |
+| Movement resumption | Confirmed · state cleanup and fresh tick selection (T3) | Limited · fresh checks after holds, some events disable follow (P1, P3) |
+| Arrival detection | Limited · waypoint tests and completion hook, verify final pose (T2) | Unsupported · local trail hold gives no confirmed arrival (P2) |
+| Movement authority handoff | Architecture · needs exclusive goal ownership and revocation within AI (T1, T4) | Architecture · needs owner-loop arbitration and per-session addressing (P4) |
+| External movement control | Limited · server-side Lua path primitives, no CGS slot API (T4) | Limited · terminal and v2 follow controls only (P4) |
+| Position accuracy | Unknown · server pose available, realized slot error unmeasured (T1, T2, T4) | Unknown · local prediction and last observation can differ from sent or accepted pose (P1, P2, [offline checks](docs/ffxi-controller-traceability.md#offline-checks-for-open-059)) |
+
+### Proposed adapter contracts
+
+**Shared read contract.** Describe capabilities per actor and session. Report actor and player identity, zone and roster generation, movement owner, restrictions, pose source and age. Keep observed, predicted, requested, resolved and confirmed coordinates distinct. Report absent or stale fields as unknown. Allow advisory slot proposals against a coherent snapshot. Expose route query, goal acceptance, progress, cancellation and restoration only with independent capability evidence. Unknown authority or reachability blocks dispatch. No shared low-level move command is assumed.
+
+**Native Trust Adapter.** Read server-owned poses, master, active vector, AI state and path evidence where available. No external takeover. A future opt-in server extension could choose a slot inside `DoRoamTick` in place of its ordinary spacing decision only. Recheck engagement after `Internal_Engage`, exclude active scripts and incompatible states, and preserve the following recovery block. Query the native mesh before mutating a path. Validate the resolved endpoint and clearance, then evaluate `PathTo` and `FollowPath`. Applying `PathAround` to an already offset slot adds another gap. Never force a failed slot by stepping or warping. This approach retains native navigation and still needs a way to identify which path belongs to the proposal.
+
+On cancellation, expiry, combat, script takeover, removal or zone change, revoke the slot generation and clear only a matching formation-owned path. Let native dispatch select the next eligible behavior. Confirm restoration from a subsequent native decision with no surviving formation request. Retire disappeared actors instead of reporting a successful handoff. Native mode must bypass the extension entirely.
+
+**Headless PC Adapter.** Reuse read-only v2 snapshots, mode reporting and offline trail replays now. Keep the existing [event loop](docs/control-interface-architecture.md#formation-boundary) as sole writer. Future independent goals would need a verified leader pose feed, per-session identity, a validated route source and expiring typed intents checked inside the loop before step selection. Retain terminal priority, party and life checks, holds, healing, rest and recovery. Reconcile local advancement with the payload actually selected and independently observed motion. Without those checks the adapter must decline active slots.
+
+Invalidate pending intents and their trail on stop, correction, owner loss, expiry or transition. Distinguish cancellation before dispatch from a frame already selected or sent. Confirm cessation from subsequent output and fresh position evidence. Resume ordinary follow only if still requested, permitted and freshly validated. Never infer a native PC formation mode or implicitly enable follow. Independent sessions need distinct verified control endpoints before group dispatch.
+
+### Remaining validation for OPEN-059
+
+- **Trusts.** In a future isolated environment record mesh identity, per-tick owner and state, requested and resolved endpoints, partial route status and actual position through an obstacle, failed route, same-tick engage, action hold, disengage and removal. Verify no scripted path is displaced and recovery still runs. Compare Native decisions with an unmodified baseline. Extra fields beyond the existing F1 trace require separate evidence.
+- **PCs.** Correlate local steps, selected payloads, sends and independent server poses across a refresh, stop, correction, blocked route and zone transition. Measure residual movement after cancellation. Check that cast timing, recovery and explicit stop survive interruption. Before multi-PC support, prove session isolation and rejection of stale or misaddressed goals.
+- **Mixed group.** Only after each actor passes its own checks, verify synchronized player identity and pose age, distinct reachable endpoints, travel clearance and restoration under roster changes. The existing [native F1 worksheet](docs/ffxi-trust-live-results.md#f1-evidence-status) remains specific to native evidence.
 
 ### Formation roadmap
 
-1. **Capability review.** Resolve the [open formation questions](RECONCILIATION_STATUS.md#open-issue-register) for each actor type. Identify observation freshness, navigation evidence and the single movement owner. Record unsupported operations.
-2. **Offline design validation.** In future fixtures check all presets, empty and changing rosters, odd columns, turns, jitter, blocked routes, converging endpoints, narrow passages, role conflicts, separation and stale plans. Require distinct reachable slots or explicit waits, bounded replanning and unchanged party order.
-3. **Advisory comparison.** Compare predicted endpoints with authorized traces. Check that Native emits no CGS movement and existing stop and recovery gates dominate. Keep native F1 evidence in its own worksheet.
-4. **Future opt-in integration.** Only after capability and authority review, evaluate one adapter in isolation. Verify cancellation, Native restoration and unchanged baseline decisions before considering controlled runtime trials. Validate combat switching and saved profiles separately.
+1. **Capability review.** The [source comparison](#formation-adapter-capabilities) is complete. [OPEN-059](RECONCILIATION_STATUS.md#open-issue-register) remains open for navigation, ownership and runtime evidence.
+2. **Next milestone · offline adapter checks.** Replay separate Trust and PC observations without dispatch. Require explicit unknowns for missing leader heading, unavailable routes and unconfirmed arrival. Include a stalled partial route, selected movement followed by stop, and a refresh that replaces movement. Verify zero writes and unchanged Native decisions before testing layouts.
+3. **Offline design validation.** In future fixtures check all presets, empty and changing rosters, odd columns, turns, jitter, blocked routes, converging endpoints, narrow passages, role conflicts, separation and stale plans. Require distinct reachable slots or explicit waits, bounded replanning and unchanged party order.
+4. **Advisory comparison.** Compare predicted endpoints with authorized traces. Check that Native emits no CGS movement and existing stop and recovery gates dominate. Keep native F1 evidence in its own worksheet.
+5. **Future opt-in integration.** Only after capability and authority review, evaluate one adapter in isolation. Verify cancellation, Native restoration and unchanged baseline decisions before considering controlled runtime trials. Validate combat switching and saved profiles separately.
 
 ## Current implementation and investigation
 
