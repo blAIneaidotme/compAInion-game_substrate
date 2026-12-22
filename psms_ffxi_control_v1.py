@@ -25,6 +25,7 @@ import warnings
 from contextlib import contextmanager, nullcontext
 
 from compainion_control.ffxi import FFXIAdapter, OutboundAction
+from compainion_control.ffxi_events import EventInteraction, talk_packet
 from compainion_control.journal import AuditHealth, EventJournal, append_event
 from compainion_control.protocol import WRITE_OPERATIONS
 from compainion_control.server import (EventLoopHeartbeat, RequestBroker,
@@ -350,6 +351,7 @@ POSITION_REFRESH_AGE = 2.0
 POSITION_REFRESH_INTERVAL = 1.0
 VITALS_MAX_AGE = 10.0
 VITALS_REFRESH_AGE = 9.0
+FOV_PAGE_OPTIONS = {1: 18, 2: 34, 3: 50, 4: 66, 5: 82}
 
 
 def say(*words):
@@ -429,6 +431,7 @@ class Controls:
         self.raise_offer = None
         self.raise_sent = False
         self.autoraise = True
+        self.event_interaction = None
 
     def _shadow(self, stage, now, **info):
         # Diagnostics never return a decision or interrupt the gameplay loop.
@@ -842,6 +845,16 @@ class Controls:
 
     def receive(self, kind, b, now):
         self.watch_activity(kind,b,now)
+        if self.event_interaction is not None:
+            interaction = self.event_interaction
+            if interaction.observe(kind, b):
+                if interaction.cancelled:
+                    say('FOV event closed without registering; requested page was unavailable.')
+                else:
+                    say('FOV interaction closed. The protocol has no explicit registration-success reply.')
+                self.event_interaction = None
+            elif interaction.phase == 'send_cancel':
+                say('That page is not available from this Field Manual. Closing the event without registration.')
         if kind == 0xf9 and len(b) >= 7:
             uid, idx, category = struct.unpack_from('<IHB', b)
             if uid == self.cid and idx and category == 1:
@@ -1238,6 +1251,43 @@ class Controls:
     def command(self, line, seq, now):
         cmd = line.strip().lower().lstrip('/')
         self.last_command_recognized = True
+        if self.event_interaction is not None:
+            if cmd == 'fov status':
+                interaction = self.event_interaction
+                repeat_status = 'repeat' if interaction.repeat_regime else 'non-repeat'
+                say(f'FOV page {interaction.page_number} ({repeat_status}) —', interaction.phase)
+            else:
+                say('FOV interaction is in progress; wait for the server response.')
+            return b''
+        if cmd == 'fov status':
+            say('No Fields of Valor interaction is pending.')
+            return b''
+        if cmd == 'fov' or cmd.startswith('fov '):
+            parts = cmd.split()
+            if len(parts) != 4:
+                say('Use /fov PAGE NPC_INDEX repeat|nonrepeat; choose repeat explicitly for a repeating regime.')
+                return b''
+            try:
+                page, target_index = int(parts[1], 10), int(parts[2], 0)
+            except ValueError:
+                say('Use /fov PAGE NPC_INDEX repeat|nonrepeat with decimal page and decimal or 0x-prefixed index.')
+                return b''
+            repeat_choice = parts[3]
+            if repeat_choice not in ('repeat', 'nonrepeat'):
+                say('FoV repeat choice must be repeat or nonrepeat.')
+                return b''
+            if page not in FOV_PAGE_OPTIONS or not 1 <= target_index <= 1023:
+                say('Fields of Valor page must be 1–5 and NPC index must be 1–1023.')
+                return b''
+            if self.dead is not False or self.lock or self.casting or self.rest != 'idle':
+                say('Stand, alive and unlocked before starting a Field Manual interaction.')
+                return b''
+            self.event_interaction = EventInteraction(
+                target_index=target_index, option=FOV_PAGE_OPTIONS[page],
+                repeat_regime=repeat_choice == 'repeat', page_number=page)
+            repeat_status = 'repeat' if repeat_choice == 'repeat' else 'non-repeat'
+            say(f'FOV page {page} ({repeat_status}) requested from Field Manual index {target_index}; waiting for its event.')
+            return talk_packet(seq, target_index)
         if cmd == 'raiseaccept':
             if self.dead is True and self.raise_offer:
                 self.raise_sent = False
@@ -1351,6 +1401,8 @@ class Controls:
             say('/heal rests. /stand gets up. /autorest on announces OOM below 8 MP and rests when safe. /autorest off disables it.')
             say(f'During recovery, /autoheal on allows emergency Cure at {EMERGENCY_HP}% HP or less.')
             say('/cure Exotaru casts once. /autoheal on or /autoheal off controls healing below 75%.')
+            say('/fov PAGE NPC_INDEX repeat|nonrepeat registers a Fields of Valor page through a nearby Field Manual; /fov status shows progress.')
+            say('Examples: /fov 3 0x123 nonrepeat or /fov 3 0x123 repeat.')
             say('Emotes:', ', '.join(EMOTES))
             say('/party accepts Exotaru’s next invite. /follow also enables movement. /stop disables both. /vitals shows and watches HP and MP. /vitals off stops the display. /track toggles diagnostics. /logout exits.')
         return b''
@@ -1380,6 +1432,10 @@ class Controls:
             if payload or self.quit:
                 record_command()
                 return payload
+        if self.event_interaction is not None:
+            payload = self.event_interaction.next_packet(seq)
+            record_command()
+            return payload or b''
         if self.logout_after_rest and self.rest == 'idle':
             self.quit = True
             record_command()
