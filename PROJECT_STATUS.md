@@ -170,3 +170,56 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 - `extracted_chats/` — exported source conversations; use when decision provenance needs recovery.
 
 When records conflict, establish their date and scope, then trace the claim into current source, tests, Git history, and original user-authored conversations. Never treat a historical resume note or assistant-generated proposal as current approved state by default.
+
+
+---
+
+## Ecosystem role and active direction — 2026-12-22
+
+### CompAInion's responsibility
+
+CompAInion Game Substrate (CGS) is the **AI-character intelligence and gameplay-control project**. It creates, governs, coordinates, and operates persistent AI characters (the user's ImAgInary Friends vision) inside supported games. It is not the private-server host or management platform.
+
+CGS owns the companion domain: durable character identity, personality, memory, relationships, autonomy policy, capability interpretation, tactical decisions, party coordination, and game-character action execution. Game-specific adapters translate substrate intent into the observation and action surfaces actually available in each game. Native game/server outcomes remain authoritative; requests, transmitted actions, and confirmed outcomes must remain distinguishable.
+
+PSMS is a separate project. It owns private-server infrastructure and operations. CGS must remain useful with externally hosted or otherwise independently available game environments where its adapters permit, and PSMS must remain fully useful without CGS. No shared runtime, direct database ownership, or mandatory PSMS dependency is established by this role definition.
+
+PCM is also separate and out of band. It exists only to preserve Codex engineering continuity across accounts and sessions. PCM is not a CGS memory service, runtime dependency, companion knowledge base, or orchestration layer. PCM currently has a local Phase 1 prototype and no established Git repository.
+
+### Current engineering snapshot
+
+The repository contains substantial FFXI control and capability work, including the deterministic controller, protocol-v2 local control boundary, WHM capability evaluation, diagnostics/replay, configuration prototypes, and offline tests. The earlier AzerothCore module/addon work is historical implementation evidence; it is not the current shared runtime. FFXI is the present proving ground, while the product remains game-agnostic in intent. FFXIV and WoW are future/parallel adapter targets, not proof that their CGS adapters are complete.
+
+Recent FFXI engineering also includes:
+
+- A configurable, player-centered formation prototype with selectable layouts and role-aware slot concepts. The current offline implementation produces advisory desired-position requests; it does not establish live navigation or movement authority.
+- Formation replay and synthetic safety tests covering movement ownership and selected transition conditions. The latest reported formation checkpoint is db3af11 on integration/ffxi-trust-resumption.
+- FFXI Trust/native behavior investigation, including an isolated F1 diagnostic build and archived verification evidence. Synthetic build/trace checks are not live Trust validation; OPEN-059 and related navigation/handoff questions remain open.
+- Fields of Valor event handling and related tests integrated into the reported integration/cgs-unified worktree.
+- A combined regression run reported as 214 tests, with 213 passing and one skipped. The skip reason and exact commit/test tree must be verified before treating this as the current canonical result.
+
+A Codex transcript review reported integration/cgs-unified at e952208 and identified the **Final Offline Formation Safety Gate** request as unfinished. The latest intended formation sequence is to reconcile the tactical role-oriented positioning requirements, then complete group-transition replay and the remaining offline safety-gate review. This is a transcript-derived working snapshot, not a claim that GitHub main contains that commit. Verify the actual branch, commit, worktrees, and working tree before engineering resumes; preserve uncommitted work.
+
+### Current ecosystem-level work
+
+The immediate cross-project activity is a read-only architectural reconciliation of PSMS, CGS, and PCM using four independent model reviews (Claude, Gemini, Qwen, and Grok) as hypotheses to evaluate against actual code, tests, source history, and operator evidence. No model proposal is approved merely because multiple models suggested it.
+
+The reconciliation must preserve these boundaries:
+
+| Project | Owns | Does not own |
+|---|---|---|
+| PSMS | Private game-server acquisition, installation, builds, configuration, databases, backups, lifecycle, monitoring, realms/instances, and infrastructure administration | Companion identity, personality, memory, tactics, or AI character decisions |
+| CGS | Persistent AI-character identity, personality, memory, relationships, autonomy, capabilities, tactical coordination, and game-specific character control | Private-server lifecycle, host administration, infrastructure credentials, or server database ownership |
+| PCM | Local Codex transcript discovery/indexing, task/session continuity, evidence-linked recovery, and Git-state reconciliation across Codex accounts/sessions | Game runtime, companion memory, PSMS operations, or general-purpose AI orchestration |
+
+The four model reviews raised ideas including tiered cognition, shared inference, companion pods/portable identity, event-driven observation, capability manifests, semantic action mediation, persistent event memory, formation governance, and PSMS environment descriptors/sidecars. These remain **proposals requiring evidence and comparison**. In particular, no PSMS sidecar, message broker, shared inference service, Digital Soul schema, Companion Pod runtime, or live Trust movement bridge is currently approved or established by this document.
+
+### Immediate next priorities
+
+1. Complete the read-only ecosystem architecture audit and model-to-implementation matrix before selecting a new architecture or authorizing broad implementation.
+2. Preserve and verify current FFXI controller, capability, Fields of Valor, formation, Trust-research, and test work against the exact active checkout.
+3. Resume the unfinished offline formation safety work only after the repository/worktree reconciliation identifies the correct branch and exact pending request.
+4. Keep live Trust movement, direct native-AI control, and production multi-game portability gated behind empirical evidence and explicit approval.
+5. Keep PCM narrowly focused on Codex continuity; its next prototype task is mixed-project task-episode segmentation, not CGS memory or general orchestration.
+
+This update clarifies project roles and the reported December 22 direction. It does not finalize the complete ecosystem architecture or authorize implementation of the four models' proposals.
