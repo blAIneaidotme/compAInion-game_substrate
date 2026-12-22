@@ -12,7 +12,8 @@ For a new ChatGPT, Codex, or human contributor, read these in order:
 2. [PROJECT_STATUS.md](PROJECT_STATUS.md) — current implementation snapshot, evidence boundaries, immediate engineering objective, and next work.
 3. [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living record of recovered concepts, decisions, and unresolved issues. It is not a finalized architecture and its original conversation review was selective.
 4. [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological engineering and capability history. Later entries supersede earlier resume notes and test counts.
-5. The specific source, tests, architecture documents, and exported conversations relevant to the task.
+5. For WHM capability work, read the completed [WHM capability, command, and companion-state investigation](docs/whm-capability-and-state-investigation.md) and its complete [302-row machine-readable inventory](docs/whm-capability-inventory.csv), then follow the report's source and test references.
+6. The specific source, tests, architecture documents, and exported conversations relevant to the task.
 
 Before changing anything, verify the current GitHub default branch and PR state, then inspect the actual local checkout's branch, commit, and working tree. Historical branch names and local refs are not proof of current state. Do not assume a Steam Deck checkout is synchronized with GitHub.
 
@@ -49,6 +50,13 @@ The interface exposes read snapshots and five independent mode setters. The CLI'
 
 The extracted WHM route contains 302 entries across spells, abilities, shared weapon skills, traits, skills, and Trust rows, sourced from the LandSandBoat revision pinned in [docs/whm-source-map.md](docs/whm-source-map.md). Generated catalog output is local/ignored, not a tracked repository catalog. Cure is the only active capability row with a controller binding. This is not a general capability-driven action dispatcher.
 
+The WHM investigation report and CSV are the detailed evidence records for
+the inventory, three command surfaces, state dependencies, controller support,
+and source/provenance limits. **The investigation is complete as an
+investigation; WHM action execution is not complete.** Catalog membership does
+not prove character learning, present usability, authorization, or a
+server-confirmed outcome.
+
 The evaluator is read-only and does not send actions, schedule actions, authenticate requests, or write into the controller. Potential, progression/learning, equipment, mechanical availability, controller support, runtime eligibility, execution, server confirmation, and player authorization are distinct. Missing or stale evidence remains unknown.
 
 ### Diagnostics and configuration prototypes
@@ -66,6 +74,8 @@ The evaluator is read-only and does not send actions, schedule actions, authenti
 | `compainion_config/` | In-memory configuration model and UI prototypes |
 | `tests/` | Offline tests for controller, control interface, capabilities, diagnostics, and configuration |
 | `docs/` | Architecture, traceability, capability, source-map, and shadow guides |
+| `docs/whm-capability-and-state-investigation.md` | Detailed evidence report for WHM capability, command, state, and controller coverage |
+| `docs/whm-capability-inventory.csv` | Full extracted 302-row WHM inventory with source paths and uncertainty fields |
 | `extracted_chats/` | Exported source conversations preserving product intent and engineering history |
 | `generated/` | Ignored local generated catalogs and captures; inspect provenance and sensitivity before sharing |
 

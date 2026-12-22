@@ -4,6 +4,13 @@
 
 This document records the current design for a local control boundary between Codex or another authorized client and a running game companion. It is based on the repository copy of `psms_ffxi_cast_retry_v3.py`. The live Hawtsforyou process was launched from a Downloads path that no longer exists; the repository copy has not been proven identical to that process.
 
+For the inspected v2 implementation and WHM's actual native/controller command
+surfaces, read the [WHM capability, command, and companion-state investigation](whm-capability-and-state-investigation.md).
+This architecture record retains earlier proposals as history; its proposed
+operations are not proof of current interface support. The current operation
+list is defined in `compainion_control/protocol.py` and exercised by the
+control-interface tests.
+
 ## Goals and boundaries
 
 The interface lets authorized local clients request status, inspect selected state, and submit explicitly supported controls without taking over the companion's terminal or obtaining access to its game connection.

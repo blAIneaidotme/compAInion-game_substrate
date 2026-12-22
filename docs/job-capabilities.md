@@ -2,6 +2,9 @@
 
 The offline evaluator is separate from the protocol-v2 controller and PSMS.
 See [source discovery](whm-source-map.md) and [checkpoint](../JOB_CAPABILITY_CHECKPOINT.md).
+For the full evidence-backed WHM command, capability, and companion-state
+investigation, read [the investigation report](whm-capability-and-state-investigation.md)
+and its [302-row machine-readable inventory](whm-capability-inventory.csv).
 
 The game-neutral contracts live in compainion_capabilities/model.py. A
 GameCatalog contains capabilities, evidence, reference tables and an upstream
@@ -150,17 +153,66 @@ modifiers and active server overrides are incomplete. A known prerequisite
 failure can still be reported in the presence of unresolved mechanics.
 
 The proposed healer profile labels healing, removal, resurrection, protection,
-enhancement, enfeebling, offense, travel and resource support. The Cure advice
-uses the normal recommendation threshold below 75% and a priority boost at
-40% HP or less for a party ally, matching the current `white_mage.advice()`
-implementation. This advice ranking is not an automatic emergency-healing
-policy and does not itself execute Cure. The controller's separately approved
-emergency-Cure trigger is 40% HP or less, inclusive, subject to its own MP,
-target, freshness, range and controller-state gates. The older 30% wording was
-stale. Other roles are annotated without claiming a situational decision.
-Weakness itself does not block Cure. In the demo, simulated MP of 6 prevents
-it. An additional regression case verifies that 8 MP and a ready timer permit
-Cure under Weakness.
+enhancement, enfeebling, offense, travel and resource support. The current
+`white_mage.advice()` gives Cure a higher proposed priority at 40% HP or less
+and marks it appropriate below 75% for a party ally. This advice does not
+dispatch an action or implement automatic recovery. Separately, the controller
+has an approved emergency-Cure threshold of 40% HP inclusive; that is an
+implementation requirement, not a consequence of the advice function. Other
+roles are annotated without claiming a situational decision. Weakness itself
+does not block Cure. In the demo, simulated MP of 6 prevents it. An additional
+regression case verifies that 8 MP and a ready timer permit Cure under Weakness.
+
+## Interpret the WHM inventory and action evidence
+
+The complete extracted WHM inventory contains 302 rows: 114 spells, 9 job
+abilities, 25 shared weapon skills, 23 passive trait ranks, 9 trained skills,
+and 122 Trust rows. The report and CSV linked above are the primary detailed
+records; this guide describes how to interpret them rather than duplicating
+the rows. The CSV records source revision, native IDs/action metadata,
+requirements, acquisition route, mechanics, source paths, controller binding,
+and known uncertainties. Its native method/packet columns describe game
+invocation metadata, not controller support.
+
+Only `spell.cure` currently has a controller binding. A catalog entry
+establishes a source-derived WHM-template capability, not that a particular
+character learned or unlocked it, has required equipment, can use it now, is
+authorized to use it, or received server confirmation. Keep these dimensions
+separate:
+
+1. Potential capability in the source/template.
+2. Character-specific job/level and learned/unlocked/equipped state.
+3. Current mechanical availability from runtime resources, status, target,
+   position, environment, and cooldown evidence.
+4. Controller support and controller-specific gates.
+5. Player authorization.
+6. Request, local acceptance, execution/transmission, and server-confirmed
+   outcome.
+
+The resolver evaluates a supplied snapshot; it does not create observations or
+advance their ages. Missing, stale, invalid, or conflicting facts remain
+unknown and must not be treated as known false or safe-to-use. The current
+controller's Cure path retains its 10-second vitals and 3-second target-position
+freshness gates and its separate identity, life, range, MP, cast, and action
+checks. Capability evaluation does not bypass those checks.
+
+The detailed investigation verifies native protocol semantics against pinned
+LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`:
+`0x076 GROUP_LIST_REQ` asks for party group-list data whose S2C `0x0DD`
+payload contains member HP/MP; `0x078` returns group identity, not vitals; and
+targeted `0x016 CHARREQ` can return an entity update with HP percentage but
+not exact HP or MP. The current controller does not consume that targeted
+update as Cure vitals. This source finding does not establish deployed server
+parity, server-side rate limits, a safe polling cadence, or approval to change
+polling. It has not been implemented as a new controller request strategy.
+
+Use three distinct invocation surfaces in future work: native FFXI commands
+and UI/actions; commands accepted by `Controls.command()`; and local typed
+operations in `compainion_control/`. A local mode setter is not a native game
+action. The investigation report maps each surface and identifies exact gaps.
+Its unresolved action-script mechanics, character-state observations,
+deployment settings, and outcome correlation remain unresolved until evidence
+is gathered; neither source extraction nor offline tests prove live usability.
 
 ## Character capability matrix
 

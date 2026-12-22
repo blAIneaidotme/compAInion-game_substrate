@@ -43,6 +43,15 @@ The WHM source extractor is pinned to LandSandBoat revision `38d0a402d071d927b8c
 
 Only Cure has a controller binding among the active capability rows. Cure's actual controller path has its own target, range, MP, freshness, cast, and controller-state gates. There is no general capability-driven action dispatcher. A catalog row is not proof that the character has learned the action, that it is currently available, that the controller can invoke it, or that the server will accept it.
 
+The completed WHM capability, command, and companion-state investigation is
+documented in [the detailed report](docs/whm-capability-and-state-investigation.md)
+and [the 302-row inventory](docs/whm-capability-inventory.csv). It includes
+source paths, native invocation metadata, modeled prerequisites, controller
+coverage, observation dependencies, and explicit uncertainty. It is complete
+as an investigation, not as WHM execution or full mechanics coverage. The
+report distinguishes pinned-source facts, current implementation, offline
+tests, historical live observations, and unresolved deployment/runtime facts.
+
 ## 4. Commands and control interface
 
 Keep three surfaces separate during investigation:
@@ -61,7 +70,21 @@ Controller observations are cached and timestamped. The inspected source enforce
 
 The Cure decision path still requires fresh caster and target vitals through `cure_blocker()`. The capability/shadow package does not authorize casting from stale HP and does not bypass the controller's checks.
 
-A targeted party-member HP/MP query is not established by the repository evidence summarized in the inspected records. The relevant outgoing request and response semantics must be verified against the pinned server source before implementation assumptions are made.
+The detailed report verified packet behavior directly against the pinned
+LandSandBoat source. `0x076 GROUP_LIST_REQ` calls
+`CParty::ReloadPartyMembers` and causes S2C `0x0DD` group-list packets with
+party HP/MP fields. `0x078` returns group identity, not vitals. A targeted
+`0x016 CHARREQ` can return entity HP percentage but not exact HP or MP; the
+current controller does not use that targeted update for Cure vitals. These
+facts do not prove the deployed server matches the pin, establish server rate
+limits or response cadence, or approve a new request strategy. Existing Cure
+freshness gates remain controller behavior. The controller already sends
+`0x076` from `Controls.refresh_observations()` when roster/vitals refresh is
+due, with a nine-second prefetch age and five-second minimum interval. The
+targeted `0x016` request is not used as Cure vitals. Requesting data does not
+refresh an observation timestamp; only an accepted observation does. Whether
+the existing trigger/cadence is appropriate in the deployed environment
+remains a review question.
 
 The local control interface queues typed requests and lets the existing event loop own controller state. The server remains authoritative for FFXI outcomes. Acceptance, controller execution, transmission, and server confirmation must remain separate. The control architecture's unresolved security questions—including whether same-UID peer credentials are sufficient or per-agent credentials/scopes are needed—remain unresolved unless later evidence or decisions settle them.
 
@@ -87,7 +110,7 @@ No live process was launched, contacted, or changed during the orientation. Loca
 
 1. **PR #4 README/status baseline:** the existing documentation PR adds `README.md` and `PROJECT_STATUS.md` against canonical GitHub `main` at `25400e4e13a215ecc47ae02ba5283dd77884548c`. These files were not present on the orientation worktree branch at `e2729907bdc80e80976b8df5242e3e74eac62ec4`; they are proposals on the PR branch until merged.
 2. **Branch and ref mismatch:** the orientation used `/tmp/compainion-recovery-phase2`, checked out on `integration/reconcile-main-review-2026-12-20` at `e272990`. Local `main` and that worktree's `origin/main` were at `cf8f037`; GitHub canonical `main` was at `25400e4`. Do not infer that local refs or the Steam Deck checkout are synchronized. The report states that `review/control-contract-phase-2` shares the `e272990` commit, but it was not checked out.
-3. **WHM urgent-healing threshold conflict:** `docs/job-capabilities.md` says 75% and 30%; current `white_mage.advice()` uses a priority boost at 40% or less and normal recommendation below 75%. The 30% wording comes from an earlier assistant proposal. The later user-approved controller recovery requirement is 40% inclusive. The 30% text was corrected in `docs/job-capabilities.md` on the documentation PR branch. The correction aligns the advice description with `white_mage.advice()` and distinguishes advice ranking from the separately approved 40%-inclusive controller emergency-Cure trigger. The orientation did not rerun tests.
+3. **WHM urgent-healing threshold history:** an earlier version of `docs/job-capabilities.md` described 75% and 30%, but the 30% value was an assistant proposal. The PR #4 baseline corrected the advice description to match `white_mage.advice()`: normal recommendation below 75% and an urgency priority at 40% or less. The controller's separately approved emergency-Cure trigger is 40% inclusive. The detailed report keeps advice ranking and controller behavior separate. This documentation reconciliation did not run tests.
 4. **PROJECT_CONTINUITY.md is a historical checkpoint:** older statements that a recovery test matrix was not established are superseded by later checkpoint entries, tests, and CI evidence. Do not use it as the current status ledger without its chronology.
 5. **RECONCILIATION_STATUS.md is a living, incomplete ledger:** its concept register contains recovered candidates and open questions, not a finalized architecture. The original chat review was selective; engineering updates and current source add later evidence.
 6. **JOB_CAPABILITY_CHECKPOINT.md is chronological:** early test counts, branch references, and resume notes are historical. Later entries supersede them; do not read its opening checkpoint text as the current repository state.
@@ -122,6 +145,12 @@ The local Codex archive inventory was 83 files, 71 broadly relevant by filename/
 
 These are a dated checkpoint, not a promise that the refs remain current. A new session must verify GitHub and local checkout state before making changes.
 
+**Subsequent local review note · 2026-12-21:** the full WHM investigation
+report and CSV inventory have been added in an uncommitted review change set
+based on PR #4's recorded head. README, status, orientation, and related
+documents in that local change set now link to the report. The remote PR head
+has not been changed; no commit or push was made.
+
 ## 10. Required starting procedure for a new session
 
 A new ChatGPT/Codex session should:
@@ -129,9 +158,10 @@ A new ChatGPT/Codex session should:
 1. Read this document and `README.md` first.
 2. Read `PROJECT_STATUS.md` for the current implementation and immediate objective.
 3. Read the relevant sections of `RECONCILIATION_STATUS.md`, `JOB_CAPABILITY_CHECKPOINT.md`, `PROJECT_CONTINUITY.md`, and the specific architecture/capability documents involved in the requested work.
-4. Verify current GitHub default branch, relevant PRs, checked-out branch/commit, worktree status, and whether local refs are stale. Never assume the physical Steam Deck checkout matches GitHub.
-5. Trace important claims into current source and tests. Use historical conversations when user intent, decision provenance, or an apparent contradiction cannot be resolved from the maintained records.
-6. Keep implemented, tested, live-observed, proposed, deferred, superseded, and unknown facts distinct.
-7. Do not modify repository history, branches, live controller/game state, or player accounts without explicit authorization.
+4. For WHM work, read `docs/whm-capability-and-state-investigation.md` and inspect `docs/whm-capability-inventory.csv`; use `docs/job-capabilities.md` for resolver semantics and the report for source/provenance limitations.
+5. Verify current GitHub default branch, relevant PRs, checked-out branch/commit, worktree status, and whether local refs are stale. Never assume the physical Steam Deck checkout matches GitHub.
+6. Trace important claims into current source and tests. Use historical conversations when user intent, decision provenance, or an apparent contradiction cannot be resolved from the maintained records.
+7. Keep implemented, tested, live-observed, proposed, deferred, superseded, and unknown facts distinct.
+8. Do not modify repository history, branches, live controller/game state, or player accounts without explicit authorization.
 
 The user should not have to re-explain the project's purpose or reconstruct its current engineering context at the start of each conversation. These records are intended to carry that context forward; they must be maintained as work changes.

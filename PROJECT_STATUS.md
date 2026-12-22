@@ -1,9 +1,9 @@
 # CompAInion Project Status
 
-**Status snapshot:** 2026-12-20  
+**Status snapshot:** 2026-12-22
 **Repository:** `blAIneaidotme/compAInion-game_substrate`  
-**GitHub baseline inspected:** canonical `main` at `25400e4e13a215ecc47ae02ba5283dd77884548c`.  
-**Documentation work:** PR #4, `docs/project-readme-and-status`, remains an open documentation branch targeting `main`. This status file is on that PR branch until the PR is merged.
+**GitHub main at resumption** — `7a3badb`
+**Documentation work:** PR #4, `docs/project-readme-and-status`, remains an open documentation branch targeting `main`. The local resumption branch also includes the recovered [WHM review](docs/whm-capability-and-state-investigation.md). All 302 inventory rows matched the pinned extractor.
 
 This is the concise current-state and resumption record. It does not replace the detailed [orientation](PROJECT_ORIENTATION.md), [reconciliation ledger](RECONCILIATION_STATUS.md), [capability checkpoint](JOB_CAPABILITY_CHECKPOINT.md), or source conversations.
 
@@ -41,7 +41,15 @@ The architecture record contains both confirmed decisions and historical proposa
 
 `compainion_capabilities/` contains game-neutral capability contracts and FFXI-specific extraction, resolution, matrix projection, sanitized observation models, and Cure capture/replay.
 
-The extractor is pinned to LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. The extracted WHM route contains **302 entries** across spells, abilities, shared weapon skills, traits, skills, and Trust rows. The generated catalog is an ignored local artifact, not a tracked catalog. The 302-entry inventory is a starting point for investigation, not proof of complete coverage or executability.
+The extractor is pinned to LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`. The extracted WHM route contains **302 entries** across spells, abilities, shared weapon skills, traits, skills, and Trust rows. The generated catalog is an ignored local artifact, not a tracked catalog. The inventory is the complete output of this extractor's WHM template, not proof of complete mechanics coverage or character-specific executability.
+
+The WHM capability, command, and companion-state investigation is now complete
+as an investigation. Its [report](docs/whm-capability-and-state-investigation.md)
+and [302-row machine-readable inventory](docs/whm-capability-inventory.csv)
+are the detailed evidence records. They identify native invocation, modeled
+requirements, state dependencies, controller support, source provenance, and
+uncertainties. Investigation completion does not mean WHM action execution or
+capability coverage is complete.
 
 **Cure is the only active capability row currently modeled as a controller binding.** Cure's controller path has its own target, range, MP, freshness, cast, and controller-state gates. There is no general capability-driven dispatcher for the other catalog entries.
 
@@ -56,15 +64,26 @@ Preserve the model's distinctions:
 
 These are not interchangeable. Unknown, missing, stale, or conflicting evidence remains unknown. Tactics can rank/advice but cannot change mechanical eligibility or permission. Technical capability does not imply player authorization.
 
+The current controller binding remains Cure only. Catalog membership does not
+show that a character has learned or equipped an action, can use it now, is
+authorized to use it, or received server confirmation. Offline resolver tests
+exercise supplied snapshots; they do not establish live server acceptance.
+
 ### 2.4 Capture, shadow diagnostics, and configuration
 
 The optional WHM capture producer is disabled by default and emits bounded, sanitized observations. Matrix/resolver/shadow replay operate offline. Replay has no feedback path into gameplay and cannot dispatch actions. Only Cure currently has a correlated server-outcome decoder; other capabilities must not inherit that assurance.
 
 `compainion_config/` contains an in-memory game-neutral profile model and early Tkinter/Qt/LayerShell UI prototypes. These are not persistent identity/personality/memory services, a production portal, or a finished integrated operator interface.
 
-## 3. Commands and observable state: immediate investigation boundary
+## 3. WHM findings and next engineering decision gates
 
-The immediate engineering objective is to establish **what WHM can actually do, how each capability is invoked, and what character/companion state is required to know whether it is available**. Governance must follow that evidence, not precede it with abstract or imagined permissions.
+The investigation has established the available evidence surface and clarified
+the protocol. The controller already sends `0x076` from
+`Controls.refresh_observations()` when roster/vitals refresh is due; its current
+policy prefetches at nine seconds of vitals age and enforces a five-second
+minimum request interval. The immediate engineering objective is to review
+whether that existing trigger/cadence is appropriate under verified deployment
+behavior. This is a decision gate, not an approved polling change.
 
 Treat three command surfaces separately:
 
@@ -72,20 +91,47 @@ Treat three command surfaces separately:
 2. **Companion/controller terminal commands:** what the running controller parser accepts, exact syntax/aliases, parameters, and side effects.
 3. **Local typed control-interface operations:** protocol operations available to authorized local clients. They are not automatically equivalent to either native game commands or terminal commands.
 
-The state investigation must distinguish job potential, character progression/learning, equipment, current statuses, resources, recasts, target identity/life/range/zone, observation freshness, controller support, current eligibility, permission, request/acceptance, transmission, and server confirmation. Determine which facts are actually observable and from which source. Unknown or stale state must remain unknown.
+The report preserves three command surfaces: native FFXI commands/actions,
+`Controls.command()` terminal input, and local typed `compainion_control/`
+operations. It also separates potential, character learning/unlock/equipment,
+runtime mechanical availability, controller support, player authorization,
+request/acceptance, transmission/execution, and server-confirmed outcome.
+These distinctions must remain intact in future work.
 
-The current Cure path still requires fresh caster and target vitals through its controller checks. The capability/shadow package does not bypass those checks. A targeted party-member HP/MP query has **not** been established by the repository evidence; verify request/response semantics against the exact pinned LandSandBoat source before assuming such a query exists or implementing it.
+The pinned LandSandBoat source establishes that outgoing `0x076
+GROUP_LIST_REQ` calls `CParty::ReloadPartyMembers`; S2C `0x0DD` group-list
+packets carry party member HP/MP. Outgoing `0x078` returns group identity, not
+vitals. Targeted `0x016 CHARREQ` can return entity HP percentage, but not exact
+HP or MP. The current controller does not use that targeted entity update as
+Cure vitals. These are pinned-source facts, not a claim about deployed server
+parity or rate limits. No new polling or query strategy has been implemented.
 
-### WHM investigation sequence
+The controller's existing 10-second vitals and 3-second target-position
+freshness gates remain implementation facts. Requesting a snapshot does not
+refresh cached timestamps; only accepted observations do. The targeted
+`0x016` entity request is not used as Cure vitals. The report does not authorize
+a cadence change or weaken these gates.
 
-1. Audit the native WHM source catalog and mechanics against the pinned LandSandBoat revision, including spells, job abilities, traits, skills, items/equipment-mediated actions, targeting, prerequisites, and restrictions.
-2. Map each capability to exact native command/action syntax and separately to existing companion terminal commands and typed interface operations.
-3. Define required character and runtime state, including what is observable, freshness, provenance, and unknown conditions.
-4. Separate game mechanics, character availability, controller support, runtime eligibility, tactical suitability, player authorization, and server-confirmed outcomes.
-5. Cross-check findings against implementation, tests, source provenance, and any revision-correlated live evidence. Synthetic tests, static source extraction, operator observations, and server-confirmed outcomes are distinct evidence classes.
-6. Present the capability/state model and unresolved decisions for review **before designing governance or changing implementation**.
+### Evidence required before changing observation refresh
 
-No implementation, controller launch, game-server contact, or live-game action is authorized by this investigation sequence.
+1. Establish whether the operational server and client path match the pinned source. The local source handler has no explicit request throttle, which does not establish the absence of a deployment or surrounding-stack limit.
+2. Measure candidate request cadence, reply latency, packet behavior, and server impact using an authorized, revision-identified capture before proposing a polling change.
+3. Preserve the strict freshness semantics: request time is not observation time. Correlate each accepted response to its packet source, receive timestamp, member identity/index, and the decision that consumes it; `0x0DD` has no request correlation token.
+4. Evaluate behavior against existing gates and add offline tests before any later implementation proposal. Offline tests cannot establish live response cadence or rate limits.
+5. Review the proposed design and safety impact before changing controller behavior.
+
+### Further WHM evidence gaps
+
+The capability report records unresolved action-specific Lua/runtime mechanics,
+Trust eligibility, gear/acquisition routes, dynamic recast modifiers, active
+deployment settings, and complete status/effect rules. Choose any next WHM
+capability for deeper investigation only after specifying the required source,
+character-state, test, and live-correlation evidence. This status does not
+select an implementation design or authorize a capability dispatcher.
+
+The completed investigation did not authorize a polling change, capability
+dispatcher, governance policy, controller launch, or live-game action. Those
+remain separate review and authorization gates.
 
 ## 4. Validation and evidence boundaries
 
@@ -105,7 +151,7 @@ Live-game evidence is separately documented in conversations and checkpoints. Th
 
 No game process, server, account, or live configuration was contacted or changed during the orientation.
 
-## 5. Repository and documentation state at this snapshot
+## 5. Historical repository state at orientation
 
 - Canonical GitHub `main` was observed at `25400e4e13a215ecc47ae02ba5283dd77884548c`.
 - PRs #1–#3 were merged into main; PR #3 includes the continuity-record reconciliation/correction and its merge-triggered CI passed.
@@ -134,7 +180,8 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 ## 7. Important unresolved work beyond the immediate WHM investigation
 
 - Review an authorized real Hawtsforyou capture through the shadow pipeline and correlate it with the exact deployed source revision.
-- Verify whether a safe, supported targeted party HP/MP query exists in the pinned server source; preserve current freshness gates until evidence supports a change.
+- Decide whether and how to use the pinned-source `0x076` party-vitals refresh after deployment parity, cadence/rate, freshness, and observation-correlation questions are answered. Do not treat the source finding as an approved request strategy.
+- Review the detailed WHM report and select any further action-specific source investigation; keep unresolved mechanics and unknown character state explicit.
 - Investigate zone-transition detection, stale-state invalidation, and safe re-acquisition.
 - Improve the operator experience so startup, lifecycle, status, and mode controls are discoverable rather than dependent on memorized terminal commands.
 - Resolve the control-interface authentication question: same-UID peer credentials versus per-agent credentials/scopes.
@@ -159,6 +206,7 @@ The user is organizing exported chats from different ChatGPT accounts into separ
 - [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — detailed orientation, implementation map, branch facts, discrepancies, and audit limits.
 - [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living concept/decision/open-issue ledger; not finalized architecture.
 - [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological capability and engineering history.
+- [docs/whm-capability-and-state-investigation.md](docs/whm-capability-and-state-investigation.md) and [docs/whm-capability-inventory.csv](docs/whm-capability-inventory.csv) — detailed WHM evidence report and complete extracted inventory.
 - [PROJECT_CONTINUITY.md](PROJECT_CONTINUITY.md) — historical continuity and verification checkpoints; read chronologically.
 - [BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md](BLAINEAI_ACCOUNT_PROGRESS_UPDATE.md) — historical account/project progress snapshot; contains stale repository-state claims.
 - [docs/control-interface-architecture.md](docs/control-interface-architecture.md) — local control-interface decisions, proposals, and implementation context.

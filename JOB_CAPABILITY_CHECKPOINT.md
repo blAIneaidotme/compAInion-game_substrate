@@ -509,3 +509,82 @@ Passed
 The socket-backed adjacent and full suites required the approved external
 socket permission. Protocol-side request limits remain unknown; no live
 controller or game was contacted, and no capture was modified.
+
+## WHM capability, command, and companion-state investigation · 2026-12-21
+
+The investigation is complete as an evidence-gathering/documentation task.
+Read [the full report](docs/whm-capability-and-state-investigation.md) and
+[the machine-readable inventory](docs/whm-capability-inventory.csv) before
+resuming WHM work. The CSV contains all 302 extracted entries: 114 spells, 9
+job abilities, 25 shared weapon skills, 23 passive trait ranks, 9 skills and
+122 Trust rows. Only Cure has a controller binding. The report records the
+three separate command surfaces, required companion-state categories,
+observation/freshness limits, actual interface operations, and evidence
+classification. It is not an implementation or governance approval.
+
+### Verified pinned-source protocol facts
+
+LandSandBoat `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc` establishes:
+
+- C2S `0x076 GROUP_LIST_REQ` invokes `CParty::ReloadPartyMembers`; S2C `0x0DD`
+  group-list `PacketData` carries exact party HP/MP (and TP/percentages).
+- C2S `0x078 GROUP_CHECKID` returns group identity (`0x0E1`), not party
+  vitals.
+- Targeted C2S `0x016 CHARREQ` sends an entity update that can include Hpp,
+  but it does not carry exact HP or MP. The controller does not use this
+  update for Cure vitals.
+
+This supersedes the prior checkpoint's unresolved question about whether
+`0x078` or a targeted `0x0DD Check`/`0x0E2` path can retrieve exact party
+vitals. It does not establish that the deployed server matches the pin, the
+server's effective request limits, or the response cadence. The controller's
+existing `Controls.refresh_observations()` already sends `0x076` at the
+current nine-second vitals prefetch with a five-second minimum request
+interval. Request time does not update cache timestamps; Cure decisions still
+require valid observations under the existing position/vitals freshness
+limits. No new query path or request cadence was implemented here.
+
+### Next evidence and review gates
+
+Decide whether to propose changing the existing `0x076` refresh triggers or
+cadence only after establishing deployed protocol parity, measuring
+request/reply timing and limits, and specifying how received observations are
+identified, timestamped, validated, and correlated with the target and
+decision. Preserve existing strict freshness checks unless a separately
+reviewed change is supported by evidence. Offline tests establish local code
+behavior, not server limits or live timing. The previous checkpoint's general WHM inventory task is
+superseded by the completed report, while its unresolved action-specific
+mechanics and live-trace limitations remain.
+
+Further capability work should select one category/action explicitly and
+follow its source implementation, character-state evidence, offline tests,
+and outcome evidence. Unresolved areas include action-specific Lua/runtime
+checks, Trust eligibility, acquisition/equipment routes, effective recasts,
+deployment configuration, and source-correlated live outcomes. The report
+does not select an implementation design, authorize a controller action, or
+settle governance.
+
+Earlier entries that say no gameplay trace had been collected describe those
+earlier checkpoints. Subsequent operator-run captures are reported in the
+later terminal and vitals investigation sections. Those captures do not
+establish that the deployed server matches the pinned LandSandBoat revision.
+
+No tests were run for this documentation reconciliation. No controller, game,
+server, live character, or configuration was changed or contacted.
+
+## WHM documentation recovery · 2026-12-22
+
+Recovered the nine-file WHM review from the 251,498-byte saved diff reported
+in the Dec 20–21 Codex investigation. It applied cleanly at PR #4 head
+`33866ca` on local `integration/ffxi-trust-resumption`. The review clone
+is gone. The saved diff and PR remain untouched. Retain the investigation
+as a dated source snapshot. Keep the CSV with its report so that the Trust
+comparison can cite specific existing rows without creating another matrix.
+
+Read-only verification against LandSandBoat `38d0a402` compared all 302
+unique CSV entries (including requirements, action metadata and source paths)
+to an in-memory extraction. The local ignored catalog loaded as the same
+bundle. Only `spell.cure` has a controller binding. All seven
+`python3 -B -m unittest tests.capabilities.test_matrix` tests passed.
+Character availability, deployment parity, polling limits and action outcomes
+still need separate evidence. No changes to refresh policy or gameplay.

@@ -732,3 +732,47 @@ The earlier detached-only limitation is superseded. See the [launch and review
 guide](docs/whm-shadow.md) and [checkpoint](JOB_CAPABILITY_CHECKPOINT.md).
 A simulated map loop emitted identical payloads with diagnostics on and off.
 All 158 offline tests passed. The next live test remains outstanding.
+
+## Engineering update · WHM capability, command, and companion-state investigation · 2026-12-21
+
+The full source-backed investigation is recorded in
+[docs/whm-capability-and-state-investigation.md](docs/whm-capability-and-state-investigation.md);
+the [machine-readable inventory](docs/whm-capability-inventory.csv) contains
+the complete 302 extracted rows. The inventory counts 114 spells, 9 job
+abilities, 25 shared weapon skills, 23 passive trait ranks, 9 skills and 122
+Trust rows. Only `spell.cure` has a controller binding. Catalog membership
+does not establish character learning, equipment, current usability,
+authorization, execution, or server confirmation.
+
+The investigation verified packet behavior in pinned LandSandBoat revision
+`38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc`: `0x076 GROUP_LIST_REQ` invokes
+`CParty::ReloadPartyMembers` and yields party `0x0DD` group-list packets with
+HP/MP; `0x078` provides group identity; targeted `0x016 CHARREQ` yields entity
+HP percentage but not exact HP/MP. Current controller source does not use the
+targeted update for Cure vitals. This resolves the prior protocol question at
+the pinned-source level only. Deployment parity, server request limits, and
+operational response cadence remain unknown. The controller already sends
+`0x076` in `Controls.refresh_observations()` under its current nine-second
+vitals prefetch and five-second minimum interval. No new polling strategy or
+cadence change was implemented or approved.
+
+The report keeps native FFXI commands/actions, `Controls.command()` terminal
+commands, and typed local control-interface operations separate. It also
+retains the distinction between observations, local acceptance, request,
+transmission/execution, and server-confirmed result. Unknown, missing, stale,
+and conflicting values remain distinct. Existing Cure freshness and safety
+gates remain current implementation facts.
+
+This is a completed investigation, not a completed WHM executor or a settled
+governance/architecture decision. Unresolved action-specific Lua/runtime
+checks, Trust rules, acquisition/equipment details, dynamic recast behavior,
+deployment settings, live source correlation, and observation-to-decision
+correlation remain in the report. Next engineering review should decide
+whether evidence is sufficient to propose a `0x076` refresh strategy; first
+establish deployment parity, rate/cadence behavior, observation freshness and
+correlation, then validate any future proposal offline and separately live.
+Choosing a next WHM action for deeper inspection also requires explicit source,
+character-state, test and outcome evidence. This ledger entry does not approve
+polling changes, a capability dispatcher, or a governance policy. The prior
+recorded adapter/live-test limitations and earlier proposed steps remain
+historical where the report identifies them as superseded.
