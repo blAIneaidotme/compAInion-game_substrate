@@ -177,3 +177,13 @@ The seven distinct PC keys already exist. Preserve the nine sites as
 source requests subject to the [registration check](ffxi-trust-checkpoint-02.md#5-candidate-selection-conditions-and-scheduling).
 Adding capability rows would duplicate data and would not change NPC
 eligibility. No controller binding or live result follows from this join.
+
+### Restored player comparisons · 2026-12-22
+
+The [resumption branch](../JOB_CAPABILITY_CHECKPOINT.md#player-controller-baseline-restored--2026-12-22)
+retains main's full CHARREQ assertion plus 13 recovered tests. The gameplay
+and cast-timing suites passed 40/40. For H2 and R1 the PC tests cover the
+inclusive 40% gate and recovery after interruption. For A1 they require a
+new vitals observation after a result before repeating Cure. Refer to the
+test names in `tests/control/test_companion_gameplay.py` on this branch.
+Original line numbers above describe the earlier trees.

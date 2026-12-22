@@ -159,6 +159,118 @@ class CompanionGameplayTests(unittest.TestCase):
         c = self.c
         c.visible[2] = ((4.0, 0.0, 0.0), 100.0)
         self.assertEqual(c.target_distance(103.0), 4.0)
+        self.assertIsNone(c.position_unusable_reason(103.0))
+        self.assertEqual(c.target_distance(103.001), None)
+        self.assertEqual(c.position_unusable_reason(103.001), 'target_position_stale')
+
+        c.visible[2] = ((4.0, 0.0, 0.0), 97.0)
+        c.position_refresh_at = 100.0
+        self.assertIsNone(c.refresh_observations(1, 100.999))
+        self.assertEqual(c.refresh_observations(2, 101.0),
+                         struct.pack('<BBHH2x', 0x16, 4, 2, 4))
+
+        c.receive(13, position(7), 101.1)
+        self.assertEqual(c.target_distance(101.1), 7.0)
+        self.assertIsNone(c.refresh_observations(3, 101.2))
+
+    def test_position_prefetch_at_two_seconds_keeps_three_second_gate_and_timestamp(self):
+        c = self.c
+        c.visible[2] = ((4.0, 0.0, 0.0), 100.0)
+        c.position_refresh_at = 100.0
+
+        self.assertEqual(c.target_distance(102.0), 4.0)
+        self.assertEqual(c.refresh_observations(1, 101.999), None)
+        self.assertEqual(c.refresh_observations(2, 102.0),
+                         struct.pack('<BBHH2x', 0x16, 4, 2, 4))
+        self.assertEqual(c.visible[2][1], 100.0)  # request does not refresh observation
+        self.assertIsNone(c.refresh_observations(3, 102.999))
+        self.assertEqual(c.refresh_observations(4, 103.0)[0], 0x16)
+        self.assertEqual(c.target_distance(103.0), 4.0)
+        self.assertIsNone(c.target_distance(103.001))
+        self.assertEqual(c.position_unusable_reason(103.001), 'target_position_stale')
+        self.assertEqual(c.cure_blocker(103.001),
+                         'Waiting for a fresh Exotaru position and target index.')
+
+        # A valid update received without request correlation refreshes both users
+        # of the shared target-position cache immediately.
+        c.receive(13, position(7.0), 103.1)
+        self.assertEqual(c.visible[2][1], 103.1)
+        self.assertEqual(c.target_distance(103.1, context='follow'), 7.0)
+        self.assertEqual(c.target_distance(103.1, context='healing'), 7.0)
+
+    def test_vitals_prefetch_at_nine_seconds_keeps_ten_second_gate_and_throttle(self):
+        c = self.c
+        c.autoheal = True
+        c.visible[2] = ((4.0, 0.0, 0.0), 108.999)
+        c.vitals[1] = c.vitals[1][0], 100.0
+        c.vitals[2] = c.vitals[2][0], 100.0
+        c.party_refresh_at = 100.0
+
+        self.assertIsNone(c.refresh_observations(1, 108.999))
+        self.assertEqual(c.refresh_observations(2, 109.0),
+                         struct.pack('<BBHB3x', 0x76, 4, 2, 0))
+        self.assertEqual(c.vitals[1][1], 100.0)
+        self.assertEqual(c.vitals[2][1], 100.0)
+        self.assertIsNotNone(c.fresh_vitals(1, 110.0))
+        self.assertIsNone(c.fresh_vitals(1, 110.001))
+        c.receive(13, position(4.0), 113.999)
+        self.assertIsNone(c.refresh_observations(3, 113.999))
+        self.assertEqual(c.refresh_observations(4, 114.0),
+                         struct.pack('<BBHB3x', 0x76, 4, 4, 0))
+
+        # An unsolicited valid packet refreshes the same cache used by the gate.
+        c.receive(0xdf, struct.pack('<III4xHBB16x', 1, 100, 26, 3, 100, 100), 114.1)
+        self.assertEqual(c.vitals[1][1], 114.1)
+        self.assertIsNotNone(c.fresh_vitals(1, 114.1))
+
+    def test_invalid_or_missing_observation_replies_do_not_refresh_cached_timestamps(self):
+        c = self.c
+        c.visible[2] = ((4.0, 0.0, 0.0), 100.0)
+        c.position_refresh_at = 100.0
+        self.assertEqual(c.refresh_observations(1, 102.0)[0], 0x16)
+        self.assertIsNone(c.refresh_observations(2, 102.5))
+        self.assertEqual(c.visible[2][1], 100.0)
+        c.receive(13, position(8.0, index=0), 102.6)
+        self.assertNotIn(2, c.visible)
+        self.assertIsNone(c.target_distance(103.1, context='follow'))
+        self.assertIsNone(c.target_distance(103.1, context='healing'))
+
+        c.autoheal = True
+        c.vitals[1] = c.vitals[1][0], 100.0
+        c.receive(0xdd, member(2, 50, 40, 100), 108.0)
+        c.party_refresh_at = 100.0
+        self.assertEqual(c.refresh_observations(3, 109.0)[0], 0x76)
+        c.receive(0xdf, bytes(20), 109.1)  # malformed short update is ignored
+        self.assertEqual(c.vitals[1][1], 100.0)
+        self.assertIsNone(c.fresh_vitals(1, 110.001))
+
+    def test_observation_refresh_frames_skip_sleep_and_ordinary_frames_keep_pacing(self):
+        with patch.object(self.mod.time, 'sleep') as sleep:
+            self.mod.pace_map_frame(struct.pack('<BBHH2x', 0x16, 4, 1, 4))
+            sleep.assert_not_called()
+            self.mod.pace_map_frame(struct.pack('<BBHB3x', 0x76, 4, 1, 0))
+            sleep.assert_not_called()
+            self.mod.pace_map_frame(b'')
+            sleep.assert_called_once_with(0.25)
+            sleep.reset_mock()
+            self.mod.pace_map_frame(b'\x1aordinary-action')
+            sleep.assert_called_once_with(0.25)
+
+    def test_autorest_recognizes_fresh_low_mp_during_cast_without_interrupting_cast(self):
+        c = self.c
+        c.autorest = True
+        self.cast()
+        self.assertIsNotNone(c.casting)
+
+        self.own(100.6, 7, 27)
+        payload = c.tick(3, 100.6)
+
+        self.assertTrue(c.recovering)
+        self.assertEqual(payload[0], 0xb5)  # OOM chat; current cast remains active.
+        self.assertIsNotNone(c.casting)
+        self.assertTrue(c.follow_suspended_for_cast(100.6))
+        self.assertNotEqual(c.rest, 'resting')
+
     def test_refresh_preempts_moving_follow_without_advancing_local_position(self):
         c = self.c
         c.receive(13, position(10), 111)
@@ -270,6 +382,59 @@ class CompanionGameplayTests(unittest.TestCase):
             self.assertFalse(c.needs_cure(now + 6))
             c.receive(0xdd, member(2, 50, 40, 100), now + 6)
             self.assertTrue(c.needs_cure(now + 6))
+
+    def test_cure_readiness_evaluates_fresh_post_result_vitals_on_next_tick(self):
+        c = self.c
+        self.cast(100)
+        c.receive(0x28, battle(), 101)
+        self.assertEqual(c.cure_ready, 106)
+
+        # A valid observation arriving after the result is eligible as soon as
+        # the recast expires; there is no extra wait for the periodic refresh.
+        c.receive(13, position(), 105.8)
+        self.own(105.8, 18, 69)
+        c.receive(0xdd, member(2, 50, 40, 100), 105.8)
+        self.assertTrue(c.fresh_vitals(2, 106))
+        self.assertTrue(c.fresh_vitals(1, 106))
+
+        payload = c.tick(5, 106)
+        self.assertEqual(payload[0], 0x15)  # existing stationary preparation
+        self.assertTrue(c.auto_pending)
+        self.assertIsNone(c.casting)
+        self.assertEqual(c.tick(6, 106.25)[0], 0x1a)
+        self.assertIsNotNone(c.casting)
+
+    def test_cure_readiness_does_not_cast_for_fresh_healthy_target(self):
+        c = self.c
+        self.cast(100)
+        c.receive(0x28, battle(), 101)
+        c.receive(13, position(), 105.8)
+        self.own(105.8, 18, 69)
+        c.receive(0xdd, member(2, 90, 40, 100), 105.8)
+
+        payload = c.tick(5, 106)
+        self.assertNotEqual(payload[0] if payload else None, 0x1a)
+        self.assertFalse(c.auto_pending)
+        self.assertIsNone(c.casting)
+        self.assertFalse(c.needs_cure(106))
+
+    def test_cure_readiness_rejects_pre_result_target_hp_until_new_observation(self):
+        c = self.c
+        self.cast(100)
+        c.receive(0x28, battle(), 101)
+        c.receive(13, position(), 105.8)
+        self.own(105.8, 18, 69)
+        old_target_stamp = c.vitals[2][1]
+        self.assertEqual(old_target_stamp, 100)
+
+        # Even though the cached sample is under the ten-second age limit, it
+        # predates the successful Cure and cannot authorize another cast.
+        payload = c.tick(5, 106)
+        self.assertEqual(payload[0], 0x76)  # existing stale-vitals refresh path
+        self.assertEqual(c.vitals[2][1], old_target_stamp)
+        self.assertFalse(c.auto_pending)
+        self.assertIsNone(c.casting)
+        self.assertIsNone(c.fresh_vitals(2, 106))
 
     def test_mp_rejection_cannot_retry_from_cached_mp(self):
         c = self.c
@@ -395,6 +560,168 @@ class CompanionGameplayTests(unittest.TestCase):
         self.assertEqual(c.tick(1, 101.25), struct.pack("<BBHI", 0xe8, 4, 1, 2))
         self.pose(0, 101.5)
         self.assertFalse(c.recovering or c.follow or c.autoheal)
+
+    def test_terminal_autorest_on_recognizes_exact_line_and_starts_recovery(self):
+        c = self.c
+        self.own(100, 2, 7)
+        payload = c.tick(1, 100, "/autorest on\n")
+
+        self.assertTrue(c.last_command_recognized)
+        self.assertIn("AUTOREST ON — below 8 MP, party OOM enabled.", self.output.getvalue())
+        self.assertTrue(c.autorest)
+        self.assertTrue(c.recovering)
+        self.assertNotEqual(payload, b"")
+
+    def test_unknown_terminal_command_is_identified_without_echoing_input(self):
+        secret_text = "/not-a-command private-secret-value\n"
+        self.c.tick(1, 100, secret_text)
+
+        output = self.output.getvalue()
+        self.assertFalse(self.c.last_command_recognized)
+        self.assertIn("Unknown command rejected (session fingerprint ", output)
+        self.assertIn("input text suppressed", output)
+        self.assertNotIn("private-secret-value", output)
+        self.assertIn("/autorest on announces OOM", output)
+
+    def test_recovery_ignores_leader_movement_combat_damage_and_distance(self):
+        c = self.c
+        self.rest()
+        self.assertTrue(c.recovering)
+        starting_position = c.pos
+
+        # Exotaru moves well beyond follow range, fights another target, and
+        # takes damage that remains outside the 40% emergency threshold.
+        c.receive(13, position(x=80), 101.1)
+        c.receive(0x28, battle(actor=2, target=3), 101.2)
+        c.receive(0xdd, member(2, 45, 40, 100), 101.3)
+        self.own(101.3, 2, 7)
+        payload = c.tick(4, 101.3)
+
+        self.assertEqual(c.rest, "resting")
+        self.assertTrue(c.recovering)
+        self.assertTrue(c.follow)
+        self.assertEqual(c.pos, starting_position)
+        self.assertNotEqual(payload[:1], b"\xe8")  # no stand request
+        self.assertNotEqual(payload[:1], b"\x1a")  # no Cure request
+
+        # Repeated fresh observations of a distant leader still cannot release
+        # recovery or advance the follower's local movement position.
+        c.receive(13, position(x=90), 104.0)
+        c.receive(0xdd, member(2, 43, 40, 100), 104.0)
+        self.own(104.0, 2, 7)
+        payload = c.tick(5, 104.0)
+        self.assertEqual(c.rest, "resting")
+        self.assertTrue(c.recovering)
+        self.assertEqual(c.pos, starting_position)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertNotEqual(payload[:1], b"\x1a")
+
+    def test_emergency_cure_uses_inclusive_40_percent_gate_and_all_blockers(self):
+        c = self.c
+        self.rest()
+
+        # Sufficient MP and a valid nearby target at 41% must not interrupt
+        # recovery. Exactly 40% becomes eligible once the MP gate also passes.
+        self.own(101.1, 18, 69)
+        c.receive(0xdd, member(2, 41, 40, 100), 101.1)
+        self.assertFalse(c.tick(4, 101.1))
+        self.assertEqual(c.rest, "resting")
+        self.assertTrue(c.recovering)
+
+        self.own(101.2, 7, 27)
+        c.receive(0xdd, member(2, 40, 40, 100), 101.2)
+        payload = c.tick(5, 101.2)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertEqual(c.rest, "resting")
+
+        # A dead target blocks even at the threshold with sufficient MP.
+        self.own(101.3, 18, 69)
+        c.receive(0xdd, member(2, 0, 40, 0), 101.3)
+        payload = c.tick(6, 101.3)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertEqual(c.rest, "resting")
+
+        # A living target outside Cure range remains ineligible.
+        c.receive(0xdd, member(2, 40, 40, 100), 101.4)
+        c.receive(13, position(x=20), 101.4)
+        payload = c.tick(7, 101.4)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertEqual(c.rest, "resting")
+
+        # A stale position also blocks the emergency until a fresh one arrives.
+        c.receive(13, position(x=4), 90.0)
+        payload = c.tick(8, 101.5)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertNotEqual(payload[:1], b"\x1a")
+        self.assertEqual(c.rest, "resting")
+
+        # A target from another zone is not a valid party target.
+        c.party[2] = 11
+        payload = c.tick(9, 101.55)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertNotEqual(payload[:1], b"\x1a")
+        self.assertEqual(c.rest, "resting")
+        c.party[2] = 10
+
+        c.receive(13, position(x=4), 101.6)
+        c.receive(0xdd, member(2, 40, 40, 100), 101.6)
+        self.own(101.6, 18, 69)
+        self.assertEqual(c.tick(10, 101.6), struct.pack("<BBHI", 0xe8, 4, 10, 2))
+        self.assertEqual(c.rest, "standing")
+        self.assertTrue(c.recovering)
+
+    def test_interrupted_emergency_recovers_with_over_eight_mp_and_holds_follow_until_full(self):
+        c = self.c
+        self.rest()
+        self.own(101.1, 18, 69)
+        c.receive(0xdd, member(2, 40, 40, 100), 101.1)
+        self.assertEqual(c.tick(4, 101.1), struct.pack("<BBHI", 0xe8, 4, 4, 2))
+        self.pose(0, 101.2)
+        c.receive(13, position(), 101.2)
+
+        self.cast(101.2)
+        c.receive(0x29, message(16, param=0), 101.8)
+        self.assertTrue(c.recovering)
+        self.assertEqual(c.cure_ready, 106.8)
+
+        # The cast was interrupted. Keep emergency need present during the
+        # recast window; it cannot trigger another Cure or release follow.
+        self.own(102.0, 10, 38)
+        c.receive(0xdd, member(2, 40, 40, 100), 102.0)
+        before = c.pos
+        payload = c.tick(5, 102.0)
+        self.assertTrue(c.recovering)
+        self.assertEqual(c.pos, before)
+        self.assertNotEqual(payload[:1], b"\x1a")
+
+        # Once Exotaru is above the emergency threshold, MP 10 is still below
+        # full recovery but above the original 8 MP trigger. Recovery resumes.
+        self.own(112.0, 10, 38)
+        c.receive(0xdd, member(2, 41, 40, 100), 112.0)
+        self.assertEqual(c.tick(6, 112.0), struct.pack("<BBHI", 0xe8, 4, 6, 1))
+        self.assertTrue(c.recovering)
+        self.assertTrue(c.auto_cycle)
+        self.assertEqual(c.pos, before)
+        self.pose(33, 112.1)
+
+        # No follow movement is allowed for partial HP/MP. Full recovery first
+        # requests standing; only then may the controller leave recovery.
+        self.own(114.0, 12, 46, hp=80)
+        c.receive(13, position(x=30), 114.0)
+        payload = c.tick(7, 114.0)
+        self.assertNotEqual(payload[:1], b"\xe8")
+        self.assertTrue(c.recovering)
+        self.assertEqual(c.pos, before)
+
+        self.own(115.0, 26, 100)
+        self.assertEqual(c.tick(8, 115.0), struct.pack("<BBHI", 0xe8, 4, 8, 2))
+        self.assertTrue(c.recovering)
+        self.pose(0, 115.1)
+        c.receive(13, position(x=20), 115.1)
+        self.own(115.1, 26, 100)
+        c.receive(0xdd, member(2, 60, 40, 100), 115.1)
+        c.tick(9, 115.1)
+        self.assertFalse(c.recovering)
 
 
 if __name__ == "__main__":

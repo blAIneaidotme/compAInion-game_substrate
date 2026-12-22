@@ -624,7 +624,7 @@ The later 105-decision autorest trace described above is a different capture.
 
 Stash `57ae9bf` remains intact. Its Python tree differs from main only
 in `tests/control/test_companion_gameplay.py`. Thirteen tests survived there
-alongside an obsolete assertion. Preserve main's CHARREQ assertion and
+alongside a weaker opcode-only assertion. Preserve main's CHARREQ assertion and
 recover only missing tests. This explains the earlier 177 vs 164 counts.
 The historical 174 run predates three Cure readiness tests.
 
@@ -694,3 +694,17 @@ conversations and deployment history cannot be reconstructed from Git.
    permission and controller revalidation. Do not feed replay into Controls.
    Multi-recipient ranking, peer intent expiry, role formation and zone
    reconciliation each need their own evidence before execution changes.
+
+## Player controller baseline restored · 2026-12-22
+
+After reconciliation `3fc08e3`, recovered the 13 missing regression cases
+from `57ae9bf` without applying or dropping the stash. They cover prefetch,
+timestamps and pacing, low MP during a cast, post-result readiness, terminal
+input, emergency eligibility and interrupted recovery. The only remaining
+difference from that stashed test file is main's stronger exact position
+request check. Research expected silence, the stash checked opcode 0x16,
+and main checks all eight bytes. No controller changes were needed.
+
+`python3 -B -m unittest tests.control.test_companion_gameplay tests.control.test_cast_timing`
+passed 27 tests before restoration and 40 after. `git diff --check` passed.
+These are offline fixtures for the PC comparison, with no live samples.
