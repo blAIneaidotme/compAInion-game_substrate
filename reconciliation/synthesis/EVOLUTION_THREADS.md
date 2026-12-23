@@ -18,3 +18,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T007: Cross-engine substrate and normalized events (E039-005, E039-007). User explicitly prioritizes shared architecture before games; adapter/event-ledger design is assistant proposal.
 - T008: Ecosystem project identity and boundaries (E039-006). User corrects ACOP to VTCOP; broader ownership relationship unresolved.
 - T004: E039-005 and E039-007 extend external integration proposals.
+
+- T006: E039-007 proposes event-derived memory and separate reputation/fame/rumor models.
+- T007: E039-007 expands normalized schemas and proposes first contract/vertical slice; E039-009 begins scope/target questions.
+- T009: Action governance and control boundaries (E039-007, E039-009): assistant proposes observe/reason/propose/approve/act and gated mutation; recommendations not approved.
+- T010: Personality, roles and attitude feedback (E039-008): explicit user preference for BG3-style approval/disapproval and separate personality and role; detailed models are assistant proposals.
