@@ -28,3 +28,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T003: E039-010 user proposes starting companion tutor with survival/danger balloons across games.
 - T011: Threat assessment and escalation (E039-011/012): user proposes acknowledgment and overextension-triggered world response; assistant proposes severity tiers, player agency and causal escalation. Implementation deferred in assistant proposal.
 - T002/T009: E039-012 introduces advisory vs world mutation boundary; user proposes dynamic hazards/enemies, assistant proposes later causal ecosystem response rather than artificial scaling.
+
+- T011: E039-013 corrects companion-centric interpretation: player type versus environment, potential player-selected difficulty change. Assistant's expedition pressure profile is proposal.
+- T007/T008: E039-014 records conceptual exploration before project handoff; architecture synthesis remains provisional.
+- T003: E039-015 explicitly favors immersive assistance over forced tutorials.
+- T012: Commercialization and product positioning (E039-015): user asks about selling substrate for new experiences of classic games; assistant proposes immersion middleware and flags adapter feasibility/permissions. No commercial model approved in this range.

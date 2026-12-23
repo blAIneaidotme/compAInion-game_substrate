@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–2600 retrieved and reviewed; next line 2601. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–3400 retrieved and reviewed; next line 3401. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,7 +14,7 @@ Coverage: lines 1–2600 retrieved and reviewed; next line 2601. Source not comp
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Read line 2601 onward. No source completed; no canonical documentation changes.
+Read line 3401 onward. No source completed; no canonical documentation changes.
 
 ## Continuation findings (lines 221–600)
 - B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
@@ -41,3 +41,9 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F017 (2012–2126): user clarifies full-world long-term scope but proposes starting with a cross-game companion tutor giving survival/danger prompts via balloons. Assistant proposes read-only first slice, normalized state, prompts and logging; no spawning or mutation. Historical scope direction, not current authorization.
 - B001-F018 (2127–2343): user proposes hard-stop acknowledgment for excessive danger. Assistant proposes INFO/WARNING/DANGER/CRITICAL tiers, dismissible acknowledgment preserving agency, threat assessment, adaptive warnings and minimal state inputs. Specific tiers and implementation remain proposals.
 - B001-F019 (2344–2600): user proposes overextension as indicator for spawning enemies or increasing hazards. Assistant distinguishes advisory from world orchestration, proposes causal ecosystem response rather than artificial difficulty scaling, defers mutation beyond v0 and begins phased roadmap. Response incomplete.
+
+## Lines 2601–3400
+- B001-F020 (2601–2617): assistant completes proposed phased roadmap with encounter suggestions and world director; not approved.
+- B001-F021 (2618–2871): user clarifies overextension discussion is player type versus environment, not necessarily companion behavior; warnings could prompt a difficulty change, potentially chosen by player. Assistant proposes opt-in expedition pressure, visible risk/reward, world pressure profile separate from difficulty and companion. Do not conflate with companion authority or treat specific modes as approved.
+- B001-F022 (2872–3144): user explicitly accepts non-linear conceptual exploration and intends handoff to new project after design matures. Assistant synthesizes simulation surface, cognitive substrate, adapters, continuity and open questions about personality, memory, pressure, determinism. Synthesis is assistant interpretation, not locked doctrine.
+- B001-F023 (3145–3400): user explicitly wants immersive rather than forced annoying tutorials and asks about commercializing substrate to enable new experiences of classic games. Assistant proposes immersion middleware positioning, external overlays, contextual continuity and identifies adapter feasibility, game permissions, multiplayer and anti-cheat constraints. Commercial feasibility unverified; response open.
