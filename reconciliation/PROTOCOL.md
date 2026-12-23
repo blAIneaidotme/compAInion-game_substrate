@@ -28,3 +28,16 @@ Once the owner authorizes reconciliation, execute successive batches in the same
 
 ## Contextual episode and evolution-thread indexing
 Reading batches are capacity/checkpoint units, not semantic units. Within every transcript identify meaningful context shifts (subject, goal, architectural question or decision), and record contiguous contextual episodes with stable IDs, source ranges, timestamps/confidence, subject, findings and transition rationale. Do not split merely because a batch ends: mark the episode open and resume it. Allow nested or overlapping topic tags when needed. When a topic returns, create a new chronological episode and link it to its prior evolution thread; distinguish explicit references from inferred relationships. Maintain reconciliation/synthesis/EVOLUTION_THREADS.md as a cross-source index of episode IDs, idea changes, decisions, contradictions and unresolved questions. TIMELINE.md preserves chronological episode order, while the thread index preserves conceptual evolution across accounts and conversations. Record uncertain boundaries provisionally and refine them without losing source coverage or stable IDs. Do not invent dates or force a single linear ordering for overlapping conversations. Backfill episode indexing for already reviewed ranges before claiming full reconciliation.
+
+
+## Autonomous GitHub reconnection
+
+The ecosystem-wide mandatory retry policy is defined in [Incremental Historical Reconciliation governance](https://github.com/blAIneaidotme/blAIne/blob/main/docs/governance/INCREMENTAL_HISTORICAL_RECONCILIATION.md#github-connectivity-and-autonomous-retry-mandatory). This pilot applies that policy as follows:
+
+- At each continuation, check that GitHub tools are exposed and run a read-only preflight against this repository and `docs/historical-reconciliation`.
+- For transient connector, transport, timeout, temporary service, or retryable rate-limit failures, catch the failure inside the same orchestration execution, wait five seconds, and retry the preflight. Continue until access recovers or a genuine execution/platform limit is reached; do not impose an arbitrary small retry cap.
+- On recovery, resume the next operation from the last verified checkpoint in `PROGRESS.md` without asking the owner to repeat the continuation request.
+- Apply the same retry behavior to transient failures during reads and writes. Before retrying a write with an ambiguous outcome, inspect branch and file state to avoid duplicate commits or overwriting newer content.
+- After each write, read back and verify the changed content and checkpoint. Record observed attempts, failure class, recovery, and limitations.
+- Do not loop on deterministic permission, authorization, invalid path/ref, or invalid-argument errors. Report the exact blocker. If GitHub tools are not exposed, say that an in-session retry is impossible and recheck on the next continuation.
+- Never claim that retries occurred, or that a batch completed, without actual tool results and verified source coverage.
