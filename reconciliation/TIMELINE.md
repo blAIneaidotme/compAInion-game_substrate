@@ -18,3 +18,5 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-009 clarification and misinterpretation → E039-010 user corrects scope (full world long term, tutor first) → E039-011 danger acknowledgment → E039-012 dynamic world response (open). Dates unverified.
 
 - S039 continuation: E039-012 closes → E039-013 clarifies player/environment pressure distinct from companion → E039-014 conceptual exploration and future handoff → E039-015 immersion and commercialization (open). Dates unverified.
+
+- S039 continuation: E039-015 closes → E039-016 security and adapter authority → E039-017 historical concept recap → E039-018 auditory companion presence (open). Dates unverified.

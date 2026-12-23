@@ -33,3 +33,7 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T007/T008: E039-014 records conceptual exploration before project handoff; architecture synthesis remains provisional.
 - T003: E039-015 explicitly favors immersive assistance over forced tutorials.
 - T012: Commercialization and product positioning (E039-015): user asks about selling substrate for new experiences of classic games; assistant proposes immersion middleware and flags adapter feasibility/permissions. No commercial model approved in this range.
+
+- T009: E039-016 user emphasizes security rigor; assistant proposes authority tiers, deny-by-default, capability manifests, policy gates and replayable logging. No certification or formal approval.
+- T001–T012: E039-017 historical assistant recap cross-references existing concepts; not new independent evidence or blanket approval.
+- T013: Voice and auditory presence (E039-018): user explicitly asks about auditory prompts; assistant proposes sparse contextual voice and memory-aware tone. Episode open.

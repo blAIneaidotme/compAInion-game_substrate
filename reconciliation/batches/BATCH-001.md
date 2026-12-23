@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–3400 retrieved and reviewed; next line 3401. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–4200 retrieved and reviewed; next line 4201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,7 +14,7 @@ Coverage: lines 1–3400 retrieved and reviewed; next line 3401. Source not comp
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Read line 3401 onward. No source completed; no canonical documentation changes.
+Read line 4201 onward. No source completed; no canonical documentation changes.
 
 ## Continuation findings (lines 221–600)
 - B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
@@ -47,3 +47,8 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F021 (2618–2871): user clarifies overextension discussion is player type versus environment, not necessarily companion behavior; warnings could prompt a difficulty change, potentially chosen by player. Assistant proposes opt-in expedition pressure, visible risk/reward, world pressure profile separate from difficulty and companion. Do not conflate with companion authority or treat specific modes as approved.
 - B001-F022 (2872–3144): user explicitly accepts non-linear conceptual exploration and intends handoff to new project after design matures. Assistant synthesizes simulation surface, cognitive substrate, adapters, continuity and open questions about personality, memory, pressure, determinism. Synthesis is assistant interpretation, not locked doctrine.
 - B001-F023 (3145–3400): user explicitly wants immersive rather than forced annoying tutorials and asks about commercializing substrate to enable new experiences of classic games. Assistant proposes immersion middleware positioning, external overlays, contextual continuity and identifies adapter feasibility, game permissions, multiplayer and anti-cheat constraints. Commercial feasibility unverified; response open.
+
+## Lines 3401–4200
+- B001-F024 (3401–3471): user emphasizes security rigor comparable to critical systems and acknowledges multi-engine engineering scale. Assistant proposes adapter authority tiers 0–4, declared capability limits, policy gates, logging, deny-by-default, multiplayer observe-only unless proven safe, signed manifests and an Adapter Authority & Safety Contract. No formal approval or certification established.
+- B001-F025 (3472–4061): user requests complete conceptual recap. Assistant consolidates prior vision, tutor-first scope, immersion, risk escalation, world pressure, personality/role separation, approval feedback, memory, recruitment, settlements, adapter tiers, governance and commercial positioning. This is a historical assistant synthesis, not independent evidence or blanket owner approval; cross-reference F001–F024 rather than double-counting.
+- B001-F026 (4062–4200): user expresses enthusiasm for NMS and asks about auditory rather than exclusively visual prompts. Assistant proposes sparse contextual exosuit voice, adaptive tone and expedition memory. Audio interest explicit; detailed delivery design proposed; episode open.
