@@ -61,3 +61,9 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T024: E039-031 completes proposed layered visibility levels; exact access policy unresolved.
 - T017/T024: E039-032 user explicitly requests NPC relationship graph visualization; assistant proposes social detective gameplay and importance-weighted graph depth.
 - T025: Systemic interpersonal and romantic bonds (E039-033): user connects graph to marriage and orchestration, agrees to contextual relationships and ripple effects. Exact mechanics and claimed efficiency unverified.
+
+
+- T026: Accessible cognitive simulation (E039-034): user explicitly wants the system usable by players without high-end hardware, with stronger systems providing richer experiences. Hybrid temporal processing, importance weighting and compute tiers are assistant proposals pending later reconciliation.
+- T027: Player-configurable AI governance (E039-034): user explicitly chooses configurable governance (option B) and requires the player to adjust AI behavior. Settings domains and profile-sharing concepts remain proposals.
+- T028: Player interpretive sovereignty (E039-034): user explicitly rejects an AI silently deciding it understands player motivations without a player-adjustable correction path. Behavioral interpretations should remain advisory and editable; the exact confidence/override model is unresolved.
+- T029: Collaborative calibration and onboarding (E039-034): user proposes periodic companion check-ins about pace and next steps, plus pre-game onboarding by the overarching AI system to explain cross-game behavior settings. User names this “Personal AI Calibration.” Interaction cadence, persistence boundaries and settings schema remain open.
