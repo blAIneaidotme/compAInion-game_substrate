@@ -22,3 +22,6 @@ Status: working method, not an architecture decision.
 
 ## Efficiency and integrity
 Read primary Markdown once, check raw JSON for chronology and completeness; investigate raw-only content when relevant. Keep evidence pointers, not duplicated transcripts. Use small resumable commits. Never claim a batch complete if any range was truncated or unread. Newly added sources enter the register without silently changing the pinned baseline. No gameplay or governance authorization follows from reconciliation.
+
+## Continuous execution and resumption
+Once the owner authorizes reconciliation, execute successive batches in the same session without intermediate permission. After each committed checkpoint, provide a concise progress update and immediately continue with the next batch while execution capacity remains. Maximize reliable reading coverage per batch; do not impose an arbitrary small line limit. Stop only on completion, actual execution limits, or a blocker requiring owner intervention. On a new turn, a simple 'continue' resumes from PROGRESS.md without reauthorization. Report exact coverage and any limitations; never imply background execution after the session ends. Final canonical integration remains subject to owner review.
