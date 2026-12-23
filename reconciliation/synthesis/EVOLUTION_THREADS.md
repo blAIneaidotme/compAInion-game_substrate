@@ -23,3 +23,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T007: E039-007 expands normalized schemas and proposes first contract/vertical slice; E039-009 begins scope/target questions.
 - T009: Action governance and control boundaries (E039-007, E039-009): assistant proposes observe/reason/propose/approve/act and gated mutation; recommendations not approved.
 - T010: Personality, roles and attitude feedback (E039-008): explicit user preference for BG3-style approval/disapproval and separate personality and role; detailed models are assistant proposals.
+
+- T007: E039-009/010 distinguishes historical full-world ambition from tutor-first proof; assistant's interpretation of '1' explicitly corrected.
+- T003: E039-010 user proposes starting companion tutor with survival/danger balloons across games.
+- T011: Threat assessment and escalation (E039-011/012): user proposes acknowledgment and overextension-triggered world response; assistant proposes severity tiers, player agency and causal escalation. Implementation deferred in assistant proposal.
+- T002/T009: E039-012 introduces advisory vs world mutation boundary; user proposes dynamic hazards/enemies, assistant proposes later causal ecosystem response rather than artificial scaling.
