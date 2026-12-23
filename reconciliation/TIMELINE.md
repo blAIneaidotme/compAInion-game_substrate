@@ -26,3 +26,5 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-022 closes → E039-023 hybrid persistence preference → E039-024 native-grounded social graph → E039-025 hybrid truth/perception with scalability qualification (open). Dates unverified.
 
 - S039 continuation: E039-025 receives user endorsement of tiered perception → E039-026 event-bounded personality evolution → E039-027 selective procedural generation → E039-028 cross-game continuity (open). Dates unverified.
+
+- S039 continuation: E039-028 endorsed → E039-029 bounded absent-player autonomy → E039-030 playstyle adaptation → E039-031 optional meta visibility (open). Dates unverified.

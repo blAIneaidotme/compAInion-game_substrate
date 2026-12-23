@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–4200 retrieved and reviewed; next line 4201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–7400 retrieved and reviewed; next line 7401. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -71,3 +71,9 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F037 (5813–6170): user rejects unbounded personality evolution but wants specific events to alter opinions rather than locked profiles (5951); assistant proposes stable anchors plus event-bounded modifier stack, importance-scaled tracking. User agrees at 6167. Direction endorsed; exact attributes and thresholds remain unspecified.
 - B001-F038 (6171–6288 and 6289–6538): assistant proposes interpretive vs lightweight generative vs full generation; user explicitly endorses B evolving toward selective C and separates first deliverable from end state at 6289. Assistant proposes staged interpretation, bounded generation and selective orchestration, then asks persistence-unit question. Exact roadmap not approved as current implementation.
 - B001-F039 (6539–6600): user explicitly proposes cross-game memory, Skyrim/Fallout references, same companion across games and transferable identity. Assistant proposes save/world/meta continuity layers, lore-filtered echoes and core identity/game incarnation distinction. Specific lore restrictions are assistant proposals, not user requirements. Episode open.
+
+## Lines 6601–7400
+- B001-F040 (6601–6645): assistant completes opt-in, lore-filtered, adapter-aware meta-continuity proposal with persistent core and local incarnations; user agrees at 6642. Direction endorsed, exact policies unspecified.
+- B001-F041 (6646–6972): assistant asks absent-player agency question; user endorses limited autonomous continuity with selective deep simulation at 6856 and agrees at 6969 to importance-weighted approach. Exact classification tiers and budgets proposed, not implementation authorization.
+- B001-F042 (6973–7232): user explicitly wants gameplay-style profiling to improve enjoyment for gathering, building, exploration, PvP/PvE and aggressive/passive preferences (7094), references possible earlier discussion (unverified). Assistant proposes experiential adaptation rather than manipulation; user agrees at 7229.
+- B001-F043 (7233–7400): user favors hybrid visibility leaning toward full exposure, at least optional meta inspection (7362). Assistant proposes immersive default and optional deeper system visibility. Response open; exact UI and disclosure rules unresolved.

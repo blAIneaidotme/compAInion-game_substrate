@@ -52,3 +52,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T019: Personality evolution (E039-026): user rejects unbounded drift, wants specific events to alter opinions, agrees to stable anchors and event-bounded modifiers. Exact modifier rules unresolved.
 - T020: Selective procedural generation (E039-027): user explicitly endorses lightweight generation evolving toward selective world orchestration, not all in first deliverable. Assistant's phase details remain proposals.
 - T021: Cross-game identity and memory (E039-028): user explicitly proposes cross-lore references, same companion across games and transferability. Assistant proposes layered persistence and game-specific incarnations; lore restrictions not yet owner-approved. Open.
+
+- T021: E039-028 closes with user agreement at 6642 to governed lore-aware meta-continuity.
+- T022: Bounded off-screen autonomy (E039-029): user endorses limited autonomous continuity with selective deeper simulation and importance weighting; exact tiers/budgets proposed.
+- T023: Playstyle adaptation (E039-030): user explicitly wants adaptation to preferred gameplay types, agrees to non-manipulative experiential emphasis. Earlier discussion reference unverified.
+- T024: Meta visibility (E039-031): user favors hybrid leaning fully exposed, with optional inspection at minimum; UI details unresolved.
