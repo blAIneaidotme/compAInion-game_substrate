@@ -37,3 +37,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T009: E039-016 user emphasizes security rigor; assistant proposes authority tiers, deny-by-default, capability manifests, policy gates and replayable logging. No certification or formal approval.
 - T001–T012: E039-017 historical assistant recap cross-references existing concepts; not new independent evidence or blanket approval.
 - T013: Voice and auditory presence (E039-018): user explicitly asks about auditory prompts; assistant proposes sparse contextual voice and memory-aware tone. Episode open.
+
+- T013: E039-018 completes assistant audio pipeline proposal and sparse communication principle.
+- T007/T009: E039-019 user direction closer to full simulation governance than overlay; not approval of every authority implication. Compare later CGS/PSMS boundaries.
+- T014: Profile-bound actors and variable quest outcomes (E039-020): explicit user proposal for injected NPC profiles and personality/role scales; detailed binding schema proposed by assistant.
+- T015: Stat-grounded cognition and native progression mapping (E039-021/022): user proposes randomized D&D-like attribute rolls and umbrella attribute mapping to game-native systems. Deterministic mechanics/LLM expression split is assistant interpretation, not explicit full approval. Open.

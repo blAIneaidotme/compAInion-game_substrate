@@ -20,3 +20,5 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-012 closes → E039-013 clarifies player/environment pressure distinct from companion → E039-014 conceptual exploration and future handoff → E039-015 immersion and commercialization (open). Dates unverified.
 
 - S039 continuation: E039-015 closes → E039-016 security and adapter authority → E039-017 historical concept recap → E039-018 auditory companion presence (open). Dates unverified.
+
+- S039 continuation: E039-018 closes → E039-019 long-term authority clarification → E039-020 profile-bound NPCs → E039-021 cognition and randomized attributes → E039-022 native attribute mapping (open). Dates unverified.
