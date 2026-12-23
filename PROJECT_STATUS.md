@@ -572,3 +572,18 @@ CGS and PSMS remain independently useful. Neither requires a shared runtime or m
 Game-specific adapters translate CGS intent into supported observation and action interfaces. Native game and server outcomes remain authoritative. Requested, transmitted and confirmed actions must remain distinguishable.
 
 These responsibility boundaries describe architectural ownership, not completed implementation or authorization for new development.
+
+## Unified repository reconciliation — 2026-12-23
+
+- Verified implementation revision: `e1b4e5e` on `integration/cgs-unified`.
+- Conversation archives organized by source account.
+- Architecture, governance contracts, persistence proof, and FFXI engineering work preserved.
+- All fetched remote branches reconciled.
+- Local and remote unified branches synchronized.
+- Regression command: `.venv/bin/python -m pytest -q -rs`.
+- Results: **283 passed, 1 skipped, 236 subtests passed in 6.72 seconds**.
+- Skipped test: `tests/test_native_trust_probe.py:102`, requiring `LSB_SOURCE` for the pinned native C++ probe.
+- No failed tests.
+- No outstanding main-exclusive commits at verification.
+- Offline verification does not establish live-game behavior or production readiness.
+- Existing architecture approvals, proposed contracts, and implementation authorization boundaries remain unchanged.
