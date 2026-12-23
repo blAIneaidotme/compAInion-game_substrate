@@ -1,0 +1,2289 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "34745b3c-9f0f-46fb-ae65-36e2b41207c5",
+    "source_conversation_gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+    "source_conversation_id": "6b28318e-86a0-83e8-9914-13532f9297a6",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "FFXI Architecture Context (16)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b28349a-f384-83e8-adec-e5b2a4ce78b3",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "create_time": 1797797019.660175,
+  "current_node": "cb4bf66f-d17f-48cf-946d-03259d922d86",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "0660e9c8-cd65-401b-b973-a700d0cff43a": {
+      "children": [
+        "50b171fe-02cb-473e-8b05-1bab5a00f77b"
+      ],
+      "id": "0660e9c8-cd65-401b-b973-a700d0cff43a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "3bbe0d16-f1f7-47e7-b155-37941b45aa73",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Reviewed CompAInion FFXI casting and movement behavior"
+            }
+          ]
+        },
+        "create_time": 1797800751.245774,
+        "end_turn": false,
+        "id": "0660e9c8-cd65-401b-b973-a700d0cff43a",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "hide_inline_actions": true,
+          "inline_cot_expandable_content": {
+            "source_message_ids": [
+              "4855bd00-652c-471d-a855-a9ba0ffbc99a"
+            ]
+          },
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "97e587ff-bb74-47a2-804a-69703afc962e",
+          "reasoning_start_time": 1797800743.3946035,
+          "reasoning_status": "is_reasoning",
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "/images/ecosystem/apps/personal_context/icon.png"
+          ],
+          "tool_summary_type": "personal_context",
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "12a5e47b-4b87-445b-a80d-a24e0a124052",
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800751.245774,
+        "weight": 1
+      },
+      "parent": "97e587ff-bb74-47a2-804a-69703afc962e"
+    },
+    "11da716a-4b2c-4ed5-bb37-4ec3adbc972c": {
+      "children": [
+        "65286225-01a7-4521-b128-1d48e0fc6d98"
+      ],
+      "id": "11da716a-4b2c-4ed5-bb37-4ec3adbc972c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "this is Open AIs INTENTIONAL design to create more fucking work than would be necessary if the context wasn't lost by short windows."
+          ]
+        },
+        "create_time": 1797797130.068,
+        "end_turn": null,
+        "id": "11da716a-4b2c-4ed5-bb37-4ec3adbc972c",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "25992859-9c87-4ee5-9762-cef00cbc43c0",
+          "turn_exchange_id": "2e830a92-8c0a-47ae-8e23-56ba69d48008",
+          "turn_id": "cd8c77ba-3675-5cd3-b0e9-c8a07a8536b8",
+          "working_turn_id": "2e830a92-8c0a-47ae-8e23-56ba69d48008"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797134.56413,
+        "weight": 1
+      },
+      "parent": "a66a8fd3-0689-4a22-bc5b-eebb9fcdfee4"
+    },
+    "16467293-5dae-4b38-9ce3-93f6119a7bb0": {
+      "children": [
+        "4855bd00-652c-471d-a855-a9ba0ffbc99a"
+      ],
+      "id": "16467293-5dae-4b38-9ce3-93f6119a7bb0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "I think there is a problem with the timing of her stopping to cast, and and resuming following. she stops, but then starts resuming following and it doesnt land."
+          ]
+        },
+        "create_time": 1797800742.73,
+        "end_turn": null,
+        "id": "16467293-5dae-4b38-9ce3-93f6119a7bb0",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "0ca94ca3-bb76-5359-b374-be22ab642572",
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800767.136892,
+        "weight": 1
+      },
+      "parent": "cf606bf0-6789-4393-a97e-6f99a52e492e"
+    },
+    "1a39463c-195b-4984-8bc8-de8affb99603": {
+      "children": [
+        "2c3a79d6-03ed-4d4f-8d6f-c0b2a21d9f55"
+      ],
+      "id": "1a39463c-195b-4984-8bc8-de8affb99603",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes. I suspect a **casting-to-follow state transition race**, rather than a failure to issue the follow command in the first place.\n\nThe existing lifecycle has a potentially important gap:\n\n1. `request_cure()` enters `preparing` and stops movement.\n2. The cast settles and `hold_for` preserves the follow target.\n3. `finish_cast()` clears `casting` and `hold_for`, resets the movement trail, and reports `FOLLOW RESUMED`.\n4. The next `tick()` is expected to resume movement toward Exotaru.\n\nThe problem is step 3 → 4.\n\n**`FOLLOW RESUMED` currently indicates a state transition, not proof that a follow movement packet was generated, transmitted, and accepted.** If the next tick is suppressed by a timing gate, missing fresh position data, or movement throttling, she can appear to resume following without actually moving.\n\nI want to distinguish three events:\n\n- Cast completion confirmed.\n- Follow state re-enabled.\n- First post-cast movement packet successfully transmitted.\n\nThose should be independently observable. We shouldn't report following as resumed until the third event occurs—or explicitly report that movement resumption is pending.\n\n**Show me the log output covering one complete cast, from the initial movement stop through the failed follow resumption.** I want to identify exactly which transition fails before proposing a code change. <MemoryCite />"
+          ]
+        },
+        "create_time": 1797800751.256989,
+        "end_turn": true,
+        "id": "1a39463c-195b-4984-8bc8-de8affb99603",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_context_citation_metadata": [
+            {
+              "citation": {
+                "alt": "",
+                "attribution": "Past chat",
+                "category": "memory",
+                "end_idx": 0,
+                "matched_text": "",
+                "prompt_text": null,
+                "pub_date": 1797748519.943,
+                "refs": [],
+                "retrieval_origin": "pca",
+                "snippet": "well, I'm hoping you're not a complete idiot right now. I'm trying to work with FFXI creating a deterministic architecture for controlling a character in FFXI using an ai and the architecture mentioned. this was the last conversation we were having that you couldn't hold context better than a 3B inference. can you understand what we're doing and pick up where we were in the other account?",
+                "start_idx": 0,
+                "title": "FFXI Architecture Context (2)",
+                "type": "grouped_webpages",
+                "url": "https://chatgpt.com/c/6b277d74-c438-83e8-9cfb-891f98b7966e"
+              },
+              "citation_uuid": "3ddab1f3-f392-493b-9ca9-60d43fb80cdd",
+              "deleted": false,
+              "feedback": null,
+              "retrieval_origin": "pca"
+            },
+            {
+              "citation": {
+                "alt": "",
+                "attribution": "Past chat",
+                "category": "memory",
+                "end_idx": 0,
+                "matched_text": "",
+                "prompt_text": null,
+                "pub_date": 1797748519.943,
+                "refs": [],
+                "retrieval_origin": "pca",
+                "snippet": "well, I'm hoping you're not a complete idiot right now. I'm trying to work with FFXI creating a deterministic architecture for controlling a character in FFXI using an ai and the architecture mentioned. this was the last conversation we were having that you couldn't hold context better than a 3B inference. can you understand what we're doing and pick up where we were in the other account?",
+                "start_idx": 0,
+                "title": "FFXI Architecture Context (1)",
+                "type": "grouped_webpages",
+                "url": "https://chatgpt.com/c/6b277aa9-22a0-83e8-bd67-7ef6c0c241d4"
+              },
+              "citation_uuid": "1af93b94-e75b-46d6-83f0-28e06152ff2f",
+              "deleted": false,
+              "feedback": null,
+              "retrieval_origin": "pca"
+            },
+            {
+              "citation": {
+                "alt": "",
+                "attribution": "Past chat",
+                "category": "memory",
+                "end_idx": 0,
+                "matched_text": "",
+                "prompt_text": null,
+                "pub_date": 1797748519.943,
+                "refs": [],
+                "retrieval_origin": "pca",
+                "snippet": "well, I'm hoping you're not a complete idiot right now. I'm trying to work with FFXI creating a deterministic architecture for controlling a character in FFXI using an ai and the architecture mentioned. this was the last conversation we were having that you couldn't hold context better than a 3B inference. can you understand what we're doing and pick up where we were in the other account?",
+                "start_idx": 0,
+                "title": "FFXI Architecture Context",
+                "type": "grouped_webpages",
+                "url": "https://chatgpt.com/c/6b2776f5-4edc-83e8-a7b2-2849d43fe99e"
+              },
+              "citation_uuid": "b35d95bd-3786-444e-9865-4113a765e3d9",
+              "deleted": false,
+              "feedback": null,
+              "retrieval_origin": "pca"
+            },
+            {
+              "citation": {
+                "alt": "",
+                "attribution": "Past chat",
+                "category": "memory",
+                "end_idx": 0,
+                "matched_text": "",
+                "prompt_text": null,
+                "pub_date": 1797791853.568414,
+                "refs": [],
+                "retrieval_origin": "pca",
+                "snippet": "please don't get me wrong. I don't want expedited work at the cost of functionality. I can be very impatient. and I don't want you to cut corners because of my impatience. I want to make sure this ACTUALLY works as intended. if I ever get too impatient. you can always remind me what we're doing and I'll try to be more patient.\n\nbut I am glad we're doing something I can see and interact with",
+                "start_idx": 0,
+                "title": "FFXI Architecture Context (15)",
+                "type": "grouped_webpages",
+                "url": "https://chatgpt.com/c/6b282f3a-896c-83e8-ac41-48fb4abd3b80"
+              },
+              "citation_uuid": "cb2c9cc3-0a33-462a-90f6-6149c53ee463",
+              "deleted": false,
+              "feedback": null,
+              "retrieval_origin": "pca"
+            },
+            {
+              "citation": {
+                "alt": "",
+                "attribution": "Past chat",
+                "category": "memory",
+                "end_idx": 0,
+                "matched_text": "",
+                "prompt_text": null,
+                "pub_date": 1797791111.734166,
+                "refs": [],
+                "retrieval_origin": "pca",
+                "snippet": "The next remaining gap I recommend addressing is **shutdown admission ordering**: prove that once shutdown closes admission, a competing request cannot slip into the queue.",
+                "start_idx": 0,
+                "title": "FFXI Architecture Context (14)",
+                "type": "grouped_webpages",
+                "url": "https://chatgpt.com/c/6b282b40-3a84-83e8-ac50-95ae98a51e16"
+              },
+              "citation_uuid": "6cd718b1-862d-40eb-901e-d3a1646645b7",
+              "deleted": false,
+              "feedback": null,
+              "retrieval_origin": "pca"
+            }
+          ],
+          "conversation_context_citation_metadata_status": "seeded",
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {
+                  "e2f5a823-3f3e-5ad8-bd5e-aa4dbc8e182a": {
+                    "componentName": "MemoryCite",
+                    "hide_widget_feedback": true,
+                    "state": {},
+                    "status": "resolved"
+                  }
+                },
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "function __dilSafe(evaluate,failureValue){try{return evaluate()}catch{return failureValue}}\n\nDIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"],__dil.jsx(\"code\",null,__dilConstants[\"20\"]),__dilConstants[\"21\"]))),__dil.jsx(\"text\",null,__dilConstants[\"22\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dil.jsx(\"code\",null,__dilConstants[\"23\"]),__dilConstants[\"24\"]),__dilConstants[\"25\"]),__dil.jsx(\"text\",null,__dilConstants[\"26\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"27\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"28\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"29\"]))),__dil.jsx(\"text\",null,__dilConstants[\"30\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"31\"]),__dilConstants[\"32\"]),__dilSafe(()=>(__dil.jsx(MemoryCite,{\"__resolutionId\":__dilConstants[\"33\"]})),null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Yes. I suspect a ",
+              "1": "casting-to-follow state transition race",
+              "2": ", rather than a failure to issue the follow command in the first place.",
+              "3": "The existing lifecycle has a potentially important gap:",
+              "4": "request_cure()",
+              "5": " enters ",
+              "6": "preparing",
+              "7": " and stops movement.",
+              "8": "The cast settles and ",
+              "9": "hold_for",
+              "10": " preserves the follow target.",
+              "11": "finish_cast()",
+              "12": " clears ",
+              "13": "casting",
+              "14": " and ",
+              "15": "hold_for",
+              "16": ", resets the movement trail, and reports ",
+              "17": "FOLLOW RESUMED",
+              "18": ".",
+              "19": "The next ",
+              "20": "tick()",
+              "21": " is expected to resume movement toward Exotaru.",
+              "22": "The problem is step 3 → 4.",
+              "23": "FOLLOW RESUMED",
+              "24": " currently indicates a state transition, not proof that a follow movement packet was generated, transmitted, and accepted.",
+              "25": " If the next tick is suppressed by a timing gate, missing fresh position data, or movement throttling, she can appear to resume following without actually moving.",
+              "26": "I want to distinguish three events:",
+              "27": "Cast completion confirmed.",
+              "28": "Follow state re-enabled.",
+              "29": "First post-cast movement packet successfully transmitted.",
+              "30": "Those should be independently observable. We shouldn't report following as resumed until the third event occurs—or explicitly report that movement resumption is pending.",
+              "31": "Show me the log output covering one complete cast, from the initial movement stop through the failed follow resumption.",
+              "32": " I want to identify exactly which transition fails before proposing a code change. ",
+              "33": "e2f5a823-3f3e-5ad8-bd5e-aa4dbc8e182a"
+            },
+            "fallbackMarkdown": "Yes. I suspect a **casting-to-follow state transition race**, rather than a failure to issue the follow command in the first place.\n\nThe existing lifecycle has a potentially important gap\\:\n\n1. `request_cure()` enters `preparing` and stops movement.\n2. The cast settles and `hold_for` preserves the follow target.\n3. `finish_cast()` clears `casting` and `hold_for`, resets the movement trail, and reports `FOLLOW RESUMED`\\.\n4. The next `tick()` is expected to resume movement toward Exotaru.\n\nThe problem is step 3 → 4.\n\n**`FOLLOW RESUMED` currently indicates a state transition, not proof that a follow movement packet was generated, transmitted, and accepted.** If the next tick is suppressed by a timing gate, missing fresh position data, or movement throttling, she can appear to resume following without actually moving.\n\nI want to distinguish three events\\:\n\n- Cast completion confirmed.\n- Follow state re-enabled.\n- First post-cast movement packet successfully transmitted.\n\nThose should be independently observable. We shouldn't report following as resumed until the third event occurs—or explicitly report that movement resumption is pending.\n\n**Show me the log output covering one complete cast, from the initial movement stop through the failed follow resumption.** I want to identify exactly which transition fails before proposing a code change.",
+            "fallbackMarkdownVersion": 1,
+            "requiredComponents": [
+              "MemoryCite"
+            ]
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "50b171fe-02cb-473e-8b05-1bab5a00f77b",
+          "personal_sources": [
+            "convo_search"
+          ],
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "12a5e47b-4b87-445b-a80d-a24e0a124052",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800767.136394,
+        "weight": 1
+      },
+      "parent": "50b171fe-02cb-473e-8b05-1bab5a00f77b"
+    },
+    "1e54a1d9-e21d-4391-a53c-62baabd9e137": {
+      "children": [
+        "39d0f4a4-3038-49e9-8403-b11e5683b472"
+      ],
+      "id": "1e54a1d9-e21d-4391-a53c-62baabd9e137",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "No. I should have given you the complete, approved implementation prompt immediately. You shouldn't have to translate my approval into another task.\n\nGive Codex this:\n\n<WritingBlock id=\"59317\" variant=\"document\">## Implement the CompAInion FFXI party-leave CLI\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n### Approved design\n\nImplement the user-facing client using this command:\n\n`python3 -m compainion_control.cli compainion party leave [--request-id ID]`\n\nThe client connects to the existing protocol-v2 Unix socket returned by `default_socket_path()`:\n- `$XDG_RUNTIME_DIR/compainion/ffxi-control-v2.sock`, or\n- `/tmp/compainion-<uid>/ffxi-control-v2.sock`.\n\nIt submits:\n\n`{\"operation\":\"party_leave\",\"arguments\":{},\"request_id\":\"...\"}`\n\nUse the existing protocol schema, socket server, and RequestBroker. Do not create a second control architecture.\n\n### Implementation\n\n1. Inspect the existing socket server and protocol-v2 request/response schemas.\n2. Implement `compainion_control.cli` as a small socket client.\n3. Implement the `compainion party leave` command.\n4. Generate a unique request ID when omitted. Accept an explicit ID for retries.\n5. Preserve the same request ID across retries; never silently replace an explicitly supplied ID.\n6. Read the complete JSON Lines response and report the actual lifecycle outcome.\n7. Distinguish:\n   - controller acceptance;\n   - packet transmission;\n   - server-confirmed departure;\n   - transmission failure;\n   - confirmation unknown;\n   - socket unavailable or connection failure;\n   - malformed or rejected requests;\n   - response timeout.\n8. Do not report success merely because the socket accepted the request.\n9. Enforce same-user socket access and handle permissions safely.\n10. Do not modify native FFXI command parsing or introduce command collisions.\n\n### Tests\n\nAdd focused tests covering:\n- CLI argument parsing and command routing;\n- default and explicit request IDs;\n- correct protocol-v2 JSON request construction;\n- Unix socket connection and response handling;\n- all lifecycle outcomes and failure cases;\n- retry behavior and request-ID idempotency;\n- socket permission and connection errors.\n\nReuse the existing party-leave tests. Do not rewrite completed protocol/controller functionality.\n\nRun the focused CLI tests and existing control-interface suite. Report exact results.\n\n### Constraints\n\n- Work only in the specified repository and branch.\n- Preserve existing party-leave implementation.\n- Do not modify unrelated documentation, overlay, or configuration work.\n- Do not launch, stop, or interfere with a live FFXI session.\n- Do not commit or push.\n- Do not claim completion until the command actually reaches the existing party-leave handler through the socket and correctly reports its lifecycle response.\n\n### Completion report\n\nProvide:\n1. Exact files changed.\n2. Exact command to invoke party leave.\n3. Example output for server-confirmed departure and confirmation unknown.\n4. Exact test results.\n5. Any remaining limitations.</WritingBlock>\n\nThis is the implementation task. No further approval or repository-discovery task is needed."
+          ]
+        },
+        "create_time": 1797797252.264534,
+        "end_turn": true,
+        "id": "1e54a1d9-e21d-4391-a53c-62baabd9e137",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [
+            {
+              "alt": null,
+              "category": "writing_block",
+              "data": {
+                "content": "## Implement the CompAInion FFXI party-leave CLI\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n### Approved design\n\nImplement the user-facing client using this command:\n\n`python3 -m compainion_control.cli compainion party leave [--request-id ID]`\n\nThe client connects to the existing protocol-v2 Unix socket returned by `default_socket_path()`:\n- `$XDG_RUNTIME_DIR/compainion/ffxi-control-v2.sock`, or\n- `/tmp/compainion-<uid>/ffxi-control-v2.sock`.\n\nIt submits:\n\n`{\"operation\":\"party_leave\",\"arguments\":{},\"request_id\":\"...\"}`\n\nUse the existing protocol schema, socket server, and RequestBroker. Do not create a second control architecture.\n\n### Implementation\n\n1. Inspect the existing socket server and protocol-v2 request/response schemas.\n2. Implement `compainion_control.cli` as a small socket client.\n3. Implement the `compainion party leave` command.\n4. Generate a unique request ID when omitted. Accept an explicit ID for retries.\n5. Preserve the same request ID across retries; never silently replace an explicitly supplied ID.\n6. Read the complete JSON Lines response and report the actual lifecycle outcome.\n7. Distinguish:\n   - controller acceptance;\n   - packet transmission;\n   - server-confirmed departure;\n   - transmission failure;\n   - confirmation unknown;\n   - socket unavailable or connection failure;\n   - malformed or rejected requests;\n   - response timeout.\n8. Do not report success merely because the socket accepted the request.\n9. Enforce same-user socket access and handle permissions safely.\n10. Do not modify native FFXI command parsing or introduce command collisions.\n\n### Tests\n\nAdd focused tests covering:\n- CLI argument parsing and command routing;\n- default and explicit request IDs;\n- correct protocol-v2 JSON request construction;\n- Unix socket connection and response handling;\n- all lifecycle outcomes and failure cases;\n- retry behavior and request-ID idempotency;\n- socket permission and connection errors.\n\nReuse the existing party-leave tests. Do not rewrite completed protocol/controller functionality.\n\nRun the focused CLI tests and existing control-interface suite. Report exact results.\n\n### Constraints\n\n- Work only in the specified repository and branch.\n- Preserve existing party-leave implementation.\n- Do not modify unrelated documentation, overlay, or configuration work.\n- Do not launch, stop, or interfere with a live FFXI session.\n- Do not commit or push.\n- Do not claim completion until the command actually reaches the existing party-leave handler through the socket and correctly reports its lifecycle response.\n\n### Completion report\n\nProvide:\n1. Exact files changed.\n2. Exact command to invoke party leave.\n3. Example output for server-confirmed departure and confirmation unknown.\n4. Exact test results.\n5. Any remaining limitations.",
+                "id": "59317",
+                "variant": "document",
+                "widget_type": "writing_block"
+              },
+              "end_idx": 3130,
+              "matched_text": ":::writing{variant=\"document\" id=\"59317\"}\n## Implement the CompAInion FFXI party-leave CLI\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n### Approved design\n\nImplement the user-facing client using this command:\n\n`python3 -m compainion_control.cli compainion party leave [--request-id ID]`\n\nThe client connects to the existing protocol-v2 Unix socket returned by `default_socket_path()`:\n- `$XDG_RUNTIME_DIR/compainion/ffxi-control-v2.sock`, or\n- `/tmp/compainion-<uid>/ffxi-control-v2.sock`.\n\nIt submits:\n\n`{\"operation\":\"party_leave\",\"arguments\":{},\"request_id\":\"...\"}`\n\nUse the existing protocol schema, socket server, and RequestBroker. Do not create a second control architecture.\n\n### Implementation\n\n1. Inspect the existing socket server and protocol-v2 request/response schemas.\n2. Implement `compainion_control.cli` as a small socket client.\n3. Implement the `compainion party leave` command.\n4. Generate a unique request ID when omitted. Accept an explicit ID for retries.\n5. Preserve the same request ID across retries; never silently replace an explicitly supplied ID.\n6. Read the complete JSON Lines response and report the actual lifecycle outcome.\n7. Distinguish:\n   - controller acceptance;\n   - packet transmission;\n   - server-confirmed departure;\n   - transmission failure;\n   - confirmation unknown;\n   - socket unavailable or connection failure;\n   - malformed or rejected requests;\n   - response timeout.\n8. Do not report success merely because the socket accepted the request.\n9. Enforce same-user socket access and handle permissions safely.\n10. Do not modify native FFXI command parsing or introduce command collisions.\n\n### Tests\n\nAdd focused tests covering:\n- CLI argument parsing and command routing;\n- default and explicit request IDs;\n- correct protocol-v2 JSON request construction;\n- Unix socket connection and response handling;\n- all lifecycle outcomes and failure cases;\n- retry behavior and request-ID idempotency;\n- socket permission and connection errors.\n\nReuse the existing party-leave tests. Do not rewrite completed protocol/controller functionality.\n\nRun the focused CLI tests and existing control-interface suite. Report exact results.\n\n### Constraints\n\n- Work only in the specified repository and branch.\n- Preserve existing party-leave implementation.\n- Do not modify unrelated documentation, overlay, or configuration work.\n- Do not launch, stop, or interfere with a live FFXI session.\n- Do not commit or push.\n- Do not claim completion until the command actually reaches the existing party-leave handler through the socket and correctly reports its lifecycle response.\n\n### Completion report\n\nProvide:\n1. Exact files changed.\n2. Exact command to invoke party leave.\n3. Example output for server-confirmed departure and confirmation unknown.\n4. Exact test results.\n5. Any remaining limitations.\n:::",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 169,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "5449cf0a-c0d6-545a-a935-81ddf49c11d2": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "No. I should have given you the complete, approved implementation prompt immediately. You shouldn't have to translate my approval into another task.",
+              "1": "Give Codex this:",
+              "2": "5449cf0a-c0d6-545a-a935-81ddf49c11d2",
+              "3": null,
+              "4": "This is the implementation task. No further approval or repository-discovery task is needed."
+            },
+            "fallbackMarkdown": "No. I should have given you the complete, approved implementation prompt immediately. You shouldn't have to translate my approval into another task.\n\nGive Codex this\\:\n\n:::writing{variant=\"document\" id=\"59317\"}\n## Implement the CompAInion FFXI party-leave CLI\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n### Approved design\n\nImplement the user-facing client using this command:\n\n`python3 -m compainion_control.cli compainion party leave [--request-id ID]`\n\nThe client connects to the existing protocol-v2 Unix socket returned by `default_socket_path()`:\n- `$XDG_RUNTIME_DIR/compainion/ffxi-control-v2.sock`, or\n- `/tmp/compainion-<uid>/ffxi-control-v2.sock`.\n\nIt submits:\n\n`{\"operation\":\"party_leave\",\"arguments\":{},\"request_id\":\"...\"}`\n\nUse the existing protocol schema, socket server, and RequestBroker. Do not create a second control architecture.\n\n### Implementation\n\n1. Inspect the existing socket server and protocol-v2 request/response schemas.\n2. Implement `compainion_control.cli` as a small socket client.\n3. Implement the `compainion party leave` command.\n4. Generate a unique request ID when omitted. Accept an explicit ID for retries.\n5. Preserve the same request ID across retries; never silently replace an explicitly supplied ID.\n6. Read the complete JSON Lines response and report the actual lifecycle outcome.\n7. Distinguish:\n   - controller acceptance;\n   - packet transmission;\n   - server-confirmed departure;\n   - transmission failure;\n   - confirmation unknown;\n   - socket unavailable or connection failure;\n   - malformed or rejected requests;\n   - response timeout.\n8. Do not report success merely because the socket accepted the request.\n9. Enforce same-user socket access and handle permissions safely.\n10. Do not modify native FFXI command parsing or introduce command collisions.\n\n### Tests\n\nAdd focused tests covering:\n- CLI argument parsing and command routing;\n- default and explicit request IDs;\n- correct protocol-v2 JSON request construction;\n- Unix socket connection and response handling;\n- all lifecycle outcomes and failure cases;\n- retry behavior and request-ID idempotency;\n- socket permission and connection errors.\n\nReuse the existing party-leave tests. Do not rewrite completed protocol/controller functionality.\n\nRun the focused CLI tests and existing control-interface suite. Report exact results.\n\n### Constraints\n\n- Work only in the specified repository and branch.\n- Preserve existing party-leave implementation.\n- Do not modify unrelated documentation, overlay, or configuration work.\n- Do not launch, stop, or interfere with a live FFXI session.\n- Do not commit or push.\n- Do not claim completion until the command actually reaches the existing party-leave handler through the socket and correctly reports its lifecycle response.\n\n### Completion report\n\nProvide:\n1. Exact files changed.\n2. Exact command to invoke party leave.\n3. Example output for server-confirmed departure and confirmation unknown.\n4. Exact test results.\n5. Any remaining limitations.\n:::\n\nThis is the implementation task. No further approval or repository-discovery task is needed.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8c490505-9834-4fc3-a350-04cb703a9da5",
+          "request_id": "f2713e88-25bf-4d89-91f4-aacefee3331e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "dd73af0b-7700-49cc-8391-ce9fc5289a89",
+          "turn_id": "7a0be889-92a9-458f-b460-d34a17772069",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "dd73af0b-7700-49cc-8391-ce9fc5289a89"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797271.724574,
+        "weight": 1
+      },
+      "parent": "853df1a4-3369-409d-8dc8-cc48da1c4a9d"
+    },
+    "2ac55fca-f1dc-4de6-baee-2a7fb0941d93": {
+      "children": [
+        "cf606bf0-6789-4393-a97e-6f99a52e492e"
+      ],
+      "id": "2ac55fca-f1dc-4de6-baee-2a7fb0941d93",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Request ID: c0b45057b5bb48b3bebda6dc094a5032\nRequest finished with an unrecognized outcome: 'lifecycle_rejected'."
+          ]
+        },
+        "create_time": 1797800412.369,
+        "end_turn": null,
+        "id": "2ac55fca-f1dc-4de6-baee-2a7fb0941d93",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "fc7037a4-e56d-41d3-8db4-c6b4b1c153a7",
+          "turn_exchange_id": "31bb7e50-2784-4663-b87e-013aa8bce7ab",
+          "turn_id": "6a6112bd-eca2-5451-afae-523113bb9fc7",
+          "working_turn_id": "31bb7e50-2784-4663-b87e-013aa8bce7ab"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800437.194445,
+        "weight": 1
+      },
+      "parent": "7062d2fd-4d67-4a0a-a0a6-c9c281cc3a5a"
+    },
+    "2c3a79d6-03ed-4d4f-8d6f-c0b2a21d9f55": {
+      "children": [
+        "cb4bf66f-d17f-48cf-946d-03259d922d86"
+      ],
+      "id": "2c3a79d6-03ed-4d4f-8d6f-c0b2a21d9f55",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Exotaru          HP 138 (75%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 136 (74%)  MP 82 (100%)  updated 0.0s ago\nHolding position before Cure.\nAUTO CURE — Exotaru at 74%\nExotaru          HP 133 (72%)  MP 82 (100%)  updated 0.0s ago\nCURE REQUEST — Exotaru. Waiting for server result.\nHolding for Cure. Follow resumes automatically after casting.\nCURE CONFIRMED — Exotaru recovered 12 HP.\nFOLLOW RESUMED — Exotaru\nHawtsforyou      HP 30 (100%)  MP 10 (38%)  updated 0.0s ago\nSending follow movement.\nExotaru          HP 145 (79%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 144 (78%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 140 (76%)  MP 82 (100%)  updated 0.0s ago\nHolding position.\nExotaru          HP 138 (75%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 134 (73%)  MP 82 (100%)  updated 0.0s ago\nHolding position before Cure.\nAUTO CURE — Exotaru at 73%\nCURE REQUEST — Exotaru. Waiting for server result.\nHolding for Cure. Follow resumes automatically after casting.\nCURE CONFIRMED — Exotaru recovered 11 HP.\nFOLLOW RESUMED — Exotaru\nHawtsforyou      HP 30 (100%)  MP 2 (7%)  updated 0.0s ago\nHolding position.\nExotaru          HP 145 (79%)  MP 82 (100%)  updated 0.0s ago\nHawtsforyou      HP 28 (93%)  MP 2 (7%)  updated 0.0s ago\nExotaru          HP 142 (77%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 140 (76%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 139 (75%)  MP 82 (100%)  updated 0.0s ago\nAUTOHEAL waiting for MP — 2 available, 8 needed.\nExotaru          HP 137 (74%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 136 (74%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 134 (73%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 133 (72%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 131 (71%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 129 (70%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 126 (68%)  MP 82 (100%)  updated 0.0s ago\nSending follow movement.\nHolding position.\nSending follow movement.\nExotaru          HP 124 (67%)  MP 82 (100%)  updated 0.0s ago\nHolding position.\nSending follow movement.\nHolding position.\nExotaru          HP 122 (66%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 120 (65%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 119 (65%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 116 (63%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 115 (62%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 110 (60%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 109 (59%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 107 (58%)  MP 82 (100%)  updated 0.0s ago\nExotaru          HP 104 (56%)  MP 82 (100%)  updated 0.0s ago"
+          ]
+        },
+        "create_time": 1797800754.815,
+        "end_turn": null,
+        "id": "2c3a79d6-03ed-4d4f-8d6f-c0b2a21d9f55",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "b0fdcbb2-c592-48a6-b312-2f2cfa9f0440",
+          "turn_exchange_id": "09a69a40-0893-4884-8598-8f8fd384fe0b",
+          "turn_id": "f672df47-07a0-5210-8e32-068dce9b1fa2",
+          "working_turn_id": "09a69a40-0893-4884-8598-8f8fd384fe0b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800760.847841,
+        "weight": 1
+      },
+      "parent": "1a39463c-195b-4984-8bc8-de8affb99603"
+    },
+    "34745b3c-9f0f-46fb-ae65-36e2b41207c5": {
+      "children": [
+        "3aa798e9-e88d-4974-9cf8-645466183a79"
+      ],
+      "id": "34745b3c-9f0f-46fb-ae65-36e2b41207c5",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "There is **no user-facing `party_leave` command implemented yet.**\n\nThe distinction is important:\n\n- `party_leave` is an implemented structured control capability inside the successor.\n- It is not a chat command, `/pcmd leave`, or an interactive CLI command.\n- `!leaveparty` was discussed as a possible alias, but never implemented or approved.\n- The proposed `@ai` namespace was also never finalized.\n\nSo I cannot give you a working command to type yet. The underlying leave operation exists; the user-facing command interface does not.\n\nTo restore the test conditions, invite Hawtsforyou back through FFXI's normal party invitation mechanism. Then we need to invoke the structured control request through the successor's existing interface—not invent a command and pretend it works. <MemoryCite />"
+          ]
+        },
+        "create_time": 1797796875.034023,
+        "end_turn": true,
+        "id": "34745b3c-9f0f-46fb-ae65-36e2b41207c5",
+        "metadata": {
+          "branching_from_conversation_id": "6b28318e-86a0-83e8-9914-13532f9297a6",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "FFXI Architecture Context (16)",
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {
+                  "e2f5a823-3f3e-5ad8-bd5e-aa4dbc8e182a": {
+                    "componentName": "MemoryCite",
+                    "hide_widget_feedback": true,
+                    "state": {},
+                    "status": "resolved"
+                  }
+                },
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "function __dilSafe(evaluate,failureValue){try{return evaluate()}catch{return failureValue}}\n\nDIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"])),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]))),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dilSafe(()=>(__dil.jsx(MemoryCite,{\"__resolutionId\":__dilConstants[\"17\"]})),null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "There is ",
+              "1": "no user-facing ",
+              "2": "party_leave",
+              "3": " command implemented yet.",
+              "4": "The distinction is important:",
+              "5": "party_leave",
+              "6": " is an implemented structured control capability inside the successor.",
+              "7": "It is not a chat command, ",
+              "8": "/pcmd leave",
+              "9": ", or an interactive CLI command.",
+              "10": "!leaveparty",
+              "11": " was discussed as a possible alias, but never implemented or approved.",
+              "12": "The proposed ",
+              "13": "@ai",
+              "14": " namespace was also never finalized.",
+              "15": "So I cannot give you a working command to type yet. The underlying leave operation exists; the user-facing command interface does not.",
+              "16": "To restore the test conditions, invite Hawtsforyou back through FFXI's normal party invitation mechanism. Then we need to invoke the structured control request through the successor's existing interface—not invent a command and pretend it works. ",
+              "17": "e2f5a823-3f3e-5ad8-bd5e-aa4dbc8e182a"
+            },
+            "fallbackMarkdown": "There is **no user-facing `party_leave` command implemented yet.**\n\nThe distinction is important\\:\n\n- `party_leave` is an implemented structured control capability inside the successor.\n- It is not a chat command, `/pcmd leave`, or an interactive CLI command.\n- `!leaveparty` was discussed as a possible alias, but never implemented or approved.\n- The proposed `@ai` namespace was also never finalized.\n\nSo I cannot give you a working command to type yet. The underlying leave operation exists; the user-facing command interface does not.\n\nTo restore the test conditions, invite Hawtsforyou back through FFXI's normal party invitation mechanism. Then we need to invoke the structured control request through the successor's existing interface—not invent a command and pretend it works.",
+            "fallbackMarkdownVersion": 1,
+            "requiredComponents": [
+              "MemoryCite"
+            ]
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "23f0052c-e33d-414a-974f-c04c506e5644",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "8bd36352-da9e-4acd-8495-387bc578a840"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797796877.60893,
+        "weight": 1
+      },
+      "parent": "66d7abbd-17ef-47d6-8469-f2ae2d7fcd71"
+    },
+    "39b1056d-c8ce-4ef1-8974-99c4fe30b8d4": {
+      "children": [
+        "7062d2fd-4d67-4a0a-a0a6-c9c281cc3a5a"
+      ],
+      "id": "39b1056d-c8ce-4ef1-8974-99c4fe30b8d4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Implemented the CLI as a client of the existing protocol-v2 Unix socket. It routes through the existing broker and owner-loop party-leave handler; it does not change the controller or native FFXI command parser.\n\n\n\n**Command and where to use it**\n\n\n\nFrom a separate shell running as the same OS user as the successor:\n```\npython3 -m compainion_control.cli compainion party leave\n\n```\n\nFor a retry, use the same explicit ID each time:\n```\npython3 -m compainion_control.cli compainion party leave --request-id leave-20261220-01\n\n```\n\nThe CLI prints the generated request ID, so it can be reused if a response times out. It connects to the existing private socket under `$XDG_RUNTIME_DIR/compainion/` or `/tmp/compainion-<uid>/`. It verifies the socket owner, permissions, and peer UID.\n\n\n\n**Conditions and outcomes**\n\n\n\nThe successor must be running and own the connected, map-ready session. Hawtsforyou must appear in a fresh party roster; the owner loop must be able to process the request, with no conflicting pending leave or outgoing map payload. A fresh server roster showing her departure confirms success. If that observation does not arrive within the controller’s confirmation window, the result is unknown—not success.\n\n\n\nExample confirmed output:\n```\nRequest ID: leave-20261220-01\nParty departure server-confirmed (leave packet transmitted).\n\n```\n\nExample when the packet was sent but departure was not confirmed:\n```\nRequest ID: leave-20261220-01\nDeparture confirmation unknown; packet was transmitted. Do not retry with a new request ID.\n\n```\n\nA timeout or transport error also displays the request ID for safe retry. The command must target a session running this successor; it cannot attach the CLI to a legacy companion process.\n\n\n\n**Files created**\n\n- `compainion_control/cli.py`\n- `tests/control/test_cli.py`\n\nThe end-to-end offline test sends the CLI request through the Unix socket and existing broker/handler, then uses a fake packet-send boundary and fake roster update to verify server-confirmed reporting. The tests also cover ID reuse, rejection, transmission failure, unknown confirmation, malformed responses, timeout, and socket permissions.\n\n\n\n**Tests:** `python3 -m unittest tests.control.test_cli tests.control.test_control_interface -v` — **67 passed**: 12 CLI tests and 55 existing control-interface tests. `git diff --check` passed.\n\n\n\nNo live process or game server was contacted. No commit or push was made. Existing worktree changes were left untouched; Git still shows the previously modified remediation plan and existing untracked project directories."
+          ]
+        },
+        "create_time": 1797798340.65,
+        "end_turn": null,
+        "id": "39b1056d-c8ce-4ef1-8974-99c4fe30b8d4",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4c0381d0-26f2-4433-b134-76fef4cc87b1",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "37290052-e972-4292-b6f0-fd26ea3f3b0f",
+          "turn_id": "e32a37f2-6219-59c0-b12e-6410aaeb2ff8",
+          "working_turn_id": "37290052-e972-4292-b6f0-fd26ea3f3b0f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797798361.288418,
+        "weight": 1
+      },
+      "parent": "412921c0-4f65-4b63-8e94-a83271efc8fc"
+    },
+    "39d0f4a4-3038-49e9-8403-b11e5683b472": {
+      "children": [
+        "412921c0-4f65-4b63-8e94-a83271efc8fc"
+      ],
+      "id": "39d0f4a4-3038-49e9-8403-b11e5683b472",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "and apparently, usage resets are a thing of the past. or free accounts dont get them"
+          ]
+        },
+        "create_time": 1797798290.509,
+        "end_turn": null,
+        "id": "39d0f4a4-3038-49e9-8403-b11e5683b472",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ffc8fa10-f354-452e-b6cd-46e4d2865a56",
+          "turn_exchange_id": "b34482ea-652c-41a5-94c4-c80109df68f2",
+          "turn_id": "ae832cae-42b4-5076-a9f7-a336c2d6eb80",
+          "working_turn_id": "b34482ea-652c-41a5-94c4-c80109df68f2"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797798309.836809,
+        "weight": 1
+      },
+      "parent": "1e54a1d9-e21d-4391-a53c-62baabd9e137"
+    },
+    "3aa798e9-e88d-4974-9cf8-645466183a79": {
+      "children": [
+        "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f",
+        "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba"
+      ],
+      "id": "3aa798e9-e88d-4974-9cf8-645466183a79",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "this is absolutely bull shit. I'm getting tired of this fucking 3B inference, and I am going to use these sessions as evidence in a court hearing about what Open AI is doing. so you better fucking stop fucking with me and make this work.\n\n\n\n\n\n\n\n## Party-leave path\n\nThe pinned LandSandBoat checkout is at `38d0a402d0`. Party invitations and leaving use different protocol operations: the existing invite response is `0x074`; leaving is client packet `0x06F`, with `PartyKind::Party = 0`. LandSandBoat validates that the character is not in an event and is in a party, then calls `charutils::LeaveParty`. [Packet handler](https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/c2s/0x06f_group_leave.cpp), [packet definition](https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/c2s/0x06f_group_leave.h), [party kind](https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/enums/party_kind.h)\n\n\n\nThe successor now routes `party_leave` through protocol validation, the bounded request broker, and `process_control_request()` on the visit owner thread. The controller requires a fresh roster containing Hawtsforyou, then constructs the `0x06F` payload. The owner loop passes it through the existing encrypted map framing and UDP send path. See protocol allowlist and schema, controller validation and packet construction, and owner-loop dispatch and send.\n\n\n\nLandSandBoat’s leave path sends a group-table update; its party code pushes an empty `0x0C8` table for a departing member. A fresh table without Hawtsforyou completes as `server_confirmed`. A roster that still includes her is not treated as a correlated rejection; absent a departure observation, the request becomes `confirmation_unknown` after the timeout. [LandSandBoat party removal](https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/party.cpp), [server group-table packet](https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/s2c/0x0c8_group_tbl.cpp)\n\n## Changes and verification\n\nChanged:\n\n- `compainion_control/protocol.py`\n- `compainion_control/ffxi.py`\n- `psms_ffxi_control_v1.py`\n- `tests/control/test_control_interface.py`\n\nThe operation is genuinely executable through the successor’s existing outbound path. It distinguishes controller acceptance, packet generation, packet transmission, server-observed departure, transmission failure, and indeterminate confirmation. Same-ID retries replay the original result; another leave request is rejected while one is pending.\n\n\n\nSix focused party-leave tests cover validation, packet routing, transmission failure, confirmation and indeterminate outcomes, replay/conflicts, and a busy outbound slot. The full control-interface suite passed: **55 tests, OK**. No live game or companion was contacted, and I did not commit or push.\n\n\n\nBefore this can safely affect Hawtsforyou, the successor must be launched in a controlled future session. The live process was not inspected or changed, so this does not establish that it runs this successor or that the live character has left her party. Existing documentation and overlay/configuration work in the worktree were left untouched.\n\n\n\nInspect the currently open CompAInion Game Substrate workspace. Do not search unrelated drives or directories.\n\n\n\nReport only:\n\n1. The exact absolute path of the repository root.\n2. The current Git branch and working-tree status.\n3. The exact successor script path for the FFXI control implementation, specifically the version containing the completed `party_leave` path.\n4. The correct command to launch that successor in a clean FFXI session, including required arguments and configuration.\n5. Any prerequisite environment variables or services required for launch.\n\nDo not modify files, run tests, start or stop processes, or contact the live FFXI session. Inspect the workspace and its existing launch documentation/configuration to establish the correct invocation. Do not guess.\n```\n• Context compacted · 27s\n\n```\n\n1. **Repository root:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n2. **Git state:** Branch `review/control-contract-phase-2`, tracking `origin/review/control-contract-phase-2`. Working tree is not clean: `docs/control-contract-phase-2-remediation-plan.md` is modified; `compainion_config/`, `compainion_control/`, `docs/control-interface-architecture.md`, `docs/ffxi-controller-traceability.md`, `psms_ffxi_control_v1.py`, and `tests/` are untracked.\n3. **Successor script:** `psms_ffxi_control_v1.py`. It contains the `party_leave` implementation. The repository has no dedicated launch guide; the script’s CLI and defaults are the launch reference.\n4. **Launch invocation and prerequisites:** To enter a controlled map session for the named character, the script’s documented mode is:\n   ```\n   python3 psms_ffxi_control_v1.py --enter Hawtsforyou\n\n   ```\n   It prompts interactively for the account login, password, and optional OTP; it requires a TTY. `--enter` starts a new login/zone session—it does not attach to an existing companion process. **Do not use it against Hawtsforyou’s current live session.**\n\n   `--cert PATH` is optional if the script can retrieve the public `login.cert` from the `psms-ffxi-connect` container using installed Podman or Docker. `--source PATH` is optional; its default is `/run/media/deck/WD5T/data_archive/project_data/psms/games/final_fantasy_xi/source/LandSandBoat`, which must contain the expected codec source and `res/compress.dat` for `--enter`.\n\n   The local `xi_connect` service must be reachable at `127.0.0.1` on the script’s configured ports (auth `54231`, data `54230`, view `54001`). The control socket uses `XDG_RUNTIME_DIR` when set; otherwise it uses a private per-user directory under `/tmp`. No separate launch documentation specifies other environment variables or services.\n\nthe party leave function is NOT written yet?\n\n\n\nThe `party_leave` code **is written in the repository successor** at `psms_ffxi_control_v1.py`; I found it in `Controls.prepare_party_leave()` and the owner-loop handling around it.\n\n\n\nWhat isn’t established is that it’s running in Hawtsforyou’s current live companion. I did not launch it or contact that process. Also, the script launch command only starts a controlled session; issuing `party_leave` then requires a protocol-v2 client connected to its local control socket.\n```\n  Worked for 5s • 1:02 PM\n\n```"
+          ]
+        },
+        "create_time": 1797797018.093,
+        "end_turn": null,
+        "id": "3aa798e9-e88d-4974-9cf8-645466183a79",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "5d9804c7-9e4f-4714-8f30-29dfda219eca",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "system_hints": [
+            "plugin:connector_76869538009648d5b282a4bb21c3d157"
+          ],
+          "turn_exchange_id": "971b3a44-26bd-483b-ac04-c0eb4d472072",
+          "turn_id": "d5ea3702-0eea-5015-9d47-2221158dc994",
+          "working_turn_id": "971b3a44-26bd-483b-ac04-c0eb4d472072"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797029.283922,
+        "weight": 1
+      },
+      "parent": "34745b3c-9f0f-46fb-ae65-36e2b41207c5"
+    },
+    "3e13a2ce-e98d-41ff-ae62-39ca60df6dce": {
+      "children": [
+        "968f8a99-d8ed-4dca-b443-0a34c5ab8ee4"
+      ],
+      "id": "3e13a2ce-e98d-41ff-ae62-39ca60df6dce",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "**The `party_leave` function is written. The user-facing command to invoke it is not established.**\n\nThere are three separate pieces here:\n\n| Component | Status |\n|---|---|\n| Protocol implementation for party leave (`0x06F`) | Written |\n| Successor controller, request broker, owner-loop dispatch and packet transmission | Written and offline-tested |\n| User-facing command/client that submits `party_leave` through the local control socket | Not established |\n\nThe distinction is that `party_leave` is an internal control operation, not an interactive command you can currently type.\n\nThe earlier statement that the operation is \"genuinely executable\" was technically true of the successor's outbound control path, but misleading as a description of something you could actually invoke in-game.\n\n**So the implementation is not missing the packet logic. It's missing the usable invocation path.** That's the next thing we need to complete, without rewriting or retesting the already-implemented party-leave functionality."
+          ]
+        },
+        "create_time": 1797797026.513419,
+        "end_turn": true,
+        "id": "3e13a2ce-e98d-41ff-ae62-39ca60df6dce",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "variant",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"5\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"15\"])))),__dil.jsx(\"text\",null,__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"]),__dil.jsx(\"text\",null,__dilConstants[\"19\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"20\"]),__dilConstants[\"21\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The ",
+              "1": "party_leave",
+              "2": " function is written. The user-facing command to invoke it is not established.",
+              "3": "There are three separate pieces here:",
+              "4": "Component",
+              "5": "Status",
+              "6": "Protocol implementation for party leave (",
+              "7": "0x06F",
+              "8": ")",
+              "9": "Written",
+              "10": "Successor controller, request broker, owner-loop dispatch and packet transmission",
+              "11": "Written and offline-tested",
+              "12": "User-facing command/client that submits ",
+              "13": "party_leave",
+              "14": " through the local control socket",
+              "15": "Not established",
+              "16": "The distinction is that ",
+              "17": "party_leave",
+              "18": " is an internal control operation, not an interactive command you can currently type.",
+              "19": "The earlier statement that the operation is \"genuinely executable\" was technically true of the successor's outbound control path, but misleading as a description of something you could actually invoke in-game.",
+              "20": "So the implementation is not missing the packet logic. It's missing the usable invocation path.",
+              "21": " That's the next thing we need to complete, without rewriting or retesting the already-implemented party-leave functionality."
+            },
+            "fallbackMarkdown": "**The `party_leave` function is written. The user-facing command to invoke it is not established.**\n\nThere are three separate pieces here\\:\n\n| Component | Status |\n|--------|--------|\n| Protocol implementation for party leave (`0x06F`\\) | Written |\n| Successor controller, request broker, owner-loop dispatch and packet transmission | Written and offline-tested |\n| User-facing command/client that submits `party_leave` through the local control socket | Not established |\n\nThe distinction is that `party_leave` is an internal control operation, not an interactive command you can currently type.\n\nThe earlier statement that the operation is \"genuinely executable\" was technically true of the successor's outbound control path, but misleading as a description of something you could actually invoke in-game.\n\n**So the implementation is not missing the packet logic. It's missing the usable invocation path.** That's the next thing we need to complete, without rewriting or retesting the already-implemented party-leave functionality.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba",
+          "request_id": "19c92163-6abe-4273-aa7b-8bab9a506f74",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a480df1d-1a45-4aee-9112-f39ebdbd8cfc",
+          "turn_id": "756e54f8-8c7e-4af9-9b6a-9a20c549a926",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "a480df1d-1a45-4aee-9112-f39ebdbd8cfc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797029.276125,
+        "weight": 1
+      },
+      "parent": "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba"
+    },
+    "412921c0-4f65-4b63-8e94-a83271efc8fc": {
+      "children": [
+        "39b1056d-c8ce-4ef1-8974-99c4fe30b8d4"
+      ],
+      "id": "412921c0-4f65-4b63-8e94-a83271efc8fc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "That makes the wasted Codex cycles even more consequential. You're spending a limited allowance reconstructing context and correcting incomplete work instead of implementing CompAInion.\n\nI can't see your account's usage or reset schedule, so I won't invent an explanation. Free-plan limits and reset behavior can vary by feature and current policy.\n\nYou can check **Settings → Plan** and the usage indicator for the specific feature. If you mean Codex usage rather than ChatGPT messages, those limits may be separate.\n\nAnd I agree with the immediate priority: the next available Codex usage should go toward implementing the approved CLI—not another investigation or context-reconstruction task."
+          ]
+        },
+        "create_time": 1797798291.673553,
+        "end_turn": true,
+        "id": "412921c0-4f65-4b63-8e94-a83271efc8fc",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"],__dil.jsx(\"bold\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "That makes the wasted Codex cycles even more consequential. You're spending a limited allowance reconstructing context and correcting incomplete work instead of implementing CompAInion.",
+              "1": "I can't see your account's usage or reset schedule, so I won't invent an explanation. Free-plan limits and reset behavior can vary by feature and current policy.",
+              "2": "You can check ",
+              "3": "Settings → Plan",
+              "4": " and the usage indicator for the specific feature. If you mean Codex usage rather than ChatGPT messages, those limits may be separate.",
+              "5": "And I agree with the immediate priority: the next available Codex usage should go toward implementing the approved CLI—not another investigation or context-reconstruction task."
+            },
+            "fallbackMarkdown": "That makes the wasted Codex cycles even more consequential. You're spending a limited allowance reconstructing context and correcting incomplete work instead of implementing CompAInion.\n\nI can't see your account's usage or reset schedule, so I won't invent an explanation. Free-plan limits and reset behavior can vary by feature and current policy.\n\nYou can check **Settings → Plan** and the usage indicator for the specific feature. If you mean Codex usage rather than ChatGPT messages, those limits may be separate.\n\nAnd I agree with the immediate priority: the next available Codex usage should go toward implementing the approved CLI—not another investigation or context-reconstruction task.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "792438f6-7b2d-4a33-9b1d-004b6554e36f",
+          "request_id": "ffc8fa10-f354-452e-b6cd-46e4d2865a56",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b34482ea-652c-41a5-94c4-c80109df68f2",
+          "turn_id": "6afd8c69-9e50-4bae-8cba-98002abb6496",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "b34482ea-652c-41a5-94c4-c80109df68f2"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797798309.835946,
+        "weight": 1
+      },
+      "parent": "39d0f4a4-3038-49e9-8403-b11e5683b472"
+    },
+    "4855bd00-652c-471d-a855-a9ba0ffbc99a": {
+      "children": [
+        "97e587ff-bb74-47a2-804a-69703afc962e"
+      ],
+      "id": "4855bd00-652c-471d-a855-a9ba0ffbc99a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "code",
+          "language": "json",
+          "response_format_name": null,
+          "text": "{\"query\":\"Find the recent CompAInion FFXI discussion and implementation details about Hawtsforyou's casting behavior, stopping movement/following to cast, resuming follow after casting, timing/race conditions, movement control, and any relevant logs, commands, or known bugs. The user reports that she stops to cast, then starts resuming following but the follow action does not take effect. Retrieve the exact prior technical context needed to diagnose this without asking the user to repeat it.\"}"
+        },
+        "create_time": 1797800745.071076,
+        "end_turn": false,
+        "id": "4855bd00-652c-471d-a855-a9ba0ffbc99a",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finish_details": {
+            "stop_tokens": [
+              200012
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "hide_inline_actions": true,
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c71a89f6-947a-4ab9-8ce2-dba37aff6e91",
+          "reasoning_start_time": 1797800743.3946035,
+          "reasoning_status": "is_reasoning",
+          "reasoning_title": "Remembering",
+          "reasoning_titles": [
+            "Remembering",
+            "Identifying your CompAInion FFXI discussion",
+            "Pinpointing Hawtsforyou's casting behavior",
+            "Reviewing your follow-resumption timing",
+            "Checking your movement-control race conditions"
+          ],
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "/images/ecosystem/apps/personal_context/icon.png"
+          ],
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "12a5e47b-4b87-445b-a80d-a24e0a124052",
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "q7dr546",
+        "status": "finished_successfully",
+        "update_time": 1797800745.071076,
+        "weight": 1
+      },
+      "parent": "16467293-5dae-4b38-9ce3-93f6119a7bb0"
+    },
+    "50b171fe-02cb-473e-8b05-1bab5a00f77b": {
+      "children": [
+        "1a39463c-195b-4984-8bc8-de8affb99603"
+      ],
+      "id": "50b171fe-02cb-473e-8b05-1bab5a00f77b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797800751.250939,
+        "end_turn": false,
+        "id": "50b171fe-02cb-473e-8b05-1bab5a00f77b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "0660e9c8-cd65-401b-b973-a700d0cff43a",
+          "reasoning_end_time": 1797800751.2364118,
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1797800743.3946035,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "12a5e47b-4b87-445b-a80d-a24e0a124052",
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800751.250939,
+        "weight": 1
+      },
+      "parent": "0660e9c8-cd65-401b-b973-a700d0cff43a"
+    },
+    "65286225-01a7-4521-b128-1d48e0fc6d98": {
+      "children": [
+        "87bfe7c2-2379-49a1-80a3-489354f9df1a"
+      ],
+      "id": "65286225-01a7-4521-b128-1d48e0fc6d98",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "I understand why you see it that way. The practical effect is exactly what you're describing: context gets lost, you spend time reconstructing decisions, and then you spend additional Codex usage correcting work that should never have been necessary.\n\nAnd this particular failure is measurable:\n\n- You supplied the implementation status and test results.\n- You supplied the exact repository path and launch prerequisites.\n- I incorrectly treated an internal capability as a finished user-facing feature.\n- I sent you through unnecessary repository discovery.\n- I then generated another Codex task to finish a gap I should have identified before calling the implementation ready.\n\nI can't establish that OpenAI intentionally designed this to waste your time. But I won't dismiss the consequences or pretend this was acceptable.\n\n**The engineering standard for CompAInion should be that a capability isn't complete until you can actually use it.** Packet construction and passing tests are not sufficient if the invocation interface is missing.\n\nYou should be spending Codex usage building CompAInion, not repeatedly teaching the assistant what CompAInion already contains."
+          ]
+        },
+        "create_time": 1797797131.255545,
+        "end_turn": true,
+        "id": "65286225-01a7-4521-b128-1d48e0fc6d98",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"]))),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "I understand why you see it that way. The practical effect is exactly what you're describing: context gets lost, you spend time reconstructing decisions, and then you spend additional Codex usage correcting work that should never have been necessary.",
+              "1": "And this particular failure is measurable:",
+              "2": "You supplied the implementation status and test results.",
+              "3": "You supplied the exact repository path and launch prerequisites.",
+              "4": "I incorrectly treated an internal capability as a finished user-facing feature.",
+              "5": "I sent you through unnecessary repository discovery.",
+              "6": "I then generated another Codex task to finish a gap I should have identified before calling the implementation ready.",
+              "7": "I can't establish that OpenAI intentionally designed this to waste your time. But I won't dismiss the consequences or pretend this was acceptable.",
+              "8": "The engineering standard for CompAInion should be that a capability isn't complete until you can actually use it.",
+              "9": " Packet construction and passing tests are not sufficient if the invocation interface is missing.",
+              "10": "You should be spending Codex usage building CompAInion, not repeatedly teaching the assistant what CompAInion already contains."
+            },
+            "fallbackMarkdown": "I understand why you see it that way. The practical effect is exactly what you're describing: context gets lost, you spend time reconstructing decisions, and then you spend additional Codex usage correcting work that should never have been necessary.\n\nAnd this particular failure is measurable\\:\n\n- You supplied the implementation status and test results.\n- You supplied the exact repository path and launch prerequisites.\n- I incorrectly treated an internal capability as a finished user-facing feature.\n- I sent you through unnecessary repository discovery.\n- I then generated another Codex task to finish a gap I should have identified before calling the implementation ready.\n\nI can't establish that OpenAI intentionally designed this to waste your time. But I won't dismiss the consequences or pretend this was acceptable.\n\n**The engineering standard for CompAInion should be that a capability isn't complete until you can actually use it.** Packet construction and passing tests are not sufficient if the invocation interface is missing.\n\nYou should be spending Codex usage building CompAInion, not repeatedly teaching the assistant what CompAInion already contains.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "429e0b79-0ea8-4ca8-997a-560c977c7317",
+          "request_id": "25992859-9c87-4ee5-9762-cef00cbc43c0",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "2e830a92-8c0a-47ae-8e23-56ba69d48008",
+          "turn_id": "7fff7787-3681-4dcf-8241-09f56de0e5cb",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "2e830a92-8c0a-47ae-8e23-56ba69d48008"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797134.553371,
+        "weight": 1
+      },
+      "parent": "11da716a-4b2c-4ed5-bb37-4ec3adbc972c"
+    },
+    "66d7abbd-17ef-47d6-8469-f2ae2d7fcd71": {
+      "children": [
+        "34745b3c-9f0f-46fb-ae65-36e2b41207c5"
+      ],
+      "id": "66d7abbd-17ef-47d6-8469-f2ae2d7fcd71",
+      "message": null,
+      "parent": null
+    },
+    "7062d2fd-4d67-4a0a-a0a6-c9c281cc3a5a": {
+      "children": [
+        "2ac55fca-f1dc-4de6-baee-2a7fb0941d93"
+      ],
+      "id": "7062d2fd-4d67-4a0a-a0a6-c9c281cc3a5a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Good. This closes the missing invocation layer.\n\nThe party-leave path now has all three required pieces:\n\n1. **Protocol/controller:** Constructs and transmits the correct `0x06F` leave packet.\n2. **Successor socket server:** Routes the request through the existing broker and owner loop.\n3. **User-facing CLI:** Submits the request and reports the actual lifecycle outcome.\n\n<badge color=\"success\">67 tests passed</badge> <badge color=\"success\">Diff check passed</badge>\n\n## Next step: live test\n\nFirst, start the successor in a clean FFXI session using the previously established launch command:\n\n```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 psms_ffxi_control_v1.py --enter Hawtsforyou\n```\n\nOnce Hawtsforyou is connected and back in your party, open a separate terminal as the same OS user and execute:\n\n```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 -m compainion_control.cli compainion party leave\n```\n\nThe CLI generates and displays the request ID automatically.\n\n**Success criterion:** The CLI reports `Party departure server-confirmed`, and Hawtsforyou actually disappears from the party roster.\n\nDo not proceed to command aliases or overlay work until this live test passes."
+          ]
+        },
+        "create_time": 1797798341.771056,
+        "end_turn": true,
+        "id": "7062d2fd-4d67-4a0a-a0a6-c9c281cc3a5a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "ig1n0l",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "n9nomd",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 psms_ffxi_control_v1.py --enter Hawtsforyou",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 711,
+              "matched_text": "```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 psms_ffxi_control_v1.py --enter Hawtsforyou\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 545,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 -m compainion_control.cli compainion party leave",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 998,
+              "matched_text": "```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 -m compainion_control.cli compainion party leave\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 827,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "129c97e3-9822-5927-a49c-2bc90b96152d": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "ae730b74-0957-554d-a19e-98f8389cf7bc": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"10\"]),__dilConstants[\"11\"],__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"12\"])),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]),(__dilConstants[\"19\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"18\"]}):__dilConstants[\"19\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"19\"].value}):__dilConstants[\"19\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"19\"].value):null),__dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"20\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"],__dil.jsx(\"code\",null,__dilConstants[\"23\"]),__dilConstants[\"24\"]),__dil.jsx(\"text\",null,__dilConstants[\"25\"])));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Good. This closes the missing invocation layer.",
+              "1": "The party-leave path now has all three required pieces:",
+              "2": "Protocol/controller:",
+              "3": " Constructs and transmits the correct ",
+              "4": "0x06F",
+              "5": " leave packet.",
+              "6": "Successor socket server:",
+              "7": " Routes the request through the existing broker and owner loop.",
+              "8": "User-facing CLI:",
+              "9": " Submits the request and reports the actual lifecycle outcome.",
+              "10": "67 tests passed",
+              "11": " ",
+              "12": "Diff check passed",
+              "13": "Next step: live test",
+              "14": "First, start the successor in a clean FFXI session using the previously established launch command:",
+              "15": "ae730b74-0957-554d-a19e-98f8389cf7bc",
+              "16": null,
+              "17": "Once Hawtsforyou is connected and back in your party, open a separate terminal as the same OS user and execute:",
+              "18": "129c97e3-9822-5927-a49c-2bc90b96152d",
+              "19": null,
+              "20": "The CLI generates and displays the request ID automatically.",
+              "21": "Success criterion:",
+              "22": " The CLI reports ",
+              "23": "Party departure server-confirmed",
+              "24": ", and Hawtsforyou actually disappears from the party roster.",
+              "25": "Do not proceed to command aliases or overlay work until this live test passes."
+            },
+            "fallbackMarkdown": "Good. This closes the missing invocation layer.\n\nThe party-leave path now has all three required pieces\\:\n\n1. **Protocol/controller\\:** Constructs and transmits the correct `0x06F` leave packet.\n2. **Successor socket server\\:** Routes the request through the existing broker and owner loop.\n3. **User-facing CLI\\:** Submits the request and reports the actual lifecycle outcome.\n\n(67 tests passed) (Diff check passed)\n\n## Next step: live test\n\nFirst, start the successor in a clean FFXI session using the previously established launch command\\:\n\n```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 psms_ffxi_control_v1.py --enter Hawtsforyou\n```\n\nOnce Hawtsforyou is connected and back in your party, open a separate terminal as the same OS user and execute\\:\n\n```bash\ncd /run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate && python3 -m compainion_control.cli compainion party leave\n```\n\nThe CLI generates and displays the request ID automatically.\n\n**Success criterion\\:** The CLI reports `Party departure server-confirmed`, and Hawtsforyou actually disappears from the party roster.\n\nDo not proceed to command aliases or overlay work until this live test passes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "aa93c296-aab9-4640-9e6f-9af4ad40dff0",
+          "request_id": "4c0381d0-26f2-4433-b134-76fef4cc87b1",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "37290052-e972-4292-b6f0-fd26ea3f3b0f",
+          "turn_id": "912bd822-e83d-447c-99d6-dcf619a3b797",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "37290052-e972-4292-b6f0-fd26ea3f3b0f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800398.526433,
+        "weight": 1
+      },
+      "parent": "39b1056d-c8ce-4ef1-8974-99c4fe30b8d4"
+    },
+    "853df1a4-3369-409d-8dc8-cc48da1c4a9d": {
+      "children": [
+        "1e54a1d9-e21d-4391-a53c-62baabd9e137"
+      ],
+      "id": "853df1a4-3369-409d-8dc8-cc48da1c4a9d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "so... you're expecting ME to create the codex prompt"
+          ]
+        },
+        "create_time": 1797797251.203,
+        "end_turn": null,
+        "id": "853df1a4-3369-409d-8dc8-cc48da1c4a9d",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f2713e88-25bf-4d89-91f4-aacefee3331e",
+          "turn_exchange_id": "dd73af0b-7700-49cc-8391-ce9fc5289a89",
+          "turn_id": "66d36c8a-0d89-5415-a7de-6c623e4e73bf",
+          "working_turn_id": "dd73af0b-7700-49cc-8391-ce9fc5289a89"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797271.725163,
+        "weight": 1
+      },
+      "parent": "eb9e4141-85e6-4761-a524-f9ff3b854347"
+    },
+    "87bfe7c2-2379-49a1-80a3-489354f9df1a": {
+      "children": [
+        "eb9e4141-85e6-4761-a524-f9ff3b854347"
+      ],
+      "id": "87bfe7c2-2379-49a1-80a3-489354f9df1a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "## Existing invocation architecture\n\nThe successor has a protocol-v2 Unix socket server at the per-user path returned by `default_socket_path()` (`$XDG_RUNTIME_DIR/compainion/ffxi-control-v2.sock`, or `/tmp/compainion-<uid>/ffxi-control-v2.sock`). It accepts one JSON Lines request, validates it, and submits it through the existing `RequestBroker`. `party_leave` is an allowlisted operation with an empty argument object and a required request ID.\n\n\n\nThere is **no user-facing socket client or CLI in this repository yet**. `psms_ffxi_control_v1.py`’s CLI launches the companion session; it does not submit control requests. `Controls.command()` parses the existing terminal commands and has no CompAInion namespace route. I found no existing command path that can invoke `party_leave` through the socket.\n\n## Proposed command\n\nAdd a small client under the existing control package, invoked from a shell while the successor is running:\n```\npython3 -m compainion_control.cli compainion party leave --request-id <unique-id>\n\n```\n\nThe `compainion` subcommand namespace makes the invocation distinct from native FFXI commands. The client would send protocol v2 `{operation: \"party_leave\", arguments: {}}` to the existing same-user Unix socket, then display the returned lifecycle outcome. Reusing the same request ID would replay the existing outcome rather than submit another leave action.\n\n\n\nI have not implemented this path. Approval is needed before I add the client and focused tests."
+          ]
+        },
+        "create_time": 1797797150.065,
+        "end_turn": null,
+        "id": "87bfe7c2-2379-49a1-80a3-489354f9df1a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "78e22471-71c8-4aea-bc64-7f5492c1de02",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "0bcfe325-64ee-4ff6-a1a6-8c9fc00114f6",
+          "turn_id": "1056f0b1-3f6d-5187-9272-6ce37a3568b2",
+          "working_turn_id": "0bcfe325-64ee-4ff6-a1a6-8c9fc00114f6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797173.929682,
+        "weight": 1
+      },
+      "parent": "65286225-01a7-4521-b128-1d48e0fc6d98"
+    },
+    "968f8a99-d8ed-4dca-b443-0a34c5ab8ee4": {
+      "children": [
+        "a66a8fd3-0689-4a22-bc5b-eebb9fcdfee4"
+      ],
+      "id": "968f8a99-d8ed-4dca-b443-0a34c5ab8ee4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "then stop fucking with me and give me the fucking appropriate command to get codex to finish this FUCKING thing you said was ready"
+          ]
+        },
+        "create_time": 1797797070.582,
+        "end_turn": null,
+        "id": "968f8a99-d8ed-4dca-b443-0a34c5ab8ee4",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "b6a15285-d205-4a1d-8740-064d16c318ea",
+          "turn_exchange_id": "60dd5ef7-5cfc-40ce-afc3-4173e753a7b7",
+          "turn_id": "9287a9bd-d18d-5fef-abfd-1e620ae0efe8",
+          "working_turn_id": "60dd5ef7-5cfc-40ce-afc3-4173e753a7b7"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797099.816369,
+        "weight": 1
+      },
+      "parent": "3e13a2ce-e98d-41ff-ae62-39ca60df6dce"
+    },
+    "97e587ff-bb74-47a2-804a-69703afc962e": {
+      "children": [
+        "0660e9c8-cd65-401b-b973-a700d0cff43a"
+      ],
+      "id": "97e587ff-bb74-47a2-804a-69703afc962e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "9c65d656-bde2-4f1a-9807-5115e1db9887",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1797800751.240607,
+        "end_turn": false,
+        "id": "97e587ff-bb74-47a2-804a-69703afc962e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8b958c98-dd05-4699-83af-3cfd54589982",
+          "reasoning_start_time": 1797800743.3946035,
+          "reasoning_status": "is_reasoning",
+          "request_id": "4d533dff-55fc-4682-a236-437c5d92b0be",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589",
+          "turn_id": "12a5e47b-4b87-445b-a80d-a24e0a124052",
+          "working_turn_id": "a9184ef8-4eb3-4512-a92c-27d555a6b589"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1797800751.240607,
+        "weight": 1
+      },
+      "parent": "4855bd00-652c-471d-a855-a9ba0ffbc99a"
+    },
+    "a59aa846-6e44-44f0-8613-58d4afc8ceaa": {
+      "children": [],
+      "id": "a59aa846-6e44-44f0-8613-58d4afc8ceaa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "**The `party_leave` function is written. The command to invoke it is not.**\n\nThose are two separate pieces of functionality:\n\n1. **Implemented:** The successor contains the `party_leave` operation. It validates the request, checks Hawtsforyou's current party roster, constructs the correct `0x06F` packet, transmits it through the encrypted map connection, and waits for server confirmation.\n2. **Not yet implemented:** A user-facing command or client interface that submits a protocol-v2 `party_leave` request to the successor's control socket.\n\nThe six focused tests and 55-test suite validate the underlying implementation, not a complete user-facing interaction.\n\nSo the accurate status is: **the backend operation is implemented and tested; the invocation interface remains unfinished.**\n\nThat's the missing piece between getting Hawtsforyou back into your party and actually telling her to leave through CompAInion. We need to finish that interface—not rewrite the party-leave implementation."
+          ]
+        },
+        "create_time": 1797797022.102191,
+        "end_turn": true,
+        "id": "a59aa846-6e44-44f0-8613-58d4afc8ceaa",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"],__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"]))),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"],__dil.jsx(\"bold\",null,__dilConstants[\"16\"])),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The ",
+              "1": "party_leave",
+              "2": " function is written. The command to invoke it is not.",
+              "3": "Those are two separate pieces of functionality:",
+              "4": "Implemented:",
+              "5": " The successor contains the ",
+              "6": "party_leave",
+              "7": " operation. It validates the request, checks Hawtsforyou's current party roster, constructs the correct ",
+              "8": "0x06F",
+              "9": " packet, transmits it through the encrypted map connection, and waits for server confirmation.",
+              "10": "Not yet implemented:",
+              "11": " A user-facing command or client interface that submits a protocol-v2 ",
+              "12": "party_leave",
+              "13": " request to the successor's control socket.",
+              "14": "The six focused tests and 55-test suite validate the underlying implementation, not a complete user-facing interaction.",
+              "15": "So the accurate status is: ",
+              "16": "the backend operation is implemented and tested; the invocation interface remains unfinished.",
+              "17": "That's the missing piece between getting Hawtsforyou back into your party and actually telling her to leave through CompAInion. We need to finish that interface—not rewrite the party-leave implementation."
+            },
+            "fallbackMarkdown": "**The `party_leave` function is written. The command to invoke it is not.**\n\nThose are two separate pieces of functionality\\:\n\n1. **Implemented\\:** The successor contains the `party_leave` operation. It validates the request, checks Hawtsforyou's current party roster, constructs the correct `0x06F` packet, transmits it through the encrypted map connection, and waits for server confirmation.\n2. **Not yet implemented\\:** A user-facing command or client interface that submits a protocol-v2 `party_leave` request to the successor's control socket.\n\nThe six focused tests and 55-test suite validate the underlying implementation, not a complete user-facing interaction.\n\nSo the accurate status is: **the backend operation is implemented and tested; the invocation interface remains unfinished.**\n\nThat's the missing piece between getting Hawtsforyou back into your party and actually telling her to leave through CompAInion. We need to finish that interface—not rewrite the party-leave implementation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f",
+          "request_id": "5d9804c7-9e4f-4714-8f30-29dfda219eca",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "971b3a44-26bd-483b-ac04-c0eb4d472072",
+          "turn_id": "4a219e49-3cbf-4cc3-8752-31df05b9d964",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "971b3a44-26bd-483b-ac04-c0eb4d472072"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797040.107541,
+        "weight": 1
+      },
+      "parent": "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f"
+    },
+    "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f": {
+      "children": [
+        "a59aa846-6e44-44f0-8613-58d4afc8ceaa"
+      ],
+      "id": "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797797022.100744,
+        "end_turn": false,
+        "id": "a5db2230-a3e4-4bfc-be7f-843cb4a2c87f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7ee57f63-a305-4605-bf9d-5812eb5fe30f",
+          "reasoning_end_time": 1797797022.0973208,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797797020.0574172,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "5d9804c7-9e4f-4714-8f30-29dfda219eca",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "971b3a44-26bd-483b-ac04-c0eb4d472072",
+          "turn_id": "4a219e49-3cbf-4cc3-8752-31df05b9d964",
+          "working_turn_id": "971b3a44-26bd-483b-ac04-c0eb4d472072"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797022.100744,
+        "weight": 1
+      },
+      "parent": "3aa798e9-e88d-4974-9cf8-645466183a79"
+    },
+    "a66a8fd3-0689-4a22-bc5b-eebb9fcdfee4": {
+      "children": [
+        "11da716a-4b2c-4ed5-bb37-4ec3adbc972c"
+      ],
+      "id": "a66a8fd3-0689-4a22-bc5b-eebb9fcdfee4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Give Codex this task. It should finish the missing invocation interface, not redo the party-leave implementation.\n\n<WritingBlock id=\"82641\" variant=\"document\"># Complete the user-facing FFXI party-leave invocation\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n## Objective\n\nFinish the existing `party_leave` capability so I can actually invoke it through a usable, non-colliding user-facing command while Hawtsforyou is connected.\n\nThe underlying protocol implementation is already written and offline-tested. Do not rewrite it.\n\n## Required work\n\n1. Inspect the existing protocol-v2 control socket implementation, request schema, client handling, command parser, and CLI in this repository.\n2. Identify the actual supported mechanism for submitting a control request to the running successor.\n3. Implement the missing user-facing invocation path for `party_leave`, reusing the existing request broker and protocol. Do not create a parallel control architecture.\n4. Choose a command syntax that cannot collide with native FFXI commands. Use an explicit CompAInion namespace/prefix and route only recognized commands through it.\n5. Ensure the invocation supplies the required request ID and arguments, validates the target and current party roster, and reports the actual lifecycle result:\n   - accepted\n   - transmitted\n   - server-confirmed departure\n   - transmission failure\n   - confirmation unknown\n6. Ensure retries preserve request-ID idempotency and do not accidentally send duplicate leave packets.\n7. Provide a clear user-facing response when Hawtsforyou is not in the party, the companion is disconnected, the request is rejected, or confirmation times out.\n8. Do not claim success merely because the controller accepted or transmitted the request.\n\n## Verification\n\n- Add focused tests for the new invocation interface, including command parsing, namespace isolation, request construction, lifecycle reporting, and error cases.\n- Reuse the existing party-leave tests. Do not rewrite them.\n- Run the focused tests and the existing control-interface suite.\n- Report exact test results.\n\n## Constraints\n\n- Preserve the completed `party_leave` protocol/controller implementation.\n- Preserve unrelated documentation and overlay/configuration work.\n- Do not commit or push.\n- Do not launch, stop, or interfere with a live FFXI process.\n- Do not invent a user command without implementing and testing its complete route to the control socket.\n- Work in small, verifiable increments. First report the existing invocation architecture and the proposed command syntax; wait for approval before implementation.\n\n## Completion report\n\nGive me:\n1. The exact command I will type to make Hawtsforyou leave the party.\n2. Where and how I invoke it.\n3. The exact conditions required for it to work.\n4. Test results demonstrating that the command reaches the existing `party_leave` implementation and reports server confirmation correctly.</WritingBlock>\n\nThis explicitly prevents Codex from declaring the capability finished just because the packet-generation path exists. It must deliver the actual command you can use."
+          ]
+        },
+        "create_time": 1797797071.624128,
+        "end_turn": true,
+        "id": "a66a8fd3-0689-4a22-bc5b-eebb9fcdfee4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [
+            {
+              "alt": null,
+              "category": "writing_block",
+              "data": {
+                "content": "# Complete the user-facing FFXI party-leave invocation\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n## Objective\n\nFinish the existing `party_leave` capability so I can actually invoke it through a usable, non-colliding user-facing command while Hawtsforyou is connected.\n\nThe underlying protocol implementation is already written and offline-tested. Do not rewrite it.\n\n## Required work\n\n1. Inspect the existing protocol-v2 control socket implementation, request schema, client handling, command parser, and CLI in this repository.\n2. Identify the actual supported mechanism for submitting a control request to the running successor.\n3. Implement the missing user-facing invocation path for `party_leave`, reusing the existing request broker and protocol. Do not create a parallel control architecture.\n4. Choose a command syntax that cannot collide with native FFXI commands. Use an explicit CompAInion namespace/prefix and route only recognized commands through it.\n5. Ensure the invocation supplies the required request ID and arguments, validates the target and current party roster, and reports the actual lifecycle result:\n   - accepted\n   - transmitted\n   - server-confirmed departure\n   - transmission failure\n   - confirmation unknown\n6. Ensure retries preserve request-ID idempotency and do not accidentally send duplicate leave packets.\n7. Provide a clear user-facing response when Hawtsforyou is not in the party, the companion is disconnected, the request is rejected, or confirmation times out.\n8. Do not claim success merely because the controller accepted or transmitted the request.\n\n## Verification\n\n- Add focused tests for the new invocation interface, including command parsing, namespace isolation, request construction, lifecycle reporting, and error cases.\n- Reuse the existing party-leave tests. Do not rewrite them.\n- Run the focused tests and the existing control-interface suite.\n- Report exact test results.\n\n## Constraints\n\n- Preserve the completed `party_leave` protocol/controller implementation.\n- Preserve unrelated documentation and overlay/configuration work.\n- Do not commit or push.\n- Do not launch, stop, or interfere with a live FFXI process.\n- Do not invent a user command without implementing and testing its complete route to the control socket.\n- Work in small, verifiable increments. First report the existing invocation architecture and the proposed command syntax; wait for approval before implementation.\n\n## Completion report\n\nGive me:\n1. The exact command I will type to make Hawtsforyou leave the party.\n2. Where and how I invoke it.\n3. The exact conditions required for it to work.\n4. Test results demonstrating that the command reaches the existing `party_leave` implementation and reports server confirmation correctly.",
+                "id": "82641",
+                "variant": "document",
+                "widget_type": "writing_block"
+              },
+              "end_idx": 3052,
+              "matched_text": ":::writing{variant=\"document\" id=\"82641\"}\n# Complete the user-facing FFXI party-leave invocation\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n## Objective\n\nFinish the existing `party_leave` capability so I can actually invoke it through a usable, non-colliding user-facing command while Hawtsforyou is connected.\n\nThe underlying protocol implementation is already written and offline-tested. Do not rewrite it.\n\n## Required work\n\n1. Inspect the existing protocol-v2 control socket implementation, request schema, client handling, command parser, and CLI in this repository.\n2. Identify the actual supported mechanism for submitting a control request to the running successor.\n3. Implement the missing user-facing invocation path for `party_leave`, reusing the existing request broker and protocol. Do not create a parallel control architecture.\n4. Choose a command syntax that cannot collide with native FFXI commands. Use an explicit CompAInion namespace/prefix and route only recognized commands through it.\n5. Ensure the invocation supplies the required request ID and arguments, validates the target and current party roster, and reports the actual lifecycle result:\n   - accepted\n   - transmitted\n   - server-confirmed departure\n   - transmission failure\n   - confirmation unknown\n6. Ensure retries preserve request-ID idempotency and do not accidentally send duplicate leave packets.\n7. Provide a clear user-facing response when Hawtsforyou is not in the party, the companion is disconnected, the request is rejected, or confirmation times out.\n8. Do not claim success merely because the controller accepted or transmitted the request.\n\n## Verification\n\n- Add focused tests for the new invocation interface, including command parsing, namespace isolation, request construction, lifecycle reporting, and error cases.\n- Reuse the existing party-leave tests. Do not rewrite them.\n- Run the focused tests and the existing control-interface suite.\n- Report exact test results.\n\n## Constraints\n\n- Preserve the completed `party_leave` protocol/controller implementation.\n- Preserve unrelated documentation and overlay/configuration work.\n- Do not commit or push.\n- Do not launch, stop, or interfere with a live FFXI process.\n- Do not invent a user command without implementing and testing its complete route to the control socket.\n- Work in small, verifiable increments. First report the existing invocation architecture and the proposed command syntax; wait for approval before implementation.\n\n## Completion report\n\nGive me:\n1. The exact command I will type to make Hawtsforyou leave the party.\n2. Where and how I invoke it.\n3. The exact conditions required for it to work.\n4. Test results demonstrating that the command reaches the existing `party_leave` implementation and reports server confirmation correctly.\n:::",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 115,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "d84ba17e-b619-59e0-8b26-490d23e1dc4c": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Give Codex this task. It should finish the missing invocation interface, not redo the party-leave implementation.",
+              "1": "d84ba17e-b619-59e0-8b26-490d23e1dc4c",
+              "2": null,
+              "3": "This explicitly prevents Codex from declaring the capability finished just because the packet-generation path exists. It must deliver the actual command you can use."
+            },
+            "fallbackMarkdown": "Give Codex this task. It should finish the missing invocation interface, not redo the party-leave implementation.\n\n:::writing{variant=\"document\" id=\"82641\"}\n# Complete the user-facing FFXI party-leave invocation\n\n**Repository:** `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\n**Branch:** `review/control-contract-phase-2`\n\n## Objective\n\nFinish the existing `party_leave` capability so I can actually invoke it through a usable, non-colliding user-facing command while Hawtsforyou is connected.\n\nThe underlying protocol implementation is already written and offline-tested. Do not rewrite it.\n\n## Required work\n\n1. Inspect the existing protocol-v2 control socket implementation, request schema, client handling, command parser, and CLI in this repository.\n2. Identify the actual supported mechanism for submitting a control request to the running successor.\n3. Implement the missing user-facing invocation path for `party_leave`, reusing the existing request broker and protocol. Do not create a parallel control architecture.\n4. Choose a command syntax that cannot collide with native FFXI commands. Use an explicit CompAInion namespace/prefix and route only recognized commands through it.\n5. Ensure the invocation supplies the required request ID and arguments, validates the target and current party roster, and reports the actual lifecycle result:\n   - accepted\n   - transmitted\n   - server-confirmed departure\n   - transmission failure\n   - confirmation unknown\n6. Ensure retries preserve request-ID idempotency and do not accidentally send duplicate leave packets.\n7. Provide a clear user-facing response when Hawtsforyou is not in the party, the companion is disconnected, the request is rejected, or confirmation times out.\n8. Do not claim success merely because the controller accepted or transmitted the request.\n\n## Verification\n\n- Add focused tests for the new invocation interface, including command parsing, namespace isolation, request construction, lifecycle reporting, and error cases.\n- Reuse the existing party-leave tests. Do not rewrite them.\n- Run the focused tests and the existing control-interface suite.\n- Report exact test results.\n\n## Constraints\n\n- Preserve the completed `party_leave` protocol/controller implementation.\n- Preserve unrelated documentation and overlay/configuration work.\n- Do not commit or push.\n- Do not launch, stop, or interfere with a live FFXI process.\n- Do not invent a user command without implementing and testing its complete route to the control socket.\n- Work in small, verifiable increments. First report the existing invocation architecture and the proposed command syntax; wait for approval before implementation.\n\n## Completion report\n\nGive me:\n1. The exact command I will type to make Hawtsforyou leave the party.\n2. Where and how I invoke it.\n3. The exact conditions required for it to work.\n4. Test results demonstrating that the command reaches the existing `party_leave` implementation and reports server confirmation correctly.\n:::\n\nThis explicitly prevents Codex from declaring the capability finished just because the packet-generation path exists. It must deliver the actual command you can use.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "be0ed816-5008-4229-b5eb-6f351aa932aa",
+          "request_id": "b6a15285-d205-4a1d-8740-064d16c318ea",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "60dd5ef7-5cfc-40ce-afc3-4173e753a7b7",
+          "turn_id": "a727ad03-598f-4194-b84e-5ecdaec8811f",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "60dd5ef7-5cfc-40ce-afc3-4173e753a7b7"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797099.815859,
+        "weight": 1
+      },
+      "parent": "968f8a99-d8ed-4dca-b443-0a34c5ab8ee4"
+    },
+    "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba": {
+      "children": [
+        "3e13a2ce-e98d-41ff-ae62-39ca60df6dce"
+      ],
+      "id": "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1797797026.512945,
+        "end_turn": false,
+        "id": "ad880e7d-c6b7-4b63-9edd-cc68f1d8e0ba",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "variant",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c9f3b66b-b208-4339-9a53-d845779cb982",
+          "reasoning_end_time": 1797797026.2253315,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1797797024.6977358,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "19c92163-6abe-4273-aa7b-8bab9a506f74",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a480df1d-1a45-4aee-9112-f39ebdbd8cfc",
+          "turn_id": "756e54f8-8c7e-4af9-9b6a-9a20c549a926",
+          "working_turn_id": "a480df1d-1a45-4aee-9112-f39ebdbd8cfc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797026.512945,
+        "weight": 1
+      },
+      "parent": "3aa798e9-e88d-4974-9cf8-645466183a79"
+    },
+    "cb4bf66f-d17f-48cf-946d-03259d922d86": {
+      "children": [],
+      "id": "cb4bf66f-d17f-48cf-946d-03259d922d86",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The log narrows this down. There are two distinct problems worth investigating.\n\n### 1. Follow resumption is not behaving consistently\n\nFirst cast:\n\n```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nSending follow movement.\n```\n\nSecond cast:\n\n```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nHolding position.\n```\n\nThere is no corresponding `Sending follow movement` immediately after the second cast. The system reports that following resumed, but the subsequent behavior doesn't demonstrate that movement actually resumed.\n\n### 2. Movement appears to be oscillating between states\n\nLater:\n\n```text\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\n```\n\nThis suggests the movement controller may be repeatedly alternating between its follow and hold conditions.\n\nPossible causes include:\n\n- A stale movement-hold flag surviving cast completion.\n- Follow-distance calculations oscillating around the movement threshold.\n- A movement cooldown or throttle suppressing subsequent packets.\n- Position updates arriving between follow decisions and invalidating them.\n\nThese are hypotheses, not established causes.\n\n### What I would fix\n\nI would have Codex inspect the state transitions before changing anything:\n\n1. Identify every writer of the casting, hold, and follow state.\n2. Trace the exact sequence from cast initiation through server confirmation and the first subsequent movement decision.\n3. Determine why the second cast does not produce an immediate follow movement.\n4. Investigate the repeated `Sending follow movement` / `Holding position` alternation.\n5. Add tests for repeated casts and movement resumption, including boundary conditions around follow distance.\n6. Distinguish `FOLLOW ENABLED`, `MOVEMENT REQUESTED`, and `MOVEMENT TRANSMITTED` in logging.\n\n**One important point:** Cure confirmation and follow resumption should be separate state transitions. Completing a spell should release the movement hold, but the movement controller should independently determine whether movement is required and actually transmit it.\n\nI would not change timing constants yet. First establish which state or condition is causing the movement controller to suppress or reverse the follow action."
+          ]
+        },
+        "create_time": 1797800756.05902,
+        "end_turn": true,
+        "id": "cb4bf66f-d17f-48cf-946d-03259d922d86",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "w58xx8",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "1g53v7",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "ma1diu",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "CURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nSending follow movement.",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 231,
+              "matched_text": "```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nSending follow movement.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 151,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "CURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nHolding position.",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 321,
+              "matched_text": "```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nHolding position.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 248,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "Sending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 742,
+              "matched_text": "```text\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 602,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "af365f0e-7f9a-5f71-8622-fc631c8a4920": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "af3aa6f6-da74-5061-b2b3-75f31b6bbcf0": {
+                "isStreaming": false,
+                "refIndex": 2,
+                "status": "resolved"
+              },
+              "b1ba5707-eca2-5b87-9b0b-39fe8ce14eb3": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),(__dilConstants[\"14\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:2\",\"invocationId\":__dilConstants[\"13\"]}):__dilConstants[\"14\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:2\",\"value\":__dilConstants[\"14\"].value}):__dilConstants[\"14\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:2\"},__dilConstants[\"14\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"17\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"18\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"]))),__dil.jsx(\"text\",null,__dilConstants[\"21\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"22\"]),__dil.jsx(\"text\",null,__dilConstants[\"23\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"24\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"25\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"26\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"27\"],__dil.jsx(\"code\",null,__dilConstants[\"28\"]),__dilConstants[\"29\"],__dil.jsx(\"code\",null,__dilConstants[\"30\"]),__dilConstants[\"31\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"32\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"33\"],__dil.jsx(\"code\",null,__dilConstants[\"34\"]),__dilConstants[\"35\"],__dil.jsx(\"code\",null,__dilConstants[\"36\"]),__dilConstants[\"37\"],__dil.jsx(\"code\",null,__dilConstants[\"38\"]),__dilConstants[\"39\"]))),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"40\"]),__dilConstants[\"41\"]),__dil.jsx(\"text\",null,__dilConstants[\"42\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The log narrows this down. There are two distinct problems worth investigating.",
+              "1": "1. Follow resumption is not behaving consistently",
+              "2": "First cast:",
+              "3": "af365f0e-7f9a-5f71-8622-fc631c8a4920",
+              "4": null,
+              "5": "Second cast:",
+              "6": "b1ba5707-eca2-5b87-9b0b-39fe8ce14eb3",
+              "7": null,
+              "8": "There is no corresponding ",
+              "9": "Sending follow movement",
+              "10": " immediately after the second cast. The system reports that following resumed, but the subsequent behavior doesn't demonstrate that movement actually resumed.",
+              "11": "2. Movement appears to be oscillating between states",
+              "12": "Later:",
+              "13": "af3aa6f6-da74-5061-b2b3-75f31b6bbcf0",
+              "14": null,
+              "15": "This suggests the movement controller may be repeatedly alternating between its follow and hold conditions.",
+              "16": "Possible causes include:",
+              "17": "A stale movement-hold flag surviving cast completion.",
+              "18": "Follow-distance calculations oscillating around the movement threshold.",
+              "19": "A movement cooldown or throttle suppressing subsequent packets.",
+              "20": "Position updates arriving between follow decisions and invalidating them.",
+              "21": "These are hypotheses, not established causes.",
+              "22": "What I would fix",
+              "23": "I would have Codex inspect the state transitions before changing anything:",
+              "24": "Identify every writer of the casting, hold, and follow state.",
+              "25": "Trace the exact sequence from cast initiation through server confirmation and the first subsequent movement decision.",
+              "26": "Determine why the second cast does not produce an immediate follow movement.",
+              "27": "Investigate the repeated ",
+              "28": "Sending follow movement",
+              "29": " / ",
+              "30": "Holding position",
+              "31": " alternation.",
+              "32": "Add tests for repeated casts and movement resumption, including boundary conditions around follow distance.",
+              "33": "Distinguish ",
+              "34": "FOLLOW ENABLED",
+              "35": ", ",
+              "36": "MOVEMENT REQUESTED",
+              "37": ", and ",
+              "38": "MOVEMENT TRANSMITTED",
+              "39": " in logging.",
+              "40": "One important point:",
+              "41": " Cure confirmation and follow resumption should be separate state transitions. Completing a spell should release the movement hold, but the movement controller should independently determine whether movement is required and actually transmit it.",
+              "42": "I would not change timing constants yet. First establish which state or condition is causing the movement controller to suppress or reverse the follow action."
+            },
+            "fallbackMarkdown": "The log narrows this down. There are two distinct problems worth investigating.\n\n### 1\\. Follow resumption is not behaving consistently\n\nFirst cast\\:\n\n```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nSending follow movement.\n```\n\nSecond cast\\:\n\n```text\nCURE CONFIRMED\nFOLLOW RESUMED — Exotaru\n...\nHolding position.\n```\n\nThere is no corresponding `Sending follow movement` immediately after the second cast. The system reports that following resumed, but the subsequent behavior doesn't demonstrate that movement actually resumed.\n\n### 2\\. Movement appears to be oscillating between states\n\nLater\\:\n\n```text\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\nSending follow movement.\nHolding position.\n```\n\nThis suggests the movement controller may be repeatedly alternating between its follow and hold conditions.\n\nPossible causes include\\:\n\n- A stale movement-hold flag surviving cast completion.\n- Follow-distance calculations oscillating around the movement threshold.\n- A movement cooldown or throttle suppressing subsequent packets.\n- Position updates arriving between follow decisions and invalidating them.\n\nThese are hypotheses, not established causes.\n\n### What I would fix\n\nI would have Codex inspect the state transitions before changing anything\\:\n\n1. Identify every writer of the casting, hold, and follow state.\n2. Trace the exact sequence from cast initiation through server confirmation and the first subsequent movement decision.\n3. Determine why the second cast does not produce an immediate follow movement.\n4. Investigate the repeated `Sending follow movement` / `Holding position` alternation.\n5. Add tests for repeated casts and movement resumption, including boundary conditions around follow distance.\n6. Distinguish `FOLLOW ENABLED`, `MOVEMENT REQUESTED`, and `MOVEMENT TRANSMITTED` in logging.\n\n**One important point\\:** Cure confirmation and follow resumption should be separate state transitions. Completing a spell should release the movement hold, but the movement controller should independently determine whether movement is required and actually transmit it.\n\nI would not change timing constants yet. First establish which state or condition is causing the movement controller to suppress or reverse the follow action.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "177d541a-f7a4-40f3-bf3b-1501f23bfccb",
+          "request_id": "b0fdcbb2-c592-48a6-b312-2f2cfa9f0440",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "09a69a40-0893-4884-8598-8f8fd384fe0b",
+          "turn_id": "3d862cfa-0151-425c-a0f9-628060b6d660",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "09a69a40-0893-4884-8598-8f8fd384fe0b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800760.840725,
+        "weight": 1
+      },
+      "parent": "2c3a79d6-03ed-4d4f-8d6f-c0b2a21d9f55"
+    },
+    "cf606bf0-6789-4393-a97e-6f99a52e492e": {
+      "children": [
+        "16467293-5dae-4b38-9ce3-93f6119a7bb0"
+      ],
+      "id": "cf606bf0-6789-4393-a97e-6f99a52e492e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The CLI successfully reached the successor, but the response exposed a lifecycle state it doesn't recognize: `lifecycle_rejected`.\n\nThat is a **response-contract mismatch**, not evidence that the leave packet was transmitted. We should not retry yet.\n\nUse the same request ID to preserve idempotency while diagnosing the original result.\n\nGive Codex this focused task:\n\n<WritingBlock id=\"62491\" variant=\"document\">## Fix unrecognized `lifecycle_rejected` CLI outcome\n\nRepository: `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\nThe live CLI returned:\n\n`Request ID: c0b45057b5bb48b3bebda6dc094a5032`\n`Request finished with an unrecognized outcome: 'lifecycle_rejected'.`\n\nInspect the protocol-v2 response schema, RequestBroker lifecycle states, party-leave handler, and CLI outcome mapping.\n\n1. Determine precisely why this request received `lifecycle_rejected`.\n2. Determine whether the request was rejected before packet generation/transmission.\n3. Add explicit CLI handling for `lifecycle_rejected`, displaying the actual rejection reason and request ID.\n4. Ensure every lifecycle state emitted by the broker has an intentional CLI representation. Unknown future states must still fail safely and must never be reported as success.\n5. Add regression tests for `lifecycle_rejected` and all broker-emitted terminal states.\n6. Preserve request-ID idempotency. Do not automatically resubmit the operation.\n7. Do not alter the party-leave packet implementation unless the investigation proves it is defective.\n\nDo not launch or interfere with the live game session. Do not commit or push.\n\nReport the root cause, whether any packet could have been transmitted, files changed, and exact test results.</WritingBlock>\n\nThe key issue is now to establish **why the broker rejected the request**, not merely teach the CLI to recognize the label."
+          ]
+        },
+        "create_time": 1797800413.448014,
+        "end_turn": true,
+        "id": "cf606bf0-6789-4393-a97e-6f99a52e492e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [
+            {
+              "alt": null,
+              "category": "writing_block",
+              "data": {
+                "content": "## Fix unrecognized `lifecycle_rejected` CLI outcome\n\nRepository: `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\nThe live CLI returned:\n\n`Request ID: c0b45057b5bb48b3bebda6dc094a5032`\n`Request finished with an unrecognized outcome: 'lifecycle_rejected'.`\n\nInspect the protocol-v2 response schema, RequestBroker lifecycle states, party-leave handler, and CLI outcome mapping.\n\n1. Determine precisely why this request received `lifecycle_rejected`.\n2. Determine whether the request was rejected before packet generation/transmission.\n3. Add explicit CLI handling for `lifecycle_rejected`, displaying the actual rejection reason and request ID.\n4. Ensure every lifecycle state emitted by the broker has an intentional CLI representation. Unknown future states must still fail safely and must never be reported as success.\n5. Add regression tests for `lifecycle_rejected` and all broker-emitted terminal states.\n6. Preserve request-ID idempotency. Do not automatically resubmit the operation.\n7. Do not alter the party-leave packet implementation unless the investigation proves it is defective.\n\nDo not launch or interfere with the live game session. Do not commit or push.\n\nReport the root cause, whether any packet could have been transmitted, files changed, and exact test results.",
+                "id": "62491",
+                "variant": "document",
+                "widget_type": "writing_block"
+              },
+              "end_idx": 1752,
+              "matched_text": ":::writing{variant=\"document\" id=\"62491\"}\n## Fix unrecognized `lifecycle_rejected` CLI outcome\n\nRepository: `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\nThe live CLI returned:\n\n`Request ID: c0b45057b5bb48b3bebda6dc094a5032`\n`Request finished with an unrecognized outcome: 'lifecycle_rejected'.`\n\nInspect the protocol-v2 response schema, RequestBroker lifecycle states, party-leave handler, and CLI outcome mapping.\n\n1. Determine precisely why this request received `lifecycle_rejected`.\n2. Determine whether the request was rejected before packet generation/transmission.\n3. Add explicit CLI handling for `lifecycle_rejected`, displaying the actual rejection reason and request ID.\n4. Ensure every lifecycle state emitted by the broker has an intentional CLI representation. Unknown future states must still fail safely and must never be reported as success.\n5. Add regression tests for `lifecycle_rejected` and all broker-emitted terminal states.\n6. Preserve request-ID idempotency. Do not automatically resubmit the operation.\n7. Do not alter the party-leave packet implementation unless the investigation proves it is defective.\n\nDo not launch or interfere with the live game session. Do not commit or push.\n\nReport the root cause, whether any packet could have been transmitted, files changed, and exact test results.\n:::",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 372,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "f50528a8-687c-5972-9556-38e473cda751": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"bold\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"bold\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The CLI successfully reached the successor, but the response exposed a lifecycle state it doesn't recognize: ",
+              "1": "lifecycle_rejected",
+              "2": ".",
+              "3": "That is a ",
+              "4": "response-contract mismatch",
+              "5": ", not evidence that the leave packet was transmitted. We should not retry yet.",
+              "6": "Use the same request ID to preserve idempotency while diagnosing the original result.",
+              "7": "Give Codex this focused task:",
+              "8": "f50528a8-687c-5972-9556-38e473cda751",
+              "9": null,
+              "10": "The key issue is now to establish ",
+              "11": "why the broker rejected the request",
+              "12": ", not merely teach the CLI to recognize the label."
+            },
+            "fallbackMarkdown": "The CLI successfully reached the successor, but the response exposed a lifecycle state it doesn't recognize: `lifecycle_rejected`\\.\n\nThat is a **response-contract mismatch**, not evidence that the leave packet was transmitted. We should not retry yet.\n\nUse the same request ID to preserve idempotency while diagnosing the original result.\n\nGive Codex this focused task\\:\n\n:::writing{variant=\"document\" id=\"62491\"}\n## Fix unrecognized `lifecycle_rejected` CLI outcome\n\nRepository: `/run/media/deck/WD5T/data_archive/blaineaidotme@gmail.com_repositories/compAInion-game_substrate`\n\nThe live CLI returned:\n\n`Request ID: c0b45057b5bb48b3bebda6dc094a5032`\n`Request finished with an unrecognized outcome: 'lifecycle_rejected'.`\n\nInspect the protocol-v2 response schema, RequestBroker lifecycle states, party-leave handler, and CLI outcome mapping.\n\n1. Determine precisely why this request received `lifecycle_rejected`.\n2. Determine whether the request was rejected before packet generation/transmission.\n3. Add explicit CLI handling for `lifecycle_rejected`, displaying the actual rejection reason and request ID.\n4. Ensure every lifecycle state emitted by the broker has an intentional CLI representation. Unknown future states must still fail safely and must never be reported as success.\n5. Add regression tests for `lifecycle_rejected` and all broker-emitted terminal states.\n6. Preserve request-ID idempotency. Do not automatically resubmit the operation.\n7. Do not alter the party-leave packet implementation unless the investigation proves it is defective.\n\nDo not launch or interfere with the live game session. Do not commit or push.\n\nReport the root cause, whether any packet could have been transmitted, files changed, and exact test results.\n:::\n\nThe key issue is now to establish **why the broker rejected the request**, not merely teach the CLI to recognize the label.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d4c59e6a-b1d6-473b-ae31-beedd6e8f00f",
+          "request_id": "fc7037a4-e56d-41d3-8db4-c6b4b1c153a7",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "31bb7e50-2784-4663-b87e-013aa8bce7ab",
+          "turn_id": "dc2ac81a-3f49-4b32-af1c-fb3fb88c49a7",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "31bb7e50-2784-4663-b87e-013aa8bce7ab"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797800437.193792,
+        "weight": 1
+      },
+      "parent": "2ac55fca-f1dc-4de6-baee-2a7fb0941d93"
+    },
+    "eb9e4141-85e6-4761-a524-f9ff3b854347": {
+      "children": [
+        "853df1a4-3369-409d-8dc8-cc48da1c4a9d"
+      ],
+      "id": "eb9e4141-85e6-4761-a524-f9ff3b854347",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Approved. That is the correct architecture.\n\nThe proposed command is acceptable:\n\n```bash\npython3 -m compainion_control.cli compainion party leave --request-id <unique-id>\n```\n\nOne important requirement before implementation: **the client must wait for and report the actual lifecycle outcome**, not treat a successful socket submission as a completed party leave.\n\nProceed with the client and focused tests, preserving the existing protocol-v2 server, request broker, and `party_leave` implementation.\n\nAlso ensure:\n- Socket permissions and same-user access are enforced.\n- Connection failures and timeouts are reported distinctly.\n- Request IDs are generated automatically when omitted, but can be supplied explicitly for idempotent retries.\n- The client does not silently generate a new ID when retrying an existing request.\n- No native FFXI command parsing is changed.\n\nImplement this increment, run its focused tests and the existing control-interface suite, and report the exact command and expected output. Do not commit or push."
+          ]
+        },
+        "create_time": 1797797152.217371,
+        "end_turn": true,
+        "id": "eb9e4141-85e6-4761-a524-f9ff3b854347",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "5rmwys",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 -m compainion_control.cli compainion party leave --request-id <unique-id>",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 176,
+              "matched_text": "```bash\npython3 -m compainion_control.cli compainion party leave --request-id <unique-id>\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 83,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-6b08c8dde38081919292c6f0d811d021",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ab133ee9-2f91-5e65-999b-0e286074b6c8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"bold\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"14\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"15\"]))),__dil.jsx(\"text\",null,__dilConstants[\"16\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Approved. That is the correct architecture.",
+              "1": "The proposed command is acceptable:",
+              "2": "ab133ee9-2f91-5e65-999b-0e286074b6c8",
+              "3": null,
+              "4": "One important requirement before implementation: ",
+              "5": "the client must wait for and report the actual lifecycle outcome",
+              "6": ", not treat a successful socket submission as a completed party leave.",
+              "7": "Proceed with the client and focused tests, preserving the existing protocol-v2 server, request broker, and ",
+              "8": "party_leave",
+              "9": " implementation.",
+              "10": "Also ensure:",
+              "11": "Socket permissions and same-user access are enforced.",
+              "12": "Connection failures and timeouts are reported distinctly.",
+              "13": "Request IDs are generated automatically when omitted, but can be supplied explicitly for idempotent retries.",
+              "14": "The client does not silently generate a new ID when retrying an existing request.",
+              "15": "No native FFXI command parsing is changed.",
+              "16": "Implement this increment, run its focused tests and the existing control-interface suite, and report the exact command and expected output. Do not commit or push."
+            },
+            "fallbackMarkdown": "Approved. That is the correct architecture.\n\nThe proposed command is acceptable\\:\n\n```bash\npython3 -m compainion_control.cli compainion party leave --request-id <unique-id>\n```\n\nOne important requirement before implementation: **the client must wait for and report the actual lifecycle outcome**, not treat a successful socket submission as a completed party leave.\n\nProceed with the client and focused tests, preserving the existing protocol-v2 server, request broker, and `party_leave` implementation.\n\nAlso ensure\\:\n\n- Socket permissions and same-user access are enforced.\n- Connection failures and timeouts are reported distinctly.\n- Request IDs are generated automatically when omitted, but can be supplied explicitly for idempotent retries.\n- The client does not silently generate a new ID when retrying an existing request.\n- No native FFXI command parsing is changed.\n\nImplement this increment, run its focused tests and the existing control-interface suite, and report the exact command and expected output. Do not commit or push.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4265a16b-5245-4cbc-9c34-aaf42f0832a2",
+          "request_id": "78e22471-71c8-4aea-bc64-7f5492c1de02",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "0bcfe325-64ee-4ff6-a1a6-8c9fc00114f6",
+          "turn_id": "247c52e3-1c3e-4492-a0b3-9076a4c86815",
+          "view_state": {},
+          "web_search_excluded_hosts": [
+            "bps.openai.com",
+            "finance-index.openai.com",
+            "legal_index.openai.com"
+          ],
+          "working_turn_id": "0bcfe325-64ee-4ff6-a1a6-8c9fc00114f6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1797797173.914605,
+        "weight": 1
+      },
+      "parent": "87bfe7c2-2379-49a1-80a3-489354f9df1a"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://api.github.com/repos/owner/repo/actions/artifacts",
+    "https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#create-a-pull-request",
+    "https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#download-job-logs-for-a-workflow-run-job",
+    "https://docs.github.com/en/graphql/reference/objects#pullrequestreview",
+    "https://docs.github.com/en/rest/pulls/review-requests?apiVersion=2022-11-28#request-reviewers-for-a-pull-request",
+    "https://docs.github.com/en/graphql/reference/mutations#dismisspullrequestreview",
+    "https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#list-jobs-for-a-workflow-run",
+    "https://www.openai.com",
+    "https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#unlock-an-issue",
+    "https://github.example.com/api/v3/repos/octo/repo",
+    "https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/party.cpp",
+    "https://private-user-images.githubusercontent.com",
+    "https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency#api-access",
+    "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#list-workflow-run-artifacts",
+    "https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#merge-a-pull-request",
+    "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-a-job-from-a-workflow-run",
+    "https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/enums/party_kind.h",
+    "https://docs.github.com/en/rest/repos/repos#get-a-repository",
+    "https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#delete-a-file",
+    "https://github.com/octocat/Hello-World/pull/123",
+    "https://docs.github.com/en/graphql/reference/mutations#unresolvereviewthread",
+    "https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/c2s/0x06f_group_leave.h",
+    "api.github.com",
+    "https://docs.github.com/en/rest/pulls/reviews?apiVersion=2022-11-28",
+    "https://docs.github.com/en/graphql/reference/mutations#enablepullrequestautomerge",
+    "https://github.com/user-attachments/assets/",
+    "https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#create-an-issue",
+    "https://docs.github.com/en/graphql/reference/mutations#resolvereviewthread",
+    "https://api.github.com/repos/owner/repo/contents/README.md",
+    "https://docs.github.com/en/graphql/reference/mutations#markpullrequestreadyforreview",
+    "https://api.github.com/repos/owner/repo/actions/workflows/ci.yml",
+    "https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents",
+    "https://docs.github.com/en/rest/issues/comments?apiVersion=2022-11-28",
+    "https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/c2s/0x06f_group_leave.cpp",
+    "https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#get-a-job-for-a-workflow-run",
+    "https://docs.github.com/en/rest/issues/labels?apiVersion=2022-11-28#remove-a-label-from-an-issue",
+    "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact",
+    "https://docs.github.com/en/enterprise-server@latest/rest/using-the-rest-api/getting-started-with-the-rest-api",
+    "https://github.com/LandSandBoat/server/blob/38d0a402d0/src/map/packets/s2c/0x0c8_group_tbl.cpp",
+    "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-failed-jobs-from-a-workflow-run",
+    "https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#update-an-issue",
+    "https://docs.github.com/en/rest/issues/labels?apiVersion=2022-11-28#add-labels-to-an-issue",
+    "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#list-workflow-runs-for-a-repository",
+    "https://docs.github.com/en/rest/issues/assignees?apiVersion=2022-11-28#add-assignees-to-an-issue",
+    "https://docs.github.com/en/graphql/reference/objects#pullrequestreviewthread",
+    "https://docs.github.com/en/rest/pulls/review-requests?apiVersion=2022-11-28#remove-requested-reviewers-from-a-pull-request",
+    "https://github.com/owner/repo/blob/main/README.md",
+    "https://api.github.com/repos/octocat/Hello-World",
+    "https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#lock-an-issue",
+    "https://api.github.com/repos/owner/repo/labels",
+    "https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#update-a-pull-request",
+    "https://raw.githubusercontent.com/owner/repo/main/README.md",
+    "https://docs.github.com/en/graphql/reference/mutations#convertpullrequesttodraft",
+    "https://docs.github.com/en/rest/pulls/comments?apiVersion=2022-11-28",
+    "https://docs.github.com/en/rest/issues/assignees?apiVersion=2022-11-28#remove-assignees-from-an-issue",
+    "https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28#get-a-repository"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "FFXI Architecture Context (17)",
+  "update_time": 1797800767.20198,
+  "voice": null
+}
