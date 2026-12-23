@@ -7,3 +7,6 @@ Pending source review. Entries will cite batch findings and source ranges; dates
 - By export on 2026-11-26: exploratory NMS AI modding discussion (B001-F001–F004). Actual message dates and ordering unverified; not a decision milestone.
 
 - Same pre-export conceptual thread: user proposes cross-game survival advisors and recruitable settlement/tribe members (B001-F005–F008); actual message dates unverified.
+
+### Source-local episode order (provisional cross-source chronology)
+E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.

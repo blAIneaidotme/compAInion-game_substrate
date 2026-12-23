@@ -21,3 +21,6 @@ Read line 601 onward. No source completed; no canonical documentation changes.
 - B001-F006: Assistant proposes diegetic companion forms, contextual tutorials, hazard warnings, resource/crafting guidance, persistent discoveries, affinity, fleet and expedition coordination. Assistant distinguishes contextualizing gameplay from autoplay; user endorsement of that distinction not yet established in this range.
 - B001-F007: Assistant proposes external telemetry → middleware → context assembly → local LLM → overlay/audio. Feasibility and game hooks unverified. Preserve as early architectural candidate, not current contract.
 - B001-F008: User explicitly proposes translating ARK recruitable survivor encounters and growing tribes into NMS settlements. Assistant proposes persistent colonists, specialists, colony culture, disputes, morale and roles. Boundary between companion domain and world/settlement simulation remains open.
+
+## Protocol v1.2 restart
+Re-indexed original source boundaries through line 600; see ../episodes/S039.md. Earlier findings retained as traceable evidence, not canonical conclusions.
