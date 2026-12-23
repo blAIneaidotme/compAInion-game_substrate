@@ -1,7 +1,5 @@
 # Progress
 
-Baseline: `b4a1e59b248c129e2c641921c3db92007fe360c9`
+Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
-Inventory: 39 Markdown transcripts. Full reading: 0 completed. Timeline: not established. Artifact review: pending. README and PROJECT_STATUS unchanged.
-
-Next: establish transcript chronology from metadata and begin earliest conceptual batch. Record exact coverage and commit each completed batch.
+39 transcripts inventoried; 0 fully read; 1 partial (S039, lines 1–220). Batch 001 in progress. Next: line 221 of original conceptual design transcript; verify raw metadata and chronology. Artifact review pending. README and PROJECT_STATUS unchanged.
