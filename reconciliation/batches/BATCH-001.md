@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–600 retrieved and reviewed; next line 601. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–1100 retrieved and reviewed; next line 1101. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,7 +14,7 @@ Coverage: lines 1–600 retrieved and reviewed; next line 601. Source not comple
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Read line 601 onward. No source completed; no canonical documentation changes.
+Read line 1101 onward. No source completed; no canonical documentation changes.
 
 ## Continuation findings (lines 221–600)
 - B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
@@ -24,3 +24,9 @@ Read line 601 onward. No source completed; no canonical documentation changes.
 
 ## Protocol v1.2 restart
 Re-indexed original source boundaries through line 600; see ../episodes/S039.md. Earlier findings retained as traceable evidence, not canonical conclusions.
+
+## Lines 601–1100
+- B001-F009 (601–835): assistant elaborates recruit identity, colony progression, witness memory, reputation, persistence and external simulation. Proposed, not approved.
+- B001-F010 (836–974): user explicitly prioritizes cross-engine subsystem architecture before individual games. Assistant proposes adapters, normalized events, world/NPC models, memory, reasoning, outputs, audit and event-ledger proof. Specific design remains proposal.
+- B001-F011 (975–1081): user corrects assistant's ACOP reference to VTCOP (Virtual Tabletop Campaign Orchestration Platform). Assistant proposes broader orchestration relationship; no owner approval of merger or ownership boundary.
+- B001-F012 (1082–1100): user requests substrate design hooking into engines and existing AI systems; assistant proposes external intelligence and game-specific capture/output adapters. Response continues beyond coverage.

@@ -10,3 +10,5 @@ Pending source review. Entries will cite batch findings and source ranges; dates
 
 ### Source-local episode order (provisional cross-source chronology)
 E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
+
+- S039 source-local continuation: E039-004 → E039-005 (cross-engine-first user direction) → E039-006 (VTCOP correction) → E039-007 (substrate design, open). Dates unverified.

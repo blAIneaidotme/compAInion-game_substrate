@@ -11,3 +11,10 @@ Provisional index; not approved architecture. Source S039 episode index: ../epis
 | T005 | Recruitment and social groups | E039-004 | User explicitly references ARK survivor recruitment and asks about NMS settlements; episode open. |
 
 ARK references are explicit but original earlier sources not yet located. Cross-thread grouping is provisional analyst interpretation.
+
+## Continuation
+- T005: E039-004 closes at 835; assistant elaborates colony roles, recruitment and social simulation.
+- T006: Witness memory, reputation and persistence (E039-004); assistant proposals, earlier Skyrim/ARK references not independently located.
+- T007: Cross-engine substrate and normalized events (E039-005, E039-007). User explicitly prioritizes shared architecture before games; adapter/event-ledger design is assistant proposal.
+- T008: Ecosystem project identity and boundaries (E039-006). User corrects ACOP to VTCOP; broader ownership relationship unresolved.
+- T004: E039-005 and E039-007 extend external integration proposals.
