@@ -57,3 +57,7 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T022: Bounded off-screen autonomy (E039-029): user endorses limited autonomous continuity with selective deeper simulation and importance weighting; exact tiers/budgets proposed.
 - T023: Playstyle adaptation (E039-030): user explicitly wants adaptation to preferred gameplay types, agrees to non-manipulative experiential emphasis. Earlier discussion reference unverified.
 - T024: Meta visibility (E039-031): user favors hybrid leaning fully exposed, with optional inspection at minimum; UI details unresolved.
+
+- T024: E039-031 completes proposed layered visibility levels; exact access policy unresolved.
+- T017/T024: E039-032 user explicitly requests NPC relationship graph visualization; assistant proposes social detective gameplay and importance-weighted graph depth.
+- T025: Systemic interpersonal and romantic bonds (E039-033): user connects graph to marriage and orchestration, agrees to contextual relationships and ripple effects. Exact mechanics and claimed efficiency unverified.

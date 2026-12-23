@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–7400 retrieved and reviewed; next line 7401. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–8200 retrieved and reviewed; next line 8201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -77,3 +77,8 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F041 (6646–6972): assistant asks absent-player agency question; user endorses limited autonomous continuity with selective deep simulation at 6856 and agrees at 6969 to importance-weighted approach. Exact classification tiers and budgets proposed, not implementation authorization.
 - B001-F042 (6973–7232): user explicitly wants gameplay-style profiling to improve enjoyment for gathering, building, exploration, PvP/PvE and aggressive/passive preferences (7094), references possible earlier discussion (unverified). Assistant proposes experiential adaptation rather than manipulation; user agrees at 7229.
 - B001-F043 (7233–7400): user favors hybrid visibility leaning toward full exposure, at least optional meta inspection (7362). Assistant proposes immersive default and optional deeper system visibility. Response open; exact UI and disclosure rules unresolved.
+
+## Lines 7401–8200
+- B001-F044 (7401–7528): assistant completes layered visibility proposal from immersive default through RPG, advanced meta and debug views; exact access levels remain proposals.
+- B001-F045 (7529–7936): user explicitly requests visual NPC-to-NPC relationship graph and expresses enthusiasm at 7761. Assistant proposes asymmetric evolving social edges, importance-weighted graph depth, social detective gameplay and relationship-driven recruitment. Exact fields and hidden-information exposure unresolved.
+- B001-F046 (7937–8200): user connects social graph to easier AI orchestration and native marriage systems; assistant proposes evolving contextual bonds, network ripple effects, graph-grounded narrative and dialogue rather than isolated affinity meters. User agrees at 8156. Specific romance mechanics and orchestration efficiency remain unverified; response open.
