@@ -4,6 +4,8 @@ CompAInion is intended to be a persistent, configurable cast of AI companions th
 
 This repository is currently a **prototype and evidence boundary for FFXI companion control and White Mage (WHM) capability evaluation**. FFXI is the proving ground, not the product boundary. This is not yet a production multi-game companion platform or the shared companion-intelligence runtime.
 
+The owner-approved directional baseline is [CGS-ARCH-001 v1.1](docs/CGS-ARCH-001.md): companions' lives and identities come first, with games as environments they inhabit. Approval does not authorize the full roadmap. The local SQLite persistence proof stores independent identities, fixture experiences, and directional relationship records. Experience records distinguish participation, observation, reporting, inference, and unverified claims; the store also validates ownership, corrections, and schema migration. This does not implement autobiographical memory, cognition, personality development, autonomy, production retention/deletion, or live gameplay. See the [persistence contract and limits](docs/COMPANION-PERSISTENCE-PROOF.md), [repository reconciliation](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md), and [engineering roadmap](docs/CGS-ENGINEERING-ROADMAP.md).
+
 For ongoing FFXI work, start at the [Trust resumption checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22). The source audit is complete. All 12 native validation cases await evidence. The controller still uses its existing player-character policies.
 
 ## Start here
@@ -12,10 +14,13 @@ For a new ChatGPT, Codex, or human contributor, read these in order:
 
 1. [PROJECT_ORIENTATION.md](PROJECT_ORIENTATION.md) — evidence-backed project orientation, architecture map, repository facts at the checkpoint, known discrepancies, and audit limits.
 2. [PROJECT_STATUS.md](PROJECT_STATUS.md) — current implementation snapshot, evidence boundaries, immediate engineering objective, and next work.
-3. [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living record of recovered concepts, decisions, and unresolved issues. It is not a finalized architecture and its original conversation review was selective.
-4. [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological engineering and capability history. Later entries supersede earlier resume notes and test counts.
-5. For WHM capability work, read the completed [WHM capability, command, and companion-state investigation](docs/whm-capability-and-state-investigation.md) and its complete [302-row machine-readable inventory](docs/whm-capability-inventory.csv), then follow the report's source and test references.
-6. The specific source, tests, architecture documents, and exported conversations relevant to the task.
+3. [CGS-ARCH-001 v1.1](docs/CGS-ARCH-001.md) — owner-approved directional target; implementation still requires scoped authorization.
+4. [Repository architecture reconciliation](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md) — verified implementation mapping, gaps, test baseline, and evidence limits.
+5. [CGS engineering roadmap](docs/CGS-ENGINEERING-ROADMAP.md) — dependency-aware proposed sequence and validation gates.
+6. [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md) — living historical concept/decision/open-issue ledger; not a finalized architecture.
+7. [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md) — chronological engineering and capability history. Later entries supersede earlier resume notes and test counts.
+8. For WHM capability work, read the completed [WHM capability, command, and companion-state investigation](docs/whm-capability-and-state-investigation.md) and its complete [302-row machine-readable inventory](docs/whm-capability-inventory.csv), then follow the report's source and test references.
+9. The specific source, tests, and user-authored sections of exported conversations relevant to the task.
 
 Before changing anything, verify the current GitHub default branch and PR state, then inspect the actual local checkout's branch, commit, and working tree. Historical branch names and local refs are not proof of current state. Do not assume a Steam Deck checkout is synchronized with GitHub.
 
@@ -30,7 +35,7 @@ The intended product brings together:
 - **Reusable substrate contracts and game-specific adapters:** common concepts should not be coupled to one game's packet protocol or job mechanics.
 - **A broader companion experience:** design work includes an Orchestrator, portal/out-of-game experience, and multiple companions. These are product directions, not claims of completed production systems.
 
-Personal companions and simulated world NPCs are distinct concepts with different relationship and consequence requirements. The later reconciliation treats PSMS server management and the Game Substrate as independent projects; do not assume a shared runtime or that the Game Substrate is a PSMS subsystem. Boundaries among the Game Substrate, companion runtime, and Orchestrator remain subject to explicit architectural reconciliation.
+Personal companions and simulated world NPCs are distinct concepts with different relationship and consequence requirements. PSMS server management and CGS remain independent projects; CGS must work without private-server hosting and must not directly share PSMS databases. The proposed target architecture treats ImAgInary Friends as the companion experience delivered through CGS. The exact product/runtime/Orchestrator boundary remains open for owner review; v1.1 does not claim those components are implemented.
 
 ## What exists in this repository
 
@@ -61,10 +66,10 @@ server-confirmed outcome.
 
 The evaluator is read-only and does not send actions, schedule actions, authenticate requests, or write into the controller. Potential, progression/learning, equipment, mechanical availability, controller support, runtime eligibility, execution, server confirmation, and player authorization are distinct. Missing or stale evidence remains unknown.
 
-### Diagnostics and configuration prototypes
+### Diagnostics and companion persistence proof
 
 - Optional WHM capture and offline shadow replay are designed to be bounded, sanitized, and one-way. Capture is disabled by default; replay does not dispatch gameplay actions.
-- `compainion_config/` contains a game-neutral in-memory profile model and early Tk/Qt/LayerShell UI prototypes. These are not a persistent personality/memory service, finished portal, or integrated production settings experience.
+- `compainion_config/` contains the game-neutral identity/configuration models, a local SQLite persistence proof, and early Tk/Qt/LayerShell UI prototypes. Experience provenance distinguishes participation, observation, reporting, inference, and unverified claims; records retain separate ownership and explicit verification status. Retention/deletion, backup/restore, and export policies remain unimplemented. This is not a personality/memory service, cognition runtime, finished portal, or integrated production settings experience; see the [proof design and limitations](docs/COMPANION-PERSISTENCE-PROOF.md).
 
 ## Repository map
 
@@ -73,8 +78,8 @@ The evaluator is read-only and does not send actions, schedule actions, authenti
 | `psms_ffxi_control_v1.py` | Controlled FFXI controller successor |
 | `compainion_control/` | Local control protocol, service, adapter, CLI, and journal |
 | `compainion_capabilities/` | Capability contracts and FFXI extraction, resolution, and diagnostics |
-| `compainion_config/` | In-memory configuration model and UI prototypes |
-| `tests/` | Offline tests for controller, control interface, capabilities, diagnostics, and configuration |
+| `compainion_config/` | Identity/configuration models, SQLite persistence proof, and UI prototypes |
+| `tests/` | Offline tests for controller, control interface, capabilities, diagnostics, configuration, and persistence |
 | `docs/` | Architecture, traceability, capability, source-map, and shadow guides |
 | `docs/whm-capability-and-state-investigation.md` | Detailed evidence report for WHM capability, command, state, and controller coverage |
 | `docs/whm-capability-inventory.csv` | Full extracted 302-row WHM inventory with source paths and uncertainty fields |
@@ -110,4 +115,4 @@ Keep these categories distinct:
 
 Do not promote assistant suggestions or historical proposals into user-approved requirements without source evidence. Do not collapse unknown into false, true, available, or authorized. When documents disagree, trace the claim to current source, tests, Git history, and the relevant original conversation; record chronology and provenance rather than silently erasing history.
 
-This repository is not yet a production multi-game companion platform. Persistent identity/memory/relationship services, the production Orchestrator and portal, broad game adapters, full job capability coverage, a dynamic capability-to-action system, and a finished integrated operator experience remain future work or unresolved design.
+This repository is not yet a production multi-game companion platform. The local persistence proof is not a production identity lifecycle, autobiographical memory/relationship engine, production Orchestrator or portal, broad game adapter layer, full job capability coverage, dynamic capability-to-action system, or integrated operator experience.
