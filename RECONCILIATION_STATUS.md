@@ -800,3 +800,8 @@ character-state, test and outcome evidence. This ledger entry does not approve
 polling changes, a capability dispatcher, or a governance policy. The prior
 recorded adapter/live-test limitations and earlier proposed steps remain
 historical where the report identifies them as superseded.
+
+
+## Expanded archive reconciliation · 2026-12-23 · Batch 001
+
+Source: `extracted_chats/blaineaidotme/Chat Reconciliation Plan_6b26f6b7-3b98-83e8-8b08-d83b118ec48b.md`, lines 1–180. Reviewed against existing ledger. The owner's distinction between companionship and world augmentation is already preserved in DEC-001; reconciliation of persona designs against original personality architecture is DEC-002. Shared persona implementation remains provisional. No new decision IDs or implementation authorization. The source confirms individual conversation review before consolidated architecture selection. Next: resume this transcript at line 181; subsequent sources require inventory-to-ledger mapping, not an assumption that archived material is unreconciled. Raw JSON and attachments not reviewed in this batch. This checkpoint supersedes the uncommitted line-180 report.
