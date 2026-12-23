@@ -10,7 +10,7 @@ Previous checkpoint: 108558236190534873519c5fcf6dc1ce7b3d82f0 (through line 6600
 Checkpoint through 16200 includes lines 13001–16200 of S039 and E039-039–E039-044/T037–T046 index updates. Raw chronology remains pending. Autonomous GitHub retry policy is now governed by blAIne/docs/governance/INCREMENTAL_HISTORICAL_RECONCILIATION.md; transient connection failures are retried in the same execution after five seconds, with write-state inspection and read-back verification.
 
 
-Latest verified checkpoint: S039 lines 1–13000 reviewed and indexed. Next source line: 13001. E039-035 through E039-038 are provisional open episode segments; E039-034 and E039-033 are provisionally closed at the current segmentation boundaries. New findings cover continuous recalibration, governed modding, hybrid canonicalization, persistent companion portal, audio-first onboarding/game discovery, and selectable relational presentation. Raw chronology, raw JSON cross-check and exact episode boundaries remain pending.
+Superseded checkpoint note: S039 lines 1–13000. This was advanced by the later verified checkpoint below.
 
 
 Latest verified checkpoint: S039 lines 1–16200 reviewed and indexed. Next source line: 16201. New material includes portal continuity and decoration, player-first product philosophy, bounded companion evolution, canon-aware flexibility, socially authentic disagreement, detached portal relationship, portal/follower mode switching, companion-mediated walkthroughs, adaptive hint escalation and player-defined walkthrough filtering. E039-044 is an open topic-transition segment for the Elden Ring modding inquiry. Raw metadata, paired JSON, exact episode boundaries and chronology remain pending.
