@@ -5,3 +5,5 @@ Pending source review. Entries will cite batch findings and source ranges; dates
 ## Provisional anchor
 
 - By export on 2026-11-26: exploratory NMS AI modding discussion (B001-F001–F004). Actual message dates and ordering unverified; not a decision milestone.
+
+- Same pre-export conceptual thread: user proposes cross-game survival advisors and recruitable settlement/tribe members (B001-F005–F008); actual message dates unverified.

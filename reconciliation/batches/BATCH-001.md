@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–220 retrieved and reviewed; next line 221. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–600 retrieved and reviewed; next line 601. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,4 +14,10 @@ Coverage: lines 1–220 retrieved and reviewed; next line 221. Source not comple
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Read line 221 onward. No source completed; no canonical documentation changes.
+Read line 601 onward. No source completed; no canonical documentation changes.
+
+## Continuation findings (lines 221–600)
+- B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
+- B001-F006: Assistant proposes diegetic companion forms, contextual tutorials, hazard warnings, resource/crafting guidance, persistent discoveries, affinity, fleet and expedition coordination. Assistant distinguishes contextualizing gameplay from autoplay; user endorsement of that distinction not yet established in this range.
+- B001-F007: Assistant proposes external telemetry → middleware → context assembly → local LLM → overlay/audio. Feasibility and game hooks unverified. Preserve as early architectural candidate, not current contract.
+- B001-F008: User explicitly proposes translating ARK recruitable survivor encounters and growing tribes into NMS settlements. Assistant proposes persistent colonists, specialists, colony culture, disputes, morale and roles. Boundary between companion domain and world/settlement simulation remains open.
