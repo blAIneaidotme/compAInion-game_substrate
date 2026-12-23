@@ -35,3 +35,6 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-033 closes provisionally at 8200 → E039-034 opens at 8201 with accessible cognitive-simulation scaling, player-configurable AI governance, player interpretive sovereignty, collaborative companion calibration and cross-game Personal AI Calibration. Coverage through 11400; episode remains open and dates remain unverified.
 
 - S039 continuation: E039-034 extends through line 11400. User adds hardware-aware capability visibility, calibration-selected consequence philosophy, personable persistent companion identity/profiles, host-authoritative shared-world governance with local personalization, and player-selected truth/uncertainty philosophy. E039-034 remains open; dates unverified.
+
+
+- S039 continuation: E039-034 closes provisionally at approximately 11400. E039-035 records continuous/reversible calibration and the user's selection of a governed modding ecosystem; E039-036 records hybrid canonicalization and the substrate-as-portal/persistent-companion direction; E039-037 records audio-first onboarding and game discovery; E039-038 records selectable relational presentation and the companion-as-world-exploration partner. Approximate boundaries: 11401–13000; dates unverified and episode splits provisional.
