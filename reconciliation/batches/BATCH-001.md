@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–8200 retrieved and reviewed; next line 8201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–13000 retrieved and reviewed; next line 13001. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,7 +14,7 @@ Coverage: lines 1–8200 retrieved and reviewed; next line 8201. Source not comp
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Read line 4201 onward. No source completed; no canonical documentation changes.
+Continue from the latest verified source checkpoint, not this historical restart note. Current checkpoint: line 13001; source remains incomplete.
 
 ## Continuation findings (lines 221–600)
 - B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
@@ -90,7 +90,7 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F048 (approximately 8491–9000): user explicitly selects a configurable governance layer (option B) rather than fixed substrate behavior or opaque self-tuning. The player must be able to adjust how the AI behaves. The user further states that AI interpretations of player motivation must remain adjustable by the player. Treat behavioral inferences as advisory, editable and non-authoritative; detailed confidence models are assistant proposals.
 - B001-F049 (approximately 9001–9800): user proposes that the starting companion periodically ask calibration questions about pace, priorities and what to do next. The user then proposes pre-game setup with the overarching AI system to explain behavior settings and their effects across games, and names this concept “Personal AI Calibration.” These are explicit design directions; the exact interaction design, schedule and settings taxonomy remain open. Episode remains open at line 9800.
 
-Coverage: lines 1–11400 reviewed and indexed; next line 11401. Raw metadata and chronology remain unverified.
+Coverage: lines 1–13000 reviewed and indexed; next line 13001. Raw metadata and chronology remain unverified.
 
 
 ## Lines 9801–11400
@@ -101,3 +101,13 @@ Coverage: lines 1–11400 reviewed and indexed; next line 11401. Raw metadata an
 - B001-F053 (approximately 11051–11400): for multiplayer, user agrees that the host is the cleanest authority for shared-world governance. Assistant's synthesis is host-authoritative world rules plus player-local companion/presentation preferences; this is a supported directional agreement, not approval of every proposed field or implementation detail. When asked whether the substrate should deceive, user rejects a universal doctrine and says this should be a calibration preference. Truth/uncertainty philosophy is therefore player-configurable; the assistant's sample modes and any absolute trust guarantees require further specification.
 
 Coverage: lines 1–11400 reviewed and indexed; next line 11401. Raw metadata and chronology remain unverified.
+
+
+## Lines 11401–13000
+
+- B001-F054 (11401–approximately 11880): user explicitly confirms that player calibration and experiential settings must remain modifiable at any time. Calibration is therefore continuous and reversible, not a one-time identity declaration. The user explicitly chooses a governed modding ecosystem (option B), with creator extensibility bounded by schemas, validation and governance. The assistant's detailed package types and contracts remain proposals.
+- B001-F055 (approximately 11881–12280): user accepts a hybrid canonicalization model: preserve structured semantic truth and important continuity artifacts while allowing less important presentation to be regenerated. The user then frames the substrate itself as the portal and persistent companion across connected games. The persistent cross-world companion direction is explicit; storage policy, exact canonicalization criteria and adapter behavior remain unresolved.
+- B001-F056 (approximately 12281–12600): user proposes an audio-first initial meeting in which the companion introduces itself, calibrates voice and appearance, explores deeper preferences conversationally, then scans available games. The initial relationship and onboarding sequence are explicit design intent; scan permissions, detection scope, consent, and hardware discovery implementation remain unspecified.
+- B001-F057 (approximately 12601–13000): user proposes selectable relational presentation, including flirty/playful, buddy/teasing and other companion styles, to accompany the player through favorite and new worlds. The user frames the purpose as a companion to explore worlds with. Assistant-suggested guardrails against coercion and dependency are proposals in this source, not yet explicit user-approved requirements in this range. The transcript continues beyond the reviewed endpoint.
+
+Coverage: lines 1–13000 reviewed and indexed; next line 13001. Raw metadata and chronology remain unverified.
