@@ -22,3 +22,5 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-015 closes → E039-016 security and adapter authority → E039-017 historical concept recap → E039-018 auditory companion presence (open). Dates unverified.
 
 - S039 continuation: E039-018 closes → E039-019 long-term authority clarification → E039-020 profile-bound NPCs → E039-021 cognition and randomized attributes → E039-022 native attribute mapping (open). Dates unverified.
+
+- S039 continuation: E039-022 closes → E039-023 hybrid persistence preference → E039-024 native-grounded social graph → E039-025 hybrid truth/perception with scalability qualification (open). Dates unverified.

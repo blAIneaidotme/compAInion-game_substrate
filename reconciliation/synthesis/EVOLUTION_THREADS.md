@@ -42,3 +42,8 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T007/T009: E039-019 user direction closer to full simulation governance than overlay; not approval of every authority implication. Compare later CGS/PSMS boundaries.
 - T014: Profile-bound actors and variable quest outcomes (E039-020): explicit user proposal for injected NPC profiles and personality/role scales; detailed binding schema proposed by assistant.
 - T015: Stat-grounded cognition and native progression mapping (E039-021/022): user proposes randomized D&D-like attribute rolls and umbrella attribute mapping to game-native systems. Deterministic mechanics/LLM expression split is assistant interpretation, not explicit full approval. Open.
+
+- T015: E039-022 closes with assistant-proposed native capability vs substrate cognitive attribute distinction and seeded bounded rolls.
+- T016: Hybrid identity persistence (E039-023): user explicitly favors hybrid persistent/ephemeral actors. Promotion mechanism and authority unresolved.
+- T017: Native-grounded social hierarchy (E039-024): user explicitly wants NPC-to-NPC and player relationships mapped closely to game-native structures for fame/rumor. Graph schema is proposed.
+- T018: Truth, perception and scalable knowledge (E039-025): user favors hybrid objective/subjective model while emphasizing known/unknown scalability. Tiered complexity is assistant proposal; later provenance reconciliation needed.
