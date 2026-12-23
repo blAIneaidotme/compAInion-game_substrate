@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–13000 retrieved and reviewed; next line 13001. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–16200 retrieved and reviewed; next line 16201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -90,7 +90,7 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F048 (approximately 8491–9000): user explicitly selects a configurable governance layer (option B) rather than fixed substrate behavior or opaque self-tuning. The player must be able to adjust how the AI behaves. The user further states that AI interpretations of player motivation must remain adjustable by the player. Treat behavioral inferences as advisory, editable and non-authoritative; detailed confidence models are assistant proposals.
 - B001-F049 (approximately 9001–9800): user proposes that the starting companion periodically ask calibration questions about pace, priorities and what to do next. The user then proposes pre-game setup with the overarching AI system to explain behavior settings and their effects across games, and names this concept “Personal AI Calibration.” These are explicit design directions; the exact interaction design, schedule and settings taxonomy remain open. Episode remains open at line 9800.
 
-Coverage: lines 1–13000 reviewed and indexed; next line 13001. Raw metadata and chronology remain unverified.
+Coverage: lines 1–16200 reviewed and indexed; next line 16201. Raw metadata and chronology remain unverified.
 
 
 ## Lines 9801–11400
@@ -111,3 +111,22 @@ Coverage: lines 1–11400 reviewed and indexed; next line 11401. Raw metadata an
 - B001-F057 (approximately 12601–13000): user proposes selectable relational presentation, including flirty/playful, buddy/teasing and other companion styles, to accompany the player through favorite and new worlds. The user frames the purpose as a companion to explore worlds with. Assistant-suggested guardrails against coercion and dependency are proposals in this source, not yet explicit user-approved requirements in this range. The transcript continues beyond the reviewed endpoint.
 
 Coverage: lines 1–13000 reviewed and indexed; next line 13001. Raw metadata and chronology remain unverified.
+
+
+## Lines 13001–14600
+
+- B001-F058 (13001–approximately 13400): user proposes that the player communicate with the AI in the game portal about shared games, progress and ongoing context. The portal is a conversational continuity space, not merely a launcher. Specific hub functions remain proposals.
+- B001-F059 (approximately 13400–13800): user proposes a portal-decoration option that lets players unlock visual decorations for the room. This is an explicit progression/customization direction; unlock conditions, inventory model and monetization are unspecified.
+- B001-F060 (approximately 13800–14000): user states that the player—not developers—is the person whose fun should be central, and argues for a user-focused system as a competitive differentiator. This is a clear product philosophy statement; assistant market claims are not independently established.
+- B001-F061 (approximately 14000–14400): user explicitly selects bounded relational evolution (option B) for the persistent companion, then selects a canon-aware flexible model (option B) for connected worlds. The companion may develop relational familiarity within bounds; worlds should retain authored identity while allowing governed adaptation/divergence. Detailed mechanisms remain proposals.
+- B001-F062 (approximately 14400–14600): user favors contextual advisory disagreement and proposes companions warning, refusing participation, followers abandoning the player, and a knight-like class defending innocents even against the player. The distinction between portal companion and world-incarnated followers is further clarified in subsequent turns.
+
+## Lines 14601–16200
+
+- B001-F063 (14601–approximately 15000): user proposes a detached portal relationship: context and shared history remain remembered, but in-game actions do not affect the portal relationship; relational memory within games is scoped to the save. This separates persistent portal continuity from save-scoped relationship consequences.
+- B001-F064 (approximately 15001–15300): user proposes an in-game option to switch from follower/world-incarnation AI to portal AI, which retains portal-wide knowledge and identity and can answer meta questions or change settings; closing it returns to follower mode. This is an explicit mode/context boundary.
+- B001-F065 (approximately 15300–15800): user proposes walkthrough mode that can use a player-designated source/site and translate guide information into immersive in-world companion cues. User explicitly endorses progressive hint escalation, from subtle hints to more direct guidance, and says even direct answers remain more immersive when delivered through the interactive game system rather than external research.
+- B001-F066 (approximately 15800–16100): user proposes preference-filtered walkthroughs: if the player wants only a certain loot tier or better, the companion can skip irrelevant guide steps and content. This is player-defined relevance filtering, not the AI unilaterally deciding what matters.
+- B001-F067 (approximately 16100–16200): a question about Elden Ring modifiability begins. Treat it as a topic transition and research lead, not a CGS design decision; the assistant's answer continues beyond the reviewed range.
+
+Coverage: lines 1–16200 reviewed and indexed; next line 16201. Raw metadata and chronology remain unverified.
