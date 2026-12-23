@@ -82,3 +82,12 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F044 (7401–7528): assistant completes layered visibility proposal from immersive default through RPG, advanced meta and debug views; exact access levels remain proposals.
 - B001-F045 (7529–7936): user explicitly requests visual NPC-to-NPC relationship graph and expresses enthusiasm at 7761. Assistant proposes asymmetric evolving social edges, importance-weighted graph depth, social detective gameplay and relationship-driven recruitment. Exact fields and hidden-information exposure unresolved.
 - B001-F046 (7937–8200): user connects social graph to easier AI orchestration and native marriage systems; assistant proposes evolving contextual bonds, network ripple effects, graph-grounded narrative and dialogue rather than isolated affinity meters. User agrees at 8156. Specific romance mechanics and orchestration efficiency remain unverified; response open.
+
+
+## Lines 8201–9800
+
+- B001-F038 (8201–approximately 8490): user states the system must be usable by anyone who enjoys the games, including players without high-end hardware. The user explicitly endorses low-end accessibility with richer experiences on stronger systems. Assistant proposes hybrid temporal processing, importance-weighted simulation, adaptive compute budgets and graduated cognitive-simulation quality. The accessibility and progressive-enhancement objective is explicit; the detailed tier model remains a proposal.
+- B001-F039 (approximately 8491–9000): user explicitly selects a configurable governance layer (option B) rather than fixed substrate behavior or opaque self-tuning. The player must be able to adjust how the AI behaves. The user further states that AI interpretations of player motivation must remain adjustable by the player. Treat behavioral inferences as advisory, editable and non-authoritative; detailed confidence models are assistant proposals.
+- B001-F040 (approximately 9001–9800): user proposes that the starting companion periodically ask calibration questions about pace, priorities and what to do next. The user then proposes pre-game setup with the overarching AI system to explain behavior settings and their effects across games, and names this concept “Personal AI Calibration.” These are explicit design directions; the exact interaction design, schedule and settings taxonomy remain open. Episode remains open at line 9800.
+
+Coverage: lines 1–9800 reviewed and indexed; next line 9801. Raw metadata and chronology remain unverified.
