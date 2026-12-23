@@ -558,3 +558,17 @@ When records conflict, establish their date and scope, then trace the claim into
 - Owner decisions still include identity ownership/portability, purpose/charter authority, personality development, memory retention/deletion, relationship dimensions and safeguards, autonomy/refusal/offline scope, simultaneous-world/time semantics, cross-game transfer, and resource budgets.
 - **Next action at that historical checkpoint:** owner review of CGS-ARCH-001 v1.1. The subsequent authorization and completed persistence proof supersede that recommendation; the current next step is listed above.
 - **Files changed in that earlier audit:** `README.md`, `PROJECT_STATUS.md`; added `docs/CGS-ARCH-001.md`, `docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md`, and `docs/CGS-ENGINEERING-ROADMAP.md`.
+
+## Ecosystem responsibility boundaries
+
+| Project | Owns | Does not own |
+|---|---|---|
+| PSMS | Private game-server infrastructure, acquisition, installation, builds, configuration, databases, backups, lifecycle, monitoring, realms and infrastructure administration | Companion identity, personality, memory, tactics or AI character decisions |
+| CGS | Persistent AI-character identity, personality, memory, relationships, autonomy, capabilities, tactical coordination and game-specific character control | Private-server lifecycle, host administration, infrastructure credentials or server database ownership |
+| PCM | Codex transcript discovery, indexing, task and session continuity, evidence-linked recovery and Git-state reconciliation | Game runtime, companion memory, PSMS operations or general-purpose AI orchestration |
+
+CGS and PSMS remain independently useful. Neither requires a shared runtime or mandatory dependency on the other. PCM remains outside both runtime architectures.
+
+Game-specific adapters translate CGS intent into supported observation and action interfaces. Native game and server outcomes remain authoritative. Requested, transmitted and confirmed actions must remain distinguishable.
+
+These responsibility boundaries describe architectural ownership, not completed implementation or authorization for new development.

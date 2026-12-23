@@ -116,3 +116,17 @@ Keep these categories distinct:
 Do not promote assistant suggestions or historical proposals into user-approved requirements without source evidence. Do not collapse unknown into false, true, available, or authorized. When documents disagree, trace the claim to current source, tests, Git history, and the relevant original conversation; record chronology and provenance rather than silently erasing history.
 
 This repository is not yet a production multi-game companion platform. The local persistence proof is not a production identity lifecycle, autobiographical memory/relationship engine, production Orchestrator or portal, broad game adapter layer, full job capability coverage, dynamic capability-to-action system, or integrated operator experience.
+
+## Ecosystem responsibility boundaries
+
+| Project | Owns | Does not own |
+|---|---|---|
+| PSMS | Private game-server infrastructure, acquisition, installation, builds, configuration, databases, backups, lifecycle, monitoring, realms and infrastructure administration | Companion identity, personality, memory, tactics or AI character decisions |
+| CGS | Persistent AI-character identity, personality, memory, relationships, autonomy, capabilities, tactical coordination and game-specific character control | Private-server lifecycle, host administration, infrastructure credentials or server database ownership |
+| PCM | Codex transcript discovery, indexing, task and session continuity, evidence-linked recovery and Git-state reconciliation | Game runtime, companion memory, PSMS operations or general-purpose AI orchestration |
+
+CGS and PSMS remain independently useful. Neither requires a shared runtime or mandatory dependency on the other. PCM remains outside both runtime architectures.
+
+Game-specific adapters translate CGS intent into supported observation and action interfaces. Native game and server outcomes remain authoritative. Requested, transmitted and confirmed actions must remain distinguishable.
+
+These responsibility boundaries describe architectural ownership, not completed implementation or authorization for new development.
