@@ -38,3 +38,6 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 
 
 - S039 continuation: E039-034 closes provisionally at approximately 11400. E039-035 records continuous/reversible calibration and the user's selection of a governed modding ecosystem; E039-036 records hybrid canonicalization and the substrate-as-portal/persistent-companion direction; E039-037 records audio-first onboarding and game discovery; E039-038 records selectable relational presentation and the companion-as-world-exploration partner. Approximate boundaries: 11401–13000; dates unverified and episode splits provisional.
+
+
+- S039 continuation: E039-038 closes provisionally at approximately 13000. E039-039 records portal conversation/progress continuity, unlockable room decoration and the explicit player-first product philosophy; E039-040 records bounded relational evolution and canon-aware flexible world rules (both option B selections); E039-041 records contextual moral disagreement and save-scoped relationships detached from the portal bond; E039-042 records in-game switching between portal AI and follower AI plus immersive walkthrough mode; E039-043 records escalating hints and player-defined walkthrough filtering; E039-044 begins an Elden Ring modding feasibility inquiry. Approximate source-local boundaries 13001–16200; dates and exact turn boundaries unverified.
