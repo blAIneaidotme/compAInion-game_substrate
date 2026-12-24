@@ -557,3 +557,26 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (13)_6b282451-b
 ## Provenance
 
 All 21 visible Markdown sections match rendered raw ancestry exactly. Sixteen empty assistant nodes and one visually hidden duplicate assistant node are not rendered; one timestamp inversion is preserved. No missing parent or cycle. The first assistant message is shared with S021 and documented in S022_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. No party-leave implementation results are present.
+
+
+# S023 — FFXI Architecture Context (14)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (14)_6b282b40-3a84-83e8-ac50-95ae98a51e16.md (lines 1–951). Episode index and exact raw audit: reconciliation/episodes/S023.md and S023_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F023-001 — S023 begins with raw user message 523e7ffe-db27-490f-b0e8-f62ba83402d1, the exact party-leave task instruction that ended S022. Different parent links and continuation metadata establish a user-message fork boundary; count once.
+- F023-002 — User proposes direct commands for disposition and implemented functionality; commands must invoke validated capabilities, not advertise missing functionality.
+- F023-003 — Native FFXI and LandSandBoat commands must not collide. No prefix approved until exact pinned checkout, GM/chat handlers, scripts/extensions and companion parser are audited. CompAInion commands are consumed exclusively and never forwarded as game chat.
+- F023-004 — User supplies party-leave implementation report: LandSandBoat 38d0a402d0, leave packet 0x06F, PartyKind::Party=0, encrypted map framing/UDP, group-table 0x0C8 confirmation. Six focused tests and 55 full control-interface tests pass, reported. No live server/companion interaction, no commit/push.
+- F023-005 — Current Hawtsforyou process was launched from old script path; loaded code not known to match successor; no IPC listener. Structured party_leave exists in successor but not live-verified.
+- F023-006 — Assistant supplies a broad project status inventory; architecture substantially defined, control substrate implemented/tested offline, party-leave implemented/tested but not live, namespace audit pending, overlay runtime unverified, specialist cognition and full persistence planned.
+- F023-007 — User chooses exact order: verify party-leave, then commands, then overlay. Assistant agrees.
+- F023-008 — User authorizes Step 1; assistant issues read-only integration readiness audit, no live operation. No report appears in S023.
+- F023-009 — User flags repeated Codex work; assistant acknowledges command namespace audit was already outstanding and that its new integration audit overlapped known implementation evidence.
+- F023-010 — User supplies party-leave implementation report again; assistant corrects its earlier misidentification and states no more repeated audits.
+- F023-011 — Assistant commits to no repeating completed work, no manufacturing prerequisites, no unnecessary Codex calls, and specific verification with a clear stopping condition. User sequence remains authoritative.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Nine empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first user message is shared with S022 and documented in S023_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Namespace audit remains outstanding; no prefix approved. Live party-leave remains unverified.
