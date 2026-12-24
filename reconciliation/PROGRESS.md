@@ -2,11 +2,11 @@
 
 Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
-39 transcripts inventoried. Thirty-seven sources have full Markdown review and exact visible-message/raw-ancestry fidelity checks: S001, S002, S003, S004, S005, S006, S007, S008, S009, S011, S012, S013, S014, S016, S017, S018, S019, S020, S021, S022, S023, S024, S025, S026, S027, S028, S029, S030, S031, S032, S033, S034, S035, S036, S037, S038 and S039. The other 2 sources remain pending full content review and episode extraction. All 39 paired raw exports have been inventoried and their selected ancestry graphs structurally checked; cross-source chronology and final artifact review remain in progress. BATCH-001 remains open. README and PROJECT_STATUS unchanged.
+39 transcripts inventoried. Thirty-eight sources have full Markdown review and exact visible-message/raw-ancestry fidelity checks: S001, S002, S003, S004, S005, S006, S007, S008, S009, S011, S012, S013, S014, S016, S017, S018, S019, S020, S021, S022, S023, S024, S025, S026, S027, S028, S029, S030, S031, S032, S033, S034, S035, S036, S037, S038 and S039. The other 1 source remains pending full content review and episode extraction. All 39 paired raw exports have been inventoried and their selected ancestry graphs structurally checked; cross-source chronology and final artifact review remain in progress. BATCH-001 remains open. README and PROJECT_STATUS unchanged.
 
 ## Recovery
 
-Continue on branch docs/historical-reconciliation using the next chronological pending source S010, cumulative BATCH-001 findings, episode index and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
+Continue on branch docs/historical-reconciliation using the next chronological pending source S015, cumulative BATCH-001 findings, episode index and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
 
 ## Latest verified checkpoint: S039 Markdown and paired raw source
 
@@ -276,4 +276,15 @@ Pinned LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc` source w
 
 Live capture shows HP observations during and between Cure holds, repeated healing at 73%, OOM/rest, KO/Raise/recovery to full, emergency Cure at 39% with return to rest, and further healing cycles. One Cure safely cancels when fresh target position/index is unavailable, then succeeds on retry. Following pauses after /stop and /follow while waiting for same-zone party data and leader position. The assistant concludes the healing decision loop keeps up in this capture; leave 10 s freshness gate unchanged. Next measurement: time Cure completion/recast eligibility to the first subsequent healing decision and map-loop delay. Precise damage-to-observation latency remains unknown.
 
-Thirty-seven of 39 sources are now fidelity-verified; two remain: S010 and S015. Next chronological pending source: S010. GitHub preflight succeeded first try; no transient retry was needed.
+Thirty-eight of 39 sources are now fidelity-verified; one remains: S015. Next chronological pending source: S015. GitHub preflight succeeded first try; no transient retry was needed.
+
+
+## Latest verified checkpoint: S010 CGS architecture and ecosystem assessment
+
+S010 Markdown lines 1–15,251 reviewed through EOF. Paired raw JSON verified against conversation ID `6b2add21-6578-83e8-aa53-c15ad02a807c`; Markdown blob SHA `ef54a40cafd7d00082c62bc2e07d8048a0b239c5`, raw blob SHA `4e60c29561d4489d5578dd3d88a4915a0b72664d`. Raw mapping 514 nodes; selected ancestry 512 including root: 118 user, 271 assistant, 122 tool; assistant channels 117 final, 47 commentary, 107 channel-null. Visible selection 235 messages (118 user, 117 assistant final). Eleven attachment-only user turns contain 13 attachment metadata entries, but attachment payloads are omitted from the paired Markdown/raw text. All 224 text-bearing visible messages match Markdown in ancestry order after normalizing line endings and one trailing-space difference. Two off-branch nodes and 16 timestamp inversions documented; no missing parents/cycles. Only the common `client-created-root` is shared with S009/S011.
+
+Created `reconciliation/episodes/S010.md` and `S010_BOUNDARY_AUDIT.md`; appended F010-001–F010-038 to BATCH-001; added T261–T283 to EVOLUTION_THREADS; updated SOURCE_REGISTER, SOURCE_CHRONOLOGY and TIMELINE. No preceding/following source boundary amendment is required.
+
+S010 covers approved CGS-ARCH-001 v1.1 and persistence/provenance milestones; CGS-DATA-001/002 lifecycle work; D01–D03 privacy and collective-knowledge direction; CGS-KNOW-001 owner decisions D01–D10; voice/persistent social presence; independent progression/playstyles; optional Activity Impedance versus mandatory Cognitive Resource Governance; revised Free/Foundation/Advanced/Complete feature tiers and universal creator-economy access; and the correction that project-by-project reconciliation must precede ecosystem-wide synthesis. CICS is the intended ingestion/continuity system, but local readiness is not verified. Historical test results are Codex-reported, not rerun. Attachment payloads remain an explicit evidence gap.
+
+Thirty-eight of 39 sources are now fidelity-verified; one remains: S015. Next chronological pending source: S015. GitHub preflight succeeded first try; no transient retry was needed.
