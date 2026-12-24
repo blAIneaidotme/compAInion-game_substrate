@@ -166,3 +166,24 @@ Coverage: S039 lines 1–24335 reviewed and indexed. Paired raw JSON and active-
 
 
 S039 paired raw verification: raw blob `eb97cffbea81718255da42e825748a6401502d2d` matches conversation ID `69fe719e-8888-83e8-b2f3-899eb7f2bb15`; all 279 visible active-branch messages match the Markdown export exactly and in order. See `reconciliation/SOURCE_REGISTER.md` and `reconciliation/episodes/S039.md` for graph and timestamp audit details.
+
+
+# S038 — PS3 CompAInion
+
+Source: `extracted_chats/blainesmith.33/PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md` (Markdown lines 1–763). Episode index: `reconciliation/episodes/S038.md`; exact boundary and fidelity record: `reconciliation/episodes/S038_BOUNDARY_AUDIT.md`.
+
+## Findings
+
+- F038-001 — PS3 storage recovery and HEN/CFW context. The opening exchange concerns recovery of game files, network transfer and console operating modes. This is hardware-operational context, not a CompAInion design commitment.
+- F038-002 — PS3 AI co-player feasibility. User asks whether AI can play PS3 games with them. Assistant proposes game vision plus controller actuation; feasibility depends on capture, control path and game support. Proposal only.
+- F038-003 — Companion and co-player as complementary modes. User connects the PS3 inquiry to CompAInion and says it would be cool to build something that can do both. The user's explicit preference is both capabilities; the detailed mode architecture is assistant synthesis.
+- F038-004 — Original CompAInion vision. User describes an AI that recruits players to revisit forgotten/older games revitalized by the system, with NPC personalities, memory, gossip, fame/reputation, discovery-preserving companion guidance and continuity across games.
+- F038-005 — Project lineage boundary. User clarifies the existing CompAInion repository is the initial WoW work, not the full original project. Do not let the WoW implementation define the entire substrate architecture.
+- F038-006 — Foundational source identification. User identifies the “conceptual design for game substrate” conversation and offers its export. S039 is the primary source for the detailed substrate design; this S038 exchange documents discovery and handoff.
+- F038-007 — Recovered architecture summary is derivative. Assistant restates S039's cross-engine substrate, portal, two companion modes, social simulation, adaptive guidance and integration tiers. Treat this as a secondary summary of S039, not independent user approval.
+- F038-008 — Explicit near-term scope boundary. User says the full project is extremely ambitious and is not the objective of the immediate inquiry. The immediate goal is an AI to play games with them; walkthrough/advisor help is also acceptable; both would be desirable. No first game or implementation path is selected.
+- F038-009 — Staged implementation suggestion. Assistant recommends perception, conversation and memory before adding game-specific controller control. This is an assistant recommendation, not a user-approved roadmap.
+
+## Provenance qualification
+
+The raw ancestry has 59 nodes including root (38 assistant, 10 user, 10 tool). The Markdown contains 20 visible sections; all 20 match raw visible messages exactly after excluding one empty user node and recognizing one assistant child as an exact 6,524-character suffix duplicate of its 7,561-character parent final response. Six timestamp inversions occur in reverse ancestry traversal. One visible assistant message predates the conversation-level create_time, so conversation metadata alone is insufficient to establish the source's true start. Full details are in the S038 boundary audit. The long assistant synthesis of S039 is not primary design evidence.
