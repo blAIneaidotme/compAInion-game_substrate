@@ -61,3 +61,8 @@ S039 source-local raw ancestry and Markdown fidelity are verified. The raw conve
 ## Cross-source raw metadata chronology (provisional)
 
 Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. The other 38 Markdown sources still require full review and raw/Markdown fidelity checks.
+
+
+## S038 — PS3 CompAInion (source-local chronology)
+
+S038 was reviewed through Markdown EOF (lines 1–763). Its conversation metadata create/update values are 2026-11-24T20:40:25.938Z / 2026-11-27T00:05:31.224Z, while the first visible assistant message is timestamped 2026-11-22T21:37:15.736Z. The source therefore contains a message-level timestamp earlier than its conversation-level create_time; preserve the raw ancestry and record this as a chronology anomaly. The AI co-player inquiry appears on 2026-11-26, followed by project-lineage/source-discovery and immediate prototype-scope clarification. See `reconciliation/episodes/S038_BOUNDARY_AUDIT.md` for exact node IDs, line spans and fidelity verification. S038's assistant summary of S039 is derivative, not an independent design decision.
