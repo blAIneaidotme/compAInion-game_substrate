@@ -89,3 +89,8 @@ S005's final visible assistant response and S006's opening visible assistant res
 ## Markdown/raw fidelity
 
 All 43 visible Markdown sections match selected raw ancestry by role, complete body and order. Non-final assistant and tool nodes are retained in raw ancestry but not rendered as ordinary Markdown sections. No missing parents, cycles, off-branch nodes or image placeholders. Two raw timestamp inversions are preserved as source metadata anomalies, not treated as graph corruption.
+
+
+## Shared assistant continuation boundary with S007
+
+S006's final visible assistant response and S007's opening visible assistant response are the same raw message node `faad3067-102b-4855-bb1d-1b9d6930b90b` at `2026-12-21T04:11:28.454Z`. The body and timestamp are identical; S006 parent is `dfd10892-5f56-4b56-bda5-5db6a3b355b5`, S007 parent is `c15ac8db-ef38-4634-867e-2d22402d87f6`. It is one continuation response, not two independent assistant messages. Full paired audit: `reconciliation/episodes/S007_BOUNDARY_AUDIT.md`.
