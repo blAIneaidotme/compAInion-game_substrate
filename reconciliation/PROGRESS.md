@@ -320,3 +320,12 @@ Created `reconciliation/episodes/S010.md` and `S010_BOUNDARY_AUDIT.md`; appended
 S010 covers approved CGS-ARCH-001 v1.1 and persistence/provenance milestones; CGS-DATA-001/002 lifecycle work; D01–D03 privacy and collective-knowledge direction; CGS-KNOW-001 owner decisions D01–D10; voice/persistent social presence; independent progression/playstyles; optional Activity Impedance versus mandatory Cognitive Resource Governance; revised Free/Foundation/Advanced/Complete feature tiers and universal creator-economy access; and the correction that project-by-project reconciliation must precede ecosystem-wide synthesis. CICS is the intended ingestion/continuity system, but local readiness is not verified. Historical test results are Codex-reported, not rerun. Attachment payloads remain an explicit evidence gap.
 
 Thirty-eight of 39 sources are now fidelity-verified; one remains: S015. Next chronological pending source: S015. GitHub preflight succeeded first try; no transient retry was needed.
+
+
+## Latest verified checkpoint: initial S039 authority classification
+
+GitHub preflight succeeded on the first attempt; no transient retry occurred. Created `reconciliation/synthesis/S039_OWNER_DIRECTION_REGISTER.md` as the first scoped authority register. It separates six explicit option selections, twelve owner-stated boundaries/instructions, fourteen owner preferences/directions, corrections and interpretive cautions, and assistant proposals that must not be elevated to owner decisions. Each item is linked to its S039 episode/thread anchor and carries explicit limits on what the statement does not approve.
+
+Important safeguards: the corrected tutor-first/full-world-long-term direction supersedes the assistant's earlier misreading; Personal AI Calibration remains player preference rather than universal doctrine; portal relationship and save-scoped in-game relationships remain separate; portal AI and follower AI have distinct context permissions; game/modding inquiries do not select a first target. S039 remains provisional and this register is not yet cross-source final. No implementation or project runtime was touched.
+
+Read-back verification is required before this checkpoint is closed. Next: reconcile these S039 directions against S001–S038, preserving chronology and recording confirmations, refinements, contradictions and supersession explicitly.
