@@ -187,3 +187,21 @@ Source: `extracted_chats/blainesmith.33/PS3 CompAInion_6b05f639-38c8-83e8-abcc-5
 ## Provenance qualification
 
 The raw ancestry has 59 nodes including root (38 assistant, 10 user, 10 tool). The Markdown contains 20 visible sections; all 20 match raw visible messages exactly after excluding one empty user node and recognizing one assistant child as an exact 6,524-character suffix duplicate of its 7,561-character parent final response. Six timestamp inversions occur in reverse ancestry traversal. One visible assistant message predates the conversation-level create_time, so conversation metadata alone is insufficient to establish the source's true start. Full details are in the S038 boundary audit. The long assistant synthesis of S039 is not primary design evidence.
+
+
+# S037 — PS3 CompAInion (1)
+
+Source: `extracted_chats/blainesmith.33/PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md` (Markdown lines 1–457). Episode index: `reconciliation/episodes/S037.md`; boundary/overlap audit: `reconciliation/episodes/S037_BOUNDARY_AUDIT.md`.
+
+## Findings
+
+- F037-001 — Source overlap with S038. The opening user message is the exact same raw node ID, timestamp and complete text as S038's final user message, but appears with a different parent in the S037 graph. Count this scope statement once; S037 is a related fork/overlapping export.
+- F037-002 — Existing-device feasibility. User asks whether the Steam Deck, XPS and two PS3s with attachments can support the dual-mode gaming AI. Assistant's first hardware response assumes an RTX 4070 XPS configuration; the user corrects that assumption.
+- F037-003 — Corrected XPS identity. User identifies the machine as an XPS 13 9360. Assistant acknowledges its prior RTX 4070 assumption was wrong and revises the system topology. Hardware performance claims remain unverified historical assistant statements.
+- F037-004 — Distributed/cloud inference proposal. Assistant suggests the XPS as coordinator, cloud inference for heavy vision/reasoning, and the Deck/PS3s as game interfaces. This is a proposal, not an approved final design.
+- F037-005 — Workstation cost constraint. User references a planned 128 GB / RTX 3090 Ti computer and expresses concern about current prices. Assistant recommends starting with cloud inference and migrating local later; no purchase or provider decision is made.
+- F037-006 — Formal project identity request. User asks to make the larger effort an official project. Assistant proposes CompAInion as umbrella, Game Substrate as architecture and Gaming Companion as the first implementation. The user has not accepted the hierarchy in this source.
+
+## Provenance qualification
+
+All 12 Markdown visible sections match the selected raw ancestry exactly. The first user turn is shared with S038 (same node ID/body/timestamp; different parent). The conversation-level create_time follows that opening message, so message-level timestamps and ancestry must be considered when ordering the sources. See the S037 boundary audit and source chronology artifact.
