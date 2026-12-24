@@ -79,3 +79,8 @@ Count this as one assistant continuation response, not two independent responses
 ## Markdown/raw fidelity
 
 All 31 visible Markdown sections match selected raw ancestry. Thirteen channel-null assistant nodes and two tool nodes are not ordinary visible sections. No image placeholders, hidden visible user nodes, missing parents, cycles, off-branch nodes or timestamp inversions.
+
+
+## Shared assistant continuation boundary with S006
+
+S005's final visible assistant response and S006's opening visible assistant response are the same raw message node `21bfaf22-9f92-48db-aec1-bca3dee3d1c5` at `2026-12-21T02:07:49.396Z`. The body and timestamp are identical; it is one continuation response, not two independent assistant messages. Full paired audit: `reconciliation/episodes/S006_BOUNDARY_AUDIT.md`.
