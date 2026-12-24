@@ -75,3 +75,8 @@ Treat this as one shared terminal-output message at a conversation fork/continua
 ## Markdown/raw fidelity
 
 All 20 visible Markdown sections match selected raw ancestry. One empty user node, four channel-null assistant nodes and three tool nodes are not ordinary visible sections.
+
+
+## S002/S003 shared assistant continuation boundary
+
+S002's final visible assistant response and S003's opening visible assistant response are the same raw message node `6a73c455-3d2f-4de1-a928-358277212a7d` at `2026-12-21T00:53:42.693Z`. In S002 its parent is user node `493e03d2-a708-41d3-a053-c8090452adc0`; in S003 its parent is root `ec8ae036-eaa9-45fe-b604-7f06941b4d21`. S003 continuation metadata explicitly identifies S002 and this boundary. Count the response once; retain both parent links as the continuation/fork evidence. Full paired details are in `S003_BOUNDARY_AUDIT.md`.
