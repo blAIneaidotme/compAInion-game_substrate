@@ -42,4 +42,13 @@ Baseline: `b4a1e59b248c129e2c641921c3db92007fe360c9`. Dates and ordering unverif
 | S036 | [FFXI Architecture Context_6b2776f5-4edc-83e8-a7b2-2849d43fe99e.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context_6b2776f5-4edc-83e8-a7b2-2849d43fe99e.md) | 78671 | `8934f9520715bf73ff34ab975047f33d21c79b99` | Pending |
 | S037 | [PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md](../extracted_chats/blainesmith.33/PS3%20CompAInion%20(1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md) | 20593 | `98b223d37077ef3177e94a23ecc1257281db5ce4` | Pending |
 | S038 | [PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md](../extracted_chats/blainesmith.33/PS3%20CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md) | 34892 | `5bdc810769223834d0034f32d1524dadca73ab2e` | Pending |
-| S039 | [conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md](../extracted_chats/conceptual%20design%20for%20game%20substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md) | 449894 | `550a9e69228483ca5cd956cf6c038abca2f19883` | Partial: lines 1–24335 |
+| S039 | [conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md](../extracted_chats/conceptual%20design%20for%20game%20substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md) | 449894 | `550a9e69228483ca5cd956cf6c038abca2f19883` | Markdown 1–24335 + paired raw JSON verified; exact episode boundaries/final review pending |
+
+
+## S039 paired raw verification
+
+Raw JSON: `../extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.raw.json`; blob SHA `eb97cffbea81718255da42e825748a6401502d2d`. Its `conversation_id` matches S039 exactly. The Markdown export blob remains `550a9e69228483ca5cd956cf6c038abca2f19883`.
+
+The raw mapping contains 296 nodes: one root and 295 message nodes. The active `current_node` ancestry contains 294 message nodes (140 user, 150 assistant, 4 tool); one additional assistant response is an off-branch alternative and is not part of the active transcript. Of the active branch, 279 human-visible messages (140 user and 139 assistant) match the 279 Markdown `## User`/`## Assistant` sections exactly and in order. The Markdown correctly excludes three empty assistant text nodes, one assistant thinking preamble, seven internal assistant reasoning/thought messages, and four tool messages.
+
+Parent/child links are internally consistent; all nodes are reachable from the single root. Five small timestamp inversions (approximately 0.5–4.1 seconds) occur among adjacent ancestry nodes, so parent-child ancestry is authoritative for source-local ordering; raw timestamps are retained as metadata, not treated as a strict total order. Raw conversation create/update metadata is 2026-05-08T23:28:44.160Z / 2026-11-26T23:24:43.406Z. Cross-source chronology remains pending.
