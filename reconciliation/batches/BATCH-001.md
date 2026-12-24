@@ -537,3 +537,23 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (12)_6b281d9c-8
 ## Provenance
 
 All 31 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes and one tool node are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S020 and documented in S021_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Overlay technology research remains outstanding.
+
+
+# S022 — FFXI Architecture Context (13)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (13)_6b282451-b3a4-83e8-b28a-9b451f523afb.md (lines 1–523). Episode index and exact raw audit: reconciliation/episodes/S022.md and S022_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F022-001 — S022 begins with the exact assistant response that closes S021, raw node d04ffd47-8424-45e4-8c12-dc78c05340b0. Count this shared response once.
+- F022-002 — Tkinter profile editor model exists and four model tests pass, but GUI never launched because display :0 was unavailable; no visual verification.
+- F022-003 — Headless second account still requires a separate process; keep Steam shortcut as fallback until launch path is documented.
+- F022-004 — KDE Plasma Wayland environment reported; PySide6 + Qt Quick/QML + LayerShellQt recommended. Runtime/compositor behavior not fully verified.
+- F022-005 — Overlay POC source reported, but PySide6 missing and Qt runtime mismatch unresolved; launch fails. No QML lint or visual tests; no live process.
+- F022-006 — User reports /pcmd leave only returns parser help; existing live process has no known IPC listener. Assistant corrects earlier game-chat assumption.
+- F022-007 — User authorizes offline successor party_leave operation only if a real outbound protocol path exists; validate membership, truthful accepted/transmitted/server-confirmed states, idempotency, journal and offline tests.
+- F022-008 — Hard no-live boundary: no PTY, attach/inject/restart/reconnect/signal, second companion or game-server connection. If no legitimate outbound path exists, report exact missing integration; do not simulate departure.
+
+## Provenance
+
+All 21 visible Markdown sections match rendered raw ancestry exactly. Sixteen empty assistant nodes and one visually hidden duplicate assistant node are not rendered; one timestamp inversion is preserved. No missing parent or cycle. The first assistant message is shared with S021 and documented in S022_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. No party-leave implementation results are present.
