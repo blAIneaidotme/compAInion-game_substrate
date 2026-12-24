@@ -332,3 +332,9 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T226: Reconnect before runtime commands (E004-001–002): if controller has been stopped, reconnect Hawtsforyou first, then issue commands through the actual terminal input interface. Do not ask for commands while process is disconnected.
 - T227: Avoid repeated commands and infer from captured terminal output (E004-002–006): user repeatedly supplies the exact output and source; inspect it before asking the user to repeat a command or confirm the obvious input window.
 - T228: No fix or successful recovery in S004 (E004-006): pgrep request has no returned result; no production changes, tests, AUTOREST ON acknowledgement or full-MP recovery evidence.
+
+
+- T223: Runtime command interface must follow the actual controller input path (E004-004/005). The `psms_ffxi_control_v1.py` controller reads commands from Konsole `sys.stdin.readline()`; `/autorest` is not an FFXI in-game chat command. Confirm destination from code and captured output before instructing the user.
+- T224: Source-handler/runtime behavior discrepancy (E004-004/006). Inspected handler explicitly accepts `autorest on` and should emit an enabled acknowledgement, yet the live terminal prints generic help. Do not patch based on source inspection alone; identify the actual running script/version/instance or input-line discrepancy.
+- T225: Runtime process identity as a diagnostic gate (E004-006). Obtain the requested `pgrep -af 'psms_ffxi_control_v1.py'` output before asserting which file/PID is active or making a production change. S004 ends before this evidence arrives.
+- T226: Coherent diagnostic sequencing and minimize disruption (E004-001/006). If controller is stopped, reconnect before requesting runtime commands; keep it connected during safe read-only inspection and avoid unnecessary disconnect/reconnect loops.
