@@ -793,3 +793,27 @@ Source: extracted_chats/blaineaidotme/Fix Resurrection Acceptance_6b276e11-41c4-
 ## Provenance
 
 107 visible Markdown sections match raw ancestry (53 nonempty user,54 assistant final), accounting for four image placeholders. Raw ancestry has 256 nodes including root: 54 user,180 assistant,21 tools. One empty user node, four commentary assistant nodes and 122 channel-null assistant nodes are not ordinary visible sections. Four timestamp inversions; no off-branch nodes, missing parents or cycles.
+
+
+# S009 — Welcome to ChatGPT
+
+Source: extracted_chats/blaineai.me/Welcome to ChatGPT_6b286dd9-445c-83e8-be25-45fce1b6538d.md (lines 1–804). Episode index and exact raw audit: reconciliation/episodes/S009.md and S009_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F009-001 — User requests GitHub integration in this conversation.
+- F009-002 — User asks to reconnect Codex after logging out of another account.
+- F009-003 — Assistant claims connection but inspects wrong owner blainesmith33/CompAInion---Game-Substrate, not blAIneaidotme/compAInion-game_substrate.
+- F009-004 — Repository metadata/commit/status and architecture summary derived from the wrong owner are not authoritative; Core Substrate Contract v0.1 is an unapproved proposal.
+- F009-005 — “Not a PS3 project” must be reconciled with S017's explicit PS3 first experimental platform and Diablo III first game; project-wide scope is broader than first prototype.
+- F009-006 — User requests recovery of previous Codex session transcripts and actual implementation history.
+- F009-007 — Assistant initially recommends resuming old session; user corrects: current Codex session must read saved transcripts instead.
+- F009-008 — Current-session workflow: locate CODEX_HOME, search sessions/archived_sessions, read JSONL, reconstruct decisions/tool actions/outcomes, inspect repo/working tree, create handoff, no destructive actions or implementation.
+- F009-009 — Device-code authentication was initially disabled; user enables it and reports successful login. One-time code is treated as exposed and is not reproduced.
+- F009-010 — A separate Codex daemon/account boundary issue is reported at the end; no diagnosis or fix yet.
+- F009-011 — No CODEX_HANDOFF.md creation or code implementation is shown in S009.
+- F009-012 — Raw ancestry includes one hidden onboarding bootstrap user prompt and one non-final assistant greeting, omitted from Markdown; two screenshot assets are represented by placeholders.
+
+## Provenance
+
+20 visible Markdown sections (10 user, 10 assistant final) match raw ancestry exactly. Raw ancestry contains 134 nodes including root: 11 user, 67 assistant, 55 tool. Hidden onboarding prompt/greeting excluded; six timestamp inversions; no off-branch nodes, missing parents or cycles.
