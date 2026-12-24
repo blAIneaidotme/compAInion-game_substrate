@@ -21,7 +21,7 @@ Status: **verified** for the complete Markdown export and selected raw ancestry.
 | Episode | Markdown lines | Opening role | Raw message ID | Raw timestamp (UTC) | Opening excerpt |
 |---|---:|---|---|---|---|
 | E018-001 | 43–161 | User | `9aaa4251-1348-4056-b1a5-6fee4751419a` | 2026-12-20T06:50:18.391Z | We need to synchronize the current local CompAInion — Game Substrate repository with GitHub. |
-| E018-002 | 163–325 | User | `bd256467-2c71-4d02-bab0-5d6cb86d5680` | 2026-12-20T06:51:41.436Z | in fact, can't we have codex run commands in the window for Hawtsforyou? |
+| E018-002 | 163–299 | User | `bd256467-2c71-4d02-bab0-5d6cb86d5680` | 2026-12-20T06:51:41.436Z | in fact, can't we have codex run commands in the window for Hawtsforyou? |
 | E018-003 | 301–449 | User | `48d5bd27-720a-4efb-b4b0-d41e694a44fc` | 2026-12-20T06:54:50.552Z | Findings — Companion running: Yes. PID 770443 was still running at the end of inspection. |
 | E018-004 | 447–567 | User | `208733df-cb75-407b-adb5-be05c28b1342` | 2026-12-20T06:56:02.808Z | I’ll inspect the repository copy as a design target, keeping it separate from the live Downloads-path process. |
 | E018-005 | 569–878 | User | `7bac18c1-dd1d-4057-aba6-b81d99f39a10` | 2026-12-20T06:58:58.287Z | I’ll record the user-confirmed architecture and distinguish it from implementation choices that still need review. |
