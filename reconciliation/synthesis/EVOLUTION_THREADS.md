@@ -378,3 +378,28 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T258: Recovery and emergency Cure remain operational in live capture (E008-005): OOM/rest, KO/Raise/recovery-to-full, emergency Cure at 39%, then return-to-rest. KO is a survivability concern; exact aggro cause is not established.
 - T259: Missing fresh target position/index can safely cancel a Cure before casting; retry succeeds after conditions recover (E008-005). Retain as safety cancellation, not a confirmed defect.
 - T260: Next measurement should correlate Cure completion/recast eligibility with the first subsequent healing decision and map-loop timing (E008-006). Do not relax 10 s freshness or redesign healing absent evidence; damage-to-observation latency remains unmeasured.
+
+
+- T261: Persistent individual identity must be independent of game character, role, class and technical capability (E010-001).
+- T262: CGS, PSMS, ImAgInary Friends and PCM have distinct responsibilities; CGS owns companion identity/cognition, PSMS environments, PCM developer continuity (E010-001).
+- T263: Identity independence and decision-context independence are requirements; computational/model-process independence is an implementation choice (E010-001).
+- T264: Operational evidence, personal experience, interpretation, episodic/semantic memory and development effects must remain distinguishable; interpretation cannot overwrite evidence (E010-001/002).
+- T265: Companion transfer preserves individual continuity by default; fresh-context reset, archival and permanent deletion are separate operations (E010-003).
+- T266: Claim-level privacy restrictions propagate to derived memories; reconstruct from permitted information, preserve independent support, withhold when safe separation is uncertain (E010-004).
+- T267: Human personal information, shared experience, AI-generated observation/decision/interpretation and collective intelligence are distinct information domains. Human participation does not automatically grant veto over independently generated AI experience (E010-004).
+- T268: Companion transfer, authorized duplication, knowledge-only transfer, experience collections and knowledge licensing are distinct product operations (E010-004).
+- T269: Transferable knowledge uses atomic independently assessable claims, while retaining event/experience evidence separately (E010-005).
+- T270: System owner retains ultimate governance authority over knowledge claims and distribution; contributions/reviews may be delegated (E010-005).
+- T271: Knowledge distribution is hierarchical with community as default; commercial licensing is separate and package permissions cannot exceed constituent claim permissions (E010-005).
+- T272: Imported package updates require opt-in; independent learning developed from imported knowledge remains separately preserved and provenance-linked (E010-005).
+- T273: Evidence, confidence, validation and demonstrated expertise are distinct; preserve source independence and defer numerical thresholds until real performance data (E010-005).
+- T274: Knowledge removal is dependency-aware; marketplace withdrawal is distinct from license revocation; independently supported knowledge survives reassessment (E010-005).
+- T275: Import, install and activate are separate explicit operations; activation is individually controlled per companion (E010-005).
+- T276: Cross-game knowledge is game-specific, game-adaptable or game-agnostic; target-game adapter interprets while preserving source knowledge/provenance (E010-005).
+- T277: Conflicting knowledge is retained independently; individual companions choose strategies within governance and deterministic execution limits (E010-005).
+- T278: Eligible companion-generated knowledge contributes automatically to the collective; unverified discoveries can be shared when clearly labeled (E010-005).
+- T279: Voice expression is integrated with companion identity/personality/cognition/game capability, while transport/provider remains replaceable; social presence can continue without owner presence (E010-006/007).
+- T280: Companions have independent progression and varied playstyles; interests, competencies and situational preferences are separate (E010-006).
+- T281: Activity Impedance and personal schedules are optional; inference governance is mandatory, transparent and cannot be bypassed (E010-007).
+- T282: Subscription clock, capability entitlements and inference allowances are independent. Free/Foundation/Advanced/Complete sell configuration breadth, not intelligence; marketplace participation and earnings are available at every tier (E010-007).
+- T283: Ecosystem architecture must follow individual project reconciliation, not README/status-only portfolio orientation; CICS is intended to support “ingest once, interpret many times” with provenance and account-origin preservation (E010-008).
