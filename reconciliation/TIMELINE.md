@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 30 of 39 sources have full Markdown/raw fidelity review and episode indexing; 9 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 31 of 39 sources have full Markdown/raw fidelity review and episode indexing; 8 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -60,7 +60,7 @@ S039 source-local raw ancestry and Markdown fidelity are verified. The raw conve
 
 ## Cross-source raw metadata chronology (provisional)
 
-Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Nine Markdown sources still require full review and raw/Markdown fidelity checks.
+Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Eight Markdown sources still require full review and raw/Markdown fidelity checks.
 
 
 ## S038 — PS3 CompAInion (source-local chronology)
@@ -201,3 +201,8 @@ The assistant claims GitHub access but inspects the wrong repository owner, blai
 ## S001 — Welcome to ChatGPT (1) (2026-12-21 00:27–00:33 UTC)
 
 This source continues S009 through a shared assistant final node cd14a76c-690a-46b5-8ee6-66c204e91a9c; the node has different parents in the two raw graphs. The user rejects speculation and asks for actual Konsole diagnostics. Evidence shows both daemons share Linux user/home, so not a Linux-user mismatch. The managed daemon logs repeated 401 token_revoked responses despite successful CLI OAuth. The user gracefully terminates only managed daemon PID 952981; updater 774528 remains, PID file becomes stale, and no replacement managed app-server/socket starts. Interactive CLI PID 964224 is still running from the correct project directory, using standalone 0.175.0 while updater is 0.179.0; no desktop Codex app process exists. Assistant recommends exiting/restarting the CLI to trigger a fresh managed daemon, but the source ends before the result. Five timestamp inversions; no graph integrity defects. See reconciliation/episodes/S001_BOUNDARY_AUDIT.md.
+
+
+## S002 — Welcome to ChatGPT (2) (2026-12-21 00:33–00:54 UTC)
+
+The shared first user message is terminal process output already present in S001, with a different parent link. The managed Codex daemon successfully restarts after the user restarts the interactive CLI; new PID 965717 appears and login status is valid. Codex locates 35 historical sessions under normal/archived local session stores. The user redirects Codex from a failed Git repository document lookup to local transcripts as the source of truth, then creates PROJECT_CONTINUITY.md. The project evolution is recorded as AzerothCore module → FFXI successor/control system → WHM capability/shadow diagnostics. The local checkout is main at 3eed9ed; review/control-contract-phase-2 at 1fdd8e1 contains successor/WHM package. User's formal acceptance criteria require persistent full-HP/full-MP recovery priority, emergency Cure at ≤40% with all blockers clear, return to recovery after cast/cooldown even above 8 MP, follow only after full recovery, and preservation of manual/death/Raise/Weakness/diagnostic behavior. Read-only code inspection finds no confirmed defect but missing coverage; add focused tests first in an isolated worktree, preserve active main, change production code only if tests expose a defect. No tests or implementation changes occur in S002. See reconciliation/episodes/S002_BOUNDARY_AUDIT.md.
