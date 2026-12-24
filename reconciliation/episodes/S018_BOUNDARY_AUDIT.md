@@ -72,3 +72,8 @@ Raw message `85e8ea11-4673-4a33-89a7-fc81d458334a` is the exact same assistant m
 ## Timestamp qualifications
 
 There are no adjacent timestamp inversions in S018's selected ancestry. The shared assistant node predates S018's conversation-level `create_time`; this is another concrete reason conversation-level create_time cannot be treated as a definitive first-message timestamp.
+
+
+## Cross-source shared-node overlap with S028
+
+S028's first visible assistant message is raw node `fb6c13d7-6efb-4ff1-a173-f85719c91125`, the exact same message and body as S018's final assistant response, timestamped `2026-12-20T07:01:40.471Z`. In S018 it is parented to final user node `7d084750-9245-4330-bf21-4a33b23dfe38`; in S028 it is parented directly to root `6f3bed35-fa5c-4c03-bae8-93ba6b121705`. This is a shared continuation/fork boundary, not two independent assistant responses. S028's first independent user message is `64f527c8-9b1a-4564-b2b5-4210485494ef` at 07:02:13.503Z. See `S028_BOUNDARY_AUDIT.md`.
