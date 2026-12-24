@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 25 of 39 sources have full Markdown/raw fidelity review and episode indexing; 14 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 26 of 39 sources have full Markdown/raw fidelity review and episode indexing; 13 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -60,7 +60,7 @@ S039 source-local raw ancestry and Markdown fidelity are verified. The raw conve
 
 ## Cross-source raw metadata chronology (provisional)
 
-Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Fourteen Markdown sources still require full review and raw/Markdown fidelity checks.
+Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Thirteen Markdown sources still require full review and raw/Markdown fidelity checks.
 
 
 ## S038 — PS3 CompAInion (source-local chronology)
@@ -82,6 +82,11 @@ S017 (2026-11-27 00:03:52–00:26:11 UTC) establishes the new project and histor
 ## S012 — Design AI Companions (2026-12-19 20:07–20:42 UTC)
 
 The user establishes the foundational artificial-player vision: a second ordinary-player account rather than a second character, persistent AI identity distinct from game character/persona and underlying model, multiple characters with separate histories, configurable personalities, and familiar AI companions with real shared experiences. The social concept is enthusiastically named ImAgInary Friends. The user describes AI-to-AI conversation, relationships, shared event memories, schedules and authorized offline activity, with FFXI and WoW as initial environments. The user reframes PSMS as infrastructure beneath CompAInion Game Substrate; ImAgInary Friends is the companion/social layer. The full CGS/PSMS/CICS/ExosWoW hierarchy and detailed subsystem tables remain proposals, not approved final boundaries. The assistant reports a separate PSMS foundation document commit, but no CompAInion code, account provisioning, server changes, persistent memory or social runtime is implemented here. All 14 visible sections match raw ancestry; two image-bearing user messages use Markdown placeholders; five tool nodes and seven empty assistant nodes are not rendered. One timestamp inversion is preserved. See reconciliation/episodes/S012_BOUNDARY_AUDIT.md.
+
+
+## S013 — Extract and Review Chats (2026-12-19 20:42–21:22 UTC)
+
+The user requests exhaustive historical and contemporary reconciliation, not a preliminary skim. Original and current-account discussions must be treated as design candidates with no automatic precedence; unresolved ideas must not be lost. The user explicitly says CompAInion itself was conceptual and nothing had been built, distinguishing it from the operational PSMS infrastructure and functional FFXI/WoW servers. The five original transcripts were successfully pushed to blAIneaidotme/compAInion-game_substrate on main after configuring a repository-local SSH identity; terminal output confirms branch tracking and clean working tree. The user corrects the assistant's preliminary summary: original design was not as deep as the first synthesis, while contemporary discussions significantly expand it into “design your imAgInary Friend/s.” The final methodology proposes source acquisition, exhaustive source-by-source review, contemporary reconciliation, cross-generational evaluation (Retain/Extend/Refactor/Consolidate/Supersede/Defer/Unresolved/Reject), architectural synthesis only after ambiguity resolution, and source-traceable deliverables. This is the governing purpose of the current reconciliation. All 22 visible sections match raw ancestry; one visually hidden duplicate final assistant response, 18 tool nodes, 22 empty assistant nodes and three timestamp inversions are documented. See reconciliation/episodes/S013_BOUNDARY_AUDIT.md.
 
 ## S036 — FFXI Architecture Context
 
