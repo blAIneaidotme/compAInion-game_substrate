@@ -8,6 +8,16 @@ Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
 Continue on branch docs/historical-reconciliation with cross-source semantic chronology and final artifact review; all 39 source-level Markdown/raw fidelity reviews and episode indexes are complete. Use cumulative BATCH-001 findings and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
 
+## Latest verified checkpoint: episode-reference and repository-state reconciliation
+
+GitHub preflight succeeded on the first attempt; no transient retry occurred. Audited the episode-index tables in all 39 source episode records against all episode references in EVOLUTION_THREADS: no unresolved thread-to-episode references. The cross-source S026 reference to E027-001 resolves in S027. EVOLUTION_THREADS contains 302 unique, continuous IDs T003–T304; no duplicates or gaps in that allocated range. BATCH-001 contains 496 unique finding IDs with no duplicates.
+
+The audit also identified a non-1:1 source-finding/batch-finding relationship: S026 has 13 local findings vs nine consolidated batch entries; S029 has 14 vs nine. S016–S018 and S036–S039 use different episode/boundary-audit layouts. BATCH-001 contains F-numbered findings for S001–S038 but none for S039, which has 53 provisional episode anchors and thread references. This is recorded as an explicit coverage/disposition question, not silently treated as either a defect or intentional omission.
+
+Read-only repository checks: CGS main is 94ae3b3d; PR #4 merged 2026-12-23 19:20:02 UTC at e1b4e5e and changed README, PROJECT_STATUS, PROJECT_ORIENTATION and job-capabilities docs. integration/cgs-unified remains at b4a1e59. PSMS main is 0be57b25; PSMS PR #1 remains open/unmerged on docs/ecosystem-role-update. A separate CICS repository exists with a broader continuity-system README; no evidence equates CICS with PCM. PCM remains recorded in S015 as a local Codex-continuity prototype without an established Git repository; local files were not inspected.
+
+Created `reconciliation/synthesis/CROSS_SOURCE_REFERENCE_AND_REPOSITORY_AUDIT.md` (59 lines) and read back the complete file successfully. No project repository branches/PRs were merged, no code or project README/status files were changed, and no local runtime/server was accessed. Next: produce an explicit source-finding-to-batch-finding coverage map (including S039 disposition), then reconcile owner decisions/proposals/corrections/superseded ideas and verify material implementation claims against exact commits and tests.
+
 ## Latest verified checkpoint: cross-source chronology and identifier integrity cleanup
 
 GitHub preflight succeeded on the first attempt; no transient retry occurred. Corrected stale source-completion language in `SOURCE_CHRONOLOGY.md` and `TIMELINE.md`: all 39 source-level reviews are complete, and remaining work is cross-source semantic synthesis and actual-artifact reconciliation. Read back and verified both writes.
