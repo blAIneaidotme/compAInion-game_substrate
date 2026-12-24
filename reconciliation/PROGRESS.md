@@ -328,4 +328,4 @@ GitHub preflight succeeded on the first attempt; no transient retry occurred. Cr
 
 Important safeguards: the corrected tutor-first/full-world-long-term direction supersedes the assistant's earlier misreading; Personal AI Calibration remains player preference rather than universal doctrine; portal relationship and save-scoped in-game relationships remain separate; portal AI and follower AI have distinct context permissions; game/modding inquiries do not select a first target. S039 remains provisional and this register is not yet cross-source final. No implementation or project runtime was touched.
 
-Read-back verification is required before this checkpoint is closed. Next: reconcile these S039 directions against S001–S038, preserving chronology and recording confirmations, refinements, contradictions and supersession explicitly.
+The 93-line register and this progress update were both read back and verified. Next: reconcile these S039 directions against S001–S038, preserving chronology and recording confirmations, refinements, contradictions and supersession explicitly.
