@@ -52,3 +52,10 @@ Raw JSON: `../extracted_chats/conceptual design for game substrate_69fe719e-8888
 The raw mapping contains 296 nodes: one root and 295 message nodes. The active `current_node` ancestry contains 294 message nodes (140 user, 150 assistant, 4 tool); one additional assistant response is an off-branch alternative and is not part of the active transcript. Of the active branch, 279 human-visible messages (140 user and 139 assistant) match the 279 Markdown `## User`/`## Assistant` sections exactly and in order. The Markdown correctly excludes three empty assistant text nodes, one assistant thinking preamble, seven internal assistant reasoning/thought messages, and four tool messages.
 
 Parent/child links are internally consistent; all nodes are reachable from the single root. Five small timestamp inversions (approximately 0.5–4.1 seconds) occur among adjacent ancestry nodes, so parent-child ancestry is authoritative for source-local ordering; raw timestamps are retained as metadata, not treated as a strict total order. Raw conversation create/update metadata is 2026-05-08T23:28:44.160Z / 2026-11-26T23:24:43.406Z. Cross-source chronology remains pending.
+
+
+## Cross-source raw metadata chronology audit
+
+All 39 paired raw JSON files have now been located. Their embedded `conversation_id` values match the UUIDs in the corresponding source filenames. The selected `current_node` ancestry for each source was traversed to its single root without a missing parent or cycle. See `reconciliation/SOURCE_CHRONOLOGY.md` for the complete UTC creation/update chronology, raw blob SHAs, mapping/active-node counts and timestamp-inversion counts.
+
+This closes **raw JSON discovery and selected-chain structural checks** for the inventory; it does not close Markdown review or per-source Markdown/raw fidelity. S039 remains the only source with full visible-message fidelity verification (279/279). Cross-source content chronology remains provisional until the other 38 transcripts are reviewed and their per-message ranges/references compared. Source-register numbering is not chronological order.
