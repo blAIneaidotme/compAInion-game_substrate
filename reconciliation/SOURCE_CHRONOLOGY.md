@@ -1,14 +1,14 @@
 # Cross-source raw metadata chronology and ancestry audit
 
-Status: **raw metadata inventory complete for all 39 sources; content-level cross-source chronology remains provisional.** All paired raw JSON files were found on the repository default branch. Each raw `conversation_id` matched the UUID in its source filename. The selected active ancestry was traversed from `current_node` to the root for every source.
+Status: **all 39 sources have complete Markdown review and per-source visible-message/raw-ancestry fidelity checks; cross-source semantic chronology and final artifact review remain in progress.** All paired raw JSON files were found. Each raw `conversation_id` matches its source filename UUID, and every selected active ancestry was traversed to one root without missing parents or cycles.
 
 ## Method and limits
 
 - Conversation-level `create_time` and `update_time` are recorded as UTC ISO-8601 values. The table is sorted by `create_time`; this establishes a metadata-based source order, not proof that every message in one source precedes every message in the next.
 - `Mapping nodes` includes the root and every stored node. `Active ancestry nodes` includes the root and the nodes on the selected `current_node` parent chain; differences indicate stored nodes outside that selected chain.
-- Every source has exactly one root; every selected chain was traversed without a missing parent or cycle. Markdown/raw message-by-message fidelity checks are complete for S001–S004, S009, S011–S014 and S016–S039 (specifically S001, S002, S003, S004, S009, S011, S012, S013, S014, S016, S017, S018, S019, S020, S021, S022, S023, S024, S025, S026, S027, S028, S029, S030, S031, S032, S033, S034, S035, S036, S037, S038 and S039).
+- Every source has exactly one root; every selected chain was traversed without a missing parent or cycle. All 39 sources now have complete Markdown review and per-source visible-message/raw-ancestry fidelity checks. S010 has 224/224 text-bearing visible bodies matched with 11 attachment-only turns accounted for; S015 has 151/151 text-bearing visible messages matched after accounting for nine empty attachment-only user turns and two image-placeholder normalizations.
 - Timestamp inversion count is measured while walking backwards from `current_node` toward the root: it counts instances where an earlier parent has a later `create_time` than its child. Ancestry order remains authoritative; raw timestamps are metadata, not a strict total ordering.
-- S001, S002, S003, S004, S009, S011, S012, S013, S014, S016, S017, S018, S019, S020, S021, S022, S023, S024, S025, S026, S027, S028, S029, S030, S031, S032, S033, S034, S035, S036, S037, S038 and S039 have full Markdown section fidelity verification (19/19, 20/20, 29/29, 21/21, 20/20, 78/78, 14/14, 22/22, 107/107, 3/3, 20/20, 29/29, 37/37, 37/37, 31/31, 21/21, 21/21, 21/21, 20/20, 21/21, 17/17, 21/21, 23/23, 21/21, 21/21, 21/21, 37/37, 21/21, 21/21, 20/20, 12/12, 20/20 and 279/279 visible messages respectively). The other 6 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
+- All 39 sources have full Markdown review and message-level fidelity checks. Section counts vary where attachment-only turns or image placeholders are omitted from Markdown; source-specific exceptions and exact counts are recorded in each boundary audit.
 
 ## Source chronology
 
@@ -316,6 +316,12 @@ S007 raw metadata create/update: 2026-12-21T04:12:05.964Z / 2026-12-21T04:49:53.
 
 S008 raw metadata create/update: 2026-12-21T04:51:49.512Z / 2026-12-21T04:59:25.622Z. Mapping: 16 nodes; selected ancestry 15 including one root; five user, nine assistant; six final and three channel-null assistant nodes, no tools. Markdown has 11 visible sections (5 user, 6 assistant final), all matching selected raw ancestry exactly. One unselected assistant final branch node; no missing parent, cycle or timestamp inversion. Opening assistant final node `e90287f7-6abb-4b08-8192-d05a9a30ef53` is shared with S007's final response. Pinned LandSandBoat source unavailable; 0x76/0x78/0xDD Check→0xE2 behavior remains unverified. No speculative query added; fallback readiness logic tested (177 total reported). Live capture shows frequent HP observations during and between Cure casts, recovery and emergency Cure; exact packet latency and first-eligible-tick timing remain unmeasured. See `reconciliation/episodes/S008_BOUNDARY_AUDIT.md`.
 
+
+## S015 — Project Reorientation
+
+Raw metadata create/update: 2026-12-22T17:20:57.773Z / 2026-12-22T20:26:34.702Z. Markdown 8,576 lines, blob SHA `9b7a4b7236c2d62f498b59fcc9dcccd1edd0bf41`; paired raw SHA `48ba34540701298d2ed0b9fb66678457e74e9f53`. Mapping 563 nodes; selected ancestry 561 including root (80 user, 283 assistant, 197 tool); assistant channels 80 final, one commentary and 202 channel-null/other. Visible selection 160 messages (80 user, 80 assistant final); Markdown has 151 sections (71 user, 80 assistant final) because nine empty attachment-only user turns are omitted. All 151 text-bearing messages match role/order/body after normalizing two image-bearing user messages to seven Markdown placeholders. Nineteen attachment metadata entries are recorded; payloads are not embedded in the paired exports. Two off-branch nodes and eight timestamp inversions; no missing parents or cycles.
+
+The source records recovery of the Trust/formation and Fields of Valor workstreams, integration on `integration/cgs-unified`, cross-account Codex transcript recovery, and the initial local PCM prototype. It then develops manual multi-model formation research, corrects PCM to a narrow Codex-continuity utility with no established repository, defines the PSMS/CGS/PCM boundaries, records four-model ecosystem reviews and critiques, and ends with a read-only Codex second-pass prompt whose results are absent. Historical test/branch claims are user-reported or summarized in the conversation, not rerun here. See `reconciliation/episodes/S015.md` and `S015_BOUNDARY_AUDIT.md`.
 
 ## S010 — CGS Architecture Assessment
 
