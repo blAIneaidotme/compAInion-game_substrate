@@ -71,3 +71,8 @@ Count this as one assistant continuation response, not two independent responses
 ## Markdown/raw fidelity
 
 All 21 visible Markdown sections match selected raw ancestry. Eleven channel-null assistant nodes are not ordinary visible transcript sections. No image placeholders, empty visible user nodes, missing parents, cycles or off-branch nodes.
+
+
+## Shared assistant continuation boundary with S005
+
+S004's final visible assistant response and S005's opening visible assistant response are the same raw message node `15f8cbbe-eb7d-4c4b-ac5a-74cf2b0975d3` at `2026-12-21T01:33:06.098Z`. The body is identical; parent links differ: S004 parent `13dab6fb-483d-4f24-9d60-8c0f4e77a662`, S005 parent `69d9e1ef-eeb9-4bec-b993-b9b06250dfea`. Count the response once as a shared continuation/fork boundary. Full paired audit is in `reconciliation/episodes/S005_BOUNDARY_AUDIT.md`.
