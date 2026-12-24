@@ -303,3 +303,9 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T204: GitHub repository identity correction (E009-003): assistant inspected blainesmith33/CompAInion---Game-Substrate, not the current project repo blAIneaidotme/compAInion-game_substrate. Do not trust its metadata or latest commit claims.
 - T205: Preserve first platform decision while stating broad scope (E009-003; S017): CompAInion is not limited to PS3, but PS3 was explicitly selected as the first experimental platform and Diablo III as the first game. “Not a PS3 project” must not erase that initial sequencing decision.
 - T206: Core Substrate Contract proposal (E009-003): universal events/entities, world/session state, memory/relationships, personality/role, adapter responsibilities, governance/authorization and persistence/auditability are proposed contract domains; no user approval or implementation in S009.
+
+
+- T207: Evidence-driven Codex daemon troubleshooting (E001-001–005): use Konsole process trees, environment, sockets, PID files, logs and executable paths; distinguish Linux-user/home mismatch from account/token mismatch before changing state.
+- T208: Revoked daemon token despite successful CLI login (E001-002–003): daemon logs show HTTP 401 token_revoked after successful OAuth exchange; restarting only the managed daemon is a narrow test, not a credential reset.
+- T209: Managed daemon/updater/CLI lifecycle separation (E001-003–005): managed app-server PID 952981 stops; updater 774528 remains; PID file is stale; no replacement server/socket starts. Interactive CLI 0.175.0 remains, updater 0.179.0; no desktop app process. CLI restart is the proposed next test, not validated.
+- T210: S009/S001 shared assistant fork boundary (E001-001): raw assistant node cd14a76c-690a-46b5-8ee6-66c204e91a9c appears in both sources with different parent links; count as one response and preserve the continuation boundary.
