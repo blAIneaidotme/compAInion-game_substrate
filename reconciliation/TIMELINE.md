@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 32 of 39 sources have full Markdown/raw fidelity review and episode indexing; 7 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 33 of 39 sources have full Markdown/raw fidelity review and episode indexing; 6 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -211,3 +211,8 @@ The shared first user message is terminal process output already present in S001
 ## S003 — Welcome to ChatGPT (3) (2026-12-21; visible boundary 00:53–01:24 UTC)
 
 The S002 test-first plan is executed in isolated worktree `/tmp/compainion-recovery-phase2`, branch `review/control-contract-phase-2`. User reports 161 offline tests passing with no production changes. A controlled live test uses the headless `psms_ffxi_control_v1.py` companion for Hawtsforyou, party mode and optional shadow capture—not a PlayOnline/Ashita/Windower client. The missing required `generated/whm.json` catalog is extracted from LandSandBoat revision `38d0a402d0`; 302 capabilities are generated, with unresolved routes/actions retained. After `PARTY PASS`, user enters `/follow`, `/vitals`, `/autoheal on`, `/autorest on`. Live output confirms three Cures and MP decline 26→2, but no clear autorest acknowledgement or persistent recovery; follow movement continues. The user reports she is not auto resting. Code excerpts show an autorest/recovering state machine, but the transcript ends before the requested `/autorest` status output, so the root cause and any fix remain unresolved. See `reconciliation/episodes/S003.md` and `S003_BOUNDARY_AUDIT.md`.
+
+
+## S004 — Welcome to ChatGPT (4) (2026-12-21 01:25–01:33 UTC)
+
+The source opens with the shared S003 assistant response. The user reconnects Hawtsforyou before further testing. Party/follow/vitals/autoheal work, but no AUTOREST ON acknowledgement appears; at 2 MP she remains in a waiting state. The assistant wrongly directs /autorest on to in-game chat; user output shows the command was typed in the Konsole terminal and produced generic help. Source inspection confirms command() recognizes autorest on and tick() dispatches terminal stdin to it. Main loop reads sys.stdin.readline(); it does not read FFXI in-game chat. The observed fallback therefore indicates a discrepancy between inspected source and the running process/version/instance or input line; no root cause is proven. The next requested diagnostic is pgrep -af 'psms_ffxi_control_v1.py', but its output is not in this source. No code changes or successful recovery. See reconciliation/episodes/S004_BOUNDARY_AUDIT.md.
