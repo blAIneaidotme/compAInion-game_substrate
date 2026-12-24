@@ -441,3 +441,23 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (8)_6b278d90-bd
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Raw ancestry has 49 nodes including one root; 22 empty assistant nodes and five tool nodes are not rendered; two timestamp inversions are preserved. The first assistant message is shared with S033 and documented in S034_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The revised Phase 2 plan's remote publication remains unconfirmed.
+
+
+# S035 — FFXI Architecture Context (9)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (9)_6b2791ac-eb00-83e8-a4df-7d42b714fc01.md (lines 1–678). Episode index and exact raw audit: reconciliation/episodes/S035.md and S035_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F035-001 — S035 begins with the exact assistant response that closes S034, raw node `4eeb575b-33f6-4ebc-abef-324b2db2d118`, supplying the revised-plan push instruction. Count this shared response once.
+- F035-002 — User reports revised plan pushed and remote-verified at commit `a2c215c3efd4ad36b0a958d24f26a6c3d4e812b0`, only plan file committed. Review identifies seven further corrections: actual dedup cap; protocol compatibility/version; audit-health owner and read path; heartbeat source/cadence and stall distinction; separate conflicting ingress disposition; admission consistency on journal failure; corrected Git safety statement.
+- F035-003 — User reports plan-only local revision, uncommitted/unpushed, no tests/source changes. It defines 4,096 dedup default, 256–16,384 bounds, process-local AuditHealth via same-UID status, owner-loop heartbeat and diagnostic 10-second threshold, breaking protocol v2, distinct ingress/execution state, test cases and revised stages.
+- F035-004 — User pastes partial actual diff. Admission reserves ID as admitting, calls `put_nowait()`, marks queued and journals best-effort. Assistant flags a fatal-exception window between queue insertion and dedup state update; concrete recovery is not specified.
+- F035-005 — User cannot paste the full diff due terminal output limits. Assistant initially proposes multiple commands; user objects and explicitly requires one command at a time. Assistant accepts: one small targeted command, user pastes output, review before next command. Preserve this workflow.
+- F035-006 — §§7–10 describe multi-field setters, accepted-return commit boundary, immutable outcome capture, separate execution/delivery, journal event vocabulary, terminal cardinality, extensive tests and staged implementation. The assistant finds the design sound directionally but still requires a dedicated fatal-exception admission test/recovery.
+- F035-007 — The user supplies §4: process-local AuditHealth, same-UID status visibility, event-loop heartbeat updated once after completed iteration, socket-worker observer, diagnostic-only 10-second threshold. No execution state change or cancellation by watchdog.
+- F035-008 — Assistant identifies unresolved fatal-exception recovery after successful queue insertion and unclear heartbeat visibility while owner-loop status is unavailable. Next requested output is duplicate-request response contract; no final Phase 2 approval or implementation authorization.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and two tool nodes are not rendered; one timestamp inversion is preserved. The first assistant message is shared with S034 and documented in S035_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The Phase 2 design remains unapproved for implementation.
