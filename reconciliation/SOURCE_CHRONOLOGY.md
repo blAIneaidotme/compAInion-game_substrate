@@ -1,0 +1,71 @@
+# Cross-source raw metadata chronology and ancestry audit
+
+Status: **raw metadata inventory complete for all 39 sources; content-level cross-source chronology remains provisional.** All paired raw JSON files were found on the repository default branch. Each raw `conversation_id` matched the UUID in its source filename. The selected active ancestry was traversed from `current_node` to the root for every source.
+
+## Method and limits
+
+- Conversation-level `create_time` and `update_time` are recorded as UTC ISO-8601 values. The table is sorted by `create_time`; this establishes a metadata-based source order, not proof that every message in one source precedes every message in the next.
+- `Mapping nodes` includes the root and every stored node. `Active ancestry nodes` includes the root and the nodes on the selected `current_node` parent chain; differences indicate stored nodes outside that selected chain.
+- Every source has exactly one root; every selected chain was traversed without a missing parent or cycle. These checks do not replace Markdown/raw message-by-message fidelity checks, which remain complete only for S039.
+- Timestamp inversion count is measured while walking backwards from `current_node` toward the root: it counts instances where an earlier parent has a later `create_time` than its child. Ancestry order remains authoritative; raw timestamps are metadata, not a strict total ordering.
+- S039 is the only source with full Markdown section fidelity verification at this checkpoint (279/279 visible messages). Other 38 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
+
+## Source chronology
+
+| Source | Conversation create (UTC) | Conversation update (UTC) | Mapping nodes | Active ancestry nodes | Backward timestamp inversions | Raw JSON blob SHA |
+|---|---|---|---:|---:|---:|---|
+| S039 | 2026-05-08T23:28:44.160Z | 2026-11-26T23:24:43.406Z | 296 | 295 | 5 | `eb97cffbea81718255da42e825748a6401502d2d` |
+| S038 | 2026-11-24T20:40:25.938Z | 2026-11-27T00:05:31.224Z | 59 | 59 | 6 | `71b75c317fbdad7adb49f514e14d05d0811c448b` |
+| S037 | 2026-11-26T23:53:24.985Z | 2026-11-27T00:04:57.182Z | 25 | 25 | 1 | `d1e6604e54da31413a543ec3cf7fba21c1ced146` |
+| S017 | 2026-11-27T00:03:52.401Z | 2026-11-27T00:26:11.465Z | 37 | 37 | 0 | `b3ebb1228433ca79095273f8428e256541344c1e` |
+| S016 | 2026-11-27T00:25:48.952Z | 2026-11-27T00:26:06.004Z | 4 | 4 | 0 | `22d6a2287a24075cb1371b910d8c576f1f37d37e` |
+| S012 | 2026-12-19T20:07:30.278Z | 2026-12-19T20:41:59.767Z | 27 | 27 | 1 | `daa420493a770d5a7ce2511f13033a545a71698e` |
+| S013 | 2026-12-19T20:42:28.304Z | 2026-12-19T21:22:27.728Z | 64 | 64 | 3 | `ea34195b686805187223ca713f54e94d46fea793` |
+| S011 | 2026-12-19T21:27:19.697Z | 2026-12-19T23:50:08.299Z | 258 | 255 | 4 | `9a1b11055e87a08852a467360dd8b72add85bd9f` |
+| S014 | 2026-12-20T05:56:33.793Z | 2026-12-20T23:00:18.422Z | 256 | 256 | 4 | `c76180ff016d1575d41da42d18bef13679ce4bc7` |
+| S036 | 2026-12-20T06:34:29.822Z | 2026-12-20T06:49:43.007Z | 53 | 53 | 2 | `97b8a3dbb96c0c0a09bae6ad4c88bf731f8c64f9` |
+| S018 | 2026-12-20T06:50:17.837Z | 2026-12-20T07:01:50.535Z | 31 | 31 | 0 | `5b8f39c81b6a83a41a9cefab3deb89e24341c3fd` |
+| S028 | 2026-12-20T07:02:13.863Z | 2026-12-20T07:13:33.494Z | 26 | 26 | 0 | `8aeb06a0da52f8c6db1205b9a87433fd52a25f9c` |
+| S029 | 2026-12-20T07:13:39.023Z | 2026-12-20T07:19:40.762Z | 27 | 27 | 0 | `3b3741a4f056df708ac823e3035c3bd11605159e` |
+| S030 | 2026-12-20T07:20:19.025Z | 2026-12-20T07:30:00.352Z | 24 | 24 | 1 | `f690181b28caf4c25aec81131a40968c6cc9f61f` |
+| S031 | 2026-12-20T07:30:24.191Z | 2026-12-20T07:36:39.574Z | 22 | 22 | 0 | `20d9bfd9c52c31b1b428a04b0c7f126a594c3c2c` |
+| S032 | 2026-12-20T07:36:55.748Z | 2026-12-20T07:45:41.902Z | 22 | 22 | 0 | `2d90a879aef1fe8711a9e6e6daa69e97e46401e6` |
+| S033 | 2026-12-20T07:45:54.304Z | 2026-12-20T08:07:24.300Z | 40 | 40 | 0 | `4ea52bfca044b6e7594d84b5b8dcad948f3d8dc7` |
+| S034 | 2026-12-20T08:10:57.370Z | 2026-12-20T08:27:27.688Z | 49 | 49 | 2 | `bd4962867c255e928e3d74d97812db58d4e42e0e` |
+| S035 | 2026-12-20T08:28:29.596Z | 2026-12-20T08:47:16.236Z | 35 | 35 | 1 | `a448e0ab10f05b03b9a46fca21446a0fc1ddb4f6` |
+| S019 | 2026-12-20T08:47:31.366Z | 2026-12-20T09:09:46.082Z | 46 | 46 | 0 | `904592639341e97c41742e6accf265db6a337b51` |
+| S020 | 2026-12-20T09:12:07.624Z | 2026-12-20T18:25:29.196Z | 47 | 47 | 0 | `a7c87679253b11516d67c5063eabbeefb3676b38` |
+| S021 | 2026-12-20T18:25:33.282Z | 2026-12-20T18:54:06.800Z | 41 | 41 | 0 | `56d7eefabe5cf78e19250ea7d05b7adf2c8d09cb` |
+| S022 | 2026-12-20T18:54:10.291Z | 2026-12-20T19:08:40.700Z | 39 | 39 | 1 | `55df196b3fb587d8a77d3776d6b7e607ea0ecbb5` |
+| S023 | 2026-12-20T19:23:44.800Z | 2026-12-20T19:40:24.239Z | 31 | 31 | 0 | `69d56502a7eba0d2042d302bcea48bb05efd66c3` |
+| S024 | 2026-12-20T19:40:43.093Z | 2026-12-20T19:50:24.528Z | 36 | 36 | 0 | `ac584b0698c8c794e13db8297ef9c2da8ebfa75d` |
+| S025 | 2026-12-20T19:50:39.108Z | 2026-12-20T20:01:17.744Z | 68 | 68 | 0 | `3bf80611ca9a5df652b203beb69bfdb0698108b3` |
+| S026 | 2026-12-20T20:03:39.660Z | 2026-12-20T21:06:07.201Z | 29 | 27 | 0 | `78379e13fda5a179b01e41947b91b849c4b75eb3` |
+| S027 | 2026-12-20T21:06:32.554Z | 2026-12-20T21:31:50.899Z | 22 | 22 | 0 | `31131707211233eb01403196b37eda49c4b2f8ae` |
+| S009 | 2026-12-21T00:07:53.991Z | 2026-12-21T00:26:45.130Z | 134 | 134 | 6 | `2ab9f8e74fccb038a5fb80847714ca16d56aa029` |
+| S001 | 2026-12-21T00:27:38.305Z | 2026-12-21T00:33:30.912Z | 41 | 41 | 5 | `d30582b104afe25e79b7dae383aa06a935a383d1` |
+| S002 | 2026-12-21T00:33:42.538Z | 2026-12-21T00:54:10.969Z | 29 | 29 | 3 | `dae35555b171a30d5b8843a32ce78efd68fc9f50` |
+| S003 | 2026-12-21T01:06:17.660Z | 2026-12-21T01:24:40.945Z | 47 | 47 | 0 | `3d9b32da1795eb00d8228e885c96cbb4f0c84339` |
+| S004 | 2026-12-21T01:25:52.990Z | 2026-12-21T01:33:15.489Z | 33 | 33 | 1 | `f2145152e24a25eda29bfefa1ef8ceee3a50f0d4` |
+| S005 | 2026-12-21T01:33:29.224Z | 2026-12-21T02:07:51.634Z | 47 | 47 | 0 | `3e3d73f2b9bf692bcd73c2c590d4ed36d61d14e7` |
+| S006 | 2026-12-21T02:21:53.988Z | 2026-12-21T04:12:00.997Z | 54 | 54 | 2 | `c82c2456d92490be36c969cf48488598c5195961` |
+| S007 | 2026-12-21T04:12:05.964Z | 2026-12-21T04:49:53.902Z | 33 | 33 | 1 | `53053b7c91bcc44f43c1a27ce7226fa6250a8839` |
+| S008 | 2026-12-21T04:51:49.512Z | 2026-12-21T04:59:25.622Z | 16 | 15 | 0 | `52006173eb909b56a60607915a6fdf678b5bd1fd` |
+| S015 | 2026-12-22T17:20:57.773Z | 2026-12-22T20:26:34.702Z | 563 | 561 | 8 | `48ba34540701298d2ed0b9fb66678457e74e9f53` |
+| S010 | 2026-12-22T20:27:13.945Z | 2026-12-23T06:45:49.299Z | 514 | 512 | 16 | `4e60c29561d4489d5578dd3d88a4915a0b72664d` |
+
+## Findings
+
+- Paired raw JSON discovery: **39/39** sources.
+- Filename UUID / raw `conversation_id` agreement: **39/39**.
+- Selected ancestry structural check: **39/39** have one root, no missing parent and no cycle.
+- Aggregate backward timestamp inversions across the selected chains: **73**. Per-source counts are shown above; they must not be "fixed" by sorting messages on timestamps.
+- The earliest conversation `create_time` is S039 (2026-05-08T23:28:44.160Z). The latest is S010 (2026-12-22T20:27:13.945Z). Conversation `update_time` can be substantially later than creation, notably S039, S038 and S014.
+- Source families are interleaved in time. In particular, the FFXI Architecture Context series spans several contiguous clusters on 2026-12-20, while PS3 and earlier project-foundation sources are from November 2026. Source-register numbering is not chronological order.
+
+## Next validation required
+
+1. Review each remaining Markdown transcript in full and index findings/episodes.
+2. Verify each raw ancestry against its Markdown visible sections, recording off-branch alternatives and omitted internal/tool nodes.
+3. Compare per-message source-local timestamp ranges and cross-source content references before finalizing a unified chronology.
+4. Do not mark any source complete merely because its raw JSON is present or its graph is structurally valid.
