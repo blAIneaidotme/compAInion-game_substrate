@@ -81,3 +81,8 @@ S017 (2026-11-27 00:03:52–00:26:11 UTC) establishes the new project and histor
 ## S036 — FFXI Architecture Context
 
 S036 was created 2026-12-20T06:34:29.822Z and updated 2026-12-20T06:49:43.007Z. It records the FFXI deterministic-control handoff, a complete PSMS local client source, the stale target-position freshness defect in Cure eligibility, and the subsequent Codex reauthentication/repository workflow. The assistant's proposed three-second freshness guard is source-level analysis only; no modified script or live-server validation is shown. S036's 20 visible Markdown messages match the selected raw ancestry exactly. The next source by raw conversation create_time is S018 (2026-12-20T06:50:17.837Z), not the numerically adjacent source IDs S035/S034.
+
+
+## S018 — FFXI Architecture Context (1)
+
+S018 was created 2026-12-20T06:50:17.837Z and updated 2026-12-20T07:01:50.535Z. It continues the S036 Codex repository-sync request, pivots to safe inspection of the live Hawtsforyou process, and records the user-confirmed local control-plane architecture: `Controls` remains the sole decision-maker, typed requests are processed on its event-loop thread, and follow/party acceptance are independent capabilities. The architecture document is confirmed as design only; no runtime interface, tests or live-process changes occurred. S018's first assistant message is the same raw node as S036's final assistant response (shared fork boundary). Its first independent user message is timestamped 06:50:18.391Z. All 29 visible Markdown sections match raw ancestry exactly. The next source by conversation create_time is S028 (2026-12-20T07:02:13.863Z).
