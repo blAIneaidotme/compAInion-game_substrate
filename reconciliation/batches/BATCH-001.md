@@ -666,3 +666,30 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (18)_6b284357-e
 All 17 visible Markdown sections match selected raw ancestry exactly. Four empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S026 and documented in S027_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
 
 - F027-010 — The assistant's local SSH push command stages only extracted_chats/, commits and pushes origin HEAD, but S027 contains no terminal output, commit SHA or push confirmation. The assistant also named the wrong GitHub owner; current project repository is blAIneaidotme/compAInion-game_substrate.
+
+
+# S012 — Design AI Companions
+
+Source: extracted_chats/blaineaidotme/Design AI Companions__6b26e401-c710-83e8-9b76-c73599ddcab7.md (lines 1–1890). Episode index and raw/image audit: reconciliation/episodes/S012.md and S012_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F012-001 — User prefers a separate ordinary-player AI account rather than a second character on the human account; initial model includes one human and up to five AI accounts. Five is exploratory, not an approved immediate deployment.
+- F012-002 — FFXI and WoW are initial target environments. Assistant proposes shared PSMS control plane and game-specific adapters; not final approved architecture.
+- F012-003 — Persistent AI identity is distinct from model, account, character and character persona. blAIne and Exo are favored but tentative identity names.
+- F012-004 — One AI player may control multiple characters, each with distinct persona, role, memory and history.
+- F012-005 — User's core vision is recognizable AI friends and a genuine social experience, not only autonomous combat bots; ImAgInary Friends is the enthusiastically received working name.
+- F012-006 — Configurable personalities and social traits discussed; exact sliders and UI remain conceptual.
+- F012-007 — Multiple independent AI players should have separate identity/memory/relationships while sharing inference resources; scalability untested.
+- F012-008 — AI-to-AI conversations, relationships and later recall must be grounded in real shared game events and event records.
+- F012-009 — Scheduled presence and offline autonomy are desired directions; permissions and schedule model remain open.
+- F012-010 — User reframes PSMS as infrastructure beneath CompAInion Game Substrate; ImAgInary Friends is social/companion layer. CICS/ExosWoW and exact subsystem hierarchy remain assistant proposals.
+- F012-011 — Assistant proposes safety constraints including normal-player privilege, human takeover, emergency stop, leases, action logs and credential separation; not approved/implemented in this source.
+- F012-012 — Assistant reports a separate PSMS foundation document commit 0be57b25adc398ffe38cfa08ad7bf0dc26d9a2d3; this is not proof of CGS implementation.
+- F012-013 — User reports functional FFXI and WoW servers; no runtime inspection, server modification, account provisioning or AI execution occurs.
+- F012-014 — Two user image attachments are represented by Markdown placeholders; their text and order match raw ancestry. One timestamp inversion is documented.
+- F012-015 — This is foundational vision/design, not an implementation milestone; preserve distinction between user-endorsed direction and assistant-proposed details.
+
+## Provenance
+
+All 14 visible Markdown sections match raw ancestry, accounting for two image placeholders. Five tool nodes and seven empty assistant nodes are not rendered. One timestamp inversion; no missing parent or cycle; no shared continuation with other sources.
