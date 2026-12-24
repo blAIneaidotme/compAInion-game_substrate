@@ -308,3 +308,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (2)_6b277d74-c4
 ## Provenance
 
 All 21 visible Markdown sections match the selected raw ancestry exactly. Four empty assistant nodes are not rendered. The shared S018/S028 opening assistant node is documented in both boundary audits and SOURCE_CHRONOLOGY.
+
+
+# S029 — FFXI Architecture Context (3)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (3)_6b278022-83c0-83e8-a6cf-9b31c1e528bf.md (lines 1–1015). Episode index and raw audit: reconciliation/episodes/S029.md and S029_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F029-001 — User explicitly authorizes the first controlled successor milestone and approves `psms_ffxi_cast_retry_v3.py` as the repository source baseline, while preserving uncertainty about identity with the missing live Downloads script.
+- F029-002 — The user chooses an incremental Codex workflow, with updates relayed and reviewed as they happen.
+- F029-003 — Codex reports documentation corrections and copying the baseline to `psms_ffxi_control_v1.py`; no full diff or independent Git verification is included in this source.
+- F029-004 — User establishes successor ownership: `Controls` owns policy/state, `visit()` owns request queue draining and all controller reads/writes, transport remains game-neutral, historical baseline remains unchanged.
+- F029-005 — Initial transport code adds strict JSONL protocol validation, allowlisted operations, 16 KiB frame limit, bounded cursor journal and same-UID Unix socket ingress with peer credentials and restrictive permissions. Queue is externally supplied in the code shown; its bounded construction and sole event-loop consumption are not yet evidenced.
+- F029-006 — Initial journal shallow copies are identified as unsafe for nested event details; the assistant asks for deep-copy/strict JSON validation and event-size limits.
+- F029-007 — Request timeout is refined toward atomic queued/claimed/cancelled/completed state so a request cancelled before claim cannot execute later. The user reports this patch; actual event-loop claim/complete integration is not yet shown.
+- F029-008 — Review leaves response semantics, bounded queue ownership, sole event-loop consumption, event-loop ordering, and server shutdown behavior open. The transcript ends before controller integration or tests are shown.
+- F029-009 — Resource-efficiency and scaling discussion separates lightweight deterministic game inhabitation from selective cognition. No validated scale or population target is established.
+
+## Provenance
+
+23/23 visible Markdown sections match raw ancestry. Three empty assistant nodes are not rendered. The first assistant response is shared with S028 and documented as a single continuation boundary.
