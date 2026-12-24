@@ -4,7 +4,7 @@ Baseline: `b4a1e59b248c129e2c641921c3db92007fe360c9`. Dates and ordering unverif
 
 | ID | Transcript | Bytes | Blob | Status |
 |---|---|---:|---|---|
-| S001 | [Welcome to ChatGPT (1)_6b287279-5224-83e8-a8c6-fff7057674b9.md](../extracted_chats/blaineai.me/Welcome%20to%20ChatGPT%20(1)_6b287279-5224-83e8-a8c6-fff7057674b9.md) | 43889 | `0c0229cf51c838d9a73926f7204e89f03125b043` | Pending |
+| S001 | [Welcome to ChatGPT (1)_6b287279-5224-83e8-a8c6-fff7057674b9.md](../extracted_chats/blaineai.me/Welcome%20to%20ChatGPT%20(1)_6b287279-5224-83e8-a8c6-fff7057674b9.md) | 43889 | `0c0229cf51c838d9a73926f7204e89f03125b043` | Markdown 1–917 reviewed; paired raw verified; 19/19 visible fidelity; S009 shared assistant fork boundary documented; 5 timestamp inversions |
 | S002 | [Welcome to ChatGPT (2)_6b2873e5-d0bc-83e8-94d8-5784cd45166f.md](../extracted_chats/blaineai.me/Welcome%20to%20ChatGPT%20(2)_6b2873e5-d0bc-83e8-94d8-5784cd45166f.md) | 35252 | `e678140d3388b9abd6e5aa2992817c391680f77b` | Pending |
 | S003 | [Welcome to ChatGPT (3)_6b287b88-e300-83e8-864f-df30f9f075aa.md](../extracted_chats/blaineai.me/Welcome%20to%20ChatGPT%20(3)_6b287b88-e300-83e8-864f-df30f9f075aa.md) | 54651 | `4533711a1688188b51908e5db48e8c6046759d39` | Pending |
 | S004 | [Welcome to ChatGPT (4)_6b288020-6a20-83e8-a59b-8b392597eb9a.md](../extracted_chats/blaineai.me/Welcome%20to%20ChatGPT%20(4)_6b288020-6a20-83e8-a59b-8b392597eb9a.md) | 34731 | `9d649b445a55a813840e43342cb921eaca67cd1a` | Pending |
