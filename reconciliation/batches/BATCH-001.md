@@ -638,7 +638,7 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (17)_6b28349a-f
 - F026-006 — User reports CLI implemented in compainion_control/cli.py and tests/control/test_cli.py. 12 CLI + 55 control tests = 67 passed. No live process, no commit/push.
 - F026-007 — First live invocation returns lifecycle_rejected for request ID c0b45057b5bb48b3bebda6dc094a5032. CLI doesn't recognize it; no evidence packet transmitted. Do not retry with new ID; diagnose broker state and map outcomes.
 - F026-008 — User reports post-Cure follow resumption defect: second cast logs FOLLOW RESUMED but no immediate movement; later Sending/Holding alternation.
-- F026-009 — Assistant proposes hypotheses only and requests state-writer/transition trace, repeated-cast and distance-boundary tests. No timing constants or code changes before cause established.
+- F026-009 — Assistant proposes hypotheses only and requests state-writer/transition trace, repeated-cast and distance-boundary tests. No timing constants or code changes before cause established. S026's retrospective correction in source finding F026-013 is resolved by the explicit user correction and spell-specific timing rule in F027-002 and F027-003; do not preserve the earlier ambiguous 'inconsistent resumption' interpretation.
 
 ## Provenance
 
