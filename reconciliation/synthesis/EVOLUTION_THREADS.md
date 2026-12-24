@@ -368,3 +368,13 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T250: Healing cadence should be driven by spell cast/recast readiness, with latest valid HP evaluated at readiness (E007-004). Do not wait for arbitrary /vitals display cycle; stale-target safety and authoritative recast event still require investigation.
 - T251: Investigate whether an outgoing protocol request can retrieve current party HP at Cure readiness (E007-005). Distinguish incoming 0x0DD/0x0DF status packets from request operations; do not assume GROUP_LIST_REQ is an HP snapshot.
 - T252: Game-independent companion behavior with FFXI/FFXIV/AzerothCore adapters is a user-raised possibility (E007-006), not a decided architecture or demonstrated portability. Protocol, status queries and execution remain adapter-specific.
+
+
+- T253: Multi-game scope remains foundational to CompAInion, while current execution scope remains the existing FFXI project (E008-002). Do not confuse long-term platform scope with authorization to start another server integration or redesign.
+- T254: Pinned LandSandBoat packet semantics must be verified from the exact server revision before implementing 0xDD Check→0xE2 (E008-003/004). With server source unavailable, retain the safe fallback; no speculative packet.
+- T255: Healing readiness and observation freshness are separate conditions (E008-004). Existing loop evaluates each map tick when Cure ready, but requires fresh post-Cure HP; no change to 10 s gate without evidence.
+- T256: Regression coverage establishes fresh post-result evaluation, healthy-target suppression and pre-result sample rejection (E008-004). Reported 177-test suite passes; no production change justified.
+- T257: Live HP updates continue during Cure cast holds and between casts (E008-005), supporting that healing is observing changing party HP in this run. Rounded 0.0 s display cannot establish precise packet latency.
+- T258: Recovery and emergency Cure remain operational in live capture (E008-005): OOM/rest, KO/Raise/recovery-to-full, emergency Cure at 39%, then return-to-rest. KO is a survivability concern; exact aggro cause is not established.
+- T259: Missing fresh target position/index can safely cancel a Cure before casting; retry succeeds after conditions recover (E008-005). Retain as safety cancellation, not a confirmed defect.
+- T260: Next measurement should correlate Cure completion/recast eligibility with the first subsequent healing decision and map-loop timing (E008-006). Do not relax 10 s freshness or redesign healing absent evidence; damage-to-observation latency remains unmeasured.
