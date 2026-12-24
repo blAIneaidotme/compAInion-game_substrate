@@ -101,3 +101,8 @@ Raw assistant message `85e8ea11-4673-4a33-89a7-fc81d458334a`, timestamp `2026-12
 ## S018–S028 shared continuation boundary
 
 S028's first visible assistant message is raw node `fb6c13d7-6efb-4ff1-a173-f85719c91125`, timestamped 2026-12-20T07:01:40.471Z. It is the exact same message as S018's final assistant node, but S018 parents it to user node `7d084750-9245-4330-bf21-4a33b23dfe38`, whereas S028 parents it directly to its root. Treat this as a shared continuation/fork boundary, not two separate assistant responses. S028's first independent user message is `64f527c8-9b1a-4564-b2b5-4210485494ef` at 07:02:13.503Z. Its conversation create_time is 07:02:13.863Z, so even the first independent user turn predates the metadata by 0.360 seconds. S028 has 21/21 visible-message fidelity and no timestamp inversions. The next source by conversation create_time is S029 (07:13:39.023Z).
+
+
+## S028–S029 shared continuation boundary
+
+S029's first visible assistant message is raw node `872e0b6f-a78c-4118-ab59-8fcee76cc249`, timestamped 2026-12-20T07:13:08.830Z. It is the exact same assistant response as S028's final assistant node. In S028 it is parented to user node `1560fa1a-13a1-42b2-9d2a-c16d54ff0e8d`; in S029 it is parented directly to root `6f3bed35-fa5c-4c03-bae8-93ba6b121705`. Count it once as a shared continuation/fork boundary, not as two separate assistant responses. S029's first independent user turn is `19e53fc2-bd67-45b5-af4e-7891229fecdd` at 07:13:40.179Z. S029 has 23/23 exact visible-message fidelity and no timestamp inversions.
