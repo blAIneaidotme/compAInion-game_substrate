@@ -354,3 +354,27 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (4)_6b2781b2-27
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Two empty assistant nodes are not rendered; one adjacent timestamp inversion is preserved. The first assistant message is shared with S029 and documented in S030_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. S030 records substantial reported implementation progress but not a completed or verified control-interface milestone.
+
+
+# S031 — FFXI Architecture Context (5)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (5)_6b27840f-5d58-83e8-9cb7-052a41ac55e6.md (lines 1–1326). Episode index and exact raw audit: reconciliation/episodes/S031.md and S031_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F031-001 — S031 begins with the exact assistant response that closes S030, raw node `05af9f00-014b-4693-b095-6cd40e3b3969`. Raw continuation metadata explicitly names S030. Count this response once.
+- F031-002 — User introduces a 60-second freshness rule for party-derived prerequisites: stale roster means unknown and blocks enabling operations requiring a current target; fresh roster with no target means unavailable. Historical terminal command behavior is explicitly unchanged.
+- F031-003 — Freshness semantics distinguish never-observed, fresh and stale; negative monotonic age is stale and diagnostic-worthy. Disabling must remain possible under degraded observations. Party acceptance has different prerequisites from target-dependent follow/heal/recovery operations. Adapter capability reporting must match setter validation.
+- F031-004 — Adapter snapshots expose party-observation state; server shutdown drains/cancels queued work. Review asks for complete restriction reporting, unknown rather than no for stale data, consistent active/queued shutdown semantics and race tests.
+- F031-005 — User endorses iterative refinement. This is workflow enthusiasm, not a new implementation decision.
+- F031-006 — User adds `party_observation_age()`; subsequent diffs make `party_observation_state()` delegate to it, expose negative age and a `monotonic_clock_regression` diagnostic, and distinguish fresh/no-target from stale/never-observed. This begins a concrete temporal-validity rule for party membership; position and vitals retain separate freshness handling.
+- F031-007 — Adapter computes party age once, reuses one monotonic `now` for age/state/capability calculations, and retains wall-clock `snapshot_at` as a separate timestamp. Assistant approves proceeding to offline tests; no generalized freshness framework is introduced.
+- F031-008 — User identifies offline tests for freshness boundaries, setter agreement, owner-thread access, queue races and terminal precedence; assistant adds claimed-before-disconnect behavior and fake events/fake send boundary.
+- F031-009 — User supplies a 370-line test-suite diff covering protocol parsing, copied snapshots, freshness, setter safety, manual-rest/cast behavior, Raise policy, terminal compatibility, capabilities, cross-thread rejection, journal immutability, queue cancellation/arbitration, queue-full/timeout, claimed disconnect and response-phase semantics. No passing test output is shown.
+- F031-010 — Review identifies fixture ambiguity, limited realism in claimed-disconnect integration, missing claim/cancel terminal-state assertions, narrow terminal compatibility and missing direct capability cases. Test code must not invoke `visit()` or contact the live process.
+- F031-011 — User reports first offline run exit 1; identifies a Raise test bypassing `tick()` policy and sandbox-blocked Unix-socket binding; reports correcting the Raise test and strengthening claim/cancel state assertions. Complete test output is absent, so these are not proven to be the only failures.
+- F031-012 — Assistant endorses the corrections and isolated socket-test plan but requests the complete unittest output to separate assertion failures from environment restrictions. No successful rerun, local-socket permission request/grant or full regression-suite result appears.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. There are no empty message nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S030 and documented in S031_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. S031's offline test outcome remains unresolved.
