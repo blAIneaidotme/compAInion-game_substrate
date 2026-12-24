@@ -41,3 +41,12 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 
 
 - S039 continuation: E039-038 closes provisionally at approximately 13000. E039-039 records portal conversation/progress continuity, unlockable room decoration and the explicit player-first product philosophy; E039-040 records bounded relational evolution and canon-aware flexible world rules (both option B selections); E039-041 records contextual moral disagreement and save-scoped relationships detached from the portal bond; E039-042 records in-game switching between portal AI and follower AI plus immersive walkthrough mode; E039-043 records escalating hints and player-defined walkthrough filtering; E039-044 begins an Elden Ring modding feasibility inquiry. Approximate source-local boundaries 13001–16200; dates and exact turn boundaries unverified.
+
+
+
+- S039 continuation: E039-044's Elden Ring feasibility thread is reviewed through its transition back to generic, game-agnostic adaptive guidance; user confirms compAInion as the canonical substrate name and suggests compAIgnion for the VTCOP/campaign branch. E039-045–046 then clarify portal versus in-game memory scope and discuss player-led studio adoption. Approximate boundaries: 16201–17800.
+- S039 continuation: E039-047 records the user's selection of bounded offline continuity and the clarification that cross-world quests should be AI/DM-orchestrated optional campaigns, not hard mechanical dependencies between games. E039-048 introduces the portal mystery and a thematic mission of restoring meaningful experience. Approximate boundaries: 17801–19000.
+- S039 continuation: E039-049 records replay fatigue and rediscovery as the emotional mission, plus dark/neutral onboarding in which the player shapes companion tone and identity. E039-050 records player-defined branching continuity profiles and contextual failure/drama. Approximate boundaries: 19001–21000.
+- S039 continuation: E039-051 establishes the ongoing, extensible, replay-first framework and the user's explicit selection of bounded experiential surprise. E039-052–053 shift into practical Steam-library testbed selection and Final Fantasy/Myst/Uru integration research. S039 Markdown review reaches its final line 24335; exact dates and cross-source chronology remain unverified.
+
+S039 source-local coverage now stands at lines 1–24335. This is not source completion: paired raw JSON, metadata validation, exact episode boundaries, chronology and final artifact review remain pending.
