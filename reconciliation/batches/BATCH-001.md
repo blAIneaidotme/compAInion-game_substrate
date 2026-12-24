@@ -238,3 +238,26 @@ Source: extracted_chats/blainesmith.33/Create project foundation (1)_6b08ce0c-14
 ## Provenance
 
 All 3 visible Markdown sections match raw ancestry exactly. S016 is a short execution-confirmation follow-up to S017, not an independent project-foundation discussion.
+
+
+# S036 — FFXI Architecture Context
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context_6b2776f5-4edc-83e8-a7b2-2849d43fe99e.md (lines 1–1781). Episode index and exact raw audit: reconciliation/episodes/S036.md and S036_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F036-001 — User asks to resume FFXI deterministic-control development from another account without restarting the history. The assistant frames FFXI as the experimental environment for the wider CompAInion substrate.
+- F036-002 — Assistant summarizes a layered architecture: AI cognition and objectives, typed intent interface, deterministic controller/state machines, game integration, and authoritative server state. The deterministic layer validates AI requests; this is an assistant-authored architecture summary, not fresh user ratification of every layer.
+- F036-003 — Assistant reports prior validated functions including headless authentication/login, party acceptance, vitals monitoring, follow, Cure, cast-time movement interruption/resumption, death/Raise/recovery, and two consecutive autonomous Cure casts. These are carried-forward status claims; the current transcript does not include all underlying test logs.
+- F036-004 — User supplies the full PSMS local FFXI companion-console Python source targeting LandSandBoat 38d0a402d0 and xiloader 576ca13. The code contains network authentication/lobby/map handling and a deterministic Controls state machine.
+- F036-005 — The follow controller pauses when position observations are older than three seconds. Automatic Cure and manual Cure check position presence, finiteness, range and post-rejection update ordering, but do not apply the same age limit. This is the concrete stale-position inconsistency in the supplied source.
+- F036-006 — Assistant proposes a shared three-second fresh-position predicate for automatic and manual Cure, retaining the five-second retry cooldown and requiring a newer position observation after range rejection. This is a proposed source correction only; no modified script, commit or live-server validation is evidenced.
+- F036-007 — Code maps server message 313 to target-out-of-range, records the rejection time and waits for a new position observation; a seven-second unconfirmed cast timeout disables autoheal. Assistant recommends preserving the timeout until evidence supports changing it.
+- F036-008 — User demands assurance that the assistant can continue without wasting hours reconstructing context. Assistant restates the current architecture and immediate Cure-casting/retry task.
+- F036-009 — User asks how to reauthenticate Codex after a token-refresh failure. Terminal output reports successful `codex login`; the assistant notes the CLI initially runs in the private-server-management project, then the user confirms ChatGPT login.
+- F036-010 — User confirms Codex is working in the blaineaidotme repositories. Assistant proposes a read-only repository baseline inspection before code changes.
+- F036-011 — User asks to synchronize local project files into GitHub for Codex access. Assistant proposes preserving existing work, excluding secrets/unrelated files, reviewing the staged file list, committing and verifying the push. The transcript ends with instructions; it does not prove a push occurred.
+
+## Provenance
+
+All 20 visible Markdown sections match the selected raw ancestry exactly. The 10 user/assistant episode boundaries, non-rendered tool/internal nodes and two ancestry timestamp inversions are documented in S036_BOUNDARY_AUDIT.md.
