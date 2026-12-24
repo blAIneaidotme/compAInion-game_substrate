@@ -40,7 +40,7 @@ Baseline: `b4a1e59b248c129e2c641921c3db92007fe360c9`. Dates and ordering unverif
 | S034 | [FFXI Architecture Context (8)_6b278d90-bda8-83e8-8d8f-450fa19121e1.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context%20(8)_6b278d90-bda8-83e8-8d8f-450fa19121e1.md) | 47378 | `d64950f42d5896cb2d3bce3bcdf3d308693d8ae8` | Pending |
 | S035 | [FFXI Architecture Context (9)_6b2791ac-eb00-83e8-a4df-7d42b714fc01.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context%20(9)_6b2791ac-eb00-83e8-a4df-7d42b714fc01.md) | 49968 | `feae525a90534b69c5154c72b7f50c7cb7279fa4` | Pending |
 | S036 | [FFXI Architecture Context_6b2776f5-4edc-83e8-a7b2-2849d43fe99e.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context_6b2776f5-4edc-83e8-a7b2-2849d43fe99e.md) | 78671 | `8934f9520715bf73ff34ab975047f33d21c79b99` | Pending |
-| S037 | [PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md](../extracted_chats/blainesmith.33/PS3%20CompAInion%20(1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md) | 20593 | `98b223d37077ef3177e94a23ecc1257281db5ce4` | Pending |
+| S037 | [PS3 CompAInion (1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md](../extracted_chats/blainesmith.33/PS3%20CompAInion%20(1)_6b08c674-2e80-83e8-b487-2c06ff74d078.md) | 20593 | `98b223d37077ef3177e94a23ecc1257281db5ce4` | Markdown 1–457 reviewed; paired raw verified; 12/12 visible fidelity; S038 overlap recorded; cross-source/final review pending |
 | S038 | [PS3 CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md](../extracted_chats/blainesmith.33/PS3%20CompAInion_6b05f639-38c8-83e8-abcc-50abf03c7710.md) | 34892 | `5bdc810769223834d0034f32d1524dadca73ab2e` | Markdown 1–763 reviewed; paired raw verified; 20/20 visible fidelity; episodes indexed; cross-source/final review pending |
 | S039 | [conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md](../extracted_chats/conceptual%20design%20for%20game%20substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md) | 449894 | `550a9e69228483ca5cd956cf6c038abca2f19883` | Markdown 1–24335 + paired raw JSON verified; exact episode boundaries/final review pending |
 
@@ -64,3 +64,8 @@ This closes **raw JSON discovery and selected-chain structural checks** for the 
 ## S038 raw and Markdown review
 
 S038 paired raw JSON blob `71b75c317fbdad7adb49f514e14d05d0811c448b`; conversation ID matches. Markdown lines 1–763 reviewed. Exact visible-message comparison: 20/20 sections. One empty user node is omitted; one assistant child is an exact suffix duplicate of its parent final. Full structural and timestamp notes are in `reconciliation/episodes/S038_BOUNDARY_AUDIT.md`. S038 is content-reviewed and indexed but remains pending cross-source synthesis and final artifact review.
+
+
+## S037 raw and Markdown review
+
+S037 paired raw JSON blob `d1e6604e54da31413a543ec3cf7fba21c1ced146`; conversation ID matches. Markdown lines 1–457 reviewed; 12/12 visible sections match the selected raw ancestry. Its first user message is the same raw node as S038's final user message but has a different parent in S037, documenting a fork/overlap. See `reconciliation/episodes/S037_BOUNDARY_AUDIT.md`. S037 is content-reviewed and indexed but remains pending cross-source synthesis and final artifact review.
