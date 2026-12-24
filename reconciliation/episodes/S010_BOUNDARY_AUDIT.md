@@ -94,4 +94,4 @@ The selected ancestry shares only the standard `client-created-root` with S009 a
 
 ## Markdown/raw fidelity
 
-There are 235 visible messages on the selected raw ancestry: 118 user and 117 assistant-final. Eleven user turns contain attachment metadata but no text body in raw JSON; those are omitted from the Markdown message bodies. All 222 text-bearing visible messages match Markdown in order after normalizing line endings and the trailing space at the end of one user message. The raw graph has 512 selected nodes including root, 2 off-branch nodes, no missing parents or cycles, and 16 timestamp inversions.
+There are 235 visible messages on the selected raw ancestry: 118 user and 117 assistant-final. Eleven user turns contain attachment metadata but no text body in raw JSON; those are omitted from the Markdown message bodies. All 224 text-bearing visible messages match Markdown in order after normalizing line endings and the trailing space at the end of one user message. The raw graph has 512 selected nodes including root, 2 off-branch nodes, no missing parents or cycles, and 16 timestamp inversions.
