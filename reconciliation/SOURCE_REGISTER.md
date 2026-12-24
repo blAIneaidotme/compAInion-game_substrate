@@ -19,8 +19,8 @@ Baseline: `b4a1e59b248c129e2c641921c3db92007fe360c9`. Dates and ordering unverif
 | S013 | [Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md](../extracted_chats/blaineaidotme/Extract%20and%20Review%20Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md) | 47215 | `8c5e84ba8c6b7ac38c9137d1aa14b61b9e7abbeb` | Pending |
 | S014 | [Fix Resurrection Acceptance_6b276e11-41c4-83e8-b0ec-26703a8e995a.md](../extracted_chats/blaineaidotme/Fix%20Resurrection%20Acceptance_6b276e11-41c4-83e8-b0ec-26703a8e995a.md) | 96633 | `c8b484a9a7014bf1384d614cae0de8af9dedd81a` | Pending |
 | S015 | [Project Reorientation__6b2ab177-6d70-83e8-80f3-59738ef02a02.md](../extracted_chats/blaineaidotme/Project%20Reorientation__6b2ab177-6d70-83e8-80f3-59738ef02a02.md) | 380776 | `9b7a4b7236c2d62f498b59fcc9dcccd1edd0bf41` | Pending |
-| S016 | [Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md](../extracted_chats/blainesmith.33/Create%20project%20foundation%20(1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md) | 2727 | `4dcf2e5fd8efbd3fcd9cf5beb429590f5a030fa0` | Pending |
-| S017 | [Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md](../extracted_chats/blainesmith.33/Create%20project%20foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md) | 25929 | `b6b04177abc80bb83ed0e7ce00d48f17e6e3b486` | Pending |
+| S016 | [Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md](../extracted_chats/blainesmith.33/Create%20project%20foundation%20(1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md) | 2727 | `4dcf2e5fd8efbd3fcd9cf5beb429590f5a030fa0` | Markdown 1–85 reviewed; paired raw verified; 3/3 visible fidelity; S017 overlap recorded; cross-source/final review pending |
+| S017 | [Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md](../extracted_chats/blainesmith.33/Create%20project%20foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md) | 25929 | `b6b04177abc80bb83ed0e7ce00d48f17e6e3b486` | Markdown 1–576 reviewed; paired raw verified; 20/20 visible fidelity; S016 overlap recorded; cross-source/final review pending |
 | S018 | [FFXI Architecture Context (1)_6b277aa9-22a0-83e8-bd67-7ef6c0c241d4.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context%20(1)_6b277aa9-22a0-83e8-bd67-7ef6c0c241d4.md) | 56270 | `6ea121532824160aa0299ffd29e872e5f0714a8a` | Pending |
 | S019 | [FFXI Architecture Context (10)_6b279622-bf08-83e8-b492-ce289d571414.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context%20(10)_6b279622-bf08-83e8-b492-ce289d571414.md) | 53409 | `4c684e02f87abf19abc9cf5412eceedd77bec5df` | Pending |
 | S020 | [FFXI Architecture Context (11)_6b279be6-f72c-83e8-b7a4-ad0a4fc8a19e.md](../extracted_chats/blainesmith.33/FFXI%20Architecture%20Context%20(11)_6b279be6-f72c-83e8-b7a4-ad0a4fc8a19e.md) | 45505 | `9a43faf616955a2c7fe002947d119127c2aaa484` | Pending |
@@ -69,3 +69,12 @@ S038 paired raw JSON blob `71b75c317fbdad7adb49f514e14d05d0811c448b`; conversati
 ## S037 raw and Markdown review
 
 S037 paired raw JSON blob `d1e6604e54da31413a543ec3cf7fba21c1ced146`; conversation ID matches. Markdown lines 1–457 reviewed; 12/12 visible sections match the selected raw ancestry. Its first user message is the same raw node as S038's final user message but has a different parent in S037, documenting a fork/overlap. See `reconciliation/episodes/S037_BOUNDARY_AUDIT.md`. S037 is content-reviewed and indexed but remains pending cross-source synthesis and final artifact review.
+
+
+## S017 raw and Markdown review
+
+S017 paired raw JSON blob b3ebb1228433ca79095273f8428e256541344c1e; conversation ID matches. Markdown lines 1–576 reviewed; 20/20 visible sections match the selected ancestry. User selected the second GitHub description, chose PS3/Diablo III as the historical initial target, and confirmed paired .md/.json archive formats. The raw_chats directory name remains an assistant proposal. The final SSH instruction overlaps with S016 under the same raw node ID; see reconciliation/episodes/S017_BOUNDARY_AUDIT.md.
+
+## S016 raw and Markdown review
+
+S016 paired raw JSON blob 22d6a2287a24075cb1371b910d8c576f1f37d37e; conversation ID matches. Markdown lines 1–85 reviewed; 3/3 visible sections match the selected ancestry. User-provided terminal output reports a successful SSH clone and clean working tree. The opening assistant instruction overlaps S017; see reconciliation/episodes/S016_BOUNDARY_AUDIT.md.
