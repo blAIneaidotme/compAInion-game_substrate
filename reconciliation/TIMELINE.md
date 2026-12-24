@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 33 of 39 sources have full Markdown/raw fidelity review and episode indexing; 6 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 34 of 39 sources have full Markdown/raw fidelity review and episode indexing; 5 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -216,3 +216,8 @@ The S002 test-first plan is executed in isolated worktree `/tmp/compainion-recov
 ## S004 — Welcome to ChatGPT (4) (2026-12-21 01:25–01:33 UTC)
 
 The source opens with the shared S003 assistant response. The user reconnects Hawtsforyou before further testing. Party/follow/vitals/autoheal work, but no AUTOREST ON acknowledgement appears; at 2 MP she remains in a waiting state. The assistant wrongly directs /autorest on to in-game chat; user output shows the command was typed in the Konsole terminal and produced generic help. Source inspection confirms command() recognizes autorest on and tick() dispatches terminal stdin to it. Main loop reads sys.stdin.readline(); it does not read FFXI in-game chat. The observed fallback therefore indicates a discrepancy between inspected source and the running process/version/instance or input line; no root cause is proven. The next requested diagnostic is pgrep -af 'psms_ffxi_control_v1.py', but its output is not in this source. No code changes or successful recovery. See reconciliation/episodes/S004_BOUNDARY_AUDIT.md.
+
+
+## S005 — Welcome to ChatGPT (5) (2026-12-21 01:33–02:07 UTC)
+
+The source continues the unresolved S004 command-routing discrepancy. The user provides the single matching process PID and confirms its working directory; source inspection confirms terminal stdin dispatches through `tick()` to `command()`. Codex's read-only investigation finds the old capture contains only decision events, not command text or autorest state; the process has exited, so historical cause remains unresolved. A narrow exact-input regression test is added and reported passing as part of 166 tests; trace v2 records recognition/autorest/recovery state without raw command text and preserves v1 readability. The user insists the next task is live testing, not more review. Step-by-step launch and terminal commands are provided. Live output confirms `/autorest on`, REST CONFIRMED at 2 MP, recovery to full HP/MP before standing, ordinary autoheal resumption, and a second successful rest cycle after MP is spent. User explicitly says this worked exactly as intended and is not a bug. Emergency Cure at 40% HP or below and persistence during leader movement/combat remain untested. Separate quest/Trust/AI NPC brainstorming is exploratory only and does not supersede the live-test priority. See `reconciliation/episodes/S005.md` and `S005_BOUNDARY_AUDIT.md`.
