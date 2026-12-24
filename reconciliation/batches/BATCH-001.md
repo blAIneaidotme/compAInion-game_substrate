@@ -378,3 +378,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (5)_6b27840f-5d
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. There are no empty message nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S030 and documented in S031_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. S031's offline test outcome remains unresolved.
+
+
+# S032 — FFXI Architecture Context (6)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (6)_6b278597-3724-83e8-bad3-f28f56a04cc1.md (lines 1–730). Episode index and exact raw audit: reconciliation/episodes/S032.md and S032_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F032-001 — S032 begins with the exact assistant response that closes S031, raw node `9a3b5ca2-4662-4962-b75e-e0d3b8659686`. Raw continuation metadata explicitly names S031. Count this response once.
+- F032-002 — User fixes the claim/cancel race test by recording the winning operation rather than assuming result append order. Complete earlier output reports three failures: two Unix-socket bind PermissionErrors and one race-test assertion defect. This is not a passing suite.
+- F032-003 — Tests are expanded for adapter-level 60-second freshness, stale follow/autoheal/autorest capability effectiveness, fresh missing target, never-observed state, and claimed disconnect using a fake event-loop thread. This improves integration realism but does not prove production-loop completion.
+- F032-004 — Party capability reason now distinguishes an eligible pending invitation from confirmed acceptance/party membership. An unconditional server-worker join is flagged as a possible shutdown hang.
+- F032-005 — The worker becomes non-daemon; shutdown uses a two-second bounded join and explicit failure if still alive; worker waits for claimed completion while checking shutdown; a test covers later completion after transport shutdown. Full `_serve()` flow, active socket closure, no-new-accept behavior and real controller-loop completion remain to be verified.
+- F032-006 — Explicit monotonic request deadline: still-queued requests are atomically cancelled and rejected at timeout; already-claimed requests are not falsely timed out and wait for completion or shutdown. Ensure no duplicate response and correct client/stop concurrency.
+- F032-007 — User adds test package initializers and reports full `python3 -m unittest discover -v` exit 1. Complete output is absent; assertion, environment, import/discovery and thread-cleanup causes remain unclassified.
+- F032-008 — Architecture documentation adds capabilities to initial reads; defers `supported_command` and direct Cure; clarifies setters are local controller-mode changes that may lead to later autonomous actions, with no per-request action correlation. It documents receive → terminal tick → one external request ordering, terminal priority, nominal four-per-second ceiling and lifecycle responses. Assistant accepts the wording but asks for code verification of claimed work after transport shutdown.
+- F032-009 — Follow capability effectiveness now depends on enabled state, alive state, controller lock, own position, target position and target-position age (0–3 seconds). Clock regression is unknown; missing/stale position is not effective. `effective=yes` means the controller has prerequisites, not that movement or server confirmation occurred.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. There are no empty nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S031 and documented in S032_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The later full test-discovery result remains unresolved.
