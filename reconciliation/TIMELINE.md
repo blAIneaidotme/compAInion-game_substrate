@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 38 of 39 sources have full Markdown/raw fidelity review and episode indexing; 1 remains pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is complete: all 39 of 39 sources have full Markdown/raw fidelity review and episode indexing. Cross-source semantic chronology and final artifact review remain in progress. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -237,6 +237,10 @@ The source starts with the shared S006 diagnosis that follow was disabled by KO,
 
 The user reiterates that CompAInion is a multi-game project by design, while explicitly keeping current work on the existing FFXI implementation. Codex is asked to verify the pinned LandSandBoat revision's 0x76, 0x78 and 0xDD Check handlers and any 0xE2 response, then implement only a verified targeted HP query or the safe fallback. The pinned server source is unavailable locally, so exact server semantics remain unverified and no speculative packet is added. Existing fallback already evaluates each map tick after Cure readiness, requiring a fresh (≤10 s), post-result vitals sample plus target/position/range/life/MP checks. Three regression tests are added; reported 32 focused, 63 adjacent, 177 full tests and diff check pass. No production change, live controller launch or commit. The live capture shows Exotaru HP updates during and between Cure holds, repeated Cures at 73%, OOM/rest, an unintended KO and Raise, recovery to full, emergency Cure at 39% with return to rest, and further healing cycles. One Cure safely cancels when fresh target position/index is missing, then succeeds on retry. After /stop and /follow, controller pauses awaiting same-zone party data and leader position. Assistant concludes healing evaluation is keeping up in this test; leave 10 s freshness gate unchanged. Next work is measure first eligible decision after Cure recast and map-loop timing; precise damage-to-observation latency remains unknown. See `reconciliation/episodes/S008.md` and `S008_BOUNDARY_AUDIT.md`.
 
+
+## S015 — Project Reorientation (2026-12-22 17:20–20:26 UTC)
+
+Seven source-local episodes cover repository reorientation and preservation of the Trust/formation and Fields of Valor branches; cross-account Codex transcript recovery and PCM inception; Outlier multi-model formation research; PCM Phase 1 acceptance and task-intelligence design; the explicit PSMS/CGS/PCM boundary and first ecosystem review; Codex audit capture and second-round model critiques; and a final read-only Codex engineering-pass prompt. The user-reported unified CGS checkpoint is `integration/cgs-unified` at `e952208`, with 213 passed and one skipped; the result was not rerun here. Formation remains advisory-only, and the final safety-gate request remains unfinished in the recovered Codex session. PCM is a local Codex-continuity prototype without an established repository and must not become CGS runtime memory or general orchestration. The source ends before the second Codex pass returns. Nine attachment-only turns, seven image assets, two off-branch nodes and eight timestamp inversions are documented in the boundary audit. See `reconciliation/episodes/S015.md` and `S015_BOUNDARY_AUDIT.md`.
 
 ## S010 — CGS Architecture Assessment (2026-12-22 20:27 – 2026-12-23 06:45 UTC)
 
