@@ -63,12 +63,15 @@ Status: **all 39 sources have complete Markdown review and per-source visible-me
 - The earliest conversation `create_time` is S039 (2026-05-08T23:28:44.160Z). The latest is S010 (2026-12-22T20:27:13.945Z). Conversation `update_time` can be substantially later than creation, notably S039, S038 and S014.
 - Source families are interleaved in time. In particular, the FFXI Architecture Context series spans several contiguous clusters on 2026-12-20, while PS3 and earlier project-foundation sources are from November 2026. Source-register numbering is not chronological order.
 
-## Next validation required
+## Remaining cross-source and artifact validation
 
-1. Review each remaining Markdown transcript in full and index findings/episodes.
-2. Verify each raw ancestry against its Markdown visible sections, recording off-branch alternatives and omitted internal/tool nodes.
-3. Compare per-message source-local timestamp ranges and cross-source content references before finalizing a unified chronology.
-4. Do not mark any source complete merely because its raw JSON is present or its graph is structurally valid.
+Source-level Markdown review, raw-ancestry verification and episode indexing are complete for all 39 sources. The remaining work is synthesis, not further transcript discovery:
+
+1. Compare per-message timestamp ranges, shared-node boundaries and cross-source content references; preserve overlapping/forked conversations rather than forcing a single sequence.
+2. Reconcile recurring concepts and decisions across episodes and evolution threads. Distinguish explicit owner decisions, user preferences, assistant proposals, reported implementation, offline verification, live verification, superseded ideas and unresolved questions.
+3. Audit each project's actual repository state and relevant local artifacts against the historical claims before treating implementation or test assertions as current facts. S010 explicitly requires project-by-project reconciliation before ecosystem-wide synthesis; CICS local readiness remains unverified.
+4. Identify contradictions, unresolved owner decisions, missing attachment payloads and evidence gaps. Do not infer approval from model consensus or assistant summaries.
+5. Complete the final artifact review and prepare any README/PROJECT_STATUS changes only after evidence reconciliation; canonical integration remains subject to owner review.
 
 
 ## Message-level chronology anomalies and shared-node overlap
