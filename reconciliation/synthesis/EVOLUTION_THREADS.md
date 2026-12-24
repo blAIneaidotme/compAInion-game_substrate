@@ -14,74 +14,61 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 
 ## Continuation
 - T005: E039-004 closes at 835; assistant elaborates colony roles, recruitment and social simulation.
-- T006: Witness memory, reputation and persistence (E039-004); assistant proposals, earlier Skyrim/ARK references not independently located.
-- T007: Cross-engine substrate and normalized events (E039-005, E039-007). User explicitly prioritizes shared architecture before games; adapter/event-ledger design is assistant proposal.
+- T006: Witness memory, event-derived memory, reputation and persistence (E039-004/007): assistant proposes event-derived memory and distinct reputation, fame and rumor models. Earlier Skyrim/ARK references are not independently located; these models remain proposals pending source and artifact reconciliation.
+- T007: Cross-engine substrate, normalized events and tutor-first proof (E039-005/007/009/010): the user explicitly prioritizes shared architecture before individual games. Adapter/event-ledger design, normalized schemas, an initial contract and vertical slice are assistant proposals. The user clarifies that full-world scope remains the long-term ambition but a tutor is the first proof; the assistant's interpretation of the user's answer “1” was explicitly corrected. Exact substrate contract and first target remain to be reconciled.
 - T008: Ecosystem project identity and boundaries (E039-006). User corrects ACOP to VTCOP; broader ownership relationship unresolved.
 - T004: E039-005 and E039-007 extend external integration proposals.
 
-- T006: E039-007 proposes event-derived memory and separate reputation/fame/rumor models.
 - T007: E039-007 expands normalized schemas and proposes first contract/vertical slice; E039-009 begins scope/target questions.
-- T009: Action governance and control boundaries (E039-007, E039-009): assistant proposes observe/reason/propose/approve/act and gated mutation; recommendations not approved.
 - T010: Personality, roles and attitude feedback (E039-008): explicit user preference for BG3-style approval/disapproval and separate personality and role; detailed models are assistant proposals.
-
+- T009: Action governance, control boundaries and security rigor (E039-007/009/016): assistant proposes an observe/reason/propose/approve/act boundary and gated mutation. The user later emphasizes security rigor; assistant proposes authority tiers, deny-by-default, capability manifests, policy gates and replayable logging. These are design proposals, not a certified or formally approved safety contract.
 - T007: E039-009/010 distinguishes historical full-world ambition from tutor-first proof; assistant's interpretation of '1' explicitly corrected.
-- T003: E039-010 user proposes starting companion tutor with survival/danger balloons across games.
 - T011: Threat assessment and escalation (E039-011/012): user proposes acknowledgment and overextension-triggered world response; assistant proposes severity tiers, player agency and causal escalation. Implementation deferred in assistant proposal.
 - T002/T009: E039-012 introduces advisory vs world mutation boundary; user proposes dynamic hazards/enemies, assistant proposes later causal ecosystem response rather than artificial scaling.
-
-- T011: E039-013 corrects companion-centric interpretation: player type versus environment, potential player-selected difficulty change. Assistant's expedition pressure profile is proposal.
+- T003: Cross-game companion guidance and immersive tutoring (E039-010/015): the user proposes starting with a companion tutor using survival/danger prompts across games, then explicitly favors immersive assistance over forced or annoying tutorials. Delivery style and game-specific behavior remain design questions.
+- T011: Threat assessment, acknowledgment and environmental escalation (E039-011/012/013): the user proposes acknowledgment for danger and explores overextension-triggered world response. Assistant proposes severity tiers, player agency and causal escalation; the user corrects a companion-centric interpretation, distinguishing player type from environment and suggesting a player-selected difficulty change. The expedition pressure profile remains an assistant proposal; implementation was deferred.
 - T007/T008: E039-014 records conceptual exploration before project handoff; architecture synthesis remains provisional.
 - T003: E039-015 explicitly favors immersive assistance over forced tutorials.
-- T012: Commercialization and product positioning (E039-015): user asks about selling substrate for new experiences of classic games; assistant proposes immersion middleware and flags adapter feasibility/permissions. No commercial model approved in this range.
 
-- T009: E039-016 user emphasizes security rigor; assistant proposes authority tiers, deny-by-default, capability manifests, policy gates and replayable logging. No certification or formal approval.
 - T001–T012: E039-017 historical assistant recap cross-references existing concepts; not new independent evidence or blanket approval.
 - T013: Voice and auditory presence (E039-018): user explicitly asks about auditory prompts; assistant proposes sparse contextual voice and memory-aware tone. Episode open.
-
 - T013: E039-018 completes assistant audio pipeline proposal and sparse communication principle.
 - T007/T009: E039-019 user direction closer to full simulation governance than overlay; not approval of every authority implication. Compare later CGS/PSMS boundaries.
 - T014: Profile-bound actors and variable quest outcomes (E039-020): explicit user proposal for injected NPC profiles and personality/role scales; detailed binding schema proposed by assistant.
 - T015: Stat-grounded cognition and native progression mapping (E039-021/022): user proposes randomized D&D-like attribute rolls and umbrella attribute mapping to game-native systems. Deterministic mechanics/LLM expression split is assistant interpretation, not explicit full approval. Open.
-
+- T013: Voice and auditory presence (E039-018): the user explicitly asks about auditory prompts. Assistant proposes sparse contextual voice, memory-aware tone and a telemetry/context/dialogue/TTS/playback pipeline. The sparse communication principle is a proposal; implementation and delivery details remain unresolved.
 - T015: E039-022 closes with assistant-proposed native capability vs substrate cognitive attribute distinction and seeded bounded rolls.
-- T016: Hybrid identity persistence (E039-023): user explicitly favors hybrid persistent/ephemeral actors. Promotion mechanism and authority unresolved.
 - T017: Native-grounded social hierarchy (E039-024): user explicitly wants NPC-to-NPC and player relationships mapped closely to game-native structures for fame/rumor. Graph schema is proposed.
 - T018: Truth, perception and scalable knowledge (E039-025): user favors hybrid objective/subjective model while emphasizing known/unknown scalability. Tiered complexity is assistant proposal; later provenance reconciliation needed.
 
-- T018: E039-025 closes with user endorsement of scalable tiered perception at 5809.
+- T015: Stat-grounded cognition and native progression mapping (E039-021/022): the user proposes randomized D&D-like attribute rolls and umbrella attribute mapping to game-native systems. Assistant proposes separating deterministic mechanics from LLM expression, distinguishing native capability from substrate cognitive attributes, and using seeded bounded rolls. This is not explicit approval of the full proposed model.
 - T019: Personality evolution (E039-026): user rejects unbounded drift, wants specific events to alter opinions, agrees to stable anchors and event-bounded modifiers. Exact modifier rules unresolved.
-- T020: Selective procedural generation (E039-027): user explicitly endorses lightweight generation evolving toward selective world orchestration, not all in first deliverable. Assistant's phase details remain proposals.
 - T021: Cross-game identity and memory (E039-028): user explicitly proposes cross-lore references, same companion across games and transferability. Assistant proposes layered persistence and game-specific incarnations; lore restrictions not yet owner-approved. Open.
 
 - T021: E039-028 closes with user agreement at 6642 to governed lore-aware meta-continuity.
-- T022: Bounded off-screen autonomy (E039-029): user endorses limited autonomous continuity with selective deeper simulation and importance weighting; exact tiers/budgets proposed.
+- T018: Truth, perception and scalable knowledge (E039-025): the user favors a hybrid objective/subjective model while emphasizing scalability across known and unknown information, and explicitly endorses scalable tiered perception. Provenance reconciliation and the actual tiering rules remain unresolved; tiered complexity is not a complete approved implementation.
 - T023: Playstyle adaptation (E039-030): user explicitly wants adaptation to preferred gameplay types, agrees to non-manipulative experiential emphasis. Earlier discussion reference unverified.
-- T024: Meta visibility (E039-031): user favors hybrid leaning fully exposed, with optional inspection at minimum; UI details unresolved.
 
 - T024: E039-031 completes proposed layered visibility levels; exact access policy unresolved.
 - T017/T024: E039-032 user explicitly requests NPC relationship graph visualization; assistant proposes social detective gameplay and importance-weighted graph depth.
-- T025: Systemic interpersonal and romantic bonds (E039-033): user connects graph to marriage and orchestration, agrees to contextual relationships and ripple effects. Exact mechanics and claimed efficiency unverified.
-
+- T021: Cross-game identity, lore and memory continuity (E039-028): the user proposes cross-lore references, the same companion across games and transferability, then agrees to governed lore-aware meta-continuity. Layered persistence and game-specific incarnations are assistant proposals; lore restrictions and transfer semantics still require owner reconciliation.
 
 - T026: Accessible cognitive simulation (E039-034): user explicitly wants the system usable by players without high-end hardware, with stronger systems providing richer experiences. Hybrid temporal processing, importance weighting and compute tiers are assistant proposals pending later reconciliation.
 - T027: Player-configurable AI governance (E039-034): user explicitly chooses configurable governance (option B) and requires the player to adjust AI behavior. Settings domains and profile-sharing concepts remain proposals.
 - T028: Player interpretive sovereignty (E039-034): user explicitly rejects an AI silently deciding it understands player motivations without a player-adjustable correction path. Behavioral interpretations should remain advisory and editable; the exact confidence/override model is unresolved.
-- T029: Collaborative calibration and onboarding (E039-034): user proposes periodic companion check-ins about pace and next steps, plus pre-game onboarding by the overarching AI system to explain cross-game behavior settings. User names this “Personal AI Calibration.” Interaction cadence, persistence boundaries and settings schema remain open.
-
+- T024: Meta visibility and inspectability (E039-031): the user favors a hybrid model leaning toward full exposure, with optional inspection at minimum. Assistant proposes layered visibility levels; exact UI, access policy and privacy boundaries remain unresolved.
 
 - T026: E039-034 adds hardware-aware capability disclosure: show unavailable features rather than silently hiding them; exact hardware thresholds and feature tiers remain proposals.
 - T029: E039-034 extends Personal AI Calibration to consequence/failure philosophy and truth/uncertainty preferences. User explicitly says these are calibration preferences rather than universal substrate doctrine; option labels and behavior mechanics remain unresolved.
 - T030: Persistent companion identity and player profiles (E039-034): user wants a personable, audible and possibly animated AI during calibration, selectable AI profiles/modes and separate player profiles/accounts, while recognizing the same AI as the personal companion across games. Profile schema and identity persistence mechanics remain open.
 - T031: Multiplayer governance boundary (E039-034): user agrees host is the cleanest authority for shared-world governance. Assistant's host-authoritative world rules plus player-local companion/presentation personalization is a synthesis; exact authority and exception rules remain to be specified.
 
-
+- T026: Accessible cognitive simulation and hardware-aware capability disclosure (E039-034): the user wants the system usable without high-end hardware, with richer experiences on stronger systems, and wants unavailable features disclosed rather than silently hidden. Hybrid temporal processing, importance weighting, compute tiers and hardware thresholds remain assistant proposals; the feature-tier policy is unresolved.
 - T027/T029: E039-035 explicitly confirms calibration settings remain modifiable at any time; recalibration is continuous, not a one-time setup. Exact versioning, rollback and persistence mechanics remain open.
 - T032: Governed content extensibility (E039-035): user explicitly chooses option B, a governed modding ecosystem. Creator schemas, package types, validation and compatibility governance are assistant elaborations pending specification.
-- T033: Hybrid canonicalization (E039-036): user accepts preserving structured semantic truth and important continuity artifacts while regenerating less important presentation. Exact persistence tiers and canonicalization rules remain unresolved.
+- T029: Personal AI Calibration and player preference boundaries (E039-034): the user proposes companion check-ins about pace/next steps and pre-game onboarding, naming this “Personal AI Calibration.” The concept later extends to consequence/failure philosophy and truth/uncertainty preferences; the user explicitly frames these as player calibration preferences, not universal substrate doctrine. Cadence, persistence, settings schema, option labels and behavior mechanics remain unresolved.
 - T034: Persistent companion portal (E039-036): user frames the substrate itself as the portal and the persistent companion across connected games. This extends T021/T030; game-specific incarnations and cross-world memory rules require further reconciliation.
 - T035: Audio-first onboarding and game discovery (E039-037): user proposes an initial spoken meeting, companion introduction, voice/appearance selection, deeper conversational calibration and a scan of available games. Discovery permissions, scope and consent model remain open.
-- T036: Relational presentation profiles (E039-038): user proposes player-selected companion styles, including flirty/playful and buddy/teasing modes, as part of a companion to explore worlds with. Presentation style must be distinguished from core identity, governance and actual capabilities; implementation and boundaries remain open.
-
 
 - T037: Conversational portal continuity (E039-039): user wants to discuss shared games, progress and ongoing context with the AI in the portal. The portal becomes a continuity space, not only a launcher; detailed archive and reporting functions remain proposals.
 - T038: Portal room decoration and unlockable visuals (E039-039): user proposes unlocking decorations for the shared portal room. Progression rules and cosmetic inventory remain open.
@@ -340,19 +327,16 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T226: Coherent diagnostic sequencing and minimize disruption (E004-001/006). If controller is stopped, reconnect before requesting runtime commands; keep it connected during safe read-only inspection and avoid unnecessary disconnect/reconnect loops.
 
 
-- T229: Delegate multi-file runtime diagnosis to Codex rather than making the user act as a manual filesystem bridge (E005-002/003). Use existing transcript and worktree context; preserve the running session; request evidence-based findings before code changes.
-- T230: Exact command dispatch and diagnostic observability (E005-003/006). Add regression coverage for `/autorest on\n` through `Controls.tick()`; report unknown-command fingerprint without raw input; capture command recognition and autorest/recovery state; preserve prior trace compatibility.
-- T231: Separate current-source regression proof from historical live root-cause proof (E005-003/006). A passing exact-input test establishes current handler behavior, not what occurred in an earlier process whose PID exited and whose trace omitted command/autorest state.
+- T224: Autorest terminal command path and source/runtime discrepancy (E004-004–006): commands are read from Konsole stdin, not FFXI in-game chat; the user entered `/autorest on` in the terminal, and the earlier in-game-chat instruction was incorrect. The inspected handler explicitly accepts `autorest on` and should acknowledge it, yet the live terminal returns generic help. Do not patch from source inspection alone; an actual running-script/version/instance or input-line discrepancy remains to be identified.
+- T225: Runtime process identity as a diagnostic gate (E004-003–006): the inspected `command()` handler recognizes `autorest on` and should acknowledge ON if a target exists, but the live process returns generic help. Obtain the requested `pgrep -af 'psms_ffxi_control_v1.py'` output and establish the active file/PID before asserting the runtime cause or making a production change. S004 ends before this evidence arrives.
+- T226: Safe reconnect and coherent diagnostic sequencing (E004-001/002/006): if the controller is stopped, reconnect Hawtsforyou before requesting runtime commands, use the actual terminal input interface, and keep the controller connected during safe read-only inspection. Avoid unnecessary disconnect/reconnect loops.
 - T232: User-directed live-test priority over implementation/review (E005-006/007). Once automated acceptance passes, proceed to controlled live test with explicit commands and expected output; no additional code changes absent live evidence.
 - T233: Normal OOM recovery live acceptance (E005-008). At 2 MP, autorest acknowledgement and REST CONFIRMED occur; MP reaches full, and standing follows only full HP/MP. Ordinary autoheal then spends MP and triggers a second successful rest cycle. User explicitly confirms expected behavior.
 - T234: Emergency Cure is a distinct untested acceptance criterion (E005-008). Do not infer it from ordinary autoheal Cures. It requires a natural eligible event at 40% HP or below, sufficient MP, and a valid living in-range target, then return to rest if recovery remains incomplete.
 - T235: Recovery persistence under leader movement/combat remains untested (E005-008). Normal OOM recovery pass does not establish that movement, ordinary combat or non-emergency party damage cannot interrupt recovery.
 - T236: Separate FFXI Trust/NPC concepts from active recovery implementation (E005-004/005). Custom quest unlock, enhanced Trust intelligence and mechanical AI NPC are exploratory concepts; A.R.C.H.I.V.E. remains an assistant-suggested name, not a user decision.
 
-
-- T237: Emergency Cure is now live-verified as an interruption to MP recovery (E006-001). At 14 MP, emergency Cure triggers for Exotaru at 27% and 34%, then rest resumes at 6 MP while recovery remains incomplete.
 - T238: Emergency threshold boundary is inclusive at 40% HP (E006-001); live Cure at exactly 40% is confirmed. Preserve as an acceptance boundary.
-- T239: Observation freshness, not display polling, is the primary evidenced responsiveness concern (E006-002). UDP map packets update shared observations; freshness gates can block follow/healing; distinguish stale cached data from server/network arrival delay.
 - T240: Position snapshot retry interval reduced 3 s→1 s while 3 s validity gate remains (E006-003/004). This is conservative client-side request behavior; server rate limit and live speedup remain unverified.
 - T241: Vitals threshold recognition moved before cast/action gate (E006-005/006). A fresh low-MP packet can enter recovery state promptly; action gate still controls when actions may occur. 170 tests reported passing; live responsiveness still needs measurement.
 - T242: Zone transition requires separate state invalidation and party reacquisition investigation (E006-005). User reports Hawtsforyou remains in old zone; no movement command or boundary algorithm is established.
