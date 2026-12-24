@@ -748,3 +748,11 @@ Source: extracted_chats/blaineaidotme/Chat Reconciliation Plan_6b26f6b7-3b98-83e
 ## Provenance
 
 All 78 visible Markdown sections match selected raw ancestry by user/final channel. Three image assets are represented by Markdown placeholders. Thirty-five commentary messages, 126 channel-null assistant nodes and 15 tool nodes are not ordinary visible transcript sections. Three off-branch assistant nodes and four timestamp inversions are documented; no missing parent or cycle.
+
+- F011-017 — User requests in-game dialogue-bubble questions that learn preferences and motivations and feed answers into actual personalization.
+- F011-018 — User explicitly approves the Orchestrator inheriting the creator's dry humor (DEC-041).
+- F011-019 — User explicitly requests research and implementation, if feasible, of resource-efficient multiboxing; begin with FFXI single-client baseline versus two-client party-follow benchmark.
+- F011-020 — Shared/headless client, minimized clients and server-native AI players are alternatives; feasibility and resource measurements are not established.
+- F011-021 — PSMS ownership of launch/account/session/resource monitoring is assistant-recommended; CGS orchestration through PSMS is a proposed boundary, not implemented.
+- F011-022 — No first CompAInion implementation is selected; tutor-first is deferred until full reconciliation and dependency/value analysis.
+- F011-023 — Earlier 110/38/58 and 112/42/57 reconciliation counters are assistant-reported historical claims, not verified current totals.
