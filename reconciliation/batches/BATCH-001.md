@@ -205,3 +205,36 @@ Source: `extracted_chats/blainesmith.33/PS3 CompAInion (1)_6b08c674-2e80-83e8-b4
 ## Provenance qualification
 
 All 12 Markdown visible sections match the selected raw ancestry exactly. The first user turn is shared with S038 (same node ID/body/timestamp; different parent). The conversation-level create_time follows that opening message, so message-level timestamps and ancestry must be considered when ordering the sources. See the S037 boundary audit and source chronology artifact.
+
+
+# S017 — Create project foundation
+
+Source: extracted_chats/blainesmith.33/Create project foundation_6b08c8e7-b710-83e8-8263-59c499061fff.md (lines 1–576). Episode index and raw audit: reconciliation/episodes/S017.md and S017_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F017-001 — User establishes this as the first chat for the new project and plans to move relevant earlier conversations into it; preserve original conversations as primary source material.
+- F017-002 — User selects the second GitHub repository description and reports creating blainesmith33/CompAInion---Game-Substrate. The selected description frames a cross-game AI ecosystem with persistent companions, autonomous gameplay, cooperative interaction and context-aware assistance.
+- F017-003 — User explicitly selects PS3 as the first experimental platform and Diablo III as the preferred first game target, because it would be enjoyable. This is a historical target selection and may be superseded by later sources; no Diablo III integration is demonstrated here.
+- F017-004 — User confirms the existing .md and .json chat archive formats. Assistant proposes pairing structured JSON with readable Markdown in raw_chats; the formats are confirmed, but the directory name is not explicitly accepted.
+- F017-005 — Assistant's README draft recommends distinguishing concepts, research, experiments, findings and implemented capabilities; this is an assistant-proposed documentation principle.
+- F017-006 — User asks to clone the new repository and clarifies SSH is already configured. The SSH command is repeated in S016, where the user provides successful terminal output.
+- F017-007 — Historical repository identity is blainesmith33/CompAInion---Game-Substrate. Do not silently equate it with the later blAIneaidotme/compAInion-game_substrate reconciliation repository without mapping the migration.
+
+## Provenance
+
+All 20 visible Markdown sections match raw ancestry exactly. S017's final assistant SSH instruction is shared with S016 under the same raw node ID, timestamp and body but a different parent; count it once.
+
+# S016 — Create project foundation (1)
+
+Source: extracted_chats/blainesmith.33/Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md (lines 1–85). Episode index and raw audit: reconciliation/episodes/S016.md and S016_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F016-001 — S016 begins with the same SSH clone instruction as S017's final assistant response; shared raw node ID 67f76b22-6321-4d17-ae99-b7636745bbfb, same timestamp and complete body, different parent. Count the instruction once.
+- F016-002 — User-provided terminal output reports a successful SSH clone to /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/CompAInion---Game-Substrate, branch main, SSH origin for fetch/push, and a clean working tree up to date with origin/main. This is historical terminal evidence, not a live check of the current machine.
+- F016-003 — Assistant confirms the clone and recommends moving paired .md and .json exports into the repository. No new architecture decision is made.
+
+## Provenance
+
+All 3 visible Markdown sections match raw ancestry exactly. S016 is a short execution-confirmation follow-up to S017, not an independent project-foundation discussion.
