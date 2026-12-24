@@ -960,3 +960,35 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (4)_6b288020-6a20-83e8-a5
 ## S005 provenance
 
 31 visible Markdown sections (15 user, 16 assistant final) match raw ancestry exactly. Raw ancestry has 47 nodes including root: 15 user, 29 assistant and two tool nodes; 13 channel-null assistant nodes are not rendered. No missing parents, cycles, off-branch nodes, timestamp inversions or image attachments. Shared assistant boundary with S004 is documented. Normal OOM recovery passed live; emergency Cure and persistence under leader movement/combat remain untested.
+
+
+## S006 — Emergency recovery acceptance and observation responsiveness
+
+- F006-001 — S006 opens with assistant final node `21bfaf22-9f92-48db-aec1-bca3dee3d1c5`, shared with S005's final response; count once as continuation.
+- F006-002 — User creates a controlled emergency-heal test using Raise Weakness and self HP at 15%; reports emergency trigger works.
+- F006-003 — Live trace: while resting at 2 MP, Hawtsforyou regenerates to 14, stands for Exotaru at 27%, casts/ confirms Cure, drops to 6 MP, then requests and confirms rest. Same at 34%; Cure at exactly 40% is also confirmed.
+- F006-004 — Emergency Cure interrupting recovery, returning to rest while recovery incomplete, and inclusive 40% threshold are live-verified. The user safely stops the controller with `/stop`.
+- F006-005 — Aggro concern: enemies target Hawtsforyou. Enmity tank gear discussed only conceptually; no build or implementation decision.
+- F006-006 — User identifies slow HP/MP and position display as practical weakness. Distinguish server update delivery from local observation processing; timing cause not yet established.
+- F006-007 — User defines success as preserving verified governance while improving timing and following responsiveness.
+- F006-008 — Codex read-only investigation finds packet-based UDP map loop, not screenshot/OCR. One frame/reply followed by 250 ms sleep gives nominal four frames/s, subject to reply wait. Kind 13 updates position. Position valid age 3 s; refresh retry 3 s. Twelve of 84 decisions exceed position age; p90 3.187 s, max 5.602 s; all target indices valid. Vitals freshness 10 s; roster freshness 60 s; roster/vitals refresh throttle 5 s. Capture lacks request/reply timings and cannot establish server unsolicited behavior.
+- F006-009 — Combined stale-position/index message can represent several blockers; stale position is the strongest evidenced cause in this capture. Vitals staleness also blocks decisions. Reply/parse delay is possible but unmeasured; display flush is immediate.
+- F006-010 — User rejects three-second freshness as too slow in combat. Codex is tasked to inspect protocol support and make only evidence-based changes while preserving target, life, range and recovery safety.
+- F006-011 — Codex reports kind 13 position updates are accepted without snapshot correlation. Reduces position snapshot retry interval from 3 s to 1 s; retains 3 s validity gate. Adds sanitized map/request/position timing and blocker telemetry.
+- F006-012 — Reported tests: 41 focused, 92 adjacent, 168 full suite; diff check passes. No live before/after timing, server maximum, game contact or commit.
+- F006-013 — User reports no perceptible change in approximately six-second low-MP recognition. Position optimization did not change vitals refresh (5 s); no causal attribution yet.
+- F006-014 — User reports zoning leaves Hawtsforyou in prior zone and suggests movement to boundary. This is a new, uninvestigated zone-transition defect. No algorithm approved or implemented. No manual movement command verified; server capability is distinct from controller command support.
+- F006-015 — Codex finds kinds 0xdd/0xdf update one shared validated vitals cache read by both display and autorest. Five-second group-list request throttle only governs stale-data retries; incoming packet updates are accepted independently. Old capture lacks packet/request/threshold timestamps.
+- F006-016 — Codex identifies rest_tick() early-return during cast, hold or preparation before low-MP check. Moves recovery-entry recognition before action gate, retaining action safety and all thresholds/freshness/target/range/emergency rules.
+- F006-017 — Adds accepted-vitals, stale group-list request age and threshold-recognition telemetry. Five-second throttle unchanged. Reported 43 focused and 170 full tests pass, diff check pass. No live test or commit at this stage.
+- F006-018 — User told to restart only controller, not FFXI. User's need for a remembered launch command motivates a GUI control surface; Start/Stop/Follow/Autoheal/Autorest/live vitals discussed as desired, not implemented.
+- F006-019 — Subsequent live run: emergency Cure at 38% confirmed, rest resumes at 6 MP, ordinary healing and OOM cycles continue. User sees no clear improvement and thinks follow stopped; terminal output contains stale-position/vitals blockers, no visible FOLLOW RESUMED.
+- F006-020 — Read-only trace analysis shows both Cure holds release with follow=true, recovering=false, hold=false. Fresh MP 2 recognized for recovery 0.346 ms later. KO shortly afterward invokes death handler, explicitly disables follow and clears recovery. No follow re-enable in capture. Cast-hold regression is not supported; KO explains follow off in this run.
+- F006-021 — Position stale-gate transitions: follow 8 stale/8 usable; healing 77/78; distance 200/200. These are transitions, not blocked-tick counts. Position age median ~3.19 s, max 13.34 s; accepted refresh replies typically 0.25–0.46 s after request. Valid target/index/zone/range support stale position as blocker.
+- F006-022 — 15/31 decision snapshots have own or target vitals older than 10 s. Capture lacks per-decision blocker text; cannot assign every printed wait. MP threshold recognition follows fresh packet by 0.11–0.35 ms; no post-packet controller delay shown. Capture omits stdout.
+- F006-023 — No movement_resumed events; these indicate transmitted follow movement, not cast-hold release. Stale position and vitals are confirmed blockers; no proof one-second retry is defective or that server delivery is the cause.
+- F006-024 — Zone-transition issue is separate and remains uninvestigated; do not conflate it with KO-triggered follow-off.
+
+## S006 provenance
+
+43 visible Markdown sections (21 user, 22 assistant final) match raw ancestry exactly. Raw ancestry has 54 nodes including one root: 21 user, 32 assistant; 22 final, 10 channel-null; no tools. No missing parents, cycles or off-branch nodes; two timestamp inversions. S006 shares opening assistant node with S005. Emergency Cure, return-to-rest and inclusive 40% threshold passed live. Observation latency and following responsiveness remain unresolved; KO explains follow-off in this particular capture. Zone transition and manual movement command remain unresolved.
