@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 29 of 39 sources have full Markdown/raw fidelity review and episode indexing; 10 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 30 of 39 sources have full Markdown/raw fidelity review and episode indexing; 9 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -60,7 +60,7 @@ S039 source-local raw ancestry and Markdown fidelity are verified. The raw conve
 
 ## Cross-source raw metadata chronology (provisional)
 
-Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Ten Markdown sources still require full review and raw/Markdown fidelity checks.
+Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Nine Markdown sources still require full review and raw/Markdown fidelity checks.
 
 
 ## S038 — PS3 CompAInion (source-local chronology)
@@ -196,3 +196,8 @@ S027 spans 2026-12-20T21:05:56.059Z–21:31:31.173Z in its visible ancestry (con
 ## S009 — Welcome to ChatGPT (2026-12-21 00:07–00:26 UTC)
 
 The assistant claims GitHub access but inspects the wrong repository owner, blainesmith33, rather than the actual project repository blAIneaidotme/compAInion-game_substrate; its commit count, README and implementation status must not be reused. The assistant's CompAInion/Game Substrate/adapter architecture and Core Substrate Contract v0.1 are preliminary proposals, not user-approved. The assistant also says “not a PS3 project”; reconcile this with S017 by distinguishing project-wide scope from the explicitly selected first experimental platform (PS3, with Diablo III first game). The user wants Codex to recover prior development history from local JSONL transcripts. After repeated mistaken advice to resume the old session, the user corrects the workflow: current Codex session should read historical transcripts, reconstruct code/decisions and compare the repo without destructive changes or immediate implementation. Device-code authentication is enabled and Codex login succeeds, but a separate daemon/account boundary issue remains unresolved. Two screenshots are represented by image placeholders; hidden onboarding prompt/greeting omitted. Six timestamp inversions. See reconciliation/episodes/S009_BOUNDARY_AUDIT.md.
+
+
+## S001 — Welcome to ChatGPT (1) (2026-12-21 00:27–00:33 UTC)
+
+This source continues S009 through a shared assistant final node cd14a76c-690a-46b5-8ee6-66c204e91a9c; the node has different parents in the two raw graphs. The user rejects speculation and asks for actual Konsole diagnostics. Evidence shows both daemons share Linux user/home, so not a Linux-user mismatch. The managed daemon logs repeated 401 token_revoked responses despite successful CLI OAuth. The user gracefully terminates only managed daemon PID 952981; updater 774528 remains, PID file becomes stale, and no replacement managed app-server/socket starts. Interactive CLI PID 964224 is still running from the correct project directory, using standalone 0.175.0 while updater is 0.179.0; no desktop Codex app process exists. Assistant recommends exiting/restarting the CLI to trigger a fresh managed daemon, but the source ends before the result. Five timestamp inversions; no graph integrity defects. See reconciliation/episodes/S001_BOUNDARY_AUDIT.md.
