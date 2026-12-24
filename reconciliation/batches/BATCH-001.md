@@ -285,3 +285,26 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (1)_6b277aa9-22
 ## Provenance
 
 All 29 visible Markdown sections match raw ancestry exactly. The first assistant section is a shared raw message with S036, not a separate response. The exact overlap is documented in S018_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
+
+
+# S028 — FFXI Architecture Context (2)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (2)_6b277d74-c438-83e8-9cfb-891f98b7966e.md (lines 1–838). Episode index and exact raw audit: reconciliation/episodes/S028.md and S028_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F028-001 — S028 continues the S018 read-only FFXI controller traceability assignment. Its opening assistant message is the same raw node as S018's final assistant message; count it once.
+- F028-002 — The audit is explicitly source-first and read-only: compare actual Python controller/event behavior; do not modify Python, start another companion, contact the FFXI server or interact with the live process.
+- F028-003 — The user-provided Codex audit report says the 15 Python iterations are materially different feature branches, not a linear version sequence. It identifies repository `psms_ffxi_cast_retry_v3.py` as the broadest feature candidate. This is reported source-inspection evidence, not an independent re-audit here and not proof of identity with the missing Downloads copy used by the live process.
+- F028-004 — The audit reports that `Controls` owns state inside the `visit()` event loop, but the source lacks structured status snapshots, retained event history, recent-event retrieval and capability discovery.
+- F028-005 — Follow and party acceptance are separate internal flags but legacy terminal commands couple them. Independent external controls require additive setters with bookkeeping; plain Boolean assignment is insufficient. Legacy terminal behavior is to remain unchanged.
+- F028-006 — Action confirmation strength varies: Cure has matching result handling; follow has no per-request acknowledgement; rest/stand has pose-event observation; Raise recovery is observable through HP but lacks an acceptance ACK; party acceptance is indirectly observable through roster updates; emotes have a matching confirmation path. Send success is not server confirmation.
+- F028-007 — Proposed additions include immutable snapshots, typed dispatch results, a bounded structured event recorder, request correlation, and a game-neutral capability registry with FFXI adapter metadata. These are proposals, not implemented features.
+- F028-008 — The user explores scaling from one companion to a party/raid. The assistant's coordination/model-specialization framing is exploratory, not a ratified multi-agent design.
+- F028-009 — The user explicitly corrects the assistant's claim that the recent specialized-model architecture appeared in an earlier uploaded conversation: it was discussed in the last few hours and was not in the uploaded source. Do not conflate it with the earlier November discussion the assistant retrieved.
+- F028-010 — The user reports that Codex created `docs/ffxi-controller-traceability.md` and updated `docs/control-interface-architecture.md`; all 15 Python iterations were examined. The user explicitly reports no Python edits, tests, runtime validation or live-process contact; `docs/` remained untracked at that point.
+- F028-011 — The assistant recommends selecting `psms_ffxi_cast_retry_v3.py` as the repository baseline for a controlled successor and moving to implementation. This is not user approval: the transcript ends without user acceptance or implementation authorization.
+
+## Provenance
+
+All 21 visible Markdown sections match the selected raw ancestry exactly. Four empty assistant nodes are not rendered. The shared S018/S028 opening assistant node is documented in both boundary audits and SOURCE_CHRONOLOGY.
