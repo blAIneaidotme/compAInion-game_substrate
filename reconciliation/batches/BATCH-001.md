@@ -421,3 +421,23 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (7)_6b2787b1-c9
 ## Provenance
 
 All 37 visible Markdown sections match selected raw ancestry exactly after normalizing one leading separator newline in the annotation-bearing user message. Two empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S032 and documented in S033_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The Control Contract Validation audit itself remains pending.
+
+
+# S034 — FFXI Architecture Context (8)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (8)_6b278d90-bda8-83e8-8d8f-450fa19121e1.md (lines 1–825). Episode index and exact raw audit: reconciliation/episodes/S034.md and S034_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F034-001 — S034 begins with the exact assistant response that closes S033, raw node `1804b8d5-6798-4ca6-ba57-91ffd1d61396`, continuing the PSMS command-console concept. Count this shared response once.
+- F034-002 — Phase 1 inspection-only audit concludes lifecycle invariant **violated**. Atomic claim/cancel is safe per item, but shutdown can enqueue after drain; claimed requests can remain unresolved after event-loop failure/stall; duplicate IDs can execute the same logical request twice. Other defects: response-send failure misjournaled as generic rejection; lifecycle rejection mislabeled as controller rejection; post-mutation exceptions reported as rejection; disconnect-before-claim behavior implicit. Journal cannot reconstruct every lifecycle, especially after truncation/restart. Missing tests cover these paths. No tests run, no files modified, no live process contact.
+- F034-003 — Assistant prioritizes the first three as P0 and defines `indeterminate` for interrupted/uncertain effects, explicitly not rollback or safe retry. Execution, response delivery and journal accounting become independent state machines with separate invariants.
+- F034-004 — User authorizes Phase 2 remediation design only. Prompt covers three state machines, admission/shutdown synchronization, claimed failure semantics, deduplication, mutation commit boundary, journal vocabulary, tests and staged implementation. No modifications, tests, commits, pushes or live process interaction.
+- F034-005 — User reports 347-line design file created; questions remain about stalled/indeterminate client response and whether setter accepted return marks all mutations committed. Assistant has Codex save report to `docs/control-contract-phase-2-remediation-plan.md`.
+- F034-006 — User proposes GitHub as shared review surface. Only the plan is pushed to `review/control-contract-phase-2` at commit `f56c7cafd6d56034536f0a87854419c16ab7d34a`; main and untracked implementation files remain untouched. Assistant review is conditional, not implementation-ready, with seven required clarifications: nonblocking queue operations under admission lock; claimed lifecycle rejection; disconnect-before-claim policy; lock/queue order; execution-record vs journal guarantees; duplicate response envelope/correlation; captured outcome before fatal exception re-raise.
+- F034-007 — User reports local plan-only revision resolving all seven items; no tests or source changes. Assistant confirms the remote branch still contains the prior blob and requires a new push. Recommendations include bounded non-evicting dedup capacity/fail-closed behavior, explicit protocol-version decision, separate audit-health signal, monotonic heartbeat as diagnostic, and no-cancel-on-disconnect policy.
+- F034-008 — User asks for a push command. Assistant provides a safe instruction to commit only the revised plan and push only the isolated review branch; no confirmation of the second push appears in S034.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Raw ancestry has 49 nodes including one root; 22 empty assistant nodes and five tool nodes are not rendered; two timestamp inversions are preserved. The first assistant message is shared with S033 and documented in S034_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The revised Phase 2 plan's remote publication remains unconfirmed.
