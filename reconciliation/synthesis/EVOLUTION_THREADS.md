@@ -359,3 +359,12 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T243: A graphical control interface becomes a user-expressed project priority (E006-006): launch/stop/follow/autoheal/autorest and live vitals should not depend on remembering terminal commands. This is a desired product direction, not an implemented feature.
 - T244: Distinguish cast-hold release from follow being disabled by KO (E006-007/008). Both holds released while follow=true; MP threshold recognized within sub-millisecond; death handler turned follow off. No evidence of a cast-release regression.
 - T245: Stale position and stale vitals independently block decisions (E006-008). Position age max 13.34 s; 15/31 decision snapshots had vitals older than 10 s. Refresh replies after request were typically 0.25–0.46 s; remaining uncertainty is why usable observations are not kept fresh between updates.
+
+
+- T246: Prefetch observations before safety freshness expires rather than waiting for stale-data rejection (E007-002). Position request at 2 s, vitals at 9 s; retain strict 3 s/10 s validity gates and 1 s/5 s request throttles.
+- T247: Prioritize only observation-refresh map frames by skipping their 250 ms pre-send sleep (E007-002). Ordinary map-frame pacing remains unchanged; no global polling acceleration or receive thread.
+- T248: Requests do not refresh cache timestamps (E007-002). Only valid received observations make data fresh; missing/invalid replies continue to fail closed.
+- T249: Live qualitative feedback supports improved follow/healing feel after prefetch change (E007-003), but run is not a controlled cadence benchmark and includes an unintended KO. Preserve aggro/survivability as a separate investigation.
+- T250: Healing cadence should be driven by spell cast/recast readiness, with latest valid HP evaluated at readiness (E007-004). Do not wait for arbitrary /vitals display cycle; stale-target safety and authoritative recast event still require investigation.
+- T251: Investigate whether an outgoing protocol request can retrieve current party HP at Cure readiness (E007-005). Distinguish incoming 0x0DD/0x0DF status packets from request operations; do not assume GROUP_LIST_REQ is an HP snapshot.
+- T252: Game-independent companion behavior with FFXI/FFXIV/AzerothCore adapters is a user-raised possibility (E007-006), not a decided architecture or demonstrated portability. Protocol, status queries and execution remain adapter-specific.
