@@ -73,3 +73,12 @@ Treat this as one shared assistant message at a conversation fork/continuation b
 ## Markdown/raw fidelity
 
 All 19 visible Markdown sections match selected raw ancestry. Two empty user messages and one visually hidden final assistant message are omitted. Six tool calls are represented in raw ancestry but not as Markdown sections.
+
+
+## Shared-node fork boundary with S002
+
+S001 also shares user message ecc8bf2b-ba61-4bc9-8564-01cce5a1280d (terminal process output) with S002. Its body and timestamp are identical; parent links differ:
+- S001 parent: 2565ebdf-4f44-4532-b9b5-1f3496b06a3e.
+- S002 parent: 8e86be15-08f9-4f24-bbac-364fca53e533.
+
+Count this as one shared user observation, not two separate reports. S001 is the preceding branch; S002 continues with confirmation that the managed daemon has restarted.
