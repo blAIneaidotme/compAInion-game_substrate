@@ -261,3 +261,27 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context_6b2776f5-4edc-8
 ## Provenance
 
 All 20 visible Markdown sections match the selected raw ancestry exactly. The 10 user/assistant episode boundaries, non-rendered tool/internal nodes and two ancestry timestamp inversions are documented in S036_BOUNDARY_AUDIT.md.
+
+
+# S018 — FFXI Architecture Context (1)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (1)_6b277aa9-22a0-83e8-bd67-7ef6c0c241d4.md (lines 1–1028). Episode index and exact raw audit: reconciliation/episodes/S018.md and S018_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F018-001 — User requests synchronization of the local CompAInion repository. Codex reports branch `main`, tracking `origin/main`, no tracked edits/deletions, and 15 untracked FFXI Python iterations. The assistant recommends publishing all 15 including machine-specific LandSandBoat path references. No subsequent authorization/staging/commit/push is evidenced before the conversation pivots; do not claim publication occurred.
+- F018-002 — User reports live Hawtsforyou PID `770443`, launched from `/home/deck/Downloads/psms_ffxi_cast_retry_v3.py --enter Hawtsforyou --party`, attached to `pts/1`. Codex reports Python 3.14, Konsole PID `626242`, parent shell PID `769119`, and no Codex access to that PTY's scrollback or input. Historical terminal observations only; not current process status.
+- F018-003 — Codex reports no dedicated Unix socket, listener, named pipe, command queue or companion-management endpoint. Existing TCP/UDP sockets appear to be game transport. The participants reject PTY injection, debugger attachment, process restart and a second game connection as unsafe.
+- F018-004 — User clarifies scripts were moved from Downloads into the repository. This explains the missing path, but the running Python process continues executing code loaded at startup; byte identity with the repository copy is not established.
+- F018-005 — User explicitly confirms `Controls` remains the sole decision-maker; the adapter is only a transport boundary; state snapshots and typed write requests are handled on the existing event-loop thread; FFXI network ownership stays inside the companion.
+- F018-006 — User confirms follow movement and party acceptance must be independently controllable, while legacy `/follow` and `/stop` semantics remain unchanged. Five independent capabilities are identified: follow, party acceptance, autoheal, autorest/recovery and Raise acceptance.
+- F018-007 — User supplies and confirms `docs/control-interface-architecture.md` (+205 lines). It records confirmed architecture, proposed implementation details and unresolved questions. User explicitly reports no runtime code, tests or live-process changes.
+- F018-008 — Design proposes reusable Unix-domain socket transport, versioned JSON Lines, bounded framing/queue, peer credentials, restrictive socket/runtime permissions, typed allowlisted operations, and separation between game-neutral transport and FFXI adapter. Specific values (16 KiB frame, `SO_PEERCRED`, `0700` runtime directory, `0600` socket/log) remain proposals, not implemented/finalized facts.
+- F018-009 — Action lifecycle must distinguish request, authorization, controller acceptance/rejection, execution/transmission, and server-confirmed/failed/unknown outcomes. Acceptance or transmission must not be mislabeled as server confirmation; request IDs correlate later outcomes.
+- F018-010 — Assistant proposes capability discovery for game-specific supported operations/schemas. It appears in the final traceability assignment as a proposed read operation; implementation and final protocol adoption are not evidenced.
+- F018-011 — Reusable transport package, FFXI adapter, successor entrypoint and unit-test suite are proposed while historical Python iterations remain preserved. They are plans, not existing deliverables.
+- F018-012 — Final assistant drafts a read-only Codex traceability audit covering operation/state mapping, independent controller capabilities, event-loop integration, confirmation gaps, capability discovery and tests. The transcript ends with the assignment; no audit result is present.
+
+## Provenance
+
+All 29 visible Markdown sections match raw ancestry exactly. The first assistant section is a shared raw message with S036, not a separate response. The exact overlap is documented in S018_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
