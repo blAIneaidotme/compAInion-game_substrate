@@ -817,3 +817,27 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT_6b286dd9-445c-83e8-be25-4
 ## Provenance
 
 20 visible Markdown sections (10 user, 10 assistant final) match raw ancestry exactly. Raw ancestry contains 134 nodes including root: 11 user, 67 assistant, 55 tool. Hidden onboarding prompt/greeting excluded; six timestamp inversions; no off-branch nodes, missing parents or cycles.
+
+
+# S001 — Welcome to ChatGPT (1)
+
+Source: extracted_chats/blaineai.me/Welcome to ChatGPT (1)_6b287279-5224-83e8-a8c6-fff7057674b9.md (lines 1–917). Episode index and shared-node audit: reconciliation/episodes/S001.md and S001_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F001-001 — S001 begins with the same assistant final node as S009's final response, with different parents; this is a shared fork boundary.
+- F001-002 — User asks for evidence-based Konsole troubleshooting, not generic guesses.
+- F001-003 — Both daemon processes run under Linux user deck and /home/deck; Linux-user/home mismatch is not supported.
+- F001-004 — Two app-server processes and Unix sockets exist; managed daemon PID 952981 and updater/pid-update-loop 774528 are distinct.
+- F001-005 — Logs show 401 token_revoked despite successful CLI OAuth exchange; daemon holds stale/revoked auth context.
+- F001-006 — Assistant recommends graceful SIGTERM of managed PID 952981 only; no credential/session deletion.
+- F001-007 — After stop, updater remains, PID file is stale, and no fresh managed app-server/socket appears.
+- F001-008 — PID 964224 is interactive CLI 0.175.0 launched from Konsole, not desktop app; updater is 0.179.0.
+- F001-009 — CLI working directory is the correct CompAInion repo on external WD5T drive; no user-level systemd Codex unit.
+- F001-010 — Assistant proposes Ctrl+D and restarting codex from same repo to spawn a new daemon; outcome is absent from source.
+- F001-011 — No project code, credentials, transcripts or session files are modified; only the stale managed daemon is terminated.
+- F001-012 — This is operational Codex recovery, not CompAInion implementation. Five timestamp inversions; no missing parent/cycle/off-branch.
+
+## Provenance
+
+19 visible Markdown sections (8 user,11 assistant final) match raw ancestry exactly. Raw ancestry has 41 nodes including root: 10 user,24 assistant,6 tools. Two empty user messages and one hidden final assistant response are omitted. Five timestamp inversions. Shared assistant node with S009 is documented.
