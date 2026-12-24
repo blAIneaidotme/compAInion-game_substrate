@@ -76,3 +76,8 @@ S037 was reviewed through Markdown EOF (lines 1–457); all 12 visible sections 
 ## S017 — Create project foundation; S016 — SSH clone confirmation
 
 S017 (2026-11-27 00:03:52–00:26:11 UTC) establishes the new project and historical repository identity, selects the second cross-game AI ecosystem description, records PS3/Diablo III as the initial experimental target, confirms paired .md/.json chat formats, and requests SSH clone instructions. S016 (00:25:48–00:26:06 UTC) contains the successful clone terminal transcript. S016 begins with the exact same assistant raw node as S017's final response (node 67f76b22-6321-4d17-ae99-b7636745bbfb; 00:25:14.227Z), but with a different parent. Treat these as an overlapping/forked instruction boundary; the user terminal output in S016 is the new evidence. The historical repository name blainesmith33/CompAInion---Game-Substrate must not be silently conflated with the later blAIneaidotme/compAInion-game_substrate reconciliation repository.
+
+
+## S036 — FFXI Architecture Context
+
+S036 was created 2026-12-20T06:34:29.822Z and updated 2026-12-20T06:49:43.007Z. It records the FFXI deterministic-control handoff, a complete PSMS local client source, the stale target-position freshness defect in Cure eligibility, and the subsequent Codex reauthentication/repository workflow. The assistant's proposed three-second freshness guard is source-level analysis only; no modified script or live-server validation is shown. S036's 20 visible Markdown messages match the selected raw ancestry exactly. The next source by raw conversation create_time is S018 (2026-12-20T06:50:17.837Z), not the numerically adjacent source IDs S035/S034.
