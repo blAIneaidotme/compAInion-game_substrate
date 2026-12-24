@@ -720,3 +720,31 @@ Source: extracted_chats/blaineaidotme/Extract and Review Chats_6b26ec33-d690-83e
 ## Provenance
 
 All 22 visible Markdown sections match raw ancestry exactly. One hidden assistant duplicate, 18 tool nodes, 22 empty assistant nodes and three timestamp inversions are documented. No missing parent or cycle; no shared continuation with another source.
+
+
+# S011 — Chat Reconciliation Plan
+
+Source: extracted_chats/blaineaidotme/Chat Reconciliation Plan_6b26f6b7-3b98-83e8-8b08-d83b118ec48b.md (lines 1–2231). Episode index and exact raw/channel/image audit: reconciliation/episodes/S011.md and S011_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F011-001 — User directs complete historical and current-account reconciliation with source traceability; no partial summaries or assumptions.
+- F011-002 — Continue section by section; stop only for direct blockers or genuine original/new conflicts.
+- F011-003 — VTCOP and CompAInion Game Substrate are independent projects with distinct responsibilities; shared architecture may be evaluated without merging project identities.
+- F011-004 — CompAInion itself remains conceptual; PSMS and functional game servers are infrastructure, not product implementation.
+- F011-005 — Tutor-first implementation is deferred until full reconciliation and dependency/value evaluation.
+- F011-006 — Approval/disapproval feedback remains suitable for settlements, factions and game-world NPCs.
+- F011-007 — Personal companions do not hold grudges, punish the user or maintain moral judgment; they align to user-defined purpose/settings.
+- F011-008 — DEC-042 confirmed: personal companions do not abandon the user over fictional moral disagreement. Abrasive personality is optional and does not imply abandonment.
+- F011-009 — Personality is live-adjustable without resetting identity, memory, relationship history, progression, knowledge, inventory or skills; separate personality from permissions and autonomy.
+- F011-010 — Contextual intervention levels/frequency should be configurable to user guidance preference; exact schema open.
+- F011-011 — User asks for one durable repository checkpoint updated after each section/chat; assistant reports RECONCILIATION_STATUS.md main commit 6f97053b312bf2f4d171ba3f74cbe04635324ce8.
+- F011-012 — Historical ledger counters 110/38/58 and 112/42/57 are assistant-reported, not independently validated current totals.
+- F011-013 — User confirms Orchestrator's post-apocalyptic preservation story, human purpose/meaning, AI friends, in-game preference questions and inherited dry humor.
+- F011-014 — User explicitly asks for resource-efficient multibox research/implementation, starting with FFXI one-client versus two-client party-follow benchmark.
+- F011-015 — Assistant recommends PSMS own launch/account/session/resource monitoring and CGS orchestrate through it; proposal only, not implemented.
+- F011-016 — Raw ancestry: 255 active nodes, 41 user, 198 assistant, 15 tools; 78 visible messages (41 user,37 final assistant) match, three image placeholders, three off-branch nodes, four timestamp inversions.
+
+## Provenance
+
+All 78 visible Markdown sections match selected raw ancestry by user/final channel. Three image assets are represented by Markdown placeholders. Thirty-five commentary messages, 126 channel-null assistant nodes and 15 tool nodes are not ordinary visible transcript sections. Three off-branch assistant nodes and four timestamp inversions are documented; no missing parent or cycle.
