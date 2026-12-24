@@ -69,3 +69,11 @@ Status: **raw metadata inventory complete for all 39 sources; content-level cros
 2. Verify each raw ancestry against its Markdown visible sections, recording off-branch alternatives and omitted internal/tool nodes.
 3. Compare per-message source-local timestamp ranges and cross-source content references before finalizing a unified chronology.
 4. Do not mark any source complete merely because its raw JSON is present or its graph is structurally valid.
+
+
+## Message-level chronology anomalies and shared-node overlap
+
+- S038's first visible assistant message has `create_time` 2026-11-22T21:37:15.736Z, earlier than the conversation-level `create_time` 2026-11-24T20:40:25.938Z.
+- S037's opening user message has `create_time` 2026-11-26T23:51:23.689Z, earlier than the conversation-level `create_time` 2026-11-26T23:53:24.985Z.
+- That S037 opening user message is the same raw node ID and exact body as S038's final user message. The node's parent differs between the two raw graphs (S038 parent is assistant node `1aef36fc-798c-4136-b273-26af575a471b`; S037 parent is root `ab974b9f-0e6c-4c69-a4a7-5c74ecde8c27`). This is an overlapping/forked source boundary, not two independent user statements.
+- These cases demonstrate why conversation-level create_time alone is not a sufficient source-start key. Per-message timestamps, graph ancestry and shared node IDs must be reconciled together.
