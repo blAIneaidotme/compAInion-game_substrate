@@ -49,7 +49,10 @@ E039-001 → E039-002 → E039-003 → E039-004 (open). See episodes/S039.md.
 - S039 continuation: E039-049 records replay fatigue and rediscovery as the emotional mission, plus dark/neutral onboarding in which the player shapes companion tone and identity. E039-050 records player-defined branching continuity profiles and contextual failure/drama. Approximate boundaries: 19001–21000.
 - S039 continuation: E039-051 establishes the ongoing, extensible, replay-first framework and the user's explicit selection of bounded experiential surprise. E039-052–053 shift into practical Steam-library testbed selection and Final Fantasy/Myst/Uru integration research. S039 Markdown review reaches its final line 24335; exact dates and cross-source chronology remain unverified.
 
-S039 source-local coverage now stands at lines 1–24335. This is not source completion: paired raw JSON, metadata validation, exact episode boundaries, chronology and final artifact review remain pending.
+S039 source-local coverage now stands at lines 1–24335. This is not source completion: paired raw JSON and active-branch ancestry are verified; exact episode boundaries, cross-source chronology and final artifact review remain pending.
 
 
 S039 paired raw archive verification: the raw JSON conversation ID matches the Markdown source. Its active parent ancestry contains 294 messages; all 279 human-visible user/assistant messages match the 279 Markdown sections exactly and in order. The raw graph has one root, consistent parent/child links, and one alternate assistant response outside the selected active branch. Five small timestamp inversions occur in the ancestry, so parent-child links define source-local order. This validates S039's active-branch chronology and Markdown fidelity; cross-source chronology and exact episode turn boundaries remain pending.
+
+
+S039 source-local raw ancestry and Markdown fidelity are verified. The raw conversation metadata matches the Markdown conversation ID; all 279 visible active-branch messages match exactly and in order. Parent-child ancestry is authoritative where five small timestamp inversions occur. Cross-source chronology, exact episode turn boundaries and final artifact review remain pending.
