@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 27 of 39 sources have full Markdown/raw fidelity review and episode indexing; 12 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 28 of 39 sources have full Markdown/raw fidelity review and episode indexing; 11 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
@@ -60,7 +60,7 @@ S039 source-local raw ancestry and Markdown fidelity are verified. The raw conve
 
 ## Cross-source raw metadata chronology (provisional)
 
-Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Twelve Markdown sources still require full review and raw/Markdown fidelity checks.
+Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. Eleven Markdown sources still require full review and raw/Markdown fidelity checks.
 
 
 ## S038 — PS3 CompAInion (source-local chronology)
@@ -92,6 +92,11 @@ The user requests exhaustive historical and contemporary reconciliation, not a p
 ## S011 — Chat Reconciliation Plan (2026-12-19 21:27–23:50 UTC)
 
 The user directs complete, section-by-section reconciliation and says to stop only for a direct blocker or a genuine conflict between the original design and newer discussions. Personal ImAgInary Friends must follow user-defined purpose and settings; they do not hold grudges, punish the user or abandon them over fictional moral disagreements. Approval/disapproval can remain for world NPCs and settlements. The user confirms the Orchestrator's post-apocalyptic preservation story and inherited dry humor, and requests in-game dialogue questions that learn preferences and motivations. Tutor-first implementation is deferred until reconciliation is complete. The user also explicitly asks for research and implementation, if feasible, of resource-efficient multiboxing, starting with FFXI and comparing one-client baseline against two-client party-follow resource use. Assistant recommends PSMS own launch/session/resource measurement and CGS orchestrate through it; this is a proposed work boundary, not implemented. Historical assistant ledger totals (110/38/58, later 112/42/57) are not validated current totals. The source includes 78 visible messages matching raw final/user channels, three image placeholders, 3 off-branch assistant nodes and four timestamp inversions. See reconciliation/episodes/S011_BOUNDARY_AUDIT.md.
+
+
+## S014 — Fix Resurrection Acceptance (2026-12-20 05:56–23:01 UTC)
+
+This is the main early live-validation source for the FFXI successor controller. Raise acceptance and movement lock while dead pass live testing; two consecutive automatic Cures and follow/heal interaction also pass. Weakness reduces maximum MP, so 6 MP is insufficient for Cure (8 MP) even when the weakened bar appears full. Weakness-aware recovery_v2 is live-tested; later stale-target/range-rejection retry remains simulated only. Codex reports 98/126/145/158 offline tests across successive work, plus a WHM-only 302-entry capability catalog and Character Capability Matrix. The user explicitly limits capability extraction to WHM, prioritizes Hawtsforyou behavior before matrix/frontend/AI, and wants shadow capture observational only. The final rest rule is stationary recovery to full MP; follow must not interrupt. Emergency exception: if any party member is at 40% HP or less, and MP/target conditions allow the needed Cure, stand, heal, then return to rest until full MP; only then resume follow. This later 40% threshold supersedes S027's earlier 30% threshold. `--party` handles party invitation only; autoheal/autorest remain separate toggles and startup defaults are unresolved. Four image placeholders and four timestamp inversions are documented. See reconciliation/episodes/S014_BOUNDARY_AUDIT.md.
 
 ## S036 — FFXI Architecture Context
 
