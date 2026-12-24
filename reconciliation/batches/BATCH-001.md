@@ -1017,3 +1017,24 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (4)_6b288020-6a20-83e8-a5
 ## S007 provenance
 
 21 visible Markdown sections (10 user, 11 assistant final) match raw ancestry exactly. Raw ancestry has 33 nodes including one root: 10 user, 20 assistant, two tool nodes; 11 final and nine channel-null assistant nodes. No missing parents, cycles or off-branch nodes; one timestamp inversion. S007 shares opening assistant node with S006. Pre-expiry refresh implementation and 174-test suite reported complete; live feedback positive but qualitative, run included unintended KO. Recast-driven evaluation and direct party HP query remain investigation topics; cross-game adapter concept remains exploratory.
+
+
+## S008 — Safe healing readiness and live observation evidence
+
+- F008-001 — S008 opens with assistant final node `e90287f7-6abb-4b08-8192-d05a9a30ef53`, shared with S007's final visible response; same body/time, different parents, count once.
+- F008-002 — User reiterates CompAInion was always intended to support more than FFXI, but explicitly says current work remains the same existing FFXI project, not another server implementation.
+- F008-003 — Codex task: verify pinned LandSandBoat revision `38d0a402d071d927b8c7ef8ef3a90c7d1667cdcc` handlers for 0x76, 0x78, 0xDD Check and 0xE2; implement targeted HP request only if confirmed, otherwise safe fallback.
+- F008-004 — Pinned server source unavailable locally; exact 0x76/0x78/0xDD Check behavior and 0xE2 party-member response remain unverified. Standard packet references indicate outgoing 0x78 party-list request, no established outgoing meaning for 0x76, 0xC8 roster without vitals; 0xDD Check→0xE2 remains a candidate, not proof.
+- F008-005 — No speculative packet added. Existing fallback checks each map tick once Cure ready; requires vitals <=10 s and newer than last successful Cure, then threshold and identity/position/range/life/MP gates. Fresh post-result low HP can authorize on first eligible tick; healthy sample suppresses; stale/pre-result sample cannot.
+- F008-006 — Three regression tests added: prompt fresh post-result evaluation; healthy target no cast; pre-result sample rejected. Reported 32 focused, 63 adjacent, 177 full tests, diff check pass. Socket tests rerun with elevated permission after sandbox denial. No game/controller launch, no commit, no production change; other dirty worktree files untouched.
+- F008-007 — Separate decision scheduling from observation delivery. No basis to relax 10 s freshness gate before timing evidence.
+- F008-008 — Live output: Exotaru HP updates arrive during and between 2 s Cure holds; repeated threshold at 73% triggers Cure, 12–13 HP restored, and FOLLOW RESUMED after each hold. Updates continue while recast pending. Display age 0.0 s is rounded and not precise packet latency.
+- F008-009 — First OOM: Hawtsforyou reaches 2 MP, rests, is KO'd, accepts Raise and resumes recovery; companion waits for full HP/MP before standing. This is a serious survivability event; exact aggro cause is not established by this capture.
+- F008-010 — Emergency Cure at 39% interrupts rest, succeeds, then returns to rest at 6 MP. Further full recovery and Cure cycles follow.
+- F008-011 — One Cure at 20% cancels before casting due to missing fresh target position/index; retry succeeds when valid. Safety cancellation, not proven bug.
+- F008-012 — After /stop and /follow, controller pauses waiting for same-zone party data and fresh leader position. Captured gating state; root cause unresolved.
+- F008-013 — Assistant concludes healing decision loop keeps up in this test; leave 10 s gate unchanged. Next investigation measures whether next decision occurs on first eligible tick after Cure recast or is delayed by map loop. Damage-to-observation server latency remains unmeasured.
+
+## S008 provenance
+
+11 visible Markdown sections (5 user, 6 assistant final) match raw selected ancestry exactly. Raw mapping has 16 nodes; active ancestry 15 including root: five user, nine assistant; six final and three channel-null, no tool nodes. One unselected assistant final branch is preserved in boundary audit. No missing parents, cycles or timestamp inversions. S008 shares opening assistant node with S007. No speculative query implemented; fallback behavior tested (177 total reported). Live capture demonstrates active observations and healing/recovery, but not precise packet latency or first-eligible-tick timing.
