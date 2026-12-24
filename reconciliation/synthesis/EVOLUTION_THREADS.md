@@ -403,3 +403,26 @@ ARK references are explicit but original earlier sources not yet located. Cross-
 - T281: Activity Impedance and personal schedules are optional; inference governance is mandatory, transparent and cannot be bypassed (E010-007).
 - T282: Subscription clock, capability entitlements and inference allowances are independent. Free/Foundation/Advanced/Complete sell configuration breadth, not intelligence; marketplace participation and earnings are available at every tier (E010-007).
 - T283: Ecosystem architecture must follow individual project reconciliation, not README/status-only portfolio orientation; CICS is intended to support “ingest once, interpret many times” with provenance and account-origin preservation (E010-008).
+
+
+- T284: Local Codex session transcripts provide a continuity source independent of the ChatGPT account conversation that initiated a session; recovery should inspect rather than resume old sessions (E015-002).
+- T285: PCM is narrowly scoped to preserving Codex engineering continuity across accounts and sessions; it is not CGS memory, runtime infrastructure or general AI orchestration (E015-002/004/005).
+- T286: One Codex session can contain multiple projects/tasks, and one engineering task can span sessions; session indexing alone cannot represent task identity and task episodes (E015-004).
+- T287: PCM must keep reported claims, proposed work, implementation activity, test results, historical Git observations and current repository observations distinct; source-linked uncertainty is preferable to heuristic certainty (E015-004/005).
+- T288: Formation geometry, tactical role governance and movement authority are separate concerns; role zones, player pivot, tactical lead, virtual anchor and movement intent are alternative reference concepts requiring offline comparison (E015-003).
+- T289: Desired formation position must remain distinct from actual observed position, and a companion's legitimate native action must not be misclassified as formation failure (E015-003).
+- T290: Native Trusts remain opaque unless a specific safe control mechanism is verified; advisory-only formation output is not proof of live movement authority (E015-001/003).
+- T291: For small parties, simple stable assignment, hysteresis, slot reservation, explicit governance and minimal-viable-formation fallback may be preferable to heavyweight per-frame solvers; benchmark complexity against measured benefit (E015-003).
+- T292: Capability, preference and commitment are distinct: technical ability does not imply preference or current willingness/availability (E015-005/007).
+- T293: Ephemeral social contracts are session-scoped cooperation agreements and should remain distinct from persistent personality, relationships and autobiographical memory (E015-005/007).
+- T294: Operational controller state and event logs are not automatically autobiographical memory; persistent experience and relationship development need their own evidence and semantics (E015-005/007).
+- T295: Individual companion identity and decision context must remain independent even when inference, observation or tactical coordination infrastructure is shared (E015-005/007).
+- T296: Shared inference, tiered cognition, Companion Pods and Digital Person Files are research hypotheses; measure latency, resource use, identity isolation and behavioral differentiation before adoption (E015-005/007).
+- T297: PSMS owns private-server infrastructure; CGS owns AI-character identity, cognition and gameplay; PCM owns Codex continuity. Each must remain independently useful (E015-005).
+- T298: PSMS–CGS integration should begin with the smallest useful versioned environment/capability contract; sidecars, event buses and direct database coupling require demonstrated need (E015-005/007).
+- T299: Five independent reasoning perspectives plus Codex engineering investigation form the proposed review method; identical evidence, independent submissions, preserved dissent and human approval prevent model agreement from being mistaken for truth (E015-003/005/006).
+- T300: The reported FFXI formation prototype remains advisory and the F1 worksheet has zero qualifying live trials; tactical positioning and route-transition replay are offline next steps, while live movement requires separate evidence and approval (E015-001/002).
+- T301: PCM Phase 1 reportedly indexes 86 transcripts with fast incremental rescans, but project attribution, task classification and unfinished-request detection remain heuristic; mixed-project task-episode segmentation is the next engineering gap (E015-004).
+- T302: Documentation PRs for CGS and PSMS were reported open and unmerged at the end of the source; current merge status must be checked independently (E015-006).
+- T303: The second Codex engineering pass is only a read-only prompt at the end of S015; no resulting audit, implementation or validation is present in this transcript (E015-007).
+- T304: S015 contains 19 attachment metadata entries whose payloads are not embedded in the paired exports; preserve this as an evidence gap rather than treating assistant summaries as complete source submissions (S015 boundary audit).
