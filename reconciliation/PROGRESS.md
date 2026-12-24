@@ -8,6 +8,14 @@ Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
 Continue on branch docs/historical-reconciliation with cross-source semantic chronology and final artifact review; all 39 source-level Markdown/raw fidelity reviews and episode indexes are complete. Use cumulative BATCH-001 findings and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
 
+## Latest verified checkpoint: cross-source chronology and identifier integrity cleanup
+
+GitHub preflight succeeded on the first attempt; no transient retry occurred. Corrected stale source-completion language in `SOURCE_CHRONOLOGY.md` and `TIMELINE.md`: all 39 source-level reviews are complete, and remaining work is cross-source semantic synthesis and actual-artifact reconciliation. Read back and verified both writes.
+
+Audited `EVOLUTION_THREADS.md`: found 15 duplicated thread identifiers among the existing 302 unique thread IDs. Consolidated the duplicate entries into their existing canonical IDs while preserving the combined chronology and proposal/decision qualifications; no identifiers were renumbered. Read back and verified: 302 thread entries, zero duplicate IDs. Audited BATCH-001 finding IDs: found duplicated F004-001–F004-012 blocks; removed the redundant early block and retained the more detailed canonical findings with source and episode references. Read back and verified: 496 unique finding IDs, zero duplicates. No source findings were intentionally discarded.
+
+Next: audit cross-source episode/thread references and reconcile historical decisions and implementation claims against actual project repositories/artifacts before drafting final status or README changes.
+
 ## Latest verified checkpoint: S015 Markdown, raw ancestry and episode reconciliation
 
 GitHub preflight succeeded on the first attempt. S015 (“Project Reorientation”) Markdown lines 1–8,576 were reviewed through EOF; paired raw JSON SHA `48ba34540701298d2ed0b9fb66678457e74e9f53` matches conversation ID `6b2ab177-6d70-83e8-80f3-59738ef02a02`. All 151 text-bearing visible messages match by role, order and body after accounting for nine empty attachment-only user turns and normalizing two image-bearing messages to seven Markdown placeholders. Raw mapping 563 nodes; active ancestry 561 including root: 80 user, 283 assistant, 197 tool; 80 assistant final, one commentary and 202 channel-null/other. Two off-branch nodes, eight timestamp inversions, no missing parents or cycles. Nineteen attachment metadata entries are preserved; payloads are not embedded in the paired exports.
