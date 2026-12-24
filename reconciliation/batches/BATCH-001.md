@@ -867,3 +867,25 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (2)_6b2873e5-d0bc-83e8-94
 ## Provenance
 
 20 visible Markdown sections (10 user,10 assistant final) match raw ancestry exactly. Raw ancestry has 29 nodes including root: 11 user,14 assistant,3 tools. One empty user node omitted; three timestamp inversions. Shared user node with S001 documented.
+
+
+## S003 — Live recovery validation, WHM catalog and autorest failure
+
+- F003-001 — User reports three focused recovery tests added in isolated worktree `/tmp/compainion-recovery-phase2`, branch `review/control-contract-phase-2`, with 21 gameplay tests, 63 control/cast-timing tests and 161 total tests passing; no production code changed, active `main` untouched, changes uncommitted. User-reported, not independently rerun here.
+- F003-002 — Offline test success is not live validation. Controlled-live-test candidate only; observable command side effects, diff, worktree and checkpoint still require review.
+- F003-003 — Exact latest launch command runs the headless Hawtsforyou companion with `--enter Hawtsforyou --party --shadow-profile generated/hawtsforyou.json --shadow-capture "$trace"`; not a game client. Earlier Downloads path for `psms_ffxi_cast_retry_v3.py` no longer existed; do not synthesize a command from the stale path/interpreter observation.
+- F003-004 — Shadow capture requires `generated/whm.json`; saved `generated/hawtsforyou.json` progression profile is optional. Initial launch stops before credentials because the required catalog is absent.
+- F003-005 — User reports generating an 888 KB LandSandBoat-revision `38d0a402d0` WHM catalog with 302 entries: 114 spells, 9 abilities, 25 weapon skills, 23 traits, 9 skills and 122 Trust entries. Six demo scenarios are synthetic, not live evidence.
+- F003-006 — Unresolved catalog entries/routes include Diaga II, Asylum, Full Cure, Protectra V and Shellra V; retain unknown/provenance state rather than claiming every entry is executable.
+- F003-007 — Latest explicit in-game sequence after `PARTY PASS`: `/follow`, `/vitals`, `/autoheal on`, `/autorest on`. Earlier `/sound party` variant is superseded by the later diagnostic sequence.
+- F003-008 — User-provided live output confirms party grouping, vitals and three server-confirmed Cure casts on Exotaru at 74% HP; Hawtsforyou MP falls 26→18→10→2.
+- F003-009 — After MP reaches 2 (Cure requires 8), autoheal waits, stale/fresh-target messages repeat, but follow movement continues and no persistent rest is evidenced. User says “she's not auto resting”; live recovery-priority test fails.
+- F003-010 — User-pasted source excerpts show separate autorest/recovering state, `rest_tick()`, and follow suppression when recovering. They do not prove the live recovery state was entered or reveal root cause.
+- F003-011 — Command handler excerpt says `/autorest on` should acknowledge `AUTOREST ON — below 8 MP, party OOM enabled.` That acknowledgement is absent from the run log. Final requested discriminator is `/autorest` status; its output is not present.
+- F003-012 — No code fix, new test, commit, push, inspected diagnostic capture or successful recovery retest is evidenced. Do not infer Ctrl+C was executed or capture closed.
+- F003-013 — No PlayOnline/POL/Ashita/Windower/Wine/Lutris client launch command is evidenced; supplied commands launch only the headless companion.
+- F003-014 — Preserve S002's test-first governance: isolated worktree, main untouched, production changes only if tests demonstrate a defect, automated and live evidence distinguished.
+
+## Provenance
+
+29 visible Markdown sections (14 user, 15 assistant final) match raw ancestry exactly. Raw ancestry has 47 nodes including root: 14 user, 32 assistant; 17 channel-null assistant nodes are not rendered. No tools, off-branch nodes, missing parents, cycles or timestamp inversions. Shared assistant boundaries with S002 and S004 are documented.
