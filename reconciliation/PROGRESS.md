@@ -14,4 +14,4 @@ Markdown S039 lines 1–24335 reviewed and indexed. Raw JSON verified against co
 
 The reviewed design continuation covers generalized adaptive guidance, canonical compAInion naming, portal/in-game memory scope, player-led developer adoption, bounded offline continuity, optional cross-world campaign orchestration, the rediscovery mission, player-shaped onboarding and unique companion identity, branching continuity profiles, contextual failure/drama, replay-first extensibility, bounded experiential surprise, and game-library testbed research including Final Fantasy and Myst/Uru.
 
-S039 is not complete: exact episode boundaries, cross-source chronology, and final artifact review remain pending. All six reconciliation artifacts for the previous content checkpoint were read back and verified; this raw-source verification update must also be read back before treating the new checkpoint as current.
+S039 is not complete: exact episode boundaries, cross-source chronology, and final artifact review remain pending. All reconciliation artifacts updated for this raw-source checkpoint have been read back and verified.
