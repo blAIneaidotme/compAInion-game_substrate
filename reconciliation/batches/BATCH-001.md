@@ -399,3 +399,25 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (6)_6b278597-37
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. There are no empty nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S031 and documented in S032_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The later full test-discovery result remains unresolved.
+
+
+# S033 — FFXI Architecture Context (7)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (7)_6b2787b1-c918-83e8-b81a-236c283d019a.md (lines 1–1175). Episode index and exact raw audit: reconciliation/episodes/S033.md and S033_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F033-001 — S033 begins with the exact assistant response that closes S032, raw node `006392f4-deec-44f5-ab49-c5665070a308`. Raw continuation metadata explicitly names S032. Count this response once.
+- F033-002 — `recent_events` capability metadata adds optional nonnegative integer `after` and optional integer `limit` (1–100, default 50). Protocol must independently reject bool-as-int, enforce bounds/defaults and preserve exclusive cursor/next-cursor semantics.
+- F033-003 — Follow capability reporting adds finite-coordinate, same-zone and 35-unit range prerequisites alongside three-second target-position freshness. Invalid/malformed/non-finite coordinates must return structured ineffective results rather than raise.
+- F033-004 — Tests cover invalid boolean pagination values, over-limit values, three-second follow freshness, unknown alive state, consistent setter tuple contract and party acceptance before roster observation. User reports root discovery passes 20 tests with exit 0, including socket tests after approved elevated run fixed a missing `time` import. Further coordinate tests are still pending at this point.
+- F033-005 — Coordinate tests cover same-zone 35 units accepted, 35.001 rejected, different zone, NaN/wrong-dimension/nonnumeric target coordinates, missing target observation and invalid own position. Tests preserve disable-under-degraded-state behavior. Diagnostics distinguish controller lock, own-position missing and own-position invalid; monotonic test clocks are aligned.
+- F033-006 — Parser catches `RecursionError`; shutdown records `transport_shutdown_before_claim` only if atomic cancellation succeeds. Tests cover cursor pagination, outgoing payload, one request per loop iteration, private directory/socket permissions and exactly-once queued-shutdown cancellation. Coordinate validation catches overflow/type/value errors; guarded distance calculation prevents malformed telemetry from breaking capability reads.
+- F033-007 — Capability/setter agreement tests check all five setters under fresh prerequisites and stale-state rejection; party acceptance is tested without an existing target. User reports final hygiene checks pass and `python3 -m unittest discover -v` passes 26 tests. User reports additive successor from approved baseline, historical scripts unchanged, terminal `command()`/`tick()` unchanged, seven reads, five setters, bounded authenticated transport, owner-loop-only controller access, no live process contact. Git status reported `main...origin/main [ahead 1]`; new code/tests/docs untracked, no commit/push.
+- F033-008 — Assistant accepts the first controlled interface milestone at offline-validation level only. User explicitly authorizes Control Contract Validation. Phase 1 is an inspection-only lifecycle audit with a precise one-terminal-outcome/no-duplicate-execution invariant and no modifications, commits, pushes or live process interaction.
+- F033-009 — Codex begins inspecting the six specified files; the source contains no lifecycle audit results. Controller outcome, execution outcome and transport outcome must remain separate.
+- F033-010 — User proposes a PSMS foreground command console. Assistant proposes a reusable session console with distinct terminal and structured-control modes; no current implementation authorization. Live Hawtsforyou process must remain untouched.
+
+## Provenance
+
+All 37 visible Markdown sections match selected raw ancestry exactly after normalizing one leading separator newline in the annotation-bearing user message. Two empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S032 and documented in S033_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The Control Contract Validation audit itself remains pending.
