@@ -23,8 +23,8 @@ Status: **verified** for the complete Markdown export and selected raw ancestry.
 | Episode | Markdown lines | Opening raw user message | Timestamp (UTC) | Scope |
 |---|---:|---|---|---|
 | E029-001 | 55–274 | `19e53fc2-bd67-45b5-af4e-7891229fecdd` | 2026-12-20T07:13:40.179Z | Baseline approval and Codex implementation task |
-| E029-002 | 275–398 | `bd392edf-ca44-4c47-9599-8ab654d33006` | 2026-12-20T07:16:04.545Z | Successor ownership and incremental workflow |
-| E029-003 | 399–472 | `c993bf32-8375-4556-bf97-ae5f1656ecae` | 2026-12-20T07:16:56.554Z | Motivation and resource efficiency |
+| E029-002 | 275–398 | `c147d6b0-4c00-41eb-955d-20e9aa569dc3` | 2026-12-20T07:16:04.545Z | Successor ownership and incremental workflow |
+| E029-003 | 399–472 | `bd392edf-ca44-4c47-9599-8ab654d33006` | 2026-12-20T07:16:56.554Z | Motivation and resource efficiency |
 | E029-004 | 473–844 | `6ca3d0cc-3f9d-420e-a0bc-d297ad6808b6` | 2026-12-20T07:17:48.361Z | First transport package and review |
 | E029-005 | 845–1015 | `64faee3a-213c-49e0-9c14-7087bc8b3444` | 2026-12-20T07:18:28.607Z | Journal and request timeout refinements |
 
