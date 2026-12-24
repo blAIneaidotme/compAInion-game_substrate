@@ -622,3 +622,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (16)_6b28318e-8
 ## Provenance
 
 All 20 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and 17 tool nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S024 and documented in S025_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
+
+
+# S026 — FFXI Architecture Context (17)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (17)_6b28349a-f384-83e8-adec-e5b2a4ce78b3.md (lines 1–654). Episode index and exact raw audit: reconciliation/episodes/S026.md and S026_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F026-001 — S026 begins with the exact assistant response that closes S025, raw node 34745b3c-9f0f-46fb-ae65-36e2b41207c5. Count this shared response once.
+- F026-002 — User repeats party-leave implementation report: packet 0x06F, server group table 0x0C8, successor owner-loop encrypted UDP, six focused tests and 55 suite tests. No live contact or commit/push.
+- F026-003 — The protocol/controller and successor socket server exist, but the user-facing socket client/CLI is missing.
+- F026-004 — User supplies socket path/request architecture; approved command is python3 -m compainion_control.cli compainion party leave [--request-id ID].
+- F026-005 — Codex prompt requires reuse existing server/broker, same-user socket, safe namespace, idempotent request IDs, lifecycle outcomes, tests; no live process or commit/push.
+- F026-006 — User reports CLI implemented in compainion_control/cli.py and tests/control/test_cli.py. 12 CLI + 55 control tests = 67 passed. No live process, no commit/push.
+- F026-007 — First live invocation returns lifecycle_rejected for request ID c0b45057b5bb48b3bebda6dc094a5032. CLI doesn't recognize it; no evidence packet transmitted. Do not retry with new ID; diagnose broker state and map outcomes.
+- F026-008 — User reports post-Cure follow resumption defect: second cast logs FOLLOW RESUMED but no immediate movement; later Sending/Holding alternation.
+- F026-009 — Assistant proposes hypotheses only and requests state-writer/transition trace, repeated-cast and distance-boundary tests. No timing constants or code changes before cause established.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Five assistant nodes are empty; two assistant nodes are off the active ancestry. No tool nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S025 and documented in S026_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
