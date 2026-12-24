@@ -70,3 +70,8 @@ Raw message `fb6c13d7-6efb-4ff1-a173-f85719c91125` is the exact same assistant m
 ## Timestamp qualifications
 
 The shared assistant boundary predates S028's conversation-level create_time, and the first independent user message is timestamped 0.360 seconds before that metadata create_time. The message-level timestamps and parent ancestry, not conversation create_time alone, define the source boundary and chronology. No adjacent timestamp inversions were detected.
+
+
+## Cross-source shared-node overlap with S029
+
+S029's first visible assistant message is raw node `872e0b6f-a78c-4118-ab59-8fcee76cc249`, the exact same assistant response as S028's final message at 2026-12-20T07:13:08.830Z. In S028 it is parented to user node `1560fa1a-13a1-42b2-9d2a-c16d54ff0e8d`; in S029 it is parented directly to root `6f3bed35-fa5c-4c03-bae8-93ba6b121705`. This is a shared continuation/fork boundary, not two separate assistant responses. S029's first independent user message is `19e53fc2-bd67-45b5-af4e-7891229fecdd` at 07:13:40.179Z. See `S029_BOUNDARY_AUDIT.md`.
