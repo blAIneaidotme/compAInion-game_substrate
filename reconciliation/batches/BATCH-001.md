@@ -329,3 +329,28 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (3)_6b278022-83
 ## Provenance
 
 23/23 visible Markdown sections match raw ancestry. Three empty assistant nodes are not rendered. The first assistant response is shared with S028 and documented as a single continuation boundary.
+
+
+# S030 — FFXI Architecture Context (4)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (4)_6b2781b2-2790-83e8-88d7-dbb7b13a8e6b.md (lines 1–1494). Episode index and exact raw audit: reconciliation/episodes/S030.md and S030_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F030-001 — S030 opens with the exact assistant response that closes S029, raw node `253367c2-50bd-4e57-affc-81dc394907a3`. It carries forward reported deep-copy/strict-JSON journal and atomic queued/claimed/cancelled request state, while leaving event-size bounds, event-loop integration, response semantics and shutdown open. Count the shared response once.
+- F030-002 — User proposes contextual game-emote access. Assistant frames this as personality-shaped nonverbal social expression, with semantic capability discovery and target/availability/cooldown/confirmation metadata. Emote is distinct from emotion; the idea is deferred until the current control interface is stable.
+- F030-003 — User supplies an initial FFXI adapter diff projecting status, vitals, party, target, controller modes, capabilities and recent events, and dispatching five setters with read-completion/controller-acceptance/rejection journal phases. This is user-relayed code-diff evidence, not repository read-back or test evidence.
+- F030-004 — Adapter review flags authoritative observation timestamps, complete but nonduplicative capability prerequisites, common setter return contracts, owner-thread-only snapshots and accurate distinction between local controller acceptance, packet transmission and server confirmation.
+- F030-005 — User reports five additive setters and source-event timestamps and proposes owner-thread enforcement, capability controllability/effectiveness separation and atomic queue claim/skip. No tests are shown.
+- F030-006 — Server shutdown code tracks active client/request, cancels queued work and closes active socket. Claimed work cannot be undone by disconnect; proposed contract is queued may cancel, claimed completes, completed remains journaled. Lock scope and queue insertion race need tests.
+- F030-007 — Follow-up diff serializes queue insertion with shutdown, captures adapter owner thread, enforces owner-only snapshot/execute, expands capability state, and adds controller-side target/alive-state rejection reasons.
+- F030-008 — First successor integration adds queue capacity 32, journal capacity 512, adapter and Unix socket server, but drains the queue only under ready/not-leaving/no-payload. It processes API work before `controls.tick()`, leaving terminal/API precedence unresolved.
+- F030-009 — Review requires deterministic behavior during output/logout, explicit one-request-per-loop throughput and queue-full semantics, terminal-command priority, consistent enable/disable validation, correct enabled/effective schema and offline tests using fake controller/events/send boundary. No live game/process interaction is authorized.
+- F030-010 — Configurable `request_timeout` defaults to the existing 30 seconds; it changes configuration, not cancellation/execution semantics. User clarifies they are showing the diff before relaying the review feedback.
+- F030-011 — Capability discovery expands to seven read and five write operations, with current enabled state, controllable enable/disable, effectiveness and reason. Remaining issues include unknown life state, opportunity versus successful party acceptance, and consistent capability descriptions.
+- F030-012 — Follow-up patch makes read/write classification data-driven, represents unknown life state as unknown effectiveness, and distinguishes target absent from target not observed. Existence of an observation timestamp does not establish freshness.
+- F030-013 — Final reported `process_control_request()` claims one queued request, skips cancelled entries, returns explicit not-ready/shutdown/terminal-priority/internal-error responses, and is called outside the conditional game-loop block so processing continues during outgoing payload and normal logout. The assistant still requires loop-order and `/logout` verification, read-during-shutdown semantics, queue-full/claimed-disconnect tests and exception safety. No test results, complete diff review or final Git state are present.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Two empty assistant nodes are not rendered; one adjacent timestamp inversion is preserved. The first assistant message is shared with S029 and documented in S030_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. S030 records substantial reported implementation progress but not a completed or verified control-interface milestone.
