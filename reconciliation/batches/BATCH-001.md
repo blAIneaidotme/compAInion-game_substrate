@@ -643,3 +643,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (17)_6b28349a-f
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Five assistant nodes are empty; two assistant nodes are off the active ancestry. No tool nodes, missing parents, cycles or timestamp inversions. The first assistant message is shared with S025 and documented in S026_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
+
+
+# S027 — FFXI Architecture Context (18)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (18)_6b284357-eeac-83e8-9942-64ef28266362.md (lines 1–979). Episode index and exact raw audit: reconciliation/episodes/S027.md and S027_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F027-001 — S027 begins with the exact assistant response that closes S026, raw node cb4bf66f-d17f-48cf-946d-03259d922d86. Count this shared response once.
+- F027-002 — User corrects S026: she resumes following too soon after casting. This supersedes the earlier assistant interpretation of inconsistent/missing resumption.
+- F027-003 — Intended fix uses spell-specific cast duration, starts wait only after successful cast packet transmission, and resumes only after wait expiry and cast state clear. Tests cover different spells, early confirmation, repeated casts, missing timing and timeout.
+- F027-004 — Codex prompt supplied; no live game/server interaction or commit/push.
+- F027-005 — User requests next OOM behavior: normal OOM announces/plays sound and sits until full MP; emergency when party HP <30% recovers only enough MP to heal, stands/heals/sits. Not implemented; thresholds/hysteresis open.
+- F027-006 — User reports cast-timing code changes in controller, spells.yaml and tests; test run output truncated by usage limit. No final pass count.
+- F027-007 — User asks to push extracted chats. Assistant names wrong GitHub owner, then acknowledges current project repo. Local git add/commit/push command supplied; no execution result.
+- F027-008 — The push command stages only extracted_chats/ and pushes origin HEAD; no commit or push is verified in S027.
+- F027-009 — The actual repository is blAIneaidotme/compAInion-game_substrate, not the assistant's mistaken owner.
+
+## Provenance
+
+All 17 visible Markdown sections match selected raw ancestry exactly. Four empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S026 and documented in S027_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
