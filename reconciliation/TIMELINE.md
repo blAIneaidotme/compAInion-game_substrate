@@ -56,3 +56,8 @@ S039 paired raw archive verification: the raw JSON conversation ID matches the M
 
 
 S039 source-local raw ancestry and Markdown fidelity are verified. The raw conversation metadata matches the Markdown conversation ID; all 279 visible active-branch messages match exactly and in order. Parent-child ancestry is authoritative where five small timestamp inversions occur. Cross-source chronology, exact episode turn boundaries and final artifact review remain pending.
+
+
+## Cross-source raw metadata chronology (provisional)
+
+Paired raw JSON has been located for all 39 sources, and every filename UUID matches its raw `conversation_id`. Each selected active ancestry has one root and traverses without missing parents or cycles. The metadata-based order, exact UTC create/update values, raw blob hashes, and per-source ancestry/timestamp qualifications are recorded in `reconciliation/SOURCE_CHRONOLOGY.md`. The earliest conversation create time is S039 (2026-05-08T23:28:44.160Z); the latest is S010 (2026-12-22T20:27:13.945Z). There are 73 backward timestamp inversions across selected ancestries; parent-child ancestry, not timestamp sorting, remains authoritative. This is a raw-metadata ordering baseline, not a final content chronology. The other 38 Markdown sources still require full review and raw/Markdown fidelity checks.
