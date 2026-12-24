@@ -601,3 +601,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (15)_6b282f3a-8
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and three tool nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S023 and documented in S024_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The successor launch command remains unconfirmed.
+
+
+# S025 — FFXI Architecture Context (16)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (16)_6b28318e-86a0-83e8-9914-13532f9297a6.md (lines 1–237). Episode index and exact raw audit: reconciliation/episodes/S025.md and S025_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F025-001 — S025 begins with the exact assistant response that closes S024, raw node b4b00faa-5d76-4b46-a640-02deafee0b75. Count this shared response once.
+- F025-002 — Prior local path is wrong; assistant suggests filesystem search, user demands correct repo under blAIneaidotme.
+- F025-003 — GitHub lookup first resolves wrong owner, then correct repo blAIneaidotme/compAInion-game_substrate. GitHub main does not contain the local untracked implementation workspace.
+- F025-004 — User repeats party-leave implementation report: LandSandBoat 38d0a402d0, packet 0x06F, group table 0x0C8, six focused tests and 55 full tests. No live game/companion or commit/push. Assistant says no repeated audit/tests.
+- F025-005 — Assistant again proposes filesystem/Codex discovery; user objects; assistant retracts and apologizes.
+- F025-006 — User supplies local checkout, branch review/control-contract-phase-2, dirty/untracked state, successor script and exact launch prerequisites.
+- F025-007 — Launch command is python3 psms_ffxi_control_v1.py --enter Hawtsforyou. Requires TTY, xi_connect services, compatible source tree; starts new login, not attach.
+- F025-008 — User must reinvite Hawtsforyou after session closure. Assistant confirms no user-facing party_leave command exists; !leaveparty and @ai were not approved.
+- F025-009 — Structured party_leave is implemented and 55 tests reported passing, but no user-facing invocation or live party-leave confirmation exists.
+
+## Provenance
+
+All 20 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and 17 tool nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S024 and documented in S025_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
