@@ -8,7 +8,7 @@ Status: **raw metadata inventory complete for all 39 sources; content-level cros
 - `Mapping nodes` includes the root and every stored node. `Active ancestry nodes` includes the root and the nodes on the selected `current_node` parent chain; differences indicate stored nodes outside that selected chain.
 - Every source has exactly one root; every selected chain was traversed without a missing parent or cycle. These checks do not replace Markdown/raw message-by-message fidelity checks, which remain complete only for S039.
 - Timestamp inversion count is measured while walking backwards from `current_node` toward the root: it counts instances where an earlier parent has a later `create_time` than its child. Ancestry order remains authoritative; raw timestamps are metadata, not a strict total ordering.
-- S016, S017, S036, S037, S038 and S039 have full Markdown section fidelity verification (3/3, 20/20, 20/20, 12/12, 20/20 and 279/279 visible messages respectively). The other 33 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
+- S016, S017, S018, S036, S037, S038 and S039 have full Markdown section fidelity verification (3/3, 20/20, 29/29, 20/20, 12/12, 20/20 and 279/279 visible messages respectively). The other 32 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
 
 ## Source chronology
 
@@ -87,3 +87,12 @@ S017's final assistant message and S016's first assistant message are the same r
 ## S036 Markdown/raw fidelity verification
 
 S036 (`FFXI Architecture Context`) Markdown blob SHA `8934f9520715bf73ff34ab975047f33d21c79b99`; paired raw JSON blob SHA `97b8a3dbb96c0c0a09bae6ad4c88bf731f8c64f9`. Conversation ID `6b2776f5-4edc-83e8-a7b2-2849d43fe99e` matches the filename UUID. Markdown lines 1–1781 contain 20 visible sections (10 user, 10 assistant); all 20 match the selected raw ancestry by role, full body and order. Raw mapping/selected ancestry: 53/53 nodes including one root; 10 user, 33 assistant and 9 tool nodes; no missing parent or cycle. Twenty-three assistant nodes and nine tool nodes are not rendered as Markdown sections; one assistant node is empty. Two timestamp inversions are documented in `reconciliation/episodes/S036_BOUNDARY_AUDIT.md`. Content reviewed; cross-source synthesis and final artifact review remain pending.
+
+
+## S018 Markdown/raw fidelity verification
+
+S018 (`FFXI Architecture Context (1)`) Markdown blob SHA `6ea121532824160aa0299ffd29e872e5f0714a8a`; paired raw JSON blob SHA `5b8f39c81b6a83a41a9cefab3deb89e24341c3fd`. Conversation ID `6b277aa9-22a0-83e8-bd67-7ef6c0c241d4` matches the filename UUID. Markdown lines 1–1028 contain 29 visible sections (14 user, 15 assistant); all 29 match the selected raw ancestry by role, complete body and order. Raw mapping/selected ancestry: 31/31 nodes including one root; 14 user, 16 assistant nodes; no missing parent or cycle. One internal assistant `reasoning_recap` node (`b142d050-7520-4458-90eb-68b356151ae3`) is not a visible Markdown message. There are zero timestamp inversions.
+
+## S036/S018 shared assistant node
+
+Raw assistant message `85e8ea11-4673-4a33-89a7-fc81d458334a`, timestamp `2026-12-20T06:49:34.065Z`, appears identically as S036's final assistant response and S018's first assistant section. In S036 it is parented to user node `946b6447-d2b2-4c0b-9348-6cd8539aa82e`; in S018 it is parented directly to root `f06e126b-cc14-4458-80b2-3bd25414d27e`. This is a forked/overlapping source boundary, not two independent assistant responses. S018's first independent user message is `9aaa4251-1348-4056-b1a5-6fee4751419a` at `2026-12-20T06:50:18.391Z`. The shared message predates S018's conversation-level create_time, further demonstrating that create_time is not a definitive first-message key.
