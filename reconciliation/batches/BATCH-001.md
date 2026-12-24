@@ -580,3 +580,24 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (14)_6b282b40-3
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Nine empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first user message is shared with S022 and documented in S023_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Namespace audit remains outstanding; no prefix approved. Live party-leave remains unverified.
+
+
+# S024 — FFXI Architecture Context (15)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (15)_6b282f3a-896c-83e8-ac41-48fb4abd3b80.md (lines 1–250). Episode index and exact raw audit: reconciliation/episodes/S024.md and S024_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F024-001 — S024 begins with the exact assistant response that closes S023, raw node 940ecae4-de08-4887-b882-b7754df38317. Count this shared response once.
+- F024-002 — User reiterates no repetitive verification; assistant commits to a specific unresolved question and stopping condition.
+- F024-003 — Assistant wrongly assumes Codex is active from a prior-window handoff; user clarifies no Codex work exists in this new window. Assistant admits the unsupported assumption.
+- F024-004 — User wants the simple sequence: end existing session, launch successor, confirm connection, issue party_leave and confirm actual departure.
+- F024-005 — Assistant suggests conditional SIGTERM for PID 770443 only if command line matches. No terminal output proves execution. User says /logout would have been cleaner and later reports abnormal disconnection; exact mechanism unknown.
+- F024-006 — Assistant issues another launch-inspection Codex task; user rejects it as duplicate. Assistant withdraws it and says no more Codex.
+- F024-007 — User clarifies they run commands locally; assistant provides exact one-command workflow and one read-only --help command for psms_ffxi_control_v1.py. No output or launch command is established in this source.
+- F024-008 — No active Codex task in this window. Do not wait for prior-window results or invent task status.
+- F024-009 — Next step is the exact one command, then wait for output and provide the next single command; no audit, batch or guessed invocation.
+
+## Provenance
+
+All 21 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and three tool nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S023 and documented in S024_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The successor launch command remains unconfirmed.
