@@ -337,4 +337,4 @@ GitHub preflight succeeded on the first attempt; no transient retry occurred. Cr
 
 The comparison also preserves the PSMS/CGS/PCM boundaries, keeps CICS distinct from PCM absent evidence of equivalence, separates portal and save-scoped in-game context, and distinguishes S039 player/host governance from the concrete FFXI controller/transport authority and S029 live-session safety boundary. Assistant-proposed protocol details and reported implementation progress are not promoted to owner-approved or independently verified facts.
 
-This is a bounded first pass based on indexed findings; exact primary user turns remain necessary to resolve disputed authority claims. The new file and this progress entry must be read back before closure. No source IDs, project code, runtime, README or PROJECT_STATUS were changed.
+This is a bounded first pass based on indexed findings; exact primary user turns remain necessary to resolve disputed authority claims. The 61-line reconciliation file and this progress entry were both read back and verified. No source IDs, project code, runtime, README or PROJECT_STATUS were changed.
