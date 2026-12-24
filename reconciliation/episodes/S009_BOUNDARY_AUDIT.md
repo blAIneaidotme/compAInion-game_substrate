@@ -20,7 +20,7 @@ Status: **verified** for the complete Markdown export and selected raw ancestry,
 - Off-branch nodes: 0.
 - First visible user message: `1b4edb7b-15bd-44ed-abe0-e6c4c503605d` at `2026-12-21T00:10:04.150Z`.
 - Last visible assistant response: `cd14a76c-690a-46b5-8ee6-66c204e91a9c` at `2026-12-21T00:26:42.761Z`.
-- No context-truncation continuation or cross-source shared-node overlap is declared.
+- S009 shares assistant final node cd14a76c-690a-46b5-8ee6-66c204e91a9c with S001. The node has identical body and timestamp but different parents: S009 parent cd8a10fa-2501-45bd-aaf1-6b0de84d8444; S001 parent c4b948b6-2efe-4e46-8865-ff3d44b1e3b1. Treat this as a shared fork boundary, not two independent assistant responses.
 
 ## Episode opening anchors
 
