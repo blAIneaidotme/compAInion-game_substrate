@@ -7,7 +7,7 @@ Status: **verified** for the complete Markdown export and selected raw ancestry.
 - Markdown: extracted_chats/blainesmith.33/Create project foundation (1)_6b08ce0c-148c-83e8-b5b0-316b239ce162.md
 - Markdown blob SHA: 4dcf2e5fd8efbd3fcd9cf5beb429590f5a030fa0
 - Raw JSON blob SHA: 22d6a2287a24075cb1371b910d8c576f1f37d37e
-- Conversation ID: 6b08ce0c-148c-83e8-8263-59c499061fff (matches filename UUID)
+- Conversation ID: 6b08ce0c-148c-83e8-b5b0-316b239ce162 (matches filename UUID)
 - Markdown: 85 lines; reviewed through EOF.
 - Raw mapping and selected ancestry: 4 nodes including one root; no missing parent or cycle.
 - Conversation metadata create/update: 2026-11-27T00:25:48.952Z / 2026-11-27T00:26:06.004Z.
