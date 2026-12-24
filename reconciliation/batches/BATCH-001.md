@@ -913,3 +913,23 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (4)_6b288020-6a20-83e8-a5
 ## Provenance
 
 21 visible Markdown sections (10 user,11 assistant final) match raw ancestry exactly. Raw ancestry has 33 nodes including root: 10 user,22 assistant; 11 final and 11 channel-null. No tools, attachments, missing parents, cycles or off-branch nodes. Shared assistant node with S003 is documented.
+
+
+## S004 — Autorest command routing and runtime-version discrepancy
+
+- F004-001 — S004 opens with the same assistant final node that closes S003: `fe4ff19a-0b7d-4c4b-ac5a-74cf2b0975d3`, timestamp 2026-12-21T01:24:38.182Z. Parent differs; this is a shared continuation/fork boundary.
+- F004-002 — The controller had been stopped; reconnect Hawtsforyou before requesting runtime diagnostics. No combat should be started during this check.
+- F004-003 — Reconnect confirms PARTY PASS/Exotaru, follow armed, vitals and AUTOHEAL ON. Hawtsforyou 29 HP/2 MP; Exotaru 96 HP/74 MP. Autoheal waits for fresh target-position data and 8 MP; expected AUTOREST ON acknowledgement absent.
+- F004-004 — User enters `/autorest on` and terminal prints generic command-help text rather than enabled acknowledgement.
+- F004-005 — Generic help is emitted by unknown-command fallback; inspect actual handler and input path rather than repeating the command.
+- F004-006 — User-provided `command()` excerpt normalizes input and explicitly handles `autorest on`, `autorest off` and `autorest`. With a party target, it should set `self.autorest = True`, enable vitals watching and print `AUTOREST ON — below 8 MP, party OOM enabled.` The handler is present in the inspected source.
+- F004-007 — User-provided dispatch shows `tick()` passing input to `self.command(line, seq, now)`; main loop reads `sys.stdin.readline()` and passes it through `controls.tick(..., line)`.
+- F004-008 — Correct command interface is the Konsole terminal running `psms_ffxi_control_v1.py`, not FFXI in-game chat. User confirms command typed in Konsole; assistant apologizes for wrong-interface instructions.
+- F004-009 — Handler and dispatch source are inconsistent with observed generic fallback. Candidate explanations narrow to a different running script/version/instance or actual input-line difference. Requested process inventory: `pgrep -af 'psms_ffxi_control_v1.py'`.
+- F004-010 — Process inventory is not returned. Root cause remains unresolved; no patch, new test, successful AUTOREST acknowledgement, recovery transition or full-MP recovery is shown.
+- F004-011 — Runtime command destination must follow the actual input path; this controller's `/autorest` is a terminal command, not in-game chat. Do not ask user to repeat a command before inspecting captured output.
+- F004-012 — Sequence coherently: reconnect stopped controller before requesting runtime commands; keep it connected during safe read-only source inspection; avoid needless reconnect loops.
+
+## S004 provenance
+
+21 visible Markdown sections (10 user, 11 assistant final) match raw ancestry exactly. Raw ancestry has 33 nodes including root: 10 user, 22 assistant; 11 channel-null assistant nodes are not rendered. No tools, missing parents, cycles or off-branch nodes; one timestamp inversion. Shared assistant boundary with S003 documented.
