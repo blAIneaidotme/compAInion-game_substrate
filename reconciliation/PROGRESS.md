@@ -6,7 +6,7 @@ Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
 ## Recovery
 
-Continue on branch docs/historical-reconciliation using the next chronological pending source S004, cumulative BATCH-001 findings, episode index and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
+Continue on branch docs/historical-reconciliation using the next chronological pending source S005, cumulative BATCH-001 findings, episode index and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
 
 ## Latest verified checkpoint: S039 Markdown and paired raw source
 
