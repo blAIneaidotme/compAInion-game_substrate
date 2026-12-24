@@ -329,3 +329,12 @@ GitHub preflight succeeded on the first attempt; no transient retry occurred. Cr
 Important safeguards: the corrected tutor-first/full-world-long-term direction supersedes the assistant's earlier misreading; Personal AI Calibration remains player preference rather than universal doctrine; portal relationship and save-scoped in-game relationships remain separate; portal AI and follower AI have distinct context permissions; game/modding inquiries do not select a first target. S039 remains provisional and this register is not yet cross-source final. No implementation or project runtime was touched.
 
 The 93-line register and this progress update were both read back and verified. Next: reconcile these S039 directions against S001–S038, preserving chronology and recording confirmations, refinements, contradictions and supersession explicitly.
+
+
+## Latest verified checkpoint: first cross-source authority reconciliation
+
+GitHub preflight succeeded on the first attempt; no transient retry occurred. Created `reconciliation/synthesis/CROSS_SOURCE_AUTHORITY_RECONCILIATION_001.md`, a bounded comparison of S039 directions against S017, S018, S029, S010 and S015. It distinguishes the historical PS3/Diablo III target selection, the scoped FFXI successor authorization, the narrow CGS-ARCH-001 v1.1 approval, and S039's long-term cross-engine ambition rather than falsely treating them as one decision or declaring an unsupported supersession.
+
+The comparison also preserves the PSMS/CGS/PCM boundaries, keeps CICS distinct from PCM absent evidence of equivalence, separates portal and save-scoped in-game context, and distinguishes S039 player/host governance from the concrete FFXI controller/transport authority and S029 live-session safety boundary. Assistant-proposed protocol details and reported implementation progress are not promoted to owner-approved or independently verified facts.
+
+This is a bounded first pass based on indexed findings; exact primary user turns remain necessary to resolve disputed authority claims. The new file and this progress entry must be read back before closure. No source IDs, project code, runtime, README or PROJECT_STATUS were changed.
