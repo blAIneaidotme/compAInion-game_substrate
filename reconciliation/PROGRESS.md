@@ -8,6 +8,14 @@ Baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 
 Continue on branch docs/historical-reconciliation with cross-source semantic chronology and final artifact review; all 39 source-level Markdown/raw fidelity reviews and episode indexes are complete. Use cumulative BATCH-001 findings and evolution threads. Historical approvals are not current implementation authorization. Continue without per-batch approval; commit all records before reporting. GitHub connectivity governance requires same-execution retries for transient failures after five seconds, write-state inspection after ambiguous outcomes, and read-back verification.
 
+## Latest verified checkpoint: source-finding-to-batch coverage map
+
+GitHub preflight succeeded on the first attempt; no transient retry occurred. Created `reconciliation/synthesis/SOURCE_FINDING_COVERAGE.md` (162 lines) and read back the complete file. S001–S038 contain 517 source-local F identifiers. BATCH-001 contains 496 definition bullets, with the compact F010-015–F010-024 range expanded to ten IDs, yielding 505 unique batch finding IDs; no duplicate definition IDs. The 12-ID source/batch difference is explained by explicit consolidations in S009, S017, S026 and S029, including the forward correction from S026 F026-013 to S027 F027-002/F027-003. All other source findings map by identical ID.
+
+S039 has 84 legacy B001-F001–B001-F084 findings and 53 E039 episode anchors. The new crosswalk maps all 84 findings to one or more episode anchors by source-line-range overlap; this is explicitly marked navigational/provisional, not a semantic one-to-one claim. The S026 batch entry now points to the later S027 correction. The S029 batch entry now preserves the user's no-live-session safety boundary. Both BATCH-001 edits were read back and verified.
+
+No source IDs were renumbered. No project implementation or runtime was touched. Next: reconcile owner-approved decisions, assistant proposals, explicit corrections, superseded directions and unresolved questions into distinct cross-source registers; then verify material implementation claims against exact source, tests, commits and PR state.
+
 ## Latest verified checkpoint: episode-reference and repository-state reconciliation
 
 GitHub preflight succeeded on the first attempt; no transient retry occurred. Audited the episode-index tables in all 39 source episode records against all episode references in EVOLUTION_THREADS: no unresolved thread-to-episode references. The cross-source S026 reference to E027-001 resolves in S027. EVOLUTION_THREADS contains 302 unique, continuous IDs T003–T304; no duplicates or gaps in that allocated range. BATCH-001 contains 496 unique finding IDs with no duplicates.
