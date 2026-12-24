@@ -96,3 +96,8 @@ S018 (`FFXI Architecture Context (1)`) Markdown blob SHA `6ea121532824160aa0299f
 ## S036/S018 shared assistant node
 
 Raw assistant message `85e8ea11-4673-4a33-89a7-fc81d458334a`, timestamp `2026-12-20T06:49:34.065Z`, appears identically as S036's final assistant response and S018's first assistant section. In S036 it is parented to user node `946b6447-d2b2-4c0b-9348-6cd8539aa82e`; in S018 it is parented directly to root `f06e126b-cc14-4458-80b2-3bd25414d27e`. This is a forked/overlapping source boundary, not two independent assistant responses. S018's first independent user message is `9aaa4251-1348-4056-b1a5-6fee4751419a` at `2026-12-20T06:50:18.391Z`. The shared message predates S018's conversation-level create_time, further demonstrating that create_time is not a definitive first-message key.
+
+
+## S018–S028 shared continuation boundary
+
+S028's first visible assistant message is raw node `fb6c13d7-6efb-4ff1-a173-f85719c91125`, timestamped 2026-12-20T07:01:40.471Z. It is the exact same message as S018's final assistant node, but S018 parents it to user node `7d084750-9245-4330-bf21-4a33b23dfe38`, whereas S028 parents it directly to its root. Treat this as a shared continuation/fork boundary, not two separate assistant responses. S028's first independent user message is `64f527c8-9b1a-4564-b2b5-4210485494ef` at 07:02:13.503Z. Its conversation create_time is 07:02:13.863Z, so even the first independent user turn predates the metadata by 0.360 seconds. S028 has 21/21 visible-message fidelity and no timestamp inversions. The next source by conversation create_time is S029 (07:13:39.023Z).
