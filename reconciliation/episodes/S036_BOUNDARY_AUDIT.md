@@ -59,3 +59,8 @@ Two adjacent ancestry edges have timestamp inversions. Parent-child ancestry rem
 2. Assistant node `b79639a0-4c6d-4e34-a46f-e9cda776da00` at `2026-12-20T06:45:05.744Z` is followed in ancestry by assistant response node `1288a01b-6bc3-436b-b9b0-4ef5ae9f5e98` at `2026-12-20T06:45:02.936Z`.
 
 Do not reorder turns by timestamp. These are small internal ordering anomalies, not grounds to alter the selected conversation branch.
+
+
+## Cross-source shared-node overlap with S018
+
+Raw assistant message `85e8ea11-4673-4a33-89a7-fc81d458334a`, timestamped `2026-12-20T06:49:34.065Z`, is S036's final assistant response and S018's first assistant section. S036 parents it to final user node `946b6447-d2b2-4c0b-9348-6cd8539aa82e`; S018 parents it directly to root `f06e126b-cc14-4458-80b2-3bd25414d27e`. It is one shared fork-boundary message, not two independent assistant responses. S018's first independent user turn is `9aaa4251-1348-4056-b1a5-6fee4751419a` at `2026-12-20T06:50:18.391Z`. Full S018 audit: `reconciliation/episodes/S018_BOUNDARY_AUDIT.md`.
