@@ -693,3 +693,30 @@ Source: extracted_chats/blaineaidotme/Design AI Companions__6b26e401-c710-83e8-9
 ## Provenance
 
 All 14 visible Markdown sections match raw ancestry, accounting for two image placeholders. Five tool nodes and seven empty assistant nodes are not rendered. One timestamp inversion; no missing parent or cycle; no shared continuation with other sources.
+
+
+# S013 — Extract and Review Chats
+
+Source: extracted_chats/blaineaidotme/Extract and Review Chats_6b26ec33-d690-83e8-aa71-6410f80157b5.md (lines 1–1046). Episode index and exact raw audit: reconciliation/episodes/S013.md and S013_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F013-001 — User requests extraction and full reading of original CompAInion project chats; do not reconstruct from fragmented context.
+- F013-002 — Original CompAInion recovery first; defer PSMS reconciliation until original intent is understood.
+- F013-003 — User identifies blAIneaidotme/compAInion-game_substrate and asks to clone the existing repository.
+- F013-004 — User asks to push chats already in the repo; assistant initially misunderstands and searches for source exports.
+- F013-005 — Local commit succeeds, remote push fails because SSH authenticates as blainesmith33; dedicated account identity is needed.
+- F013-006 — Repository-local SSH identity command over port 443 succeeds. Five original Markdown/raw pairs uploaded to main; user supplies terminal output showing branch tracking and clean tree.
+- F013-007 — User explicitly says nothing has been built for CompAInion; all original design is conceptual. PSMS and functional private servers are supporting infrastructure.
+- F013-008 — Assistant's first original-vision summary is preliminary; user says original was not as deep as the summary and current discussions expand it.
+- F013-009 — User frames the expansion as designing multiple imAgInary Friends, not only interacting with one AI.
+- F013-010 — User requests complete reconciliation across original and current-account chats; do not accept old or new architecture automatically.
+- F013-011 — Assistant proposes six phases: source acquisition, exhaustive historical review, contemporary review, cross-generational disposition, synthesis and deliverables.
+- F013-012 — Proposed dispositions: Retain, Extend, Refactor, Consolidate, Supersede, Defer, Unresolved, Reject.
+- F013-013 — Proposed deliverables include source inventory, reconciliation ledger, concept registers, decision/contradiction/unresolved/ambiguity registers, alternatives, reconciled architecture, roadmap and status.
+- F013-014 — Governing principle: preserve everything, assume nothing, evaluate alternatives, resolve ambiguities collaboratively, then establish architecture.
+- F013-015 — Raw ancestry includes one visually hidden duplicate final assistant response, 18 tool nodes, 22 empty assistant nodes and three timestamp inversions; 22 visible messages match exactly.
+
+## Provenance
+
+All 22 visible Markdown sections match raw ancestry exactly. One hidden assistant duplicate, 18 tool nodes, 22 empty assistant nodes and three timestamp inversions are documented. No missing parent or cycle; no shared continuation with another source.
