@@ -893,29 +893,10 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (2)_6b2873e5-d0bc-83e8-94
 
 # S004 — Welcome to ChatGPT (4)
 
-Source: extracted_chats/blaineai.me/Welcome to ChatGPT (4)_6b288020-6a20-83e8-a59b-8b392597eb9a.md (lines 1–742). Episode index and exact raw audit: reconciliation/episodes/S004.md and S004_BOUNDARY_AUDIT.md.
-
-## Findings
-
-- F004-001 — S004 begins with shared assistant final node fe4ff19a-0b57-4f6a-8b26-17bde91b60c7 from S003; parent links differ.
-- F004-002 — User asks to reconnect Hawtsforyou before further runtime commands; assistant acknowledges contradictory instructions and provides launch command.
-- F004-003 — Reconnect output confirms PARTY PASS, follow, vitals and AUTOHEAL ON; Hawtsforyou at 2 MP, Exotaru at 52% HP; autoheal waits for fresh position and 8 MP; no AUTOREST ON acknowledgement.
-- F004-004 — Assistant again incorrectly directs /autorest on to in-game chat; terminal output shows generic help fallback instead of enabled confirmation.
-- F004-005 — User-provided command() code explicitly recognizes autorest on and should set self.autorest and print AUTOREST ON if party target exists.
-- F004-006 — tick() dispatches line to self.command; main loop obtains terminal input via sys.stdin.readline() and passes it into controls.tick.
-- F004-007 — Assistant identifies correct interface: Konsole terminal, not FFXI in-game chat; user confirms command was typed in terminal.
-- F004-008 — Since inspected handler should recognize command but live output falls through help, running script/version/instance or actual input line discrepancy remains possible; not diagnosed.
-- F004-009 — User asks assistant to infer from terminal output and stop asking repeated/obvious questions.
-- F004-010 — pgrep -af psms_ffxi_control_v1.py is requested as next read-only diagnostic; output absent.
-- F004-011 — No production patch, tests, successful AUTOREST acknowledgement or recovery retest is shown.
-- F004-012 — One timestamp inversion; no graph integrity defects.
-
-## Provenance
-
-21 visible Markdown sections (10 user,11 assistant final) match raw ancestry exactly. Raw ancestry has 33 nodes including root: 10 user,22 assistant; 11 final and 11 channel-null. No tools, attachments, missing parents, cycles or off-branch nodes. Shared assistant node with S003 is documented.
-
-
 ## S004 — Autorest command routing and runtime-version discrepancy
+
+Source: `extracted_chats/blaineai.me/Welcome to ChatGPT (4)_6b288020-6a20-83e8-a59b-8b392597eb9a.md` (lines 1–742). Episode index and exact raw audit: `reconciliation/episodes/S004.md` and `S004_BOUNDARY_AUDIT.md`.
+
 
 - F004-001 — S004 opens with the same assistant final node that closes S003: `fe4ff19a-0b7d-4c4b-ac5a-74cf2b0975d3`, timestamp 2026-12-21T01:24:38.182Z. Parent differs; this is a shared continuation/fork boundary.
 - F004-002 — The controller had been stopped; reconnect Hawtsforyou before requesting runtime diagnostics. No combat should be started during this check.
