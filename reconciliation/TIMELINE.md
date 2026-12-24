@@ -1,6 +1,6 @@
 # Historical timeline
 
-Source review is in progress: 31 of 39 sources have full Markdown/raw fidelity review and episode indexing; 8 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
+Source review is in progress: 32 of 39 sources have full Markdown/raw fidelity review and episode indexing; 7 remain pending. Entries cite batch findings and source ranges; dates carry confidence and overlapping conversations remain distinct.
 
 ## Provisional anchor
 
