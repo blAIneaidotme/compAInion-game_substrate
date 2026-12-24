@@ -664,3 +664,5 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (18)_6b284357-e
 ## Provenance
 
 All 17 visible Markdown sections match selected raw ancestry exactly. Four empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S026 and documented in S027_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md.
+
+- F027-010 — The assistant's local SSH push command stages only extracted_chats/, commits and pushes origin HEAD, but S027 contains no terminal output, commit SHA or push confirmation. The assistant also named the wrong GitHub owner; current project repository is blAIneaidotme/compAInion-game_substrate.
