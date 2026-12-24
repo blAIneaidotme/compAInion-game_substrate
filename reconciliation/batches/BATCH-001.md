@@ -756,3 +756,40 @@ All 78 visible Markdown sections match selected raw ancestry by user/final chann
 - F011-021 — PSMS ownership of launch/account/session/resource monitoring is assistant-recommended; CGS orchestration through PSMS is a proposed boundary, not implemented.
 - F011-022 — No first CompAInion implementation is selected; tutor-first is deferred until full reconciliation and dependency/value analysis.
 - F011-023 — Earlier 110/38/58 and 112/42/57 reconciliation counters are assistant-reported historical claims, not verified current totals.
+
+
+# S014 — Fix Resurrection Acceptance
+
+Source: extracted_chats/blaineaidotme/Fix Resurrection Acceptance_6b276e11-41c4-83e8-b0ec-26703a8e995a.md (lines 1–2460). Episode index and exact raw audit: reconciliation/episodes/S014.md and S014_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F014-001 — User requests live Raise acceptance while dead and movement lock until resurrection accepted.
+- F014-002 — Initial source/script confusion; inspect actual files and preserve baseline rather than repeatedly requesting uploads or guessing current version.
+- F014-003 — psms_ffxi_raise.py reports syntax/simulation success; live Raise acceptance and death movement lock confirmed.
+- F014-004 — Autoheal during Weakness fails at 6 MP because Cure costs 8; after Weakness, two consecutive live Cures succeed.
+- F014-005 — Combined follow/heal works; Hawtsforyou pulls hate and dies; Raise acceptance works again; baseline v1 SHA is preserved.
+- F014-006 — Rest logic incorrectly treats 100% of Weakness-reduced max MP as full; must use actual MP and minimum Cure cost.
+- F014-007 — recovery_v2 reports Weakness-aware HP/MP recovery; user live output shows recovery and standing after Weakness.
+- F014-008 — Server message 313/out-of-range disables autoheal; stale target position is suspected.
+- F014-009 — cast_retry_v3 reports fresh-target retry and five-second cooldown; syntax/three simulated tests, live validation pending.
+- F014-010 — Codex account-switch/session recovery; local JSONL transcript used as historical context, not blindly executed.
+- F014-011 — psms_ffxi_control_v1.py becomes current successor entrypoint; previous scripts are historical iterations.
+- F014-012 — Codex reports 76 then 98 offline tests; no live server modifications/restarts.
+- F014-013 — User requests a Job Capability System but limits current scope to WHM only.
+- F014-014 — Character Capability Matrix distinguishes potential, learned/unlocked, runtime availability, tactical suitability and controller support.
+- F014-015 — Codex reports 302 WHM/shared entries and 126 tests; generated data excluded pending redistribution review.
+- F014-016 — Six simulated Cure scenarios cover normal, insufficient MP, range, resting and dead conditions.
+- F014-017 — User prioritizes Hawtsforyou behavior over matrix/frontend/AI.
+- F014-018 — Matrix/shadow validation reports 145 tests; observational only, with synthetic replay.
+- F014-019 — Cast preparation, controller attempt, packet transmission and server response are distinct stages.
+- F014-020 — Optional shadow capture reports 158 tests and packet equivalence; no live capture confirmed.
+- F014-021 — --party handles party invite only; autoheal/autorest remain separate toggles.
+- F014-022 — User observes AUTOHEAL waiting and AUTOREST OFF; startup auto-enable remains open.
+- F014-023 — User requires full-MP rest priority; follow movement must not interrupt recovery.
+- F014-024 — Emergency heal is allowed at party HP ≤40% when sufficient MP and valid target conditions exist; then return to rest and resume follow only at full MP. This supersedes S027's preliminary <30% threshold.
+- F014-025 — Distinguish live validation, simulation, offline tests, Codex reports and future work.
+
+## Provenance
+
+107 visible Markdown sections match raw ancestry (53 nonempty user,54 assistant final), accounting for four image placeholders. Raw ancestry has 256 nodes including root: 54 user,180 assistant,21 tools. One empty user node, four commentary assistant nodes and 122 channel-null assistant nodes are not ordinary visible sections. Four timestamp inversions; no off-branch nodes, missing parents or cycles.
