@@ -2,7 +2,7 @@
 
 Source baseline: b4a1e59b248c129e2c641921c3db92007fe360c9.
 Source S039: extracted_chats/conceptual design for game substrate_69fe719e-8888-83e8-b2f3-899eb7f2bb15.md.
-Coverage: lines 1–16200 retrieved and reviewed; next line 16201. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
+Coverage: lines 1–24335 retrieved and reviewed; next line 24336. Source not complete. Raw metadata not yet checked. Export timestamp 2026-11-26T23:47:21.597Z; conversation dates and relative order remain unverified.
 
 ## Findings
 - B001-F001 (opening user turns, lines 1–220): user asks whether No Man's Sky can be modded and whether useful mods could leverage AI. Exploratory intent, not approval of an implementation.
@@ -14,7 +14,7 @@ Coverage: lines 1–16200 retrieved and reviewed; next line 16201. Source not co
 Which proposals did the user adopt, revise or reject later? Which belong to CGS versus game-world systems or other projects? What are the actual conversation timestamps? Continue source before drawing conclusions.
 
 ## Resume
-Continue from the latest verified source checkpoint, not this historical restart note. Current checkpoint: line 13001; source remains incomplete.
+Continue from the latest verified source checkpoint, not this historical restart note. Latest checkpoint before this continuation: line 16201; source remains incomplete.
 
 ## Continuation findings (lines 221–600)
 - B001-F005: User explicitly proposes transferring ARK survival-advisor concept to NMS: help player progress through survival systems and gather resources. This is a cross-game design intention, not implementation authorization.
@@ -90,7 +90,7 @@ Re-indexed original source boundaries through line 600; see ../episodes/S039.md.
 - B001-F048 (approximately 8491–9000): user explicitly selects a configurable governance layer (option B) rather than fixed substrate behavior or opaque self-tuning. The player must be able to adjust how the AI behaves. The user further states that AI interpretations of player motivation must remain adjustable by the player. Treat behavioral inferences as advisory, editable and non-authoritative; detailed confidence models are assistant proposals.
 - B001-F049 (approximately 9001–9800): user proposes that the starting companion periodically ask calibration questions about pace, priorities and what to do next. The user then proposes pre-game setup with the overarching AI system to explain behavior settings and their effects across games, and names this concept “Personal AI Calibration.” These are explicit design directions; the exact interaction design, schedule and settings taxonomy remain open. Episode remains open at line 9800.
 
-Coverage: lines 1–16200 reviewed and indexed; next line 16201. Raw metadata and chronology remain unverified.
+Coverage: lines 1–24335 reviewed and indexed; next line 24336. Raw metadata and chronology remain unverified.
 
 
 ## Lines 9801–11400
@@ -130,3 +130,36 @@ Coverage: lines 1–13000 reviewed and indexed; next line 13001. Raw metadata an
 - B001-F067 (approximately 16100–16200): a question about Elden Ring modifiability begins. Treat it as a topic transition and research lead, not a CGS design decision; the assistant's answer continues beyond the reviewed range.
 
 Coverage: lines 1–16200 reviewed and indexed; next line 16201. Raw metadata and chronology remain unverified.
+
+
+
+## Lines 16201–17800
+
+- B001-F068 (16201–approximately 16600): user clarifies that the Elden Ring build-routing example is illustrative, not a game-specific direction: contextualized adaptive guidance should be a generic compAInion capability across worlds. The architecture, not an individual game's implementation, is the design target.
+- B001-F069 (approximately 16601–17000): user settles on compAInion as the canonical name for the PC/console gaming substrate and compAIgnion as a possible VTCOP/campaign-orchestration codename. User then explicitly confirms that compAInion should be used when referencing the substrate. Naming decision is clear; trademark/brand clearance is not established.
+- B001-F070 (approximately 17001–17400): user distinguishes the two operating contexts for memory: portal compAInion should remember the shared portal relationship/history broadly, while in-game compAInion should be limited to the game. This is a scope-separation direction, not a fully specified retention, privacy or deletion policy.
+- B001-F071 (approximately 17401–17800): user considers a player-led adoption path in which popularity and word-of-mouth could make studios see value in official integration. Assistant proposes graduated external-overlay, telemetry/API and deep-integration levels; these are strategic possibilities, not confirmed studio commitments or approved implementation tiers. User also describes the advantage of a compact design loop for rapidly resolving edge cases; assistant notes the countervailing need for production discipline.
+
+## Lines 17801–19400
+
+- B001-F072 (17801–approximately 18200): user explicitly accepts bounded offline continuity (option B): worlds may evolve while the player is absent, but within governed limits. The assistant's examples of permitted low-risk changes and restrictions on irreversible outcomes are elaborations, not a finalized policy.
+- B001-F073 (approximately 18201–18600): user proposes portal quests and clarifies that the goal is not hard mechanical dependency between games, but AI/DM-level cross-world campaign orchestration. compAInion can create optional quests in one world that send the player to another, while worlds retain their local identity and gameplay autonomy. User states calibration should determine how deeply each player engages with this. The portal/meta-DM framing is a strong design direction; exact adapters and narrative boundaries remain open.
+- B001-F074 (18601–approximately 19000): user proposes a foundational mystery explaining the portal and why the player is needed, introduced during onboarding, with meaningful rewards. The user then suggests a thematic threat involving games becoming emotionally empty and the continuity substrate losing purpose if players do not rediscover enjoyment. The assistant's anomaly cosmology, player-as-continuity-capable framing and reward taxonomy are proposals, not approved canon.
+- B001-F075 (approximately 19001–19400): user articulates the central rediscovery problem: returning to beloved games does not recreate the original feeling of discovery; replay becomes repetitive and mechanical. The intended value is to give players another way to reconnect with familiar worlds and recover wonder, not to replace the games or assert that the games themselves are deficient. Assistant's proposed mission-statement wording is a synthesis, not a user-approved final tagline.
+
+## Lines 19401–21000
+
+- B001-F076 (19401–approximately 19800): user favors hopeful rediscovery as the emotional direction, then proposes onboarding that begins with a dark screen and generic/neutral voice, asking the player what tone the AI should have. The player should shape the companion from the beginning rather than receive a fixed pre-authored personality. The assistant's staged environmental emergence is a proposed presentation treatment.
+- B001-F077 (approximately 19801–20200): user wants players to create/calibrate most of how compAInion works and explicitly wants each player's companion to feel unique rather than a cookie-cutter instance. User also observes that importing more games can deepen the experience. The assistant's calibration-domain list and continuity-accumulation model are proposals; low-game-count viability and avoidance of collection pressure remain design considerations.
+- B001-F078 (20201–approximately 20600): user favors a choose-your-own-adventure structure with a broad branching tree and decision points that alter the player's course, while allowing new profiles for new experiences. This supports persistent but branch-specific continuity and replay freedom. Exact profile isolation, inheritance and branch-management mechanics remain unresolved.
+- B001-F079 (approximately 20601–21000): user says failure handling should read the player's response to outcomes (for example, whether they are ready to delete/move on or complain about the result) and then use the player's compAInion settings to influence the response. User proposes calibrated drama the player can relate to. The assistant's emotion classifications and adaptive pacing mechanics are proposals; inferences must remain tentative rather than authoritative diagnoses.
+
+## Lines 21001–24335
+
+- B001-F080 (21001–approximately 21400): user rejects the framing of compAInion as a finite story or entity with a terminal evolution. The intended framework can accept new games, new campaigns and new continuity profiles indefinitely. User explicitly describes the design as replay-first while remaining fully functional for first-time experiences. The assistant's claim that replay is the primary emotional pain point is interpretation; the replay-first positioning itself is explicit.
+- B001-F081 (approximately 21401–21800): user explicitly selects bounded experiential surprise (option B). compAInion may introduce unexpected continuity and narrative moments within player calibration and trust boundaries; aggressive unpredictability is not selected. Detailed surprise mechanics remain proposals.
+- B001-F082 (21801–approximately 22600): user asks for a practical way to provide a Steam library list and clarifies the purpose is identifying owned games as test subjects for moddability/adaptation experiments. The user corrects the assistant when it gives broad strategic analysis instead of a simple per-game mod/cannot-mod classification. The game-library inventory is a research input; earlier assistant classifications are not verified technical findings.
+- B001-F083 (22601–approximately 23400): user asks specifically about Final Fantasy modding and Myst titles, then narrows the request to current Myst modding and whether Uru could support deep AI orchestration. Assistant describes Uru/OpenUru/Plasma tooling, community Ages and possible experiential orchestration. These historical technical claims require independent verification before implementation decisions.
+- B001-F084 (approximately 23401–24335): assistant distinguishes Myst/Uru-style experiential orchestration (mystery, environmental hints, continuity, exploration and atmosphere) from Skyrim-scale NPC simulation. User notes they had not played beyond Myst III: Exile and asks about Uru's online nature and orchestration potential. The conversation ends with the user checking that this is the portal/companion design chat; the assistant confirms the scope. Uru is a candidate research/testbed, not an approved first target.
+
+Coverage: S039 lines 1–24335 reviewed and indexed. Source remains incomplete as a reconciliation unit until paired raw JSON, metadata, chronology, exact turn boundaries and final artifact review are completed.
