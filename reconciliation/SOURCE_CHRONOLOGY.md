@@ -8,7 +8,7 @@ Status: **raw metadata inventory complete for all 39 sources; content-level cros
 - `Mapping nodes` includes the root and every stored node. `Active ancestry nodes` includes the root and the nodes on the selected `current_node` parent chain; differences indicate stored nodes outside that selected chain.
 - Every source has exactly one root; every selected chain was traversed without a missing parent or cycle. These checks do not replace Markdown/raw message-by-message fidelity checks, which remain complete only for S039.
 - Timestamp inversion count is measured while walking backwards from `current_node` toward the root: it counts instances where an earlier parent has a later `create_time` than its child. Ancestry order remains authoritative; raw timestamps are metadata, not a strict total ordering.
-- S039 is the only source with full Markdown section fidelity verification at this checkpoint (279/279 visible messages). Other 38 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
+- S038 and S039 have full Markdown section fidelity verification (20/20 and 279/279 visible messages respectively). The other 37 sources remain pending Markdown review, per-source raw fidelity, and episode extraction.
 
 ## Source chronology
 
