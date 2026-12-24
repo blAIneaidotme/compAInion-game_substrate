@@ -841,3 +841,29 @@ Source: extracted_chats/blaineai.me/Welcome to ChatGPT (1)_6b287279-5224-83e8-a8
 ## Provenance
 
 19 visible Markdown sections (8 user,11 assistant final) match raw ancestry exactly. Raw ancestry has 41 nodes including root: 10 user,24 assistant,6 tools. Two empty user messages and one hidden final assistant response are omitted. Five timestamp inversions. Shared assistant node with S009 is documented.
+
+
+# S002 — Welcome to ChatGPT (2)
+
+Source: extracted_chats/blaineai.me/Welcome to ChatGPT (2)_6b2873e5-d0bc-83e8-94d8-5784cd45166f.md (lines 1–656). Episode index and shared-node audit: reconciliation/episodes/S002.md and S002_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F002-001 — S002 begins with user terminal-output node ecc8bf2b-ba61-4bc9-8564-01cce5a1280d shared with S001; parent links differ.
+- F002-002 — Restarting the interactive CLI successfully spawns managed daemon PID 965717; login status and new logs confirm the immediate daemon issue is resolved.
+- F002-003 — Codex interactive session works under the new login.
+- F002-004 — User redirects from failed repository-document lookup to local Codex transcripts as the historical source of truth.
+- F002-005 — Codex locates 35 matching sessions across normal and archived stores, July–December 2026.
+- F002-006 — Transcript review reveals project evolution: AzerothCore module → FFXI successor/control system → WHM capability/shadow diagnostics.
+- F002-007 — main at 3eed9ed lacks successor/WHM package; review/control-contract-phase-2 at 1fdd8e1 contains it; active checkout remains main with untracked/generated fragments.
+- F002-008 — User creates PROJECT_CONTINUITY.md identifying persistent recovery validation as next task, without branch switch/tests/modifications.
+- F002-009 — Recovery must persist over follow/ordinary combat until full HP/MP; Exotaru movement/fighting/non-emergency damage/distance cannot interrupt.
+- F002-010 — Emergency Cure allowed at 40% HP or less inclusive only with sufficient MP and valid/alive/in-range target; after cast resume recovery even above 8 MP; follow only after full recovery.
+- F002-011 — Preserve manual overrides, death/Raise, Weakness and diagnostic capture.
+- F002-012 — Read-only review of review branch finds EMERGENCY_HP=40, persistent recovering flag, rest_tick before follow, manual autorest-off and death handling. No confirmed production defect.
+- F002-013 — Existing tests cover normal OOM, 41/40%, return to rest, death/Weakness, target-health improvement and manual override; missing tests for movement/combat/distance, blockers, cooldown/interruption above 8 MP and exact 40% with sufficient MP.
+- F002-014 — User requests focused tests first, assert state and side effects, use isolated worktree, preserve main, production changes only if tests demonstrate defect; no tests or implementation changes in S002.
+
+## Provenance
+
+20 visible Markdown sections (10 user,10 assistant final) match raw ancestry exactly. Raw ancestry has 29 nodes including root: 11 user,14 assistant,3 tools. One empty user node omitted; three timestamp inversions. Shared user node with S001 documented.
