@@ -513,3 +513,27 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (11)_6b279be6-f
 ## Provenance
 
 All 37 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes and one tool node are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S019 and documented in S020_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The next shutdown-ordering test remains outstanding.
+
+
+# S021 — FFXI Architecture Context (12)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (12)_6b281d9c-8c8c-83e8-a080-6364950fd6db.md (lines 1–738). Episode index and exact raw audit: reconciliation/episodes/S021.md and S021_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F021-001 — S021 begins with the exact assistant response that closes S020, raw node 2c639d79-c567-479b-9075-1b2f51ccd6e6. Count this shared response once.
+- F021-002 — Shutdown-admission ordering test confirms lock closure, post-close rejection without record/queue insertion, and exactly-once cancellation of previously admitted work. Focused suite 47 passed.
+- F021-003 — Disconnect-before-claim test confirms admitted work is not cancelled by client disconnect and owner loop later completes it; focused suite 48 passed.
+- F021-004 — Heartbeat test confirms progress/counter, stall detection, recovery and subsequent status; controller modes unchanged; focused suite 49 passed.
+- F021-005 — User clarifies overlay should support autonomous companion configuration, not simply a status dashboard or arbitrary command console.
+- F021-006 — Configuration dimensions: passive/neutral/aggressive disposition; assertiveness, sociability, curiosity, independence; initiative and risk tolerance; tactical/social preferences; saved profiles. Disposition does not silently change sliders.
+- F021-007 — Identity and configuration are companion-owned and persist across restarts/model replacements; settings influence specialist decisions while deterministic rules constrain actions.
+- F021-008 — User approves first visible configuration-panel slice; Codex inspects repository and recommends standalone Tkinter/ttk model/panel separation, in-memory only, no persistence/routing/game integration.
+- F021-009 — Tkinter prototype reported with immutable game-neutral model, six sliders, disposition controls, live preview and four model tests. GUI launch failed because Tkinter could not connect to display :0; visual/interaction behavior unverified.
+- F021-010 — User rejects conventional desktop window as final interface; requires transparent, frameless, always-on-top, toggleable overlay with game-appropriate presentation and safe focus behavior. Environment-specific research only; no implementation.
+- F021-011 — User refines overlay to a small persistent launcher icon that toggles compact panel; draggable/repositionable with position memory. A conventional transparent window may suffice if environment supports required behavior.
+- F021-012 — No Linux addon/overlay research result appears; no final framework choice. Do not treat Tkinter prototype as accepted final UI.
+
+## Provenance
+
+All 31 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes and one tool node are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S020 and documented in S021_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Overlay technology research remains outstanding.
