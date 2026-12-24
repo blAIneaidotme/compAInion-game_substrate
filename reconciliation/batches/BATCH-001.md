@@ -461,3 +461,28 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (9)_6b2791ac-eb
 ## Provenance
 
 All 21 visible Markdown sections match selected raw ancestry exactly. Eleven empty assistant nodes and two tool nodes are not rendered; one timestamp inversion is preserved. The first assistant message is shared with S034 and documented in S035_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The Phase 2 design remains unapproved for implementation.
+
+
+# S019 — FFXI Architecture Context (10)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (10)_6b279622-bf08-83e8-b492-ce289d571414.md (lines 1–777). Episode index and exact raw audit: reconciliation/episodes/S019.md and S019_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F019-001 — S019 begins with the exact assistant response that closes S035, raw node fa0ba21e-3e08-471b-b9d6-082dbc1a642e. Raw continuation metadata explicitly names S035. Count this response once.
+- F019-002 — User supplies process-lifetime dedup and protocol v2 contract: 4,096 default capacity, exact integer config 256–16,384, no eviction/TTL, fail closed at capacity, replay/in-progress/conflict semantics, and distinct request/ingress/delivery IDs. v2 is a breaking request/response contract and changes socket path; no v1 compatibility.
+- F019-003 — Review asks for canonical JSON fingerprint rules and whether conflict.original_operation leaks same-UID metadata. These remain unresolved in S019.
+- F019-004 — Admission proposal reserves ID as admitting, uses put_nowait(), marks queued before releasing one lock and journals best-effort. Assistant identifies fatal interruption after insertion but before dedup update; finally alone is insufficient.
+- F019-005 — Actual server snippets show no dedup/admitting record; _stop.set() precedes _active_lock, queue drain happens after releasing it, and _active_item cancellation is separate. Shutdown can race enqueue/dequeue; proposed shared admission boundary is a real synchronization redesign. Snippets are transcript-provided, not independent repository verification.
+- F019-006 — Assistant rejects private queue internals and distinguishes catchable in-process failure from abrupt process termination.
+- F019-007 — User asks who is expected to do the final revision; assistant clarifies Codex should do it. Assistant agrees to one final review then implementation unless a critical issue remains.
+- F019-008 — User's central concern is architectural oversight and visible proof, not speed/satisfaction: they must understand whether revisions do what they intend. Assistant commits to behavior-level explanation and tests that prove actual behavior.
+- F019-009 — Final admission algorithm serializes all queue operations under one lock, uses public methods and qsize-before/after reconciliation for fatal interruption around put_nowait, fails closed on unexpected deltas, and requires fault-injection tests at each boundary. Correctness depends on exclusive queue use under the admission lock.
+- F019-010 — Assistant explicitly says Phase 2 GO and authorizes staged implementation: protocol v2, dedup, admission/recovery/shutdown, execution/delivery, indeterminate, audit-health/heartbeat, setter commit boundary and offline tests. No historical scripts, live process/server contact or commit/push.
+- F019-011 — Codex is reported running; no implementation diff/test results yet.
+- F019-012 — User requires every revision map to problem, changed behavior, CompAInion purpose, limitations/dependencies and verification; tests must demonstrate behavior; each stage must provide visible evidence.
+- F019-013 — Structured control API is distinct from the PSMS foreground terminal command console. Arbitrary terminal command routing is not part of this implementation milestone.
+
+## Provenance
+
+All 37 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S035 and documented in S019_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Phase 2 implementation is authorized, but S019 ends before implementation results appear.
