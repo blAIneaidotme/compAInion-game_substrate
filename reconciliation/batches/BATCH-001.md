@@ -486,3 +486,30 @@ Source: extracted_chats/blainesmith.33/FFXI Architecture Context (10)_6b279622-b
 ## Provenance
 
 All 37 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S035 and documented in S019_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. Phase 2 implementation is authorized, but S019 ends before implementation results appear.
+
+
+# S020 — FFXI Architecture Context (11)
+
+Source: extracted_chats/blainesmith.33/FFXI Architecture Context (11)_6b279be6-f72c-83e8-b7a4-ad0a4fc8a19e.md (lines 1–980). Episode index and exact raw audit: reconciliation/episodes/S020.md and S020_BOUNDARY_AUDIT.md.
+
+## Findings
+
+- F020-001 — S020 begins with the exact assistant response that closes S019, raw node 362a3874-f070-434a-8c2b-3da5f4f85725. Count this shared response once.
+- F020-002 — Phase 2 is a deterministic execution foundation, not the specialized multi-model architecture. Persistent identity, shared memory/context, replaceable specialists, orchestration and deterministic action authority remain future work.
+- F020-003 — Actual local API comprises seven reads and five controller-mode setters. It is machine-to-machine, not a human-facing dashboard or PSMS terminal console.
+- F020-004 — User needs an observable PSMS control console to inspect real state, exercise capabilities and see request outcomes; human-observable verification is a project requirement.
+- F020-005 — Headless FFXI separates rendering from world interaction and may support scaling, but multi-account scaling and live Hawtsforyou operation remain unverified. No live process is automatically upgraded by Phase 2.
+- F020-006 — User requires smaller increments: one objective, limited implementation, visible result, verification and acceptance. Do not equate technical completion with project progress.
+- F020-007 — User reports initial Phase 2 implementation with 40 tests passing, protocol v2, bounded queue/dedup, owner-loop control, audit health/heartbeat, and no live contact or commit/push.
+- F020-008 — Read-only review identifies setter commit capture gap, terminal-state-before-copy risk, transient delivery records and missing tests. It verifies central admission/dedup/shutdown paths in reviewed code; no critical duplicate execution/cancelled execution defect found.
+- F020-009 — Assistant prescribes narrow remediation steps, each focused and independently tested; no unrelated changes/live process/commit/push.
+- F020-010 — Setter commit-boundary correction reported, preserving accepted mutation before adapter result construction; focused suite 42 passed.
+- F020-011 — Terminal-state atomicity correction reported, preparing/copying/validating outcome before terminal transition and signaling; focused suite 43 passed.
+- F020-012 — Delivery attempts retained separately, 512 default and configurable 1–8,192; delivered/failed/unknown and multiple attempts tested; focused suite 45 passed.
+- F020-013 — Indeterminate same-ID/same-fingerprint retry replays the exact outcome without enqueue/execution; conflicting payload rejected without altering original record; focused suite 46 passed.
+- F020-014 — Next gap at source end is shutdown admission ordering, not yet addressed.
+- F020-015 — Specialized model architecture remains a central CompAInion requirement, distinct from the current deterministic controller foundation; the human-facing PSMS console is a needed validation surface.
+
+## Provenance
+
+All 37 visible Markdown sections match selected raw ancestry exactly. Eight empty assistant nodes and one tool node are not rendered; no missing parents, cycles or timestamp inversions. The first assistant message is shared with S019 and documented in S020_BOUNDARY_AUDIT.md and SOURCE_CHRONOLOGY.md. The next shutdown-ordering test remains outstanding.
