@@ -1,6 +1,6 @@
 # Trust live validation · results sheet
 
-**Unrun.** Use the [protocol and predictions](ffxi-trust-live-validation.md) at checkpoint 03. No deployed revision or qualifying trial has been entered. Keep identifying information and original recordings private. Copy the blank blocks for each run. Retain an earlier attempt when adding a repeat.
+**F1 measured on the isolated map, 2026-12-30.** Use the [protocol and predictions](ffxi-trust-live-validation.md) at checkpoint 03. See the [F1 evidence and governed run](ffxi-governed-f1.md). Keep identifying information and original recordings private. Copy the blank blocks for each run. Retain an earlier attempt when adding a repeat.
 
 ## Coverage ledger
 
@@ -8,7 +8,7 @@ Record each condition separately, even if the same clip answers several question
 
 | ID | Conditions still needed | Qualifying count | Status | Run IDs |
 |---|---|---:|---|---|
-| F1 | Native decision trace, spacing, turns, stops and restarts | 0 | unrun | — |
+| F1 | Additional terrain and repetitions | 2 traversals | supported on F1 | R002 |
 | E1 | Select, draw, swing, live disengage, defeat, passive control | 0 | unrun | — |
 | E2 | Cursor only, actual switch with both enemies alive | 0 | unrun | — |
 | H1 | 75%, 74%, roaming below 75%, optional level 11 | 0 | unrun | — |
@@ -24,9 +24,8 @@ Record each condition separately, even if the same clip answers several question
 ## F1 evidence status
 
 - **Source-confirmed.** The [native audit and probe](ffxi-trust-live-validation.md#native-execution-path) establish how the pinned code selects the current predecessor and applies the two spacing bands.
-- **Player report.** The player has seen sequential formation instead of stacking. This qualitative report has no run ID, measured gaps or decision trace. It contributes zero qualifying trials.
-- **Runtime evidence needed.** Link an authorized trace by private alias, sequence range and tick markers. Include roster changes, selected target, movement request, pre/post positions, path outcome and timing uncertainty. Convert raw IDs to stable run-local aliases. Count traversals or opportunities separately from tick rows. Record incomplete windows.
-- **Unknown.** Deployed revision, effective settings, mesh, actual timing, realized distances and path outcomes remain unverified. The [instrumented map build and controller-object tests](ffxi-trust-live-validation.md#isolated-native-build) passed offline using synthetic inputs and a flat mesh. The map engine has not been exercised with a test database, real zone mesh or client. No live verdict.
+- **Runtime evidence.** [R001 and R002](ffxi-governed-f1.md) contain 734 complete native records. R002 covered both orders and a release. Native spacing sometimes contracted during reversals and recovered. One partial final row per file was excluded.
+- **Scope.** R003 is the opt-in CGS comparison. Exclude its governed decisions from native trial counts. Combat, healing, resource and lifecycle cases remain open.
 
 ## Run record
 

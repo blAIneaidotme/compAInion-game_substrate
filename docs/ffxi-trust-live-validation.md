@@ -1,6 +1,6 @@
 # Trust live validation · checkpoint 03
 
-**Prepared, zero live trials.** This is the field protocol for the deployed LandSandBoat instance. The [results sheet](ffxi-trust-live-results.md) tracks each condition separately. The baseline remains [checkpoint 02](ffxi-trust-checkpoint-02.md) at `1ce180cb4fb532adf54541751f436bcb12475fbe`. Its [catalog](ffxi-trust-catalog.md) and [offline checks](ffxi-trust-evidence.md) establish script registration and source behavior. Deployment parity is open.
+**F1 measured on the isolated deployment.** This is the field protocol for the deployed LandSandBoat instance. The [results sheet](ffxi-trust-live-results.md) tracks each condition separately. The baseline remains [checkpoint 02](ffxi-trust-checkpoint-02.md) at `1ce180cb4fb532adf54541751f436bcb12475fbe`. Its [catalog](ffxi-trust-catalog.md) and [offline checks](ffxi-trust-evidence.md) establish script registration and source behavior. Deployment parity is open.
 
 | Question | Trials | Most useful comparison |
 |---|---|---|
@@ -30,7 +30,7 @@
 
 ### F1 · Native Trust formation and positional hysteresis
 
-**Current objective.** Establish the native roaming algorithm from the pinned source, then measure its execution where a deployment can supply evidence. The player already reports a sequential formation instead of stacking. This supports the visible pattern only. No timestamped run, measured spacing, target ID or deployed build accompanies that report. [F1 remains unrun](ffxi-trust-live-results.md#coverage-ledger).
+**Current objective.** Establish the native roaming algorithm from the pinned source, then measure its execution where a deployment can supply evidence. The player already reports a sequential formation instead of stacking. This supports the visible pattern only. No timestamped run, measured spacing, target ID or deployed build accompanies that report. [The F1 ledger](ffxi-trust-live-results.md#coverage-ledger) now records two measured traversals separately from this report.
 
 #### Native execution path
 
@@ -174,7 +174,7 @@ podman run --pull=never --rm --network=none --entrypoint /bin/bash \
 
 **Fixture issues resolved.** The initial baseline process faulted in the logging fallback for a missing `map.ENMITY_CAP` during `CEnmityContainer` construction. The fixture now seeds the pinned default of 30,000 from `settings/default/map.lua:66`. A second run matched movement but exposed a bad test expectation. The sloped step finished its path within the final waypoint tolerance (PF 583–588). The next decision was `hold`. The corrected test checks for no active path on both sides of that boundary. The final link test passed. Neither issue required changing the diagnostic or gameplay code.
 
-**Remaining validation.** In a separate disposable test environment, first provision a test-only database, matching services, settings and verified zone meshes at the same revision. Keep all live credentials, volumes and endpoints out of the test environment. Smoke-test map startup there and confirm the diagnostic writes to a new private file for one authorized test character. Verify deployed revision, effective modules and mesh availability separately. Then use authorized traces to quantify actual tick intervals, movement start/stop timing, final gaps, turns, retries and roster changes where present. Keep controller requests separate from measured XYZ movement and client presentation. No repeat formation demonstration is needed. For interpreting older recordings only, the original CGS `5847c0b` comparison used both Naji/Kupipi orders, a 10 s wait, two roughly 12-yalm legs with a 90° corner, a 10 s stop and the same route back. Only attributable native evidence belongs in the [worksheet](ffxi-trust-live-results.md#run-record). Keep `trust.naji` and `trust.kupipi` as actor identifiers only.
+**Original validation plan, completed for the [isolated F1 trial](ffxi-governed-f1.md).** In a separate disposable test environment, first provision a test-only database, matching services, settings and verified zone meshes at the same revision. Keep all live credentials, volumes and endpoints out of the test environment. Smoke-test map startup there and confirm the diagnostic writes to a new private file for one authorized test character. Verify deployed revision, effective modules and mesh availability separately. Then use authorized traces to quantify actual tick intervals, movement start/stop timing, final gaps, turns, retries and roster changes where present. Keep controller requests separate from measured XYZ movement and client presentation. No repeat formation demonstration is needed. For interpreting older recordings only, the original CGS `5847c0b` comparison used both Naji/Kupipi orders, a 10 s wait, two roughly 12-yalm legs with a 90° corner, a 10 s stop and the same route back. Only attributable native evidence belongs in the [worksheet](ffxi-trust-live-results.md#run-record). Keep `trust.naji` and `trust.kupipi` as actor identifiers only.
 
 ## Combat engagement and disengagement
 

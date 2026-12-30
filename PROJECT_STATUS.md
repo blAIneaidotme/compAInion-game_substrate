@@ -1,5 +1,9 @@
 # CompAInion Project Status
 
+## Isolated FFXI Trust acceptance build, 2026-12-30
+
+[Runtime checkpoint R003](docs/ffxi-governed-f1.md) records the native baseline, live player-relative formations, verification and limits. The opt-in implementation is restricted to roaming on the F1 test map. Earlier offline-only and unrun statements below describe historical checkpoints.
+
 ## CGS-CRG-001 commercial and cognitive-resource review · 2026-12-22
 
 Owner-authorized architectural research/documentation only. Starting checkout verified as `integration/cgs-unified` at `e952208c51feb8f343a84324306d7076231ec066`, tracking `origin/integration/cgs-unified`. Preserve existing changes and untracked files. No production code, schema, billing, external accounts, provider credentials, PSMS/PCM changes, game-controller changes, commits or pushes.
