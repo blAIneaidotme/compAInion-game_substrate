@@ -38,6 +38,10 @@ public:
             std::fputs("F1 disabled: invalid owner or cannot create new trace\n", stderr);
             return;
         }
+        if (std::getenv("CGS_F1_GOVERNED"))
+        {
+            std::setvbuf(file_, nullptr, _IOLBF, 0);
+        }
         owner_ = owner;
     }
 
