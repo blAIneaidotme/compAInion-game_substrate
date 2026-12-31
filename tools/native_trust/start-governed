@@ -5,6 +5,11 @@ umask 077
 [[ ${PWD##*/} == cgs-f1-test && ${1:-} =~ ^governed-[0-9]+$ ]]
 build=$PWD/$1
 name=cgs-f1-$1
+map_options=()
+if (( $# > 1 )); then
+    [[ $# == 2 && $2 == --lazy ]] || exit 2
+    map_options+=(--lazy)
+fi
 test -x "$build/xi_map" && test -s "$build/form.lua" || exit 1
 set --
 # Reuse private F1 settings without requesting any service starts.
@@ -22,5 +27,5 @@ podman run -d --name "$name" --pull=never --network=cgs-f1-test --userns=keep-id
     -e F1_JSONL="/$trace" -e F1_OWNER_ID=1001 -e CGS_F1_GOVERNED=1 \
     -v "$s/navmeshes:/server/navmeshes:ro" -v "$s/ximeshes:/server/ximeshes:ro" \
     -v "$build/xi_map:/server/xi_map:ro" -v "$build/form.lua:/server/scripts/commands/form.lua:ro" \
-    -v "$build/log:/server/log:rw" -v "$f/traces:/traces:rw" "$i" ./xi_map
+    -v "$build/log:/server/log:rw" -v "$f/traces:/traces:rw" "$i" ./xi_map "${map_options[@]}"
 echo "$trace"
