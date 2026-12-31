@@ -9,17 +9,28 @@ import time
 from .ffxi import Rehearsal, catalog
 from .gamepad import Pad
 from .menu import Menu
-from .view import View
 
 
-def game_running():
-    for file in Path('/proc').glob('[0-9]*/comm'):
-        try:
-            if file.read_text().strip().lower() in ('xiloader.exe', 'pol.exe', 'ffxi.exe'):
-                return True
-        except (OSError, UnicodeError):
-            continue
-    return False
+def input_blocker(proc=Path('/proc')):
+    """Best-effort Linux rehearsal guard. A filtered process list is inconclusive."""
+    unknown = 'Cannot verify the host process view.'
+    try:
+        # The local Deck host uses systemd. A private process namespace can
+        # otherwise hide xiloader while the desktop and input devices are shared.
+        if (proc/'1/comm').read_text().strip() not in ('systemd', 'init'):
+            return unknown
+        if (proc/'self/ns/pid').readlink() != Path('pid:[4026531836]'):
+            return unknown  # Linux initial PID namespace (PROC_PID_INIT_INO).
+        for file in proc.glob('[0-9]*/comm'):
+            try:
+                name = file.read_bytes().strip().lower()
+            except FileNotFoundError:
+                continue  # Process exited between enumeration and read.
+            if name in (b'xiloader.exe', b'pol.exe', b'polboot.exe', b'ffxi.exe'):
+                return 'FFXI detected.'
+    except (OSError, UnicodeError):
+        return unknown
+    return None
 
 
 def main():
@@ -28,9 +39,12 @@ def main():
     args.add_argument('--index', type=int, help='SDL device index')
     args.add_argument('--fullscreen', action='store_true')
     options = args.parse_args()
-    if not options.demo and game_running():
-        sys.exit('FFXI detected. Rehearsal cannot shield native inputs. Use --demo for a passive tour.')
+    if not options.demo:
+        reason = input_blocker()
+        if reason:
+            sys.exit(reason + ' Rehearsal cannot shield native inputs. Use --demo for a passive tour.')
     import gi
+    from .view import View
     gi.require_version('Gtk', '3.0')
     from gi.repository import Gtk, GLib
     if not Gtk.init_check()[0]:
@@ -109,7 +123,7 @@ def main():
             else:
                 if now >= next_check:
                     next_check = now + 1
-                    if game_running():
+                    if input_blocker():
                         menu.update(None)
                         Gtk.main_quit()
                         return False

@@ -18,7 +18,7 @@ This non-focusing tour uses temporary state and scripted button edges. It opens 
 python3 -B -m compainion_center --fullscreen
 ```
 
-Omit `--fullscreen` for windowed mode. The first mapped pad is used unless `--index N` is supplied. The host checks for known FFXI processes at startup and once per second. Process names cannot guarantee isolation or prevent another program from receiving input. Never use this to test a live game binding.
+Omit `--fullscreen` for windowed mode. The first mapped pad is used unless `--index N` is supplied. The Linux host checks for known FFXI processes at startup and once per second. Interactive mode also refuses an unknown init process, a private PID namespace or unreadable process data. This deliberately limits the rehearsal host to compatible Linux environments. Process names cannot guarantee isolation or prevent another program from receiving input. Never use this to test a live game binding.
 
 | Rehearsal action | Default input |
 |---|---|
@@ -93,8 +93,9 @@ Minimal shows feedback. Standard adds formation and hints. Expanded adds local r
 
 ## Verification and next gate
 
-- [22 controller tests](../tests/test_command_center.py) passed under system Python. An SDL virtual device drove the recognition path, stick, Spread confirmation and disconnect. Additional checks covered both gestures, incomplete sequences, restoration to the test consumer, focus, cancellation, persistence, disabled entries, stale and revoked grants, uncertain input, missing outcomes, drift, six-way preset equivalence across three synthetic inputs and mocked F1 submission.
-- Repository pytest passed 328 tests and 236 subtests with six conditional skips. System Cairo covered the rendering skip, nine voice/review tests in the separate voice environment covered four voice skips, and the offline pinned C++ probe passed. Counts overlap. Five historical F1 replay checks, both source manifests, Lua selector checks, protected file comparisons and both reference checksums passed.
+- [23 controller tests](../tests/test_command_center.py) passed under system Python. An SDL virtual device drove the recognition path, stick, Spread confirmation and disconnect. Additional checks covered both gestures, incomplete sequences, restoration to the test consumer, focus, cancellation, persistence, disabled entries, stale and revoked grants, uncertain input, missing outcomes, drift, six-way preset equivalence across three synthetic inputs and mocked F1 submission.
+- Repository pytest passed 329 tests and 236 subtests with six conditional skips. System Cairo covered the rendering skip, nine voice/review tests in the separate voice environment covered four voice skips, and the offline pinned C++ probe passed. Counts overlap. Five historical F1 replay checks, both source manifests, Lua selector checks, protected file comparisons and both reference checksums passed.
+- A restricted process list hid the active F1 client during validation. The hardened guard returned an unknown host view there and detected FFXI on the actual host. Both conditions block interactive startup before reading a physical controller.
 - The passive GTK tour on KDE Wayland reached Spread then Knowledge, requesting 11 redraws over 8.73 seconds with 0.75 CPU seconds and 70.3 MiB peak RSS. A warm 50-draw offscreen sample before adding the Expanded input counter measured wheel / Knowledge median times of 5.83 / 3.96 ms at 1280×800, 10.14 / 4.61 ms at 1080p and 18.43 / 14.31 ms at 4K. Render smoke checks covered 720p, 800p, 1080p, 1440p and 4K. Handheld-sized previews were inspected. These are local samples, without compositor, gameplay or television viewing validation.
 - Repeat with `python3 -B -m unittest tests.test_command_center` and `.venv/bin/python -B -m pytest -q -p no:cacheprovider`. For preserved evidence use the [checkpoint commands](ffxi-governed-checkpoint-2026-12-30.md).
 

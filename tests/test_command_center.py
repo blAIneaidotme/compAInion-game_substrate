@@ -305,6 +305,23 @@ class Governance(Fixture):
 
 
 class Platform(Fixture):
+    def test_interactive_host_guard(self):
+        from compainion_center.__main__ import input_blocker
+        proc = self.root / 'proc'
+        self.assertTrue(input_blocker(proc))
+        (proc/'1').mkdir(parents=True)
+        (proc/'1/comm').write_text('systemd\n')
+        (proc/'self/ns').mkdir(parents=True)
+        ns = proc/'self/ns/pid'
+        ns.symlink_to('pid:[4026533812]')
+        self.assertTrue(input_blocker(proc))
+        ns.unlink()
+        ns.symlink_to('pid:[4026531836]')
+        self.assertIsNone(input_blocker(proc))
+        (proc/'42').mkdir()
+        (proc/'42/comm').write_text('XILoader.exe\n')
+        self.assertEqual(input_blocker(proc), 'FFXI detected.')
+
     def test_sdl_virtual_pad(self):
         from compainion_center.gamepad import Pad
         try:
