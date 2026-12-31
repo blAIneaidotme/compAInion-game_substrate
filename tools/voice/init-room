@@ -1,0 +1,36 @@
+#!/bin/bash
+# Run once inside the private CGS voice runtime, after extracting mumble-server.
+set -eu
+umask 077
+[[ -x root/usr/bin/mumble-server && ! -e room ]]
+mkdir -m 700 room
+cd room
+for id in server Operator Guard; do
+    flags=(-addext extendedKeyUsage=clientAuth)
+    if [[ $id == server ]]; then
+        flags=(-addext subjectAltName=IP:127.0.0.1 -addext extendedKeyUsage=serverAuth)
+    fi
+    openssl req -new -x509 -newkey rsa:3072 -nodes -days 365 -sha256 \
+        -subj "/CN=CGS-$id" "${flags[@]}" -keyout "$id.key" -out "$id.pem" 2>/dev/null
+done
+openssl rand -hex 32 > password
+cat > server.ini <<EOF
+host=127.0.0.1
+port=64748
+database=$PWD/room.sqlite
+sslCert=$PWD/server.pem
+sslKey=$PWD/server.key
+serverpassword=$(cat password)
+users=2
+usersperchannel=2
+certrequired=true
+allowRecording=false
+allowhtml=false
+bonjour=false
+allowping=false
+ice=
+autobanSuccessfulConnections=false
+welcometext=Private CGS voice trial
+logdays=1
+logfile=
+EOF
