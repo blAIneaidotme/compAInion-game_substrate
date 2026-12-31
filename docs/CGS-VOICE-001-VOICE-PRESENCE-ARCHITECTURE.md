@@ -8,7 +8,7 @@
 
 ## December 30 implementation update
 
-The [voice evidence record](voice-f1.md) supersedes the December 22 source inventory for local speech and transport. The prototype has two loopback Mumble peers, explicit push-to-talk, local recognition and synthesis, one Guard and a limited intent vocabulary. The standalone desktop previews formations. The opt-in F1 host requires independent confirmation and a fresh one-shot grant. One Spread outcome was verified. Voice-only authorization, persistent voice personas, multi-speaker arbitration, synchronized native party chat and broad conversational capabilities remain open.
+The [voice evidence record](voice-f1.md) supersedes the December 22 source inventory for local speech and transport. The prototype has two loopback Mumble peers, explicit push-to-talk, local recognition and synthesis, one Guard and a limited intent vocabulary. The standalone desktop previews formations. The opt-in F1 host requires independent confirmation and a fresh one-shot grant. One Spread outcome was verified. The owner authorized direct execution of clear formation requests. [Live implementation and verification](voice-f1.md#session-recovery) remain open. The [Communication section](command-center-governance.md) reserves independent inputs, single-response delivery, identity, privacy and frequency profiles. Persistent voice personas, multi-speaker arbitration, synchronized native party chat and broad conversational capabilities remain open.
 
 ## Executive assessment
 

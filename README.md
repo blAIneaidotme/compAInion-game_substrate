@@ -8,7 +8,7 @@ The owner-approved directional baseline is [CGS-ARCH-001 v1.1](docs/CGS-ARCH-001
 
 Start with the [December 30 development checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) on `integration/ffxi-governed-f1`. The [Trust worksheet](docs/ffxi-trust-live-results.md) records two F1 traversals. Eleven other native cases remain unrun. The isolated builds demonstrated [six roaming layouts](docs/ffxi-governed-f1.md), [local model selection of Roles and Spread](docs/local-cognition-f1.md) and [one voice-driven Spread change with human approval](docs/voice-f1.md). The ordinary console only previews requests.
 
-Direct voice-only execution remains outstanding. The [AI Command Center and HUD concepts](documentation/design/ai_command_center/visual_references/README.md), radial controls, synchronized voice and party chat, and game-knowledge RAG remain planned.
+The [controller rehearsal](docs/command-center.md) adds a radial wheel, AI Command Center and modular HUD. Run `python3 -B -m compainion_center --demo` on the configured desktop for a passive tour. Formation changes in this interface affect only the simulation. Physical input isolation, direct voice execution, synchronized party conversation and game knowledge remain open.
 
 ## Start here
 

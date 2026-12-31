@@ -822,3 +822,7 @@ The initial full run hit sandbox restrictions on temporary Unix sockets and miss
 ## Isolated F1 governance and voice · 2026-12-30 Phoenix
 
 Resume at the [development checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md). The [worksheet](docs/ffxi-trust-live-results.md) now records two native F1 traversals. Keep the six governed layouts, two revised model submissions and one separately approved voice-driven Spread outcome outside native counts. These trials add no WHM bindings or PC movement authority. The 302-row WHM inventory remains job-specific. See the [cross-component inventory](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md#december-30-capability-inventory) for coverage and gaps.
+
+## Controller rehearsal · 2026-12-30 Phoenix
+
+[Command Center evidence](docs/command-center.md) covers virtual input, six simulated layouts, the PC capability projection and the hardware acceptance gap. Keep these results outside the live and WHM counts. [Voice recovery](docs/voice-f1.md#session-recovery) records the operator's audible confirmation separately from the server trace.

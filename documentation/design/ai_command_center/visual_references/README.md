@@ -1,6 +1,6 @@
 # CGS AI Command Center — Visual References
 
-These images are conceptual implementation targets. The Command Center, radial controls, HUD and synchronized party communication remain planned. The [isolated voice trial](../../../../docs/voice-f1.md) used a separate desktop console and required a human click.
+These images are conceptual implementation targets. The [isolated rehearsal](../../../../docs/command-center.md) implements radial controls, the Command Center and a limited HUD. The [supplemental brief](../supplement-iv.md) uses WebP working titles for the two PNGs identified below. [Image 09 guidance](../09-communication-brief.md) describes future synchronized party communication. The [isolated voice trial](../../../../docs/voice-f1.md) used a separate desktop console and required a human click.
 
 The [visual design specification](../CGS_AI_COMMAND_CENTER_VISUAL_DESIGN_SPECIFICATION.md) covers 01–08. Image 09 is a supplemental concept from the same upload. Images 01 and 09 are present as original generated PNGs. Images 02–08 are planned in the specification but were not available in the supplied files.
 

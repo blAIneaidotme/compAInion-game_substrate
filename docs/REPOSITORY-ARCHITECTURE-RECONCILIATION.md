@@ -22,7 +22,8 @@ Use this update with the [development checkpoint](ffxi-governed-checkpoint-2026-
 | Private voice | **Experimental with one verified outcome.** [Map 06](voice-f1.md) required an explicit click for Spread. The default desktop only previews. Direct addressing does not grant execution. Direct speech-only execution remains absent. |
 | Retrieval and inference placement | **Synthetic.** Example ranking, small owner-filtered fixtures and XPS comparison have measurements. No remote gameplay, persistent learning, game-knowledge RAG or general language qualification. |
 | PC and WHM | **Separate controller.** The [302-row catalog](whm-capability-inventory.csv) still has only the Cure binding. Trust layouts add no spell bindings. [Persistence](COMPANION-PERSISTENCE-PROOF.md) covers fixture records independently of the trial ledger. |
-| Operator interface | **Planned.** [References 01 and 09](../documentation/design/ai_command_center/visual_references/README.md) cover the radial menu and a unified voice/chat view. Command Center, controller bindings, HUD and synchronization await implementation and verification. |
+| Operator interface | **Experimental.** The [controller rehearsal and inventory](command-center.md) cover a virtual SDL gamepad, isolated GTK interface, eight categories and six simulated presets. Physical isolation, game overlay, Gamescope and server acceptance are open. |
+| Supervisory policy | [Behavior, execution, knowledge and communication](command-center-governance.md) have separate locations. Dispositions exist in configuration. Runtime policy changes, synchronized conversation and knowledge retrieval are disabled. |
 
 ## 1. Evidence and authority
 

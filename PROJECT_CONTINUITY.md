@@ -3,7 +3,11 @@
 **Updated** 2026-12-30
 **Purpose:** Preserve the project's design and engineering context while distinguishing reconciled repository state from work that still requires verification. This is a continuity record, not authorization to operate a live game session.
 
-## Resume from the December 30 development checkpoint
+## Controller-first checkpoint · December 30, 2026
+
+Start at the [isolated controller rehearsal](docs/command-center.md) and its binding review. The [prior voice session](docs/voice-f1.md#session-recovery) ended after policy approval without a direct-execution edit. Replays and protected file checks passed. Keep the full trace intact. The next gate is a physical pad in a game-free rehearsal, followed by proof of input isolation before any live test. No fresh live action was taken.
+
+## Earlier December 30 development checkpoint
 
 Read the [branch and verification record](docs/ffxi-governed-checkpoint-2026-12-30.md) alongside the previous local Codex transcript. The last evidenced action was [one reviewed voice-driven Spread change](docs/voice-f1.md) on isolated map 06. The trace is full. Direct addressing selects Guard. Execution still requires an independent click. The [visual references](documentation/design/ai_command_center/visual_references/README.md) describe future work. Recheck branch state and use the read-only replays for continuity.
 

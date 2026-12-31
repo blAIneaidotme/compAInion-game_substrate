@@ -7,6 +7,10 @@
 **Governance reference:** [CGS-DATA-003 Checkpoint 03](CGS-DATA-003-DECISION-REGISTER.md) and [D03 contract](CGS-DATA-003-D03-PRIVACY-DISCLOSURE-CONTRACT.md)
 **Status:** Proposed knowledge architecture for owner review; not implementation authorization
 
+## December 30 interface update
+
+The [Game Knowledge Substrate proposal](command-center-governance.md) carries these claim and provenance boundaries into disabled Knowledge entries for the party and each companion. Profile selection, source access, retrieval and persistent acquisition have no runtime implementation. No ingestion or retrieval work is authorized.
+
 ## Executive assessment
 
 CGS needs a knowledge layer separate from both participant experience records and executable game capabilities. The existing persistence proof can preserve attributed experiences, and the existing capability catalog can describe game-specific actions and requirements. Neither structure currently represents a claim derived from one or more sources, a strategy assembled from claims, validation history, expertise evidence, or an independently portable knowledge product.

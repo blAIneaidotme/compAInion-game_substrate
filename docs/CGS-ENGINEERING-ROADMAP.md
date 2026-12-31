@@ -142,11 +142,11 @@ Owner decisions remain required for identity ownership/portability; purpose/char
 
 ## December 30 development objectives
 
-1. Recover the [checkpoint](ffxi-governed-checkpoint-2026-12-30.md) and previous session context. Preserve the reviewed execution path. Direct voice execution would need a separate authorization model and evidence for ambiguity, revocation, stale state, timeouts and actual outcomes.
-2. Use [the design inventory](../documentation/design/ai_command_center/visual_references/README.md) for the planned controller-operated radial interface, Command Center and HUD. Controller compatibility, cancellation, focus management and accurate pending, denied and confirmed states need validation. Images 02–08 are outstanding.
-3. Treat synchronized voice and in-game chat as a separate design target. Verify identity, consent, delivery, mute and duplicate handling before claiming synchronization.
-4. Keep game-knowledge RAG separate from [synthetic retrieval](local-cognition-f1.md). Source authorization, provenance, isolation, retrieval quality and abstention require evidence.
-5. Retain the broader language and resource gates. Investigate watchdog exits and native shutdown independently of the measured successes.
+1. The [prior voice trial](voice-f1.md#session-recovery) and [development checkpoint](ffxi-governed-checkpoint-2026-12-30.md) have been reconciled. Preserve manual Apply and all evidence. The owner authorized direct execution only for clear formation requests. Live implementation, rejection, revocation, timeout and server tests remain open.
+2. Continue the [controller rehearsal](command-center.md) in priority order. Validate physical controllers and upstream isolation, then the radial interface, Command Center, HUD and existing governed actions. No activation chord is approved. Compare Desktop and Gaming Mode before claiming in-game support. [References 01 and 09](../documentation/design/ai_command_center/visual_references/README.md) suffice for this phase.
+3. After controller integration, prioritize bidirectional native in-game conversation, individual identity and governed memory, then optional expanded speech. Preserve independent channels and single-response delivery. Require consent, origin tracking and duplicate suppression before synchronization.
+4. Keep the [proposed Game Knowledge Substrate](command-center-governance.md) separate from synthetic experiments. Retrieval requires separate authorization. Contextual assistance and collaborative intelligence follow knowledge and evidence gates.
+5. Retain language and resource gates. Investigate watchdog exits and native shutdown independently of the measured successes.
 
 ## Resumption point
 

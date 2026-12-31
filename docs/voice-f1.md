@@ -26,6 +26,14 @@ The source establishes the review path. The ledger starts with the post-review r
 
 A separate private synthetic fixture report records radio check, Roles preview, Spread preview and rejection of a negated instruction, each with a readback. Its Spread wording predates the current label. This is historical transport and speech evidence only. Fixture report SHA-256 is `9952f27b419a7dba85bf055bb74d667c97356c126d7db8b926d23e08f3d3d9e4`.
 
+## Session recovery
+
+The December 30 session starting at 17:25:29 Phoenix (ending in `40e5`) matches the map 05 timing correction, Guard trial, Whisper diagnostic and final owner instruction. Its SHA-256 is `38b6fd8648068ffaf6c6856de0e52e84d207bb5bf58b950f2e75db2127b0936f`. Recovery checked current, archived and backup locations and earlier work around the interrupted external drive. All 1,639 records were parsed, including 202 tool calls with results. No transcript or private runtime configuration is stored here.
+
+- Earlier unclear and repeated attempts prompted clarification. The synthetic comparison at record 1502 found a low-probability timestamp token (0.098). With the same recognized words, disabling timestamp generation raised measured confidence from about 0.67 to 0.90. [Speech processing](../compainion_voice/speech.py) retains that correction. The 0.65 floor was preserved. A negated request was rejected despite approximately 0.939 recognition confidence (record 1527). These figures describe diagnostics, separate from the live trace.
+- The operator personally reported hearing Guard say **“Formation confirmed, Captain.”** (record 1592). This is the first reported integrated local AI governance demonstration for CGS and CICS. Human speech passed through local Whisper, confidence checks, Nomic selection, governed review, manual Apply and fresh authorization. The adapter submitted the fixed request. Two server observations established settlement before the host allowed the spoken acknowledgement. The operator report complements the ledger. This is bounded evidence for two Trusts in isolated F1.
+- The owner selected **“Execute clear formation requests directly and decline uncertainty”** at record 1636. The session reached its usage limit at 1638. The final event closed an earlier process. There was no subsequent implementation step. The retained source manifest and review path corroborate that boundary. Direct addressing only supplies Guard's name. [Controller rehearsal](command-center.md) later exercised explicit grammar on synthetic inputs only. Live hands-free execution remains authorized for clear formations, unimplemented and unverified. No broader autonomy was approved.
+
 ## Offline recovery
 
 Use the private F1 root from [R003](ffxi-governed-f1.md) as `F1` from the repository root.
