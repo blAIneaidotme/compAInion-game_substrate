@@ -435,7 +435,13 @@ class Evidence(Fixture):
             step('south')
             self.assertEqual(self.m.serial, 1)
             step('up')
+            self.assertIn('Spread', check.hint)
             wheel()
+            step('south')
+            step('right')
+            step('right')
+            self.assertIn('Simulate Close', check.hint)
+            step('east')
             self.m.device = ''
             observe()
             self.assertFalse(self.m.authority)
@@ -494,3 +500,23 @@ class LinuxInput(Fixture):
         self.assertEqual(self.m.page, 'hud')
         self.assertFalse(self.m.authority)
         self.assertFalse(self.m.serial)
+
+    def test_bluetooth_power_cycle_library_error(self):
+        from compainion_center.linux_pad import LinuxPad
+        pad = LinuxPad.__new__(LinuxPad)
+        pad.name, pad.active, pad.retry = 'fixture', {'lb'}, 0
+        pad.device = unittest.mock.Mock()
+        pad.sample = unittest.mock.Mock(side_effect=SystemError('ioctl_EVIOCG_bits'))
+        self.wheel()
+        self.m.update(pad.poll(65))
+        self.assertIsNone(pad.device)
+        self.assertEqual(self.m.page, 'hud')
+        self.assertFalse(self.m.authority)
+        self.assertFalse(pad.active)
+        pad.reconnect = unittest.mock.Mock()
+        self.assertIsNone(pad.poll(65))
+        self.assertFalse(self.m.serial)
+        self.m.update({'south'})
+        self.assertEqual(self.m.input.state, 'drain')
+        self.m.update(())
+        self.assertEqual(self.m.input.state, 'idle')

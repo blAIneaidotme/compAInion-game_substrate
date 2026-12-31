@@ -3,6 +3,7 @@
 Query current state only. No grabs, remapping, output events or raw input log.
 """
 import math
+from pathlib import Path
 import re
 import time
 
@@ -42,20 +43,31 @@ class LinuxPad:
         self.identity = identity
         self.device, self.name, self.path = d, d.name, path
 
+    def reconnect(self):
+        # A different event number is possible after Bluetooth power cycling.
+        # Filter names before opening anything. open() still compares the device
+        # identity, which stays in memory and never enters the evidence log.
+        for file in Path('/sys/class/input').glob('event[0-9]*/device/name'):
+            try:
+                if file.read_text().strip() == self.identity[1]:
+                    self.open('/dev/input/' + file.parents[1].name)
+                    return
+            except (OSError, ValueError, SystemError):
+                continue
+
     def poll(self, threshold):
         if self.device is None:
             now = time.monotonic()
             if now < self.retry:
                 return None
             self.retry = now + 1
-            # Never move to another assigned gamepad on reconnect.
-            try:
-                self.open(self.path)
-            except (ValueError, OSError):
+            self.reconnect()
+            if self.device is None:
                 return None
         try:
             return self.sample(threshold)
-        except OSError:
+        except (OSError, SystemError):
+            # evdev on this host can raise SystemError from EVIOCG_bits on unplug.
             self.close()
             return None
 

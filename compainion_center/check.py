@@ -77,6 +77,13 @@ class ControllerCheck:
             return 'Focus the rehearsal window.'
         if menu.input.state == 'drain' or (menu.input.captured and p.gesture=='Toggle'):
             return 'Release the controls and center the stick.'
+        if 'test_sink_restored' in self.seen and 'hud_settings' in self.seen and 'cancel_spread' in self.seen:
+            if menu.page == 'hud' and menu.result and menu.result.status == 'confirmed':
+                layout = menu.catalog[menu.result.command]
+                return f'Simulation: {layout.title}   •   {layout.gap} {menu.adapter.unit}'
+            if menu.page == 'sub' and menu.section == 'Formations' and menu.available(key):
+                return f'{confirm}   Simulate {menu.label(key)}   /   {back}   Back'
+            return 'Practice complete   •   Free navigation'
         if menu.page == 'hud':
             if 'simulated_spread' in self.seen and 'test_sink_restored' not in self.seen:
                 return 'Tap D-pad up to check local input restoration.'
