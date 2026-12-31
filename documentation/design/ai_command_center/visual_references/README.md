@@ -1,15 +1,36 @@
-# AI Command Center visual references
+# CGS AI Command Center — Visual References
 
-These are conceptual implementation targets for design discussion. Both originals in Downloads were 1672 × 941 PNG files. The requested WebP filenames were absent. The repository preserves the original names, encoding and metadata without conversion.
+These images are conceptual implementation targets. The Command Center, radial controls, HUD and synchronized party communication remain planned. The [isolated voice trial](../../../../docs/voice-f1.md) used a separate desktop console and required a human click.
 
-- [CGS Tactical Party Commands](CGS%20Tactical%20Party%20Commands.png) explores a controller-operated radial menu, grouping formation, communication, behavior and other party choices around a central selection. The button mappings are illustrative.
-- [CGS Fantasy Party Voice Interface](CGS%20Fantasy%20Party%20Voice%20Interface.png) explores a speaker roster, party chat, voice indicators, companion status and formation feedback in a shared gameplay view.
+The [visual design specification](../CGS_AI_COMMAND_CENTER_VISUAL_DESIGN_SPECIFICATION.md) covers 01–08. Image 09 is a supplemental concept from the same upload. Images 01 and 09 are present as original generated PNGs. Images 02–08 are planned in the specification but were not available in the supplied files.
 
-The Command Center, radial controls and synchronized voice and party chat remain planned. The [isolated voice milestone](../../../../docs/voice-f1.md) used a separate desktop console and required human confirmation.
+| Image | Purpose | Status |
+| --- | --- | --- |
+| [01 — Tactical radial command wheel](01_tactical_radial_command_wheel.png) | Controller-first party commands and category navigation. | Reference present |
+| 02 — Formation radial submenu | Formation selection, spacing and anchor. | Not supplied |
+| 03 — Behavior governance radial | Companion behavioral modes and governance. | Not supplied |
+| 04 — AI Command Center overview | Party-wide management and configuration. | Not supplied |
+| 05 — Individual companion configuration | Per-companion controls and settings. | Not supplied |
+| 06 — Knowledge governance | Companion knowledge and its governance. | Not supplied |
+| 07 — Communication and personality | Communication preferences and personality settings. | Not supplied |
+| 08 — In-game companion HUD | Compact gameplay status and tactical context. | Not supplied |
+| [09 — Unified voice and in-game chat](09_unified_voice_and_ingame_chat.png) | Synchronized party chat, voice activity, companion status, and independent controller-based tactical commands. | Reference present |
 
-[SHA256SUMS](SHA256SUMS) was computed in Downloads. Run `sha256sum -c SHA256SUMS` here to check the copies. To check the originals, run the following from this directory.
+Image 09 illustrates a proposed unified conversation across speech and text, with independent channel controls and a distinction between natural conversation and tactical execution authorization. It does not establish that voice transcription, speech synthesis, native chat synchronization, or external voice adapters exist in CGS.
+
+## Original files and integrity
+
+The December 30 upload at `2796292` and the local Downloads files matched byte for byte. The originals are 1672 × 941 PNGs. No matching WebP files were present. The numbered copies retain the original encoding and metadata.
+
+| Downloads original | Repository filename |
+|---|---|
+| CGS Tactical Party Commands.png | 01_tactical_radial_command_wheel.png |
+| CGS Fantasy Party Voice Interface.png | 09_unified_voice_and_ingame_chat.png |
+
+[SHA256SUMS](SHA256SUMS) records the original hashes under the numbered names. To verify both copies and their originals from this directory, run
 
 ```bash
-manifest="$PWD/SHA256SUMS"
-(cd "$HOME/Downloads" && sha256sum -c "$manifest")
+sha256sum -c SHA256SUMS
+cmp 01_tactical_radial_command_wheel.png "$HOME/Downloads/CGS Tactical Party Commands.png"
+cmp 09_unified_voice_and_ingame_chat.png "$HOME/Downloads/CGS Fantasy Party Voice Interface.png"
 ```
