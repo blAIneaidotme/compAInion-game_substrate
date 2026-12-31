@@ -4,6 +4,8 @@
 
 The first controller build runs in its own window. The player can select one of six formations, move two simulated companions through the existing planner, inspect the result, manage favorites and change controller and HUD preferences. The window has no connection to a running game. The last live voice result remains [one reviewed Spread transition](voice-f1.md).
 
+**December 31 update.** The [physical controller record](desktop-controller-acceptance.md) supersedes the hardware gate below and describes the Bluetooth Linux input option. Live integration remains open.
+
 ## Try it
 
 From the repository root use the system Python with GTK 3, PyGObject, Pycairo and the SDL2 GameController ABI. The repository test environment lacks Cairo. No model, microphone, network, server or new installation is needed on the development host.

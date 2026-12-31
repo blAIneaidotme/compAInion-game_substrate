@@ -4,7 +4,7 @@
 
 The [reconciliation checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) records branch history, tests and outstanding work. The [capability inventory](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md#december-30-capability-inventory) supersedes earlier absence claims for Trust movement, local inference and speech.
 
-**Verified on isolated map 06** — [one voice-driven Spread transition](docs/voice-f1.md) with an explicit click, revalidation and two settled samples. The default console remains preview-only. Direct voice-only dispatch is incomplete. The [controller rehearsal](docs/command-center.md) now supports six simulated layouts, a radial menu, configuration and HUD. A virtual controller and scripted GTK tour passed. Shared input is blocked. Physical controller, in-game overlay, Gaming Mode and live radial execution remain unverified. [Communication and knowledge](docs/command-center-governance.md) reserve disabled settings only.
+**Verified on isolated map 06** — [one voice-driven Spread transition](docs/voice-f1.md) with an explicit click, revalidation and two settled samples. The default console remains preview-only. Direct voice-only dispatch is incomplete. The [controller rehearsal](docs/command-center.md) now supports six simulated layouts, a radial menu, configuration and HUD. A virtual controller and scripted GTK tour passed. Shared input is blocked. The [December 31 physical rehearsal](docs/desktop-controller-acceptance.md) verified one Bluetooth DualSense Edge in a standalone window. In-game overlay, Gaming Mode and live radial execution remain unverified. [Communication and knowledge](docs/command-center-governance.md) reserve disabled settings only.
 
 ## Local cognition on isolated F1, 2026-12-30 Phoenix
 

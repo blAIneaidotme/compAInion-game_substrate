@@ -62,9 +62,9 @@ class ControllerRun(unittest.TestCase):
     def test_linux_disconnect_and_focus(self):
         root = Path(sys.argv[1]).resolve()
         with (root/'checks/controller-eiu9ll9d.jsonl').open('rb') as f:
-            lines = list(islice(f, 11))
+            lines = list(islice(f, 70))
         self.assertEqual(hashlib.sha256(b''.join(lines)).hexdigest(),
-                         'f2bdf0a5403611b299a151ee24bdc4dff9e0aa9a5082a60a753c5bc1c00ee95e')
+                         '11bed2c035998038ac10538eedeeefe7f961c97c6ba793eb26360b48bc7fda12')
         rows = [json.loads(line) for line in lines]
         self.assertTrue(all(r['kind']=='rehearsal' and r['backend']=='linux'
                             and r['simulations']==0 for r in rows))
@@ -75,6 +75,10 @@ class ControllerRun(unittest.TestCase):
         self.assertEqual(rows[9]['page'], 'wheel')
         self.assertFalse(rows[10]['focused'] or rows[10]['armed'])
         self.assertEqual(rows[10]['page'], 'hud')
+        self.assertEqual(rows[62]['choice'], 'controller.hold_duration')
+        self.assertEqual((rows[62]['hold_ms'], rows[63]['hold_ms']), (500, 650))
+        self.assertEqual(rows[67]['phase'], 'pending')
+        self.assertEqual((rows[68]['page'], rows[68]['hold_ms']), ('wheel', 650))
 
     def verify_operations(self, root, events, first, last, digest):
         db = sqlite3.connect((root/'operations.sqlite').as_uri()+'?mode=ro', uri=True)

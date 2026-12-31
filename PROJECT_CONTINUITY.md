@@ -1,7 +1,11 @@
 # CompAInion / Game Substrate — Project Continuity
 
-**Updated** 2026-12-30
+**Updated** 2026-12-31
 **Purpose:** Preserve the project's design and engineering context while distinguishing reconciled repository state from work that still requires verification. This is a continuity record, not authorization to operate a live game session.
+
+## Desktop Mode · December 31, 2026
+
+[Physical controller checkpoint and recovery](docs/desktop-controller-acceptance.md) supersede the next step below. The owner saw simulated Close. Replays cover both controller readers and the power-cycle correction. Preserve the three local logs. Prove game input isolation and use a fresh F1 trace before live radial verification.
 
 ## Controller-first checkpoint · December 30, 2026
 
