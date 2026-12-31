@@ -13,6 +13,7 @@ PI = math.pi
 class View:
     def __init__(self, menu):
         self.m = menu
+        self.check = None
         self.map = cairo.ImageSurface(cairo.FORMAT_RGB24, 1280, 720)
         self.c = cairo.Context(self.map)
         self.terrain()
@@ -187,11 +188,15 @@ class View:
             self.hud()
         else:
             self.wheel()
+        if self.check and self.check.hint:
+            self.box(324,7,555,47,INK,BLUE)
+            self.text(602,37,self.check.hint,18,BLUE,True,True,532)
         if m.result and (m.result.status != 'confirmed' or
                          (m.profile.shows('Command feedback') and m.clock()-m.last_result < 5)):
             good = m.result.status == 'confirmed'
-            self.box(400,9,480,44,INK,GREEN if good else RED)
-            self.text(640,37,m.result.message,17,GREEN if good else RED,True,True,450)
+            offset = 58 if self.check and m.page == 'hud' else 0
+            self.box(400,9+offset,480,44,INK,GREEN if good else RED)
+            self.text(640,37+offset,m.result.message,17,GREEN if good else RED,True,True,450)
         c.restore()
 
     def hud(self):

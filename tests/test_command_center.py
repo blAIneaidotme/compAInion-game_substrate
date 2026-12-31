@@ -387,3 +387,71 @@ class Platform(Fixture):
                 for name in names:
                     self.m.change(page,name)
                     view.render(cairo.Context(surface),w,h,True)
+
+
+class Evidence(Fixture):
+    def test_coaching_never_submits_and_keeps_only_transitions(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import json
+        from compainion_center.check import ControllerCheck
+
+        self.m.device = 'DualSense Edge sensitive id'
+        with redirect_stdout(StringIO()):
+            check = ControllerCheck(self.root / 'checks')
+            def observe(*keys, focus=True):
+                self.m.update(keys if self.m.device else None, focus)
+                check.observe(self.m, focus)
+                self.now += .01
+
+            def step(*keys):
+                observe(*keys)
+                observe()
+
+            def wheel():
+                observe(*self.m.profile.chord)
+                self.now += .6
+                observe(*self.m.profile.chord)
+                observe()
+
+            observe()
+            observe()
+            self.assertIn('L1', check.hint)
+            wheel()
+            step('north')
+            for _ in range(2):
+                step('up')
+            step('south')
+            self.assertIn('hud_settings', check.seen)
+            step('east')
+            step('south')
+            step('right')
+            self.assertIn('Cancel', check.hint)
+            step('east')
+            self.assertEqual(self.m.serial, 0)
+            step('south')
+            step('right')
+            self.assertIn('Simulate', check.hint)
+            step('south')
+            self.assertEqual(self.m.serial, 1)
+            step('up')
+            wheel()
+            self.m.device = ''
+            observe()
+            self.assertFalse(self.m.authority)
+            self.m.device = 'DualSense Edge'
+            observe('south')
+            self.assertNotIn('rearmed', check.seen)
+            observe()
+            check.close()
+
+        text = Path(check.log.name).read_text()
+        self.assertNotIn('sensitive id', text)
+        self.assertNotIn('south', text)
+        records = [json.loads(s) for s in text.splitlines()]
+        self.assertEqual(records[1]['phase'], 'pending')
+        self.assertEqual(set(records[-1]['observed']),
+                         {'hud_settings', 'back_to_wheel', 'cancel_spread',
+                          'simulated_spread', 'test_sink_restored', 'disconnect',
+                          'dismissed_on_detach', 'rearmed'})
+        self.assertEqual(self.m.serial, 1)

@@ -35,7 +35,10 @@ def input_blocker(proc=Path('/proc')):
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument('--demo', action='store_true', help='Short scripted tour without controller I/O')
+    mode = args.add_mutually_exclusive_group()
+    mode.add_argument('--check-controller', action='store_true',
+                      help='Show rehearsal prompts and log menu transitions locally')
+    mode.add_argument('--demo', action='store_true', help='Short scripted tour without controller I/O')
     args.add_argument('--index', type=int, help='SDL device index')
     args.add_argument('--fullscreen', action='store_true')
     options = args.parse_args()
@@ -55,6 +58,11 @@ def main():
         menu = Menu(root, catalog(), Rehearsal())
         pad = None if options.demo else Pad(options.index)
         view = View(menu)
+        check = None
+        if options.check_controller:
+            from .check import ControllerCheck
+            check = ControllerCheck(root/'checks')
+            view.check = check
         window = Gtk.Window(title='CompAInion • Controller rehearsal')
         window.set_default_size(1120, 660)
         window.set_size_request(800, 450)
@@ -131,12 +139,15 @@ def main():
                 if menu.device != pad.name:
                     menu.changed = now
                 menu.device = pad.name
-                menu.update(keys, window.is_active())
+                focused = window.is_active()
+                menu.update(keys, focused)
+                if check:
+                    check.observe(menu, focused)
                 if menu.exit_requested:
                     Gtk.main_quit()
                     return False
             sink = menu.transitions if menu.profile.shows('Runtime') else None
-            state = (sink, menu.device, menu.page, menu.changed, menu.scope, menu.result,
+            state = (check.hint if check else None, sink, menu.device, menu.page, menu.changed, menu.scope, menu.result,
                      now-menu.changed < 12, now-menu.last_result < 5)
             if previous != state:
                 frames += 1
@@ -156,6 +167,8 @@ def main():
         try:
             Gtk.main()
         finally:
+            if check:
+                check.close()
             menu.close()
             if pad:
                 pad.close()
