@@ -6,7 +6,8 @@ import tempfile
 
 
 class ControllerCheck:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, backend='fixture'):
+        self.backend = backend
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.log = tempfile.NamedTemporaryFile(mode='w', prefix='controller-', suffix='.jsonl',
                                                dir=directory, delete=False)
@@ -16,7 +17,7 @@ class ControllerCheck:
         print('Controller rehearsal evidence', Path(self.log.name).name, flush=True)
 
     def record(self, **fields):
-        data = dict(utc=datetime.now(timezone.utc).isoformat(), kind='rehearsal', **fields)
+        data = dict(utc=datetime.now(timezone.utc).isoformat(), kind='rehearsal', backend=self.backend, **fields)
         line = json.dumps(data, sort_keys=True)
         self.log.write(line+'\n')
         self.log.flush()
@@ -33,7 +34,8 @@ class ControllerCheck:
                      focused=bool(focused), attached=bool(menu.device),
                      device_family='DualSense Edge' if 'dualsense edge' in menu.device.lower()
                      else 'other' if menu.device else 'none',
-                     phase=menu.input.state, armed=menu.authority and not menu.input.captured,
+                     phase=menu.input.state, armed=menu.authority and menu.input.state in ('idle', 'menu') and
+                     (not menu.input.captured or p.gesture=='Hold'),
                      simulations=menu.serial, outcome=menu.result.status if menu.result else '',
                      layout=menu.adapter.mode, downstream=menu.transitions,
                      activation=p.chord, hold_ms=p.hold, window_ms=p.window,

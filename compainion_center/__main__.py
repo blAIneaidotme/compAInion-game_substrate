@@ -39,7 +39,9 @@ def main():
     mode.add_argument('--check-controller', action='store_true',
                       help='Show rehearsal prompts and log menu transitions locally')
     mode.add_argument('--demo', action='store_true', help='Short scripted tour without controller I/O')
-    args.add_argument('--index', type=int, help='SDL device index')
+    devices = args.add_mutually_exclusive_group()
+    devices.add_argument('--linux-pad', metavar='PATH', help='Read a standard Linux gamepad event node')
+    devices.add_argument('--index', type=int, help='SDL device index')
     args.add_argument('--fullscreen', action='store_true')
     options = args.parse_args()
     if not options.demo:
@@ -56,12 +58,18 @@ def main():
     with TemporaryDirectory() as tmp:
         root = Path(tmp) if options.demo else base/'compainion-center/ffxi/rehearsal'
         menu = Menu(root, catalog(), Rehearsal())
-        pad = None if options.demo else Pad(options.index)
+        if options.demo:
+            pad = None
+        elif options.linux_pad:
+            from .linux_pad import LinuxPad
+            pad = LinuxPad(options.linux_pad)
+        else:
+            pad = Pad(options.index)
         view = View(menu)
         check = None
         if options.check_controller:
             from .check import ControllerCheck
-            check = ControllerCheck(root/'checks')
+            check = ControllerCheck(root/'checks', 'linux' if options.linux_pad else 'sdl')
             view.check = check
         window = Gtk.Window(title='CompAInion • Controller rehearsal')
         window.set_default_size(1120, 660)

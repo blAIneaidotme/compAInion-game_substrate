@@ -189,8 +189,8 @@ class View:
         else:
             self.wheel()
         if self.check and self.check.hint:
-            self.box(324,7,555,47,INK,BLUE)
-            self.text(602,37,self.check.hint,18,BLUE,True,True,532)
+            self.box(295,5,595,53,'153B59',BLUE)
+            self.text(592,39,self.check.hint,22,PAPER,True,True,569)
         if m.result and (m.result.status != 'confirmed' or
                          (m.profile.shows('Command feedback') and m.clock()-m.last_result < 5)):
             good = m.result.status == 'confirmed'

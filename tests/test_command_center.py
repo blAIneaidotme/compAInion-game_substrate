@@ -455,3 +455,42 @@ class Evidence(Fixture):
                           'simulated_spread', 'test_sink_restored', 'disconnect',
                           'dismissed_on_detach', 'rearmed'})
         self.assertEqual(self.m.serial, 1)
+
+
+class LinuxInput(Fixture):
+    def test_standard_trigger_axes_and_disconnect(self):
+        from compainion_center.linux_pad import LinuxPad
+        fields = ('BTN_SOUTH BTN_EAST BTN_WEST BTN_NORTH BTN_TL BTN_TR BTN_SELECT BTN_START '
+                  'BTN_THUMBL BTN_THUMBR ABS_HAT0X ABS_HAT0Y ABS_Z ABS_RZ ABS_X ABS_Y ABS_RX ABS_RY')
+        e = SimpleNamespace(**{k: k for k in fields.split()})
+        axes = dict(ABS_X=128, ABS_Y=128, ABS_RX=255, ABS_RY=255)
+        buttons = set()
+
+        def axis(code):
+            return SimpleNamespace(value=axes.get(code, 0), min=0, max=255)
+        device = SimpleNamespace(active_keys=lambda: buttons, absinfo=axis, close=lambda: None)
+        pad = LinuxPad.__new__(LinuxPad)
+        pad.device, pad.api, pad.active = device, SimpleNamespace(ecodes=e), set()
+        def poll():
+            self.m.update(pad.poll(65))
+        poll()
+        buttons.update([e.BTN_TL, e.BTN_TR])
+        poll()
+        self.assertEqual(pad.active, {'lb', 'rb'})
+        axes.update(ABS_Z=255, ABS_RZ=255)
+        self.now += .06
+        poll()
+        self.now += .55
+        poll()
+        self.assertEqual(self.m.page, 'wheel')
+        buttons.clear()
+        axes.update(ABS_Z=0, ABS_RZ=0)
+        poll()
+        buttons.add(e.BTN_NORTH)
+        poll()
+        self.assertEqual(self.m.page, 'center')
+        device.active_keys = unittest.mock.Mock(side_effect=OSError)
+        poll()
+        self.assertEqual(self.m.page, 'hud')
+        self.assertFalse(self.m.authority)
+        self.assertFalse(self.m.serial)
