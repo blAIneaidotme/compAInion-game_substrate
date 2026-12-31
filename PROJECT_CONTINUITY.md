@@ -3,6 +3,14 @@
 **Updated** 2026-12-30
 **Purpose:** Preserve the project's design and engineering context while distinguishing reconciled repository state from work that still requires verification. This is a continuity record, not authorization to operate a live game session.
 
+## Resume from the December 30 development checkpoint
+
+Read the [branch and verification record](docs/ffxi-governed-checkpoint-2026-12-30.md) alongside the previous local Codex transcript. The last evidenced action was [one reviewed voice-driven Spread change](docs/voice-f1.md) on isolated map 06. The trace is full. Direct addressing selects Guard. Execution still requires an independent click. The [visual references](documentation/design/ai_command_center/visual_references/README.md) describe future work. Recheck branch state and use the read-only replays for continuity.
+
+## Governed cognition checkpoint, 2026-12-30 Phoenix
+
+The development branch `integration/ffxi-governed-f1` extends `d95097b` with the [local cognition experiment and evidence](docs/local-cognition-f1.md). Map 05 reached confirmed Roles and Spread after tightening the submission deadline. Replay with `tests.native_trust.verify_cognitive_run` and the private F1 root. Preserve the ledgers and trace prefixes. Verify runtime, trace capacity and focus before another authorized trial. The broader language gate and watchdog diagnosis remain open. No server move or remote gameplay path was introduced.
+
 ## Isolated F1 checkpoint, 2026-12-30
 
 [Governed Trust evidence and recovery](docs/ffxi-governed-f1.md) supersede the earlier F1 runtime status. The isolated native map completed both summon orders. The separate governed-02 map exercised six roaming layouts, native restoration, turns, stops, rest and roster changes. The existing PC controller remains separate.
@@ -11,7 +19,7 @@
 
 CompAInion is a persistent, configurable companion concept intended to add memory, personality, social relationships, guidance, and world interaction across games. The first executable experiment was an AzerothCore WotLK server module with a WoW addon. The active engineering path later shifted to an FFXI headless companion, Hawtsforyou, and the broader Game Substrate repository.
 
-The FFXI work established a deterministic controller with a same-user local control interface, a WHM-only capability catalog/resolver/matrix, and optional read-only shadow capture. The existing `Controls` object remains the sole gameplay decision-maker.
+The FFXI work established a deterministic controller with a same-user local control interface, a WHM-only capability catalog/resolver/matrix, and optional read-only shadow capture. The existing `Controls` object retains decision authority for the player-character controller. The isolated Trust adapter has its own scope.
 
 The player controller prioritizes recovery until full HP and MP, with an emergency Cure exception at 40% HP or less. The [Dec 22 checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) documents restored regressions, offline player comparisons and the first missing native Trust observation. Older counts below belong to their original checkouts.
 
@@ -91,7 +99,7 @@ For subsequent work see the [Trust resumption checkpoint](JOB_CAPABILITY_CHECKPO
 
 ### Current evidence and verification status · reconciled against main
 
-Canonical `main` is at `d0647c1be2a82198b2b3c98c639052401ecd5eef` (PR #3 squash merge). The user's local Steam Deck worktree was last confirmed at PR #2's commit `cf8f037b6e2599b303d327fda746987e386fdfda`; it has not yet been confirmed fast-forwarded to the latest documentation commit. Its untracked Python cache directories were deliberately left untouched.
+At the historical PR #3 checkpoint, `main` was at `d0647c1be2a82198b2b3c98c639052401ecd5eef` (PR #3 squash merge). The user's local Steam Deck worktree was last confirmed at PR #2's commit `cf8f037b6e2599b303d327fda746987e386fdfda`; it has not yet been confirmed fast-forwarded to the latest documentation commit. Its untracked Python cache directories were deliberately left untouched.
 
 The recovery implementation is present in `psms_ffxi_control_v1.py`, including `EMERGENCY_HP = 40` and persistent `recovering` state. The current `tests/control/test_companion_gameplay.py` contains explicit regressions for the OOM quiet period and full recovery/follow resumption, the 41% versus 40% emergency threshold, emergency Cure followed by return to rest, cancellation when HP changes before stand confirmation, KO/Raise/Weakness recovery, manual rest/unknown state, and autorest-off behavior. Adjacent tests cover stale observations, preparation/revalidation, rejected MP, and cast/follow timing. This corrects the stale statement below that the recovery edge-case matrix had not been exercised at all.
 
@@ -119,7 +127,7 @@ After `c05db8b`, [in-memory layout and replay fixtures](PROJECT_DIRECTION_AND_PR
 
 1. Keep the [CGS Formation System design](PROJECT_DIRECTION_AND_PROGRESS.md#formation-system) separate from native F1 evidence. Next, review [group transition replay](PROJECT_DIRECTION_AND_PROGRESS.md#formation-roadmap) for competing routes and roster churn without dispatch. The [Trust worksheet](docs/ffxi-trust-live-results.md) now contains F1 evidence. Additional terrain, larger rosters and protected gameplay transitions remain open.
 2. The [existing PC replay](docs/whm-shadow.md#a1-player-comparison--2026-12-22) lacks deployment provenance and measured Cure amounts. Keep any future evidence tied to verified versions. A live session requires operational authorization.
-3. Preserve unknown runtime facts. Only Cure has correlated server outcome decoding; zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
+3. Preserve unknown runtime facts. In the WHM controller only Cure has correlated server outcome decoding, and zone permissions, actual server recast, targetability, some status restrictions, and other actions can remain unknown.
 4. Keep generated catalogs, profiles, and traces local until licensing, privacy, and redistribution review is complete.
 5. UI overlay rendering and interaction were not visually verified because PySide6/display access was unavailable. The configuration model/panel and overlay are separate from live FFXI control.
 6. The AzerothCore module/addon line is an earlier working prototype with its own repositories and deployment history; it is not the current implementation target.

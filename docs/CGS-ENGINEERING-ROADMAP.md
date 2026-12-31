@@ -1,6 +1,6 @@
 # CGS Engineering Roadmap — Proposed, Dependency-Aware
 
-**Date:** 2026-12-22
+**Baseline** 2026-12-22 · **Reconciled** 2026-12-30
 
 **Authority:** Directional sequence aligned with owner-approved [CGS-ARCH-001 v1.1](CGS-ARCH-001.md); only individually authorized scopes may proceed
 
@@ -32,7 +32,7 @@ FFXI controller, Trust validation, and offline formation replay continue in para
 | Phase | Objective and reused components | New work and dependencies | Acceptance criteria | Validation and risks |
 |---|---|---|---|---|
 | **0 — Contracts and source authority** | Reuse CGS-ARCH-001 v1.1, `CompanionIdentity`, configuration, capability types, controller/API boundaries, original user conversations, and audit. | Owner review of seven contracts and the decisions listed in architecture. Establish source-of-truth and schema ownership. | Approved contracts distinguish identity/personality/motivation/memory/relationship/governance/cognition/embodiment. Every statement is labeled owner requirement, existing implementation, proposal, or unresolved. | Documentation review only. Risk: over-specifying before a small proof; keep schemas and invariants minimal. **Current state:** owner-approved directional baseline; the dependency order and proof limits are recorded in CGS-ARCH-001 v1.1. |
-| **1 — Persistent identity and creation** | Reuse `CompanionIdentity`, `CompanionConfiguration`, existing validation/UI patterns. | CGS-owned versioned persistence, creator-purpose provenance, separate preference/motivation/state fields, load/save and restart recovery. | Two identities with stable IDs and independent configurations survive process restart; unknown schema fails safely; changing one identity does not affect the other. The authorized proof uses SQLite schema v1 and synthetic records. | Offline only. Risk: treating an account, character, role, or model as identity. The initial proof is not a complete identity lifecycle, deletion/export policy, or migration system. **Status:** implementation proof completed/validated in the task checkpoint. |
+| **1 — Persistent identity and creation** | Reuse `CompanionIdentity`, `CompanionConfiguration`, existing validation/UI patterns. | CGS-owned versioned persistence, creator-purpose provenance, separate preference/motivation/state fields, load/save and restart recovery. | Two identities with stable IDs and independent configurations survive process restart; unknown schema fails safely; changing one identity does not affect the other. The [proof](COMPANION-PERSISTENCE-PROOF.md) uses schema v2 and supports migration from v1. | Offline only. Risk: treating an account, character, role, or model as identity. The initial proof is not a complete identity lifecycle, deletion/export policy, or migration system. **Status:** implementation proof completed/validated in the task checkpoint. |
 | **2 — Experience and memory foundations** | Reuse event provenance patterns, action outcome stages, sanitized capture, and replay techniques—not the volatile journal as memory storage. | New CGS durable experience journal and separate interpretation/memory projections. Depends on identity plus retention, privacy, correction, deletion, recovery, and provenance decisions. | A synthetic event can be captured as evidence, selectively promoted to an attributed experience, projected into a memory, retrieved later, and cited by a decision; source evidence remains unchanged; deletion/correction behavior is demonstrated. | Offline fault/restart tests. Risk: raw telemetry becoming autobiography or indefinite retention. No PCM dependency. |
 | **3 — Individual context, personality, motivation, decision provenance** | Reuse configuration and `Tactics`/`Preference` as input examples, capability resolver and typed request/result envelope. | Separate personality, creator preferences, motivations/goals, temporary state, learned tendencies, and per-companion decision context. Depends on identity and memory reference contracts. | Two companions receive the same synthetic experience but retain distinct isolated context and produce separately attributable fixture decisions; each decision lists relevant sources and governance constraints. | Begin deterministic, no LLM. Risk: role or tactical preference mutating personality; assert separation in tests. |
 | **4 — Directional relationships** | Reuse stable identity IDs, experience references, event provenance. | CGS relationship store with directional perspectives, separately typed dimensions, history, and safeguards. Depends on identity, experience, and owner-approved relationship semantics. | Two companions can have different A→B and B→A states; updates cite experiences; a tactical assignment does not alter a persistent relationship; safeguarded creator rules are independently enforced. | Offline only. Risk: one affinity score or model inference treated as relationship truth. |
@@ -46,7 +46,7 @@ FFXI controller, Trust validation, and offline formation replay continue in para
 These tracks can continue without waiting for identity persistence because they preserve current technical behavior and do not claim the full companion architecture:
 
 1. **Formation:** multi-actor synthetic transition replay in `tools/formation.py` and `tools/formation_replay.py`, advisory only. Cover roster changes, stale observations, route conflicts, owner restoration, and assignment stability.
-2. **Trust/F1:** continue isolated native validation preparation. Current evidence has zero qualifying live F1 trials and an opt-in C++ probe skipped unless `LSB_SOURCE` is set. Do not bind formation to live Trust movement from source evidence alone.
+2. **Trust/F1:** [Two native traversals](ffxi-trust-live-results.md) and the [isolated governed comparison](ffxi-governed-f1.md) are recorded separately. Keep the remaining eleven cases open. Test cancellation, navigation and larger groups independently of the PC baseline.
 3. **Fields of Valor:** preserve merged manual interaction behavior and existing regressions; investigate confirmation/timeout/recovery only in its own bounded engineering task.
 4. **Controller/API/WHM:** retain deterministic decision authority, capability provenance, unknown-state handling, protocol and regression coverage. No broad action dispatcher or architecture rewrite is implied.
 
@@ -107,7 +107,7 @@ Stable claim IDs/revisions, source lineage, privacy/dependency propagation, immu
 
 ## CGS-VOICE-001 voice and presence path — proposed
 
-[CGS-VOICE-001](CGS-VOICE-001-VOICE-PRESENCE-ARCHITECTURE.md) reconciles current source and provider documentation. CGS has no voice subsystem today; the FFXI controller is not a communication adapter and no FFXIV adapter was located in this checkout. Voice identity and communication intent belong to CGS; platform adapters transport presence/audio; PSMS and PCM remain outside this subsystem.
+[CGS-VOICE-001](CGS-VOICE-001-VOICE-PRESENCE-ARCHITECTURE.md) records the December 22 provider review. The [local prototype](voice-f1.md) demonstrated a single reviewed Spread request. Its two-peer transport, VAD, ASR and TTS partially exercise steps 2–4. Multi-persona behavior, echo handling and broader attribution still need evidence. Voice identity and communication intent belong to CGS; platform adapters transport presence/audio; PSMS and PCM remain outside this subsystem.
 
 Recommended sequence:
 
@@ -118,30 +118,13 @@ Recommended sequence:
 5. If separately authorized, evaluate one Discord bot identity and DAVE-compatible outbound audio; test receive/transcription only with pinned compatible dependencies and explicit room consent. One bot account remains one platform-visible participant even when it uses several companion voices.
 6. Treat TS3 as a time-bounded optional prototype only after commercial SDK terms and participant limits are confirmed; its planned EOL target is December 31, 2027. Request Ventrilo vendor guidance before considering a supported adapter because no public external audio API was located in official materials reviewed.
 7. Consider an optional native CGS Communication Service only after persona, orchestration, privacy and resource behavior are established. It must remain separate from cognition and optional for external platforms.
-8. Connect voice-derived experiences/claims only after the lifecycle and CGS-KNOW provenance/privacy dependencies are validated.
+8. Connect voice-derived experiences/claims only after the D03 lifecycle and CGS-KNOW provenance/privacy dependencies are validated.
 
-Voice persona can be designed independently of a game adapter or marketplace. Raw audio and transcripts must not become permanent memory by default. Provider accounts, remote ASR/TTS, platform registration and a native room service each need separate authorization. The current platform facts, evidence limits and future scenarios are recorded in CGS-VOICE-001; no voice code or live account use is implied.
-
-## CGS-VOICE-001 voice and presence path — proposed
-
-[CGS-VOICE-001](CGS-VOICE-001-VOICE-PRESENCE-ARCHITECTURE.md) reconciles the current repository and provider documentation. CGS has no voice/audio subsystem, and no FFXIV adapter was located in this checkout. Companion identity, communication intent, and conversational policy belong in CGS; external providers are optional transport adapters. PSMS and PCM remain outside the subsystem.
-
-Recommended sequence:
-
-1. Review a persistent provider-neutral voice-persona contract linked to companion identity; settle participation/listening consent, voice-likeness, transcript retention and human controls.
-2. Validate adapter capability declarations, one platform identity versus multiple audible companion voices, turn arbitration, mute and quiet-time behavior with synthetic tests.
-3. Prototype local shared TTS using two personas and measure Steam Deck latency, CPU, RAM, GPU/power and voice differentiation. Do not load one speech model per companion.
-4. Prototype consent-gated local ASR/VAD with transient audio, echo suppression, speaker attribution and explicit uncertainty.
-5. If separately authorized, evaluate one Discord bot identity with current DAVE-capable dependencies; validate outbound audio first, then receive/transcription under explicit room consent. One bot remains one visible participant.
-6. Consider TS3 only as a time-bounded licensed compatibility prototype; the current EOL target is December 31, 2027. Seek Ventrilo vendor clarification before any implementation because no supported public external audio API was located in the reviewed official material.
-7. Consider a native CGS communication service after local voice persona, orchestration, privacy and resource behavior are validated; keep it optional and separate from cognition.
-8. Connect conversation-derived experiences/claims only after D03 and CGS-KNOW-001 provenance/privacy dependencies are reviewed and tested.
-
-Voice identity and turn orchestration may be researched in parallel with lifecycle and knowledge work. Recording, provider registration, SDK licensing, external integration and a native room service are separate owner-authorized steps; no code is authorized by this roadmap.
+Voice persona can be designed independently of a game adapter or marketplace. Raw audio and transcripts must not become permanent memory by default. Provider accounts, remote ASR/TTS, platform registration and a native room service each need separate authorization. The prototype establishes no external account integration.
 
 ## CGS-CRG-001 commercial and resource-governance path — proposed
 
-[CGS-CRG-001](CGS-CRG-001-COGNITIVE-RESOURCE-GOVERNANCE.md) records the revised owner direction: Free/Foundation/Advanced/Complete are cumulative feature/configuration tiers; intelligence architecture is common across tiers; Free has meaningful choices in every major category; and all tiers participate in the creator economy. Earlier gameplay-hour tier proposals are not approved. No commercial/inference governance implementation exists in the inspected repository.
+[CGS-CRG-001](CGS-CRG-001-COGNITIVE-RESOURCE-GOVERNANCE.md) records the revised owner direction: Free/Foundation/Advanced/Complete are cumulative feature/configuration tiers; intelligence architecture is common across tiers; Free has meaningful choices in every major category; and all tiers participate in the creator economy. Earlier gameplay-hour tier proposals are not approved. The local trial has per-engine inference budgets. Commercial governance and platform-wide accounting remain open.
 
 Treat three independent mechanisms as separate contracts and ledgers:
 
@@ -157,6 +140,14 @@ Recommended dependency order: define feature/entitlement and usage-event contrac
 
 Owner decisions remain required for identity ownership/portability; purpose/charter lifecycle; memory deletion/retention; personality development; relationship dimensions and creator safeguards; autonomy/refusal/offline activity; simultaneous-world/time semantics; cross-game transfer rules; resource budgets; and any live movement authority. Shared inference runtime is not selected.
 
+## December 30 development objectives
+
+1. Recover the [checkpoint](ffxi-governed-checkpoint-2026-12-30.md) and previous session context. Preserve the reviewed execution path. Direct voice execution would need a separate authorization model and evidence for ambiguity, revocation, stale state, timeouts and actual outcomes.
+2. Use [the design inventory](../documentation/design/ai_command_center/visual_references/README.md) for the planned controller-operated radial interface, Command Center and HUD. Controller compatibility, cancellation, focus management and accurate pending, denied and confirmed states need validation. Images 02–08 are outstanding.
+3. Treat synchronized voice and in-game chat as a separate design target. Verify identity, consent, delivery, mute and duplicate handling before claiming synchronization.
+4. Keep game-knowledge RAG separate from [synthetic retrieval](local-cognition-f1.md). Source authorization, provenance, isolation, retrieval quality and abstention require evidence.
+5. Retain the broader language and resource gates. Investigate watchdog exits and native shutdown independently of the measured successes.
+
 ## Resumption point
 
-The owner-authorized Phase 1 persistence proof is recorded in [COMPANION-PERSISTENCE-PROOF.md](COMPANION-PERSISTENCE-PROOF.md). The next new product step should be selected after its review and the remaining owner decisions; the offline group-transition formation replay remains an independent preservation track and does not depend on companion cognition.
+The owner-authorized Phase 1 persistence proof is recorded in [COMPANION-PERSISTENCE-PROOF.md](COMPANION-PERSISTENCE-PROOF.md). Offline group-transition replay remains an independent preservation track. The December 30 experiments leave the full product gates open.

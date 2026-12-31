@@ -2,13 +2,27 @@
 
 **Review date:** 2026-12-22
 
-**Target:** [CGS-ARCH-001 v1.1](CGS-ARCH-001.md), proposed and awaiting owner approval
+**Target:** [CGS-ARCH-001 v1.1](CGS-ARCH-001.md), owner-approved directional baseline
 
 **Repository revision audited:** `e952208c51feb8f343a84324306d7076231ec066` (`integration/cgs-unified`)
 
 > **Implementation addendum · 2026-12-22:** The inventory and discrepancy matrix below record the architecture audit snapshot before the owner-authorized persistence proof. The current repository now includes the narrowly scoped implementation documented in [Two-Companion Persistence Proof](COMPANION-PERSISTENCE-PROOF.md). That proof closes only basic local persistence/isolation for identity/configuration, fixture experience records, and directional relationship records; it does not close the broader contract gaps or establish cognition, memory quality, autonomy, social intelligence, or live gameplay.
 
 This document records repository facts and migration implications. Proposed target language is not a claim that functionality exists.
+
+## December 30 capability inventory
+
+Use this update with the [development checkpoint](ffxi-governed-checkpoint-2026-12-30.md). The original audit below is historical, particularly D-06, D-09 and D-11. Each result is limited to its evidence.
+
+| Capability | Evidence and boundary |
+|---|---|
+| Native Trust follow | **Observed and replayed.** [R001/R002](ffxi-governed-f1.md) include 734 complete decisions and two traversals across both summon orders. Eleven other native cases remain unrun. |
+| Isolated Trust adapter | **Observed and replayed.** [R003](ffxi-governed-f1.md) covered File, Columns, Arc, Close, Spread, Roles and return to Native with two Trusts. No general PC route control, combat formation or production deployment. |
+| Local integrated governance | **Experimental with verified outcomes.** [Engine](../compainion_cognition/runtime.py), [formation policy](../compainion_cognition/formation.py) and [map 05](local-cognition-f1.md) constrain Nomic proposals by context, policy, freshness and resources. Scout remained advisory. SmolLM2 selected bounded replies. Both revised Guard submissions met the send deadline and settled. |
+| Private voice | **Experimental with one verified outcome.** [Map 06](voice-f1.md) required an explicit click for Spread. The default desktop only previews. Direct addressing does not grant execution. Direct speech-only execution remains absent. |
+| Retrieval and inference placement | **Synthetic.** Example ranking, small owner-filtered fixtures and XPS comparison have measurements. No remote gameplay, persistent learning, game-knowledge RAG or general language qualification. |
+| PC and WHM | **Separate controller.** The [302-row catalog](whm-capability-inventory.csv) still has only the Cure binding. Trust layouts add no spell bindings. [Persistence](COMPANION-PERSISTENCE-PROOF.md) covers fixture records independently of the trial ledger. |
+| Operator interface | **Planned.** [References 01 and 09](../documentation/design/ai_command_center/visual_references/README.md) cover the radial menu and a unified voice/chat view. Command Center, controller bindings, HUD and synchronization await implementation and verification. |
 
 ## 1. Evidence and authority
 

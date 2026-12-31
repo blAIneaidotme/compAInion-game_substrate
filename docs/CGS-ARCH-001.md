@@ -8,6 +8,8 @@
 
 **Status:** Owner-approved directional baseline (December 22, 2026); not blanket implementation authorization
 
+**Implementation note · December 30, 2026.** The [capability inventory](REPOSITORY-ARCHITECTURE-RECONCILIATION.md#december-30-capability-inventory) maps the local governance experiment to this directional baseline. In isolated F1, the voice endpoint proposes, the operator reviews, the host revalidates and authorizes once, the adapter submits a fixed command and server observations establish the result. The existing player-character controller remains independent. The experiment leaves the product architecture and production model choice open.
+
 ## Purpose and authority
 
 This document describes the target direction for CompAInion Game Substrate (CGS), preserving the ImAgInary Friends vision while distinguishing target responsibilities from current implementation. The owner approved v1.1 as the directional baseline on December 22, 2026. Approval does not authorize the full roadmap: implementation scope requires separate authorization. The currently authorized two-companion proof is limited to persistent identity and data isolation and does not authorize gameplay changes, live validation, or the remaining roadmap.
@@ -117,7 +119,7 @@ Companions may accept, reject, or counter group proposals only inside their allo
 
 Each companion has an independent decision context containing identity/configuration versions, goals, relevant memories, relationships, observations, preferences, capabilities, governance, and provenance. Context separation is required even when a model process is shared.
 
-Model/runtime selection remains open. The deterministic FFXI controller remains authoritative for current FFXI state validation and execution eligibility. Cognition produces attributable proposals; it does not call raw game sockets, mutate controller state from another thread, or claim outcomes without game evidence.
+Production model/runtime selection remains open. The deterministic FFXI controller remains authoritative for player-character state validation and execution eligibility. Cognition produces attributable proposals; it does not call raw game sockets, mutate controller state from another thread, or claim outcomes without game evidence.
 
 ### 4.7 World and Embodiment Contract
 

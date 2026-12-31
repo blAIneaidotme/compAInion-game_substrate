@@ -6,6 +6,8 @@
 
 This is an evidence-backed orientation checkpoint, not a finalized architecture specification and not a claim that the entire historical record has been audited. Read this document together with [README.md](README.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [RECONCILIATION_STATUS.md](RECONCILIATION_STATUS.md), [JOB_CAPABILITY_CHECKPOINT.md](JOB_CAPABILITY_CHECKPOINT.md), and the relevant source, tests, and original conversations.
 
+**December 30 update.** Recover from the [current branch checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) and [capability inventory](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md#december-30-capability-inventory) first. The following map describes the December 20 checkout.
+
 ## 1. Project identity and present repository role
 
 CompAInion's long-term direction is a persistent, configurable cast of AI companions with distinct identities, personalities, roles, relationships, and continuity, able to guide or participate in supported games. The intended product is broader than FFXI, a single job, or one controller.

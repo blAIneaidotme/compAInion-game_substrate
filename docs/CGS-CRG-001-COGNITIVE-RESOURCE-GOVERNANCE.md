@@ -6,6 +6,10 @@
 **Related proposals:** CGS-KNOW-001, CGS-VOICE-001, CGS-COMMERCIAL-ECOSYSTEM-ARCHITECTURE.md
 **Status:** Owner-directed commercial principles recorded; tier allocation and technical policies proposed for review; not implementation authorization
 
+## December 30 experiment
+
+[Engine](../compainion_cognition/runtime.py) serializes model calls within an instance, counts total and per-owner requests, checks available memory, model RSS and swap, and records reservations and measurements locally. [Map 05](local-cognition-f1.md) measured a resident encoder and generator. The [map 06 host](../tools/native_trust/voice_f1.py) creates a new engine per submission and measures the encoder there. Speech processing and preview operate separately. These limits do not provide durable cross-session budgets, full audio accounting, a central CRO, entitlements or billing. The review below describes the December 22 baseline.
+
 ## Executive assessment
 
 The owner has reset the commercial direction around three independent mechanisms: a fixed calendar subscription period, capability entitlements for platform functions, and mandatory inference/computational resource governance. Subscription tiers must not sell intelligence quality. Free must be useful across all major customization categories, and every tier must retain a fundamental path to create, publish, list, license, sell, and earn from eligible creator products.
@@ -33,7 +37,7 @@ The former 7-hour, 21–35-hour and 35+-hour proposals are not approved subscrip
 
 ### 1.2 Existing implementation
 
-The inspected repository has no subscriptions, account billing, tier catalog, capability entitlement registry, inference meter, inference authorization gateway, CRO, marketplace integration, or provider credential vault. `CompanionIdentity`, configuration and the SQLite persistence proof are local foundations; they are not a production account or subscription architecture. `CGS-KNOW-001` is a proposed knowledge contract and `CGS-VOICE-001` is a proposed voice architecture, not implemented resource consumers. No capability matrix below represents current functionality.
+The December 22 checkout had no subscriptions, account billing, tier catalog, capability entitlement registry, inference meter, inference authorization gateway, CRO, marketplace integration, or provider credential vault. `CompanionIdentity`, configuration and the SQLite persistence proof are local foundations; they are not a production account or subscription architecture. `CGS-KNOW-001` is a proposed knowledge contract and `CGS-VOICE-001` is a proposed voice architecture, not implemented resource consumers. No capability matrix below represents current functionality.
 
 ### 1.3 Terms kept distinct
 
@@ -311,4 +315,4 @@ Subscription tiering should not delay companion identity, memory, knowledge prov
 
 ## 14. Scope and claims
 
-The current repository contains no commercial tiers, payments, entitlements, inference accounting or CRO. This document proposes architecture and test requirements only. README must remain an accurate implementation description and is not updated to claim these functions. No tests or resource benchmarks were run here. No implementation, billing, external account, provider credential or marketplace operation is authorized.
+Commercial tiers, payments, entitlements, platform-wide inference accounting and the CRO remain proposals. This document proposes architecture and test requirements only. README must remain an accurate implementation description and is not updated to claim these functions. No tests or resource benchmarks were run here. No implementation, billing, external account, provider credential or marketplace operation is authorized.

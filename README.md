@@ -2,11 +2,13 @@
 
 CompAInion is intended to be a persistent, configurable cast of AI companions that can guide or participate in supported games, develop distinct identities and relationships, and carry appropriate continuity across experiences. The product direction is broader than FFXI, any one job, or one controller.
 
-This repository is currently a **prototype and evidence boundary for FFXI companion control and White Mage (WHM) capability evaluation**. FFXI is the proving ground, not the product boundary. This is not yet a production multi-game companion platform or the shared companion-intelligence runtime.
+This repository is currently a **prototype and evidence boundary for FFXI companion control, White Mage (WHM) evaluation, governed Trust formations and local voice experiments**. FFXI is the proving ground, not the product boundary. This is not yet a production multi-game companion platform or the shared companion-intelligence runtime.
 
 The owner-approved directional baseline is [CGS-ARCH-001 v1.1](docs/CGS-ARCH-001.md): companions' lives and identities come first, with games as environments they inhabit. Approval does not authorize the full roadmap. The local SQLite persistence proof stores independent identities, fixture experiences, and directional relationship records. Experience records distinguish participation, observation, reporting, inference, and unverified claims; the store also validates ownership, corrections, and schema migration. This does not implement autobiographical memory, cognition, personality development, autonomy, production retention/deletion, or live gameplay. See the [persistence contract and limits](docs/COMPANION-PERSISTENCE-PROOF.md), [repository reconciliation](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md), and [engineering roadmap](docs/CGS-ENGINEERING-ROADMAP.md).
 
-For ongoing FFXI work, start at the [Trust resumption checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22). The source audit is complete. All 12 native validation cases await evidence. The controller still uses its existing player-character policies.
+Start with the [December 30 development checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) on `integration/ffxi-governed-f1`. The [Trust worksheet](docs/ffxi-trust-live-results.md) records two F1 traversals. Eleven other native cases remain unrun. The isolated builds demonstrated [six roaming layouts](docs/ffxi-governed-f1.md), [local model selection of Roles and Spread](docs/local-cognition-f1.md) and [one voice-driven Spread change with human approval](docs/voice-f1.md). The ordinary console only previews requests.
+
+Direct voice-only execution remains outstanding. The [AI Command Center and HUD concepts](documentation/design/ai_command_center/visual_references/README.md), radial controls, synchronized voice and party chat, and game-knowledge RAG remain planned.
 
 ## Start here
 
@@ -43,7 +45,7 @@ Personal companions and simulated world NPCs are distinct concepts with differen
 
 The active controlled successor is `psms_ffxi_control_v1.py`. Its deterministic `Controls` logic remains the gameplay decision-maker. It handles the current FFXI control loop, observations, controller commands, party/follow behavior, Cure, cast timing, recovery, and KO/Raise-related behavior.
 
-The controller has been exercised offline and in operator-run live gameplay. Recorded live observations include party acceptance/follow, automatic Cure, resting/recovery, emergency Cure, and KO/recovery behavior. These are bounded observations, not proof that every current source revision is identical to a historical live process or that every scenario has been reproducibly verified. The [offline comparison](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) covers a player trail fixture and six recorded Cure finishes. Exact deployment versions and native Trust outcomes remain unknown.
+The controller has been exercised offline and in operator-run live gameplay. Recorded live observations include party acceptance/follow, automatic Cure, resting/recovery, emergency Cure, and KO/recovery behavior. These are bounded observations, not proof that every current source revision is identical to a historical live process or that every scenario has been reproducibly verified. The [offline comparison](docs/ffxi-trust-evidence.md#player-comparisons-for-checkpoint-03) covers a player trail fixture and six recorded Cure finishes. Historical PC deployment versions remain uncertain. The isolated Trust trials have separate evidence.
 
 ### Local control interface
 
@@ -79,6 +81,9 @@ The evaluator is read-only and does not send actions, schedule actions, authenti
 | `compainion_control/` | Local control protocol, service, adapter, CLI, and journal |
 | `compainion_capabilities/` | Capability contracts and FFXI extraction, resolution, and diagnostics |
 | `compainion_config/` | Identity/configuration models, SQLite persistence proof, and UI prototypes |
+| `compainion_cognition/` | Local model adapters, scoped context, resource checks and single-use formation grants |
+| `compainion_voice/`, `tools/voice/` | Experimental push-to-talk, speech, preview and review |
+| `tools/native_trust/`, `tests/native_trust/` | Isolated F1 integration and read-only evidence replay |
 | `tests/` | Offline tests for controller, control interface, capabilities, diagnostics, configuration, and persistence |
 | `docs/` | Architecture, traceability, capability, source-map, and shadow guides |
 | `docs/whm-capability-and-state-investigation.md` | Detailed evidence report for WHM capability, command, state, and controller coverage |

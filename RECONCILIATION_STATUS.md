@@ -1,6 +1,10 @@
 # CompAInion Game Substrate — Living Reconciliation Status
 
-Updated 2026-12-22. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+Updated 2026-12-30. This is the single working reconciliation ledger, not a finalized architecture or implementation plan.
+
+## Governed F1 reconciliation · 2026-12-30
+
+The [development checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) separates native observations, governed roaming, local inference and a click-approved voice milestone. The [uploaded concepts](documentation/design/ai_command_center/visual_references/README.md) supply design references only. The earlier archive reconciliation and its source chronology remain intact.
 
 ## Repository synchronization and engineering status · 2026-12-20
 
@@ -598,6 +602,7 @@ DEC-001–006 summarize earlier reconciliation; DEC-007–008 derive from Chat 0
 - OPEN-059 · CGS-114 · Which actor types expose fresh poses, route checks, resolved endpoints, progress, cancellation and confirmed Native handoff? Can an eligible Trust accept a roaming goal without disturbing scripted or combat paths? What can the PC actually request?
   - **Partially resolved by source inspection, 2026-12-22.** [Capability matrix](PROJECT_DIRECTION_AND_PROGRESS.md#formation-adapter-capabilities) and [source trace](docs/ffxi-controller-traceability.md#open-059-movement-evidence). Trusts own separate native paths but can replace a scripted goal. V2 can toggle PC trail follow, with no destination or authority transfer. Keep open for [per-actor validation](PROJECT_DIRECTION_AND_PROGRESS.md#remaining-validation-for-open-059), including endpoint accuracy, cancellation, restoration and independent PC session addressing.
   - **Offline evidence, 2026-12-22.** [Replay fixtures](PROJECT_DIRECTION_AND_PROGRESS.md#offline-results) distinguish proposals from movement authority. Protected owners, stale bindings, missing navigation evidence and partial routes retire simulated requests. PC refresh and stop timing remain observable limitations. No live adapter, confirmed arrival or handoff has been demonstrated.
+  - **Isolated runtime evidence, 2026-12-30.** [R003](docs/ffxi-governed-f1.md) observed endpoint rejection, guarded movement and Native restoration. [Map 06](docs/voice-f1.md) confirms one reviewed Spread change. OPEN-059 remains partial for broader handoff, cancellation, scripted states and PC control. OPEN-060 and OPEN-061 remain open.
 - OPEN-060 · CGS-114 · How should each game calibrate heading stability, footprint clearance, radius, start and stop errors, retry and replan limits, and passage expansion? Which combat states permit temporary positioning?
 - OPEN-061 · CGS-114 · How do we identify a saved party across roster changes, merge conflicting party, group and individual profiles, and migrate custom slots across games or versions?
 

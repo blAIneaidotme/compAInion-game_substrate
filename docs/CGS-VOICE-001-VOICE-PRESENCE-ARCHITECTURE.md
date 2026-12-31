@@ -6,11 +6,15 @@
 **Knowledge reference:** CGS-KNOW-001 (proposed)
 **Status:** Research and proposed architecture; not implementation authorization
 
+## December 30 implementation update
+
+The [voice evidence record](voice-f1.md) supersedes the December 22 source inventory for local speech and transport. The prototype has two loopback Mumble peers, explicit push-to-talk, local recognition and synthesis, one Guard and a limited intent vocabulary. The standalone desktop previews formations. The opt-in F1 host requires independent confirmation and a fresh one-shot grant. One Spread outcome was verified. Voice-only authorization, persistent voice personas, multi-speaker arbitration, synchronized native party chat and broad conversational capabilities remain open.
+
 ## Executive assessment
 
 CGS should own a companion's persistent voice persona, communication intent, conversational policy, and relationship-aware participation. A provider adapter should translate authorized speech and room-presence requests into a specific platform's transport. Speech recognition and synthesis should be shared services with per-companion profiles and isolated context, not one loaded speech model per companion. Raw audio should be transient by default; neither presence nor conversation should automatically become memory.
 
-The reviewed CGS repository has no audio, speech, voice identity, voice provider adapter, or conversational turn-taking implementation. Existing companion identity/persistence, deterministic game-controller boundaries, and CGS-KNOW-001's separation of experience from knowledge inform a future design but do not implement voice.
+The December 22 checkout had no audio, speech, voice identity, voice provider adapter, or conversational turn-taking implementation. Existing companion identity/persistence, deterministic game-controller boundaries, and CGS-KNOW-001's separation of experience from knowledge inform a future design but do not implement voice.
 
 Platform findings:
 
@@ -21,6 +25,8 @@ Platform findings:
 Recommended direction: define a provider-neutral **Voice Presence** contract, test it first with local audio and one Discord bot identity, and retain a future native CGS room service as an optional independent transport. Do not anchor CGS voice identity to any platform user ID or require a third-party platform for companion-to-human or companion-to-companion presence.
 
 ## 1. Repository reconciliation
+
+The table records the December 22 source snapshot.
 
 | Existing area | Verified state in inspected source/docs | Voice relevance and limit |
 |---|---|---|
@@ -287,4 +293,4 @@ Provider documentation and terms can change. Confirm exact current licensing, SD
 
 ## 13. Scope and status
 
-No voice subsystem, persistence fields, platform accounts, credentials, models, audio capture, platform registration, or gameplay functionality were created or tested. The platform comparison is research; the adapter, voice persona, orchestration, native service and scenarios are proposals. README is not to claim voice capability. This architecture supplements but does not replace CGS-ARCH-001 v1.1 or CGS-KNOW-001.
+During the December 22 design review, no voice subsystem, persistence fields, platform accounts, credentials, models, audio capture, platform registration, or gameplay functionality were created or tested. The platform comparison is research; the adapter, voice persona, orchestration, native service and scenarios are proposals. The README tracks the subsequent bounded prototype separately. This architecture supplements but does not replace CGS-ARCH-001 v1.1 or CGS-KNOW-001.

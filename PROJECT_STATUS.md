@@ -1,5 +1,15 @@
 # CompAInion Project Status
 
+## December 30, 2026 · Development baseline
+
+The [reconciliation checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) records branch history, tests and outstanding work. The [capability inventory](docs/REPOSITORY-ARCHITECTURE-RECONCILIATION.md#december-30-capability-inventory) supersedes earlier absence claims for Trust movement, local inference and speech.
+
+**Verified on isolated map 06** — [one voice-driven Spread transition](docs/voice-f1.md) with an explicit click, revalidation and two settled samples. The default console remains preview-only. Direct voice-only dispatch is incomplete. The Command Center, radial UI, HUD, synchronized communication and game-knowledge RAG are design targets.
+
+## Local cognition on isolated F1, 2026-12-30 Phoenix
+
+[Live results, timing correction and specialist comparison](docs/local-cognition-f1.md) record two server-confirmed layout changes under the revised submission guard. Deck-local Nomic selected Roles and Spread. SmolLM2 supplied bounded local acknowledgements. The XPS route was synthetic only. General intent, combat and unattended gameplay remain outside this demonstration.
+
 ## Isolated FFXI Trust acceptance build, 2026-12-30
 
 [Runtime checkpoint R003](docs/ffxi-governed-f1.md) records the native baseline, live player-relative formations, verification and limits. The opt-in implementation is restricted to roaming on the F1 test map. Earlier offline-only and unrun statements below describe historical checkpoints.

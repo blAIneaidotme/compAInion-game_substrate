@@ -1,8 +1,8 @@
 # Project Direction and Progress
 
-**Updated** 2026-12-22
+**Updated** 2026-12-30
 
-See the [resumption checkpoint](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) for the current Trust priority and branch history. The launch path below is historical. That temporary worktree is gone.
+See the [December 30 checkpoint](docs/ffxi-governed-checkpoint-2026-12-30.md) for the active branch, isolated Trust and reviewed voice evidence. The [earlier resumption record](JOB_CAPABILITY_CHECKPOINT.md#trust-resumption--2026-12-22) and temporary launch path below are historical.
 **Repository:** `compAInion-game_substrate`
 
 ## Purpose and long-term direction
@@ -105,7 +105,7 @@ Offer a preview of slots, effective spacing, role assignments, unavailable capab
 
 ### Formation adapter capabilities
 
-**OPEN-059 · Source review, 2026-12-22.** The current interfaces cannot safely assign independent slots to a mixed group. Trusts have per-actor native navigation, but their controller owns goal selection. The headless PC follows one named player's trail and has no supported route or destination input. The safe common scope today is offline comparison using available observations. None of Single File, Two Columns, Arc, Close or Spread has an active adapter. Native means leaving Trust AI in control. A PC's existing CGS trail follow is a separate baseline.
+**OPEN-059 · Source review, 2026-12-22.** The current interfaces cannot safely assign independent slots to a mixed group. Trusts have per-actor native navigation, but their controller owns goal selection. The headless PC follows one named player's trail and has no supported route or destination input. The December 22 review covered offline comparison. The later [F1 adapter](docs/ffxi-governed-f1.md) demonstrated six layouts on isolated Trusts only. Native means leaving Trust AI in control. A PC's existing CGS trail follow is a separate baseline.
 
 Evidence keys link to [T1–T4, native source](docs/ffxi-controller-traceability.md#native-trust-evidence) and [P1–P4, PC source](docs/ffxi-controller-traceability.md#headless-pc-evidence). **Confirmed** means confirmed existing, **Limited** means existing with limitations, **Extension** means possible through an extension, **Architecture** means requires architectural changes, **Unsupported** means not currently supported and **Unknown** means runtime validation is required. An extension describes a candidate integration point only.
 
@@ -201,9 +201,9 @@ The existing F1 reader reconstructed synthetic predecessor changes. Separate sim
 
 1. **Capability review.** The [source comparison](#formation-adapter-capabilities) is complete. [OPEN-059](RECONCILIATION_STATUS.md#open-issue-register) remains open for navigation, ownership and runtime evidence.
 2. **Offline adapter checks complete for simulated inputs.** See [ownership and transitions](#ownership-and-transitions) and [test results](#offline-results).
-3. **Next milestone · group transition replay.** Extend the tested endpoint geometry with recorded or synthetic route sequences. Check near-simultaneous swaps, converging endpoints, narrow passages, heading jitter and delayed observations. Measure reassignment churn and reject unsafe transitions without dispatch.
+3. **Open · group transition replay.** Extend the tested endpoint geometry with recorded or synthetic route sequences. Check near-simultaneous swaps, converging endpoints, narrow passages, heading jitter and delayed observations. Measure reassignment churn and reject unsafe transitions without dispatch.
 4. **Advisory comparison.** Compare predicted endpoints with authorized traces. Check that Native emits no CGS movement and existing stop and recovery gates dominate. Keep native F1 evidence in its own worksheet.
-5. **Future opt-in integration.** Only after capability and authority review, evaluate one adapter in isolation. Verify cancellation, Native restoration and unchanged baseline decisions before considering controlled runtime trials. Validate combat switching and saved profiles separately.
+5. **Bounded integration demonstrated.** The [isolated R003 run](docs/ffxi-governed-f1.md) demonstrated roaming and Native restoration with two Trusts. [Map 05](docs/local-cognition-f1.md) added governed local selection. [Map 06](docs/voice-f1.md) added one click-approved voice request. General cancellation, combat switching, larger live groups, saved profiles and player-character slot control remain open.
 
 ## Current implementation and investigation
 
@@ -328,4 +328,4 @@ For the Formation System use the [formation roadmap](#formation-roadmap). The fo
 
 **Leader-action mirror:** Architecture agreed, but end-to-end implementation is blocked on identifying/creating the Exotaru-side observer and event source.
 
-**Trust research** — Source pass complete. The [protocol](docs/ffxi-trust-live-validation.md) awaits native observations. WHM remains the sole template and no Trust decision policy has been installed.
+**Trust research** — Source pass complete. The [worksheet](docs/ffxi-trust-live-results.md) has two F1 traversals and eleven unrun cases. WHM remains the sole job template. The governed roaming extension is isolated from the PC controller.
